@@ -16,7 +16,7 @@ window.SEARCADE_CONFIG = {
   // "Guía de tallas" junto a TALLA. Ej.: { "Adultos": { S: [46, 70], M: [50, 72] } }
   guiaTallas: {},
   // Redes de SEARCADE (enlaces completos). Aparecen en el pie de página.
-  redes: { instagram: "", tiktok: "", facebook: "" },
+  redes: { instagram: "", tiktok: "", facebook: "https://www.facebook.com/profile.php?id=61555960767018" },
   // Música de fondo (MP3 en la carpeta audio/). Vacío = sin música ni botón.
   // Suena desde el primer toque del visitante; el botón 🔊/🔇 la silencia y la
   // tienda recuerda la elección.
