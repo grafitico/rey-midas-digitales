@@ -1142,11 +1142,23 @@
   })();
 
   // ---------- Lookbook: fotos que el dueño sube desde el panel ----------
+  // Las fotos (hasta 700 KB cada una) se piden recién cuando el Lookbook está
+  // por verse, y de a una: la que se muestra y la siguiente.
+  const cargarFoto = (im) => { if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); } };
+  const alVerLook = (fn) => {
+    const sec = $("#look");
+    if (!sec || !("IntersectionObserver" in window)) return fn();
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "300px 0px" });
+    io.observe(sec);
+  };
   function pintarLookbook(fotos) {
-    if (!fotos.length) return; // queda la foto de ejemplo
     const marco = $("#look .look-photo");
+    if (!fotos.length) return alVerLook(() => cargarFoto(marco.querySelector("img"))); // queda la foto de ejemplo
     marco.classList.add("slider");
-    marco.innerHTML = fotos.map((f, i) => `<img src="${esc(f.archivo)}" alt="${esc(f.titulo || "Lookbook SEARCADE")}" loading="${i ? "lazy" : "eager"}" class="${i ? "" : "on"}">`).join("");
+    marco.innerHTML = fotos.map((f, i) => `<img data-src="${esc(f.archivo)}" alt="${esc(f.titulo || "Lookbook SEARCADE")}" decoding="async" class="${i ? "" : "on"}">`).join("");
+    let visto = false;
+    const imgs = () => marco.querySelectorAll("img");
+    const precargar = (i) => { if (!visto) return; const L = imgs(); cargarFoto(L[i % L.length]); cargarFoto(L[(i + 1) % L.length]); };
     // Foto ligada a un diseño en venta → "Ver esta camiseta" lo abre en el perchero.
     const disenoDe = (f) => (f.arte && byId(f.arte) ? f.arte : null);
     $("#lookBtn").addEventListener("click", (e) => {
@@ -1159,6 +1171,7 @@
     let actual = 0, pausa = false, t;
     const ver = (i) => {
       actual = (i + fotos.length) % fotos.length;
+      precargar(actual);
       marco.querySelectorAll("img").forEach((im, j) => im.classList.toggle("on", j === actual));
       $("#lookDots").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === actual));
       const id = disenoDe(fotos[actual]);
@@ -1173,7 +1186,7 @@
     marco.addEventListener("pointerenter", () => (pausa = true));
     marco.addEventListener("pointerleave", () => (pausa = false));
     ver(0);
-    if (fotos.length > 1) siguiente();
+    alVerLook(() => { visto = true; precargar(actual); if (fotos.length > 1) siguiente(); });
   }
 
   // ---------- Datos ----------
@@ -1186,7 +1199,7 @@
     arte: { tono: "#fbb51d" },
   });
   const cargarJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([cargarJSON("productos.json"), cargarJSON(`artes/artes.json?t=${Date.now()}`), T.precargar()])
+  Promise.all([cargarJSON("productos.json"), cargarJSON("artes/artes.json"), T.precargar()])
     .then(([d, a]) => {
       if (!d) throw new Error("sin catálogo");
       const artes = (a?.artes || []).map(desdeArte);

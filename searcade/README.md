@@ -188,3 +188,22 @@ mismo nombre (por ejemplo, la espalda de la camiseta), el cambio se ve enseguida
   el primer toque (los navegadores no dejan sonar antes), salvo que el visitante
   la haya pausado en otra visita (localStorage `searcade-musica`). Sin canciones
   en el panel usa `config.js` → `musica`; sin ninguna, no se muestra.
+
+## Velocidad en el teléfono (28/11/2026)
+
+Medido en un Pixel 7: al abrir se bajaban ~3,1 MB, de los cuales 1,5 MB eran 21
+miniaturas (se ven a ≤ 110 px y pesaban 50–130 KB) y 1,1 MB las fotos del
+Lookbook, que están más abajo.
+
+- Miniaturas: `hacerMini` (admin.js) ahora las arma a 360 px y ~60 KB
+  (`MINI_META`; antes 480 px y hasta 140 KB). Panel → Artes publicados →
+  "🪶 Aligerar miniaturas" rehace las viejas de más de 60 KB (se pausa y se
+  retoma; las livianas se saltan). Envía `corto: true` para no bajar el índice
+  completo en cada una.
+- Lookbook: las fotos se piden cuando la sección está a 300 px de verse, y de a
+  una (la que se muestra y la siguiente). La foto de ejemplo de `index.html`
+  usa `data-src`. Las fotos nuevas se suben a 1200 px y ~300 KB (antes 1600 px
+  y hasta 700 KB): en la tienda se ven a ≤ 500 px.
+- `artes/artes.json` se pide sin `?t=`: el navegador revalida con
+  Last-Modified y, si no cambió, Apache responde 304 sin volver a mandarlo.
+  (Por cable va comprimido con brotli: ~90 KB, no 725.)

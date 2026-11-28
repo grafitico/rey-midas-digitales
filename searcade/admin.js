@@ -315,15 +315,18 @@
     b.disabled = false;
   });
 
-  // Miniatura liviana (≤ 480 px, WebP ≤ 140 KB) para el perchero y las fichas
+  // Miniatura liviana (≤ 360 px, WebP de ~60 KB) para el perchero y las fichas
   // de la tienda: sin ella, cada visita baja los artes completos (~500 KB c/u).
-  // Se hace sola para cada arte que no la tenga (al subir, al proteger y al
-  // abrir el panel).
+  // En el teléfono se ven a ≤ 110 px, así que 360 px alcanzan para pantallas 3×
+  // (28/11/2026: antes 480 px y hasta 140 KB; al abrir la tienda se bajaban
+  // 1,5 MB solo de miniaturas). Se hace sola para cada arte que no la tenga (al
+  // subir, al proteger y al abrir el panel); "Aligerar miniaturas" rehace las viejas.
+  const MINI_META = 60 * 1024;
   async function hacerMini(src) {
     const im = new Image();
     im.src = src;
     await im.decode();
-    let lado = 480;
+    let lado = 360;
     for (let intento = 0; intento < 5; intento++) {
       const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight));
       const c = document.createElement("canvas");
@@ -331,11 +334,11 @@
       const ctx = c.getContext("2d");
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(im, 0, 0, c.width, c.height);
-      for (const q of [0.82, 0.72]) {
+      for (const q of [0.74, 0.64]) {
         const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", q));
-        if (blob && blob.type === "image/webp" && blob.size <= 140 * 1024) return blob;
+        if (blob && blob.type === "image/webp" && blob.size <= (intento < 2 ? MINI_META : 140 * 1024)) return blob;
       }
-      lado *= 0.8;
+      lado *= 0.85;
     }
     throw new Error("No se pudo achicar la miniatura");
   }
@@ -433,6 +436,45 @@
       }
     } finally { haciendoMinis = false; }
   }
+
+  // Rehace las miniaturas viejas (más de MINI_META) con el tamaño nuevo. Se
+  // puede pausar y retomar: las que ya están livianas se saltan.
+  let aligerando = false;
+  const pesoDe = async (url) => {
+    const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+    const n = +r.headers.get("content-length");
+    return r.ok && n ? n : (await (await fetch(url, { cache: "no-store" })).blob()).size;
+  };
+  async function aligerarMinis() {
+    const b = $("#aligerarMinis");
+    if (aligerando) { aligerando = false; b.textContent = "Pausando…"; return; }
+    aligerando = true;
+    const lista = publicados.filter((a) => a.mini && a.archivo);
+    let hechas = 0, ahorro = 0, fallas = 0;
+    try {
+      for (let i = 0; i < lista.length && aligerando; i++) {
+        const a = lista[i];
+        b.textContent = `⏸ Pausar · ${i + 1} de ${lista.length} · ${hechas} rehechas · −${(ahorro / 1048576).toFixed(1)} MB`;
+        try {
+          const antes = await pesoDe(a.mini);
+          if (antes <= MINI_META) continue;
+          const blob = await hacerMini(`${a.archivo}?t=${Date.now()}`);
+          if (blob.size >= antes) continue;
+          const r = await api({ action: "miniatura", corto: true, id: a.id, imagen: await aDataUrl(blob) });
+          const j = publicados.findIndex((x) => x.id === a.id);
+          if (r.arte && j >= 0) publicados[j] = r.arte;
+          hechas++; ahorro += antes - blob.size;
+        } catch (err) {
+          if (err.status === 401) throw err;
+          fallas++;
+          console.warn("aligerar", a.nombre, err);
+        }
+      }
+      toast(aligerando ? `✓ Miniaturas listas: ${hechas} rehechas, ${(ahorro / 1048576).toFixed(1)} MB menos${fallas ? ` (${fallas} con error)` : ""}` : `En pausa: ${hechas} rehechas. Tocá de nuevo para seguir.`);
+    } catch (err) { toast(err.message); }
+    finally { aligerando = false; b.textContent = "🪶 Aligerar miniaturas"; }
+  }
+  $("#aligerarMinis").addEventListener("click", aligerarMinis);
 
   function pintarLista(artes) {
     if (artes) publicados = artes;
@@ -1160,14 +1202,17 @@
   // ---------- Lookbook / banners ----------
   async function prepararFoto(file) {
     const bmp = await createImageBitmap(file);
-    let escala = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    // La tienda la muestra a ≤ 500 px de ancho: 1200 px y ~300 KB alcanzan
+    // para pantallas 2×, y en el teléfono pesa la mitad.
+    const META = 300 * 1024;
+    let escala = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
     for (let intento = 0; intento < 8; intento++) {
       const c = document.createElement("canvas");
       c.width = Math.round(bmp.width * escala); c.height = Math.round(bmp.height * escala);
       const ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high"; ctx.drawImage(bmp, 0, 0, c.width, c.height);
-      for (const q of [0.86, 0.78, 0.7]) {
+      for (const q of [0.82, 0.74, 0.66]) {
         const blob = await new Promise((ok) => c.toBlob(ok, "image/webp", q));
-        if (blob && blob.type === "image/webp" && blob.size <= MAX_BYTES) return blob;
+        if (blob && blob.type === "image/webp" && blob.size <= (intento < 3 ? META : MAX_BYTES)) return blob;
       }
       escala *= 0.8;
     }
