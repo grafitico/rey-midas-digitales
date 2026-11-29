@@ -33,12 +33,8 @@ el entorno de trabajo no cargan las imágenes de Sony/Microsoft.
 
 ### Baja
 
-3. **La web sigue consultando RAWG en vivo:** al abrir el inicio y Mi cuenta
-   el navegador hace decenas de llamadas a `/api/rawg` (una por juego
-   destacado). Hoy no gasta cupo porque falta `RAWG_API_KEY`, pero cada una
-   es un pedido a la app Node.js. Precalcularlo en un JSON como `covers.json`.
-4. `ps-catalog.json` todavía pesa 1,3 MB comprimido (5,4 MB sin comprimir).
-5. `verifyToken` compara la firma sin tiempo constante (riesgo teórico).
+3. `ps-catalog.json` todavía pesa 1,3 MB comprimido (5,4 MB sin comprimir).
+4. `verifyToken` compara la firma sin tiempo constante (riesgo teórico).
 
 ## Corregido en la segunda tanda (29/11/2026)
 
@@ -48,6 +44,12 @@ el entorno de trabajo no cargan las imágenes de Sony/Microsoft.
 | Una sesión robada valía 30 días aunque se cerrara sesión | Botón "Cerrar sesión en todos los dispositivos" en Mi cuenta; cambiar la contraseña también corta las demás sesiones (requiere la migración) |
 | `/api/newsletter` sin límite | 3 por minuto y 10 por hora por IP |
 | El token del asistente podía correr `codigos-migrar` (reescribe la bóveda de todas las cuentas) | Solo admin |
+| Cada visita nueva hacía 10–17 pedidos a `/api/rawg`, todos con "sin clave" (el freno llegaba tarde y se olvidaba al cerrar la pestaña) | El primer pedido es una sonda y los demás esperan su respuesta; la pausa se guarda 24 h en el navegador. Ahora: 2 pedidos por visita nueva y 0 en las siguientes |
+
+**Ojo con `RAWG_API_KEY`:** con la clave cargada, el inicio hace ~426
+consultas por visita (medido en la réplica): el cupo de RAWG se iría en un
+rato. Mantenerla sin cargar en cPanel; si algún día se quieren puntajes, que
+los precalcule un robot en un JSON (como `covers.json`).
 
 ## Resuelto desde la auditoría del 9/11
 

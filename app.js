@@ -2268,26 +2268,45 @@ function disambiguateEditions(list) {
 // ============================================================
 const RAWG_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24h — el cupo es mensual, no tiene sentido reintentar en 15 min
 
-function rawgQuotaExhausted() {
+// La marca vive en localStorage (antes sessionStorage): así una visita nueva o
+// una pestaña nueva tampoco vuelve a preguntar mientras dure la pausa.
+function pausaHasta(key) {
   try {
-    const until = Number(sessionStorage.getItem("rawg-quota-until") || 0);
+    const until = Number(localStorage.getItem(key) || 0);
     if (!until) return false;
-    if (Date.now() > until) { sessionStorage.removeItem("rawg-quota-until"); return false; }
+    if (Date.now() > until) { localStorage.removeItem(key); return false; }
     return true;
   } catch { return false; }
 }
+function pausar(key, ms) {
+  try { localStorage.setItem(key, String(Date.now() + ms)); } catch {}
+}
+
+function rawgQuotaExhausted() { return pausaHasta("rawg-quota-until"); }
 
 function markRawgQuotaExhausted() {
   if (rawgQuotaExhausted()) return;
-  try { sessionStorage.setItem("rawg-quota-until", String(Date.now() + RAWG_COOLDOWN_MS)); } catch {}
+  pausar("rawg-quota-until", RAWG_COOLDOWN_MS);
   console.warn("[RAWG] Cupo de la API agotado — se pausan las consultas de metadatos hasta que se renueve.");
+}
+
+// Primer pedido de la visita como sonda: los demás esperan su respuesta. Sin
+// esto, la grilla disparaba 10–17 pedidos a la vez y todos volvían con "sin
+// clave"/"cupo agotado" antes de que el freno alcanzara a activarse.
+// (sonda guarda la promesa en la propia función: son declaraciones, así se
+// pueden llamar desde cualquier parte del archivo sin importar el orden.)
+async function sondear(sonda, pausado, pedir, url) {
+  if (pausado()) return null;
+  if (sonda.p) { await sonda.p; if (pausado()) return null; return pedir(url); }
+  let listo; sonda.p = new Promise(r => { listo = r; });
+  try { return await pedir(url); } finally { listo(); }
 }
 
 // Wrapper de fetch para RAWG con circuit breaker. Devuelve el JSON parseado,
 // o null si el cupo está agotado, hubo error de red, o la respuesta indica que
 // se alcanzó el límite. Los callers tratan null como "sin datos" y no cachean.
-async function rawgFetch(url) {
-  if (rawgQuotaExhausted()) return null;
+function rawgFetch(url) { return sondear(rawgFetch, rawgQuotaExhausted, rawgPedir, url); }
+async function rawgPedir(url) {
   let r;
   try { r = await fetch(url); } catch { return null; }
   if (r.status === 401 || r.status === 429) { markRawgQuotaExhausted(); return null; }
@@ -2308,29 +2327,24 @@ async function rawgFetch(url) {
 // ============================================================
 const IGDB_COOLDOWN_MS = 60 * 60 * 1000; // 1h si IGDB falla temporalmente
 
-function igdbUnavailable() {
-  try {
-    const until = Number(sessionStorage.getItem("igdb-until") || 0);
-    if (!until) return false;
-    if (Date.now() > until) { sessionStorage.removeItem("igdb-until"); return false; }
-    return true;
-  } catch { return false; }
-}
+function igdbUnavailable() { return pausaHasta("igdb-until"); }
 
-function markIgdbUnavailable() {
+// ms: 1 h si falló de paso; 24 h si el servidor dice que IGDB no está
+// configurado (no va a cambiar en un rato).
+function markIgdbUnavailable(ms = IGDB_COOLDOWN_MS) {
   if (igdbUnavailable()) return;
-  try { sessionStorage.setItem("igdb-until", String(Date.now() + IGDB_COOLDOWN_MS)); } catch {}
-  console.warn("[IGDB] API temporalmente no disponible — pausa de 1h.");
+  pausar("igdb-until", ms);
+  console.warn("[IGDB] API no disponible — se pausan las consultas.");
 }
 
-async function igdbFetch(url) {
-  if (igdbUnavailable()) return null;
+function igdbFetch(url) { return sondear(igdbFetch, igdbUnavailable, igdbPedir, url); }
+async function igdbPedir(url) {
   let r;
   try { r = await fetch(url); } catch { return null; }
   if (r.status === 401 || r.status === 429 || r.status === 503) { markIgdbUnavailable(); return null; }
   let json = null;
   try { json = await r.json(); } catch { return null; }
-  if (json?.success === false && json?.quota) { markIgdbUnavailable(); return null; }
+  if (json?.success === false && json?.quota) { markIgdbUnavailable(RAWG_COOLDOWN_MS); return null; }
   return json;
 }
 

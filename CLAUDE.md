@@ -46,6 +46,10 @@
 - DNS: el dominio usa los servidores de **Cloudflare** (no los de Banahosting);
   los registros se cambian en dash.cloudflare.com, no en el editor de zonas de
   cPanel.
+- **RAWG/IGDB:** NO cargar `RAWG_API_KEY` ni IGDB en cPanel: con clave, el
+  inicio hace ~426 consultas por visita y el cupo se va en un rato. Sin clave,
+  `rawgFetch`/`igdbFetch` mandan un solo pedido de prueba por visita y pausan
+  24 h (localStorage).
 - Los precios en vivo NO se calculan en el servidor: los robots de GitHub
   generan `ps-prices.json` y `featured-prices.json` cada 3 h. Las funciones
   `/api/scrape` y `/api/featured-prices` agotaron la CPU del plan gratis de
