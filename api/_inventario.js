@@ -1,0 +1,52 @@
+// Cruce entre los juegos del carrito y los cupos libres del inventario
+// (datosInventario en api/purchases.js). Es la misma regla que usa la tienda
+// en app.js (invTitleKey / comboInStock): si cambia una, cambiar la otra.
+const EDICION = new Set(("standard standar estandar edition edicion edition deluxe ultimate digital gold " +
+  "premium complete completa definitive definitiva juego del ano game of the year goty launch lanzamiento " +
+  "version ps4 ps5 playstation playstation4 playstation5 y and de la el the for para cross gen bundle " +
+  "exclusivo exclusive xbox series xs").split(" "));
+
+export function invTitleKey(t) {
+  return String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[™®©]/g, "")
+    .replace(/\bgta\b/g, "grand theft auto")
+    .replace(/\bcod\b/g, "call of duty")
+    .replace(/\brdr\s*2\b/g, "red dead redemption 2")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\([^)]*$/, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim().split(/\s+/).filter(w => w && !EDICION.has(w)).join(" ");
+}
+
+// Suma los cupos de los juegos del inventario que corresponden a ese título.
+// El título del catálogo puede tener palabras DE MÁS que el del inventario,
+// nunca de menos ("Black Ops" no es "Black Ops II").
+export function cuposDe(juegos, titulo) {
+  const key = invTitleKey(titulo);
+  if (!key) return null;
+  const m = new Map();
+  for (const j of juegos || []) {
+    const k = invTitleKey(j.juego);
+    if (!k) continue;
+    const p = m.get(k) || { ps4: 0, ps5: 0, xbox: 0, sec: 0, sec_ps4: 0, sec_ps5: 0 };
+    for (const c of Object.keys(p)) p[c] += j[c] || 0;
+    m.set(k, p);
+  }
+  let inv = m.get(key);
+  if (!inv) for (const [k, v] of m) if (key.startsWith(k + " ")) { inv = v; break; }
+  return inv || null;
+}
+
+// "inmediata" si hay cupo listo para esa modalidad y consola; si no:
+// principal → "pedido" (hay que comprar la licencia), secundaria → "sin-secundaria".
+export function entregaDe(juegos, { title, platform, modality }) {
+  const inv = cuposDe(juegos, title);
+  const pl = String(platform || "");
+  const xbox = /xbox/i.test(pl), ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  if (modality === "secundaria") {
+    const hay = inv && (xbox ? inv.sec > 0 : (ps5 && inv.sec_ps5 > 0) || (ps4 && inv.sec_ps4 > 0) || (!ps4 && !ps5 && inv.sec > 0));
+    return hay ? "inmediata" : "sin-secundaria";
+  }
+  const hay = inv && (xbox ? inv.xbox > 0 : (ps5 && inv.ps5 > 0) || (ps4 && inv.ps4 > 0));
+  return hay ? "inmediata" : "pedido";
+}

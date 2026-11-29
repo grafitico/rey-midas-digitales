@@ -6193,3 +6193,15 @@ html { scroll-behavior: smooth; }
 .trey-envio-img img { max-width: 240px; }
 .trey-movs li > span { min-width: 0; }
 .trey-eyebrow { display: inline-block; color: var(--magenta); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.2rem; }
+
+/* Entrega de cada juego del carrito (⚡ inmediata / 🕐 por pedido / sin secundaria) */
+.cart-entrega { margin-top: 0.35rem; }
+.cart-entrega-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; border-radius: 6px; padding: 0.1rem 0.45rem; }
+.cart-entrega--inmediata { color: var(--green); background: rgba(0, 217, 126, 0.1); }
+.cart-entrega--pedido { color: var(--gold); background: rgba(245, 196, 81, 0.1); }
+.cart-sin-sec { margin-top: 0.2rem; padding: 0.5rem 0.6rem; border-radius: 8px; background: rgba(255, 42, 142, 0.08); border: 1px solid rgba(255, 42, 142, 0.35); }
+.cart-sin-sec p { font-size: 0.8rem; color: var(--text); margin-bottom: 0.4rem; }
+.cart-sin-sec-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cart-sin-sec-btns .pc-btn { text-decoration: none; font-size: 0.75rem; }
+.cart-tiempos { font-size: 0.8rem; color: var(--text-dim); margin: 0.6rem 0; }
+.trey-cart-nota { font-size: 0.78rem; color: var(--text-dim); }

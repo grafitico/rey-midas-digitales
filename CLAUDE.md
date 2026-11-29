@@ -171,6 +171,14 @@
   El menú de arriba no tiene lugar para otra opción
   (entrada "🎁 Tarjetas de regalo" en el desplegable Suscripciones, franja
   dorada en el inicio, pie, Mi cuenta y carrito).
+- **Entrega ⚡/🕐 en el carrito (29/11/2026):** cada juego dice "⚡ Entrega
+  inmediata" (hay cupo en el inventario de Entrega inmediata) o "🕐 Por pedido:
+  de 1 a 3 horas máximo". Una secundaria sin cupo muestra "No hay secundaria
+  disponible en este momento, solo principal" (cambiar a principal o consultar
+  por WhatsApp) y NO se puede pagar con saldo; el servidor lo vuelve a revisar
+  (`api/_inventario.js`, misma regla que `invTitleKey`/`entregaCarrito` en
+  app.js) y guarda `entrega` en cada ítem del pedido. Pendiente (paso 2):
+  entrega automática de lo ⚡ pagado con saldo, con interruptor en Admin.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

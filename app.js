@@ -3824,6 +3824,7 @@ function renderCart() {
           <span>Total</span>
           <span class="cart-total">${formatCRC(total)}</span>
         </div>
+        <p class="cart-tiempos">⚡ <strong>Entrega inmediata:</strong> en minutos · 🕐 <strong>Por pedido:</strong> de 1 a 3 horas máximo (preparamos la cuenta)</p>
         <div id="cartTarjeta"></div>
         <button id="checkoutBtn" class="cta cta-wa">Enviar pedido por WhatsApp</button>
         <button id="clearCartBtn" class="cta-secondary">Vaciar carrito</button>
@@ -3832,7 +3833,59 @@ function renderCart() {
     </section>
   `;
   bindCartActions();
-  montarPagoTarjeta(total);
+  marcarEntregaCarrito(items);
+}
+
+// ===== Entrega de cada juego del carrito =====
+// ⚡ "inmediata": hay un cupo listo en una cuenta ya comprada (el mismo
+// inventario de Entrega inmediata). 🕐 "pedido": hay que comprar la licencia y
+// preparar la cuenta (1 a 3 h). Una secundaria sin cupo no se puede pagar con
+// saldo: casi nunca hay. Misma regla que api/_inventario.js (entregaDe).
+function entregaCarrito(item) {
+  const key = invTitleKey(item.title);
+  let inv = key && comboInventory ? comboInventory.get(key) : null;
+  if (!inv && key && comboInventory) for (const [k, v] of comboInventory) if (key.startsWith(k + " ")) { inv = v; break; }
+  const pl = String(item.platform || "");
+  const xbox = /xbox/i.test(pl), ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  if (item.modality === "secundaria") {
+    const hay = inv && (xbox ? inv.sec > 0 : (ps5 && inv.sec_ps5 > 0) || (ps4 && inv.sec_ps4 > 0) || (!ps4 && !ps5 && inv.sec > 0));
+    return hay ? "inmediata" : "sin-secundaria";
+  }
+  const hay = inv && (xbox ? inv.xbox > 0 : (ps5 && inv.ps5 > 0) || (ps4 && inv.ps4 > 0));
+  return hay ? "inmediata" : "pedido";
+}
+const ETIQUETA_ENTREGA = { inmediata: "⚡ Entrega inmediata", pedido: "🕐 Por pedido: de 1 a 3 horas máximo", "sin-secundaria": "⚠️ Secundaria sin cupo" };
+
+async function marcarEntregaCarrito(items) {
+  await ensureComboInventory().catch(() => null);
+  if (parseRoute().name !== "cart") return;
+  for (const item of items) {
+    const box = document.querySelector(`[data-entrega="${CSS.escape(item.id)}|${item.modality}"]`);
+    if (!box) continue;
+    const e = entregaCarrito(item);
+    item.entrega = e;
+    if (e !== "sin-secundaria") {
+      box.innerHTML = `<span class="cart-entrega-tag cart-entrega--${e}">${ETIQUETA_ENTREGA[e]}</span>`;
+      continue;
+    }
+    const g = allGames.find(x => String(x.id) === String(item.id));
+    const pPrincipal = g ? (g._manualPrices ? g.priceCRC_principal : principalCRC(g.priceUSD, g.platform)) : null;
+    const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Rey Midas, ¿tienen cuenta SECUNDARIA de ${item.title} (${item.platform})?`)}`;
+    box.innerHTML = `
+      <div class="cart-sin-sec">
+        <p>⚠️ No hay secundaria disponible en este momento, solo principal.</p>
+        <div class="cart-sin-sec-btns">
+          ${pPrincipal ? `<button type="button" class="pc-btn" data-a-principal="${escapeAttr(item.id)}">Cambiar a principal (${formatCRC(pPrincipal)})</button>` : ""}
+          <a class="pc-btn" href="${wa}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>`;
+    box.querySelector("[data-a-principal]")?.addEventListener("click", () => {
+      removeFromCart(item.id, "secundaria");
+      if (!addToCart(g, "principal")) showToast("La principal de ese juego ya está en tu carrito");
+      renderCart();
+    });
+  }
+  montarPagoTarjeta(items);
 }
 
 function cartItemHTML(item) {
@@ -3850,6 +3903,7 @@ function cartItemHTML(item) {
           <span class="cart-platform">${escapeHtml(item.platform)}</span>
           <span class="cart-modality ${modClass}">${modLabel}</span>
         </div>
+        <div class="cart-entrega" data-entrega="${escapeAttr(item.id)}|${escapeAttr(item.modality)}"></div>
       </div>
       <div class="cart-price">${formatCRC(item.priceCRC)}</div>
       <button class="cart-remove" data-remove-id="${escapeAttr(item.id)}" data-remove-mod="${item.modality}" aria-label="Quitar del carrito">&times;</button>
@@ -3876,9 +3930,10 @@ function checkout() {
   const items = loadCart();
   if (!items.length) return;
   const total = items.reduce((s, i) => s + i.priceCRC, 0);
-  const lines = items.map((i, idx) =>
-    `${idx + 1}. ${i.title} (${i.platform}) — ${i.modality === "principal" ? "CUENTA PRINCIPAL" : "CUENTA SECUNDARIA"} — ${formatCRC(i.priceCRC)}`
-  );
+  const lines = items.map((i, idx) => {
+    const e = comboInventory ? entregaCarrito(i) : null;
+    return `${idx + 1}. ${i.title} (${i.platform}) — ${i.modality === "principal" ? "CUENTA PRINCIPAL" : "CUENTA SECUNDARIA"} — ${formatCRC(i.priceCRC)}${e ? ` — ${ETIQUETA_ENTREGA[e]}` : ""}`;
+  });
   const msg = [
     "Hola Rey Midas, quiero pedir lo siguiente:",
     "",
@@ -4192,9 +4247,12 @@ function regalosCuentaHTML(t) {
 }
 
 // Carrito: pagar con el saldo.
-async function montarPagoTarjeta(total) {
+async function montarPagoTarjeta(items) {
   const box = document.getElementById("cartTarjeta");
   if (!box) return;
+  const pagables = items.filter(i => i.entrega !== "sin-secundaria");
+  const fuera = items.length - pagables.length;
+  const total = pagables.reduce((s, i) => s + i.priceCRC, 0);
   if (!currentUser) {
     box.innerHTML = `<p class="trey-cart-hint">👑 ¿Tenés <a href="/tarjeta">Tarjeta del Rey</a>? <a href="/login">Iniciá sesión</a> para pagar con tu saldo.</p>`;
     return;
@@ -4205,31 +4263,40 @@ async function montarPagoTarjeta(total) {
     box.innerHTML = `<p class="trey-cart-hint">👑 Recargá tu <a href="/tarjeta">Tarjeta del Rey</a> y recibí hasta ${formatCRC(6000)} de regalo.</p>`;
     return;
   }
+  if (!pagables.length) {
+    box.innerHTML = `<p class="trey-cart-hint">👑 Tenés ${formatCRC(t.saldo)} en tu Tarjeta del Rey. Cambiá la secundaria a principal para pagar con saldo.</p>`;
+    return;
+  }
   const alcanza = t.saldo >= total;
   box.innerHTML = `
     <div class="trey-cart">
       <div class="trey-cart-saldo">👑 Tu Tarjeta del Rey: <strong>${formatCRC(t.saldo)}</strong></div>
+      ${fuera ? `<p class="trey-cart-nota">Se pagan ${pagables.length} juego(s); la secundaria sin cupo queda en el carrito.</p>` : ""}
       <button type="button" class="cta trey-cart-btn" id="pagarTarjetaBtn">${alcanza ? `Pagar ${formatCRC(total)} con mi saldo` : `Usar mi saldo (${formatCRC(t.saldo)}) y pagar ${formatCRC(total - t.saldo)} por SINPE`}</button>
+      <p class="trey-cart-nota">Si no podemos entregarte, te devolvemos el saldo al instante.</p>
     </div>`;
-  document.getElementById("pagarTarjetaBtn").addEventListener("click", () => pagarConTarjeta());
+  document.getElementById("pagarTarjetaBtn").addEventListener("click", () => pagarConTarjeta(pagables));
 }
 
-async function pagarConTarjeta() {
-  const items = loadCart();
+async function pagarConTarjeta(pagables) {
+  const items = pagables && pagables.length ? pagables : loadCart();
   if (!items.length) return;
   const total = items.reduce((s, i) => s + i.priceCRC, 0);
   const saldo = tarjetaCache?.saldo || 0;
   const usar = Math.min(saldo, total);
-  if (!confirm(`Se van a descontar ${formatCRC(usar)} de tu Tarjeta del Rey${total > usar ? ` y el resto (${formatCRC(total - usar)}) lo pagás por SINPE` : ""}. ¿Seguimos?`)) return;
+  const porPedido = items.filter(i => i.entrega === "pedido").length;
+  if (!confirm(`Se van a descontar ${formatCRC(usar)} de tu Tarjeta del Rey${total > usar ? ` y el resto (${formatCRC(total - usar)}) lo pagás por SINPE` : ""}.${porPedido ? `\n\n🕐 ${porPedido} juego(s) son por pedido: te los entregamos en 1 a 3 horas máximo.` : ""}\n\n¿Seguimos?`)) return;
   const btn = document.getElementById("pagarTarjetaBtn");
   if (btn) { btn.disabled = true; btn.textContent = "Pagando…"; }
   try {
-    const r = await apiPost("/api/tarjeta", { action: "pagar", items });
-    clearCart();
+    const r = await apiPost("/api/tarjeta", { action: "pagar", items: items.map(({ entrega, ...i }) => i) });
+    // Salen del carrito solo los que se pagaron (una secundaria sin cupo queda).
+    const pagados = new Set(items.map(i => `${i.id}|${i.modality}`));
+    saveCart(loadCart().filter(i => !pagados.has(`${i.id}|${i.modality}`)));
     tarjetaCache = null;
     refrescarAvisos(true);
     const p = r.pedido;
-    const lineas = items.map((i, idx) => `${idx + 1}. ${i.title} (${i.platform}) — ${i.modality === "principal" ? "CUENTA PRINCIPAL" : "CUENTA SECUNDARIA"} — ${formatCRC(i.priceCRC)}`);
+    const lineas = items.map((i, idx) => `${idx + 1}. ${i.title} (${i.platform}) — ${i.modality === "principal" ? "CUENTA PRINCIPAL" : "CUENTA SECUNDARIA"} — ${formatCRC(i.priceCRC)}${i.entrega ? ` — ${ETIQUETA_ENTREGA[i.entrega]}` : ""}`);
     const msg = [
       `Hola Rey Midas, hice un pedido pagado con mi Tarjeta del Rey 👑`,
       `Pedido: ${p.codigo}${currentUser?.customer_number ? ` · ${fmtClientId(currentUser.customer_number)}` : ""}`,
@@ -4245,6 +4312,7 @@ async function pagarConTarjeta() {
         <p>Pedido <strong>${escapeHtml(p.codigo)}</strong> · Pagaste <strong>${formatCRC(p.pagado_saldo)}</strong> con saldo${p.resto ? ` · Te faltan <strong>${formatCRC(p.resto)}</strong> por SINPE` : ""}.</p>
         <p>Saldo que te queda: <strong>${formatCRC(r.saldo)}</strong></p>
         <p class="trey-ok-paso">Último paso: avisanos por WhatsApp para entregarte tus juegos.</p>
+        <p class="trey-cart-nota">${items.some(i => i.entrega === "pedido") ? "⚡ Los de entrega inmediata te llegan en minutos; los 🕐 por pedido, de 1 a 3 horas máximo." : "⚡ Te los entregamos en minutos."}</p>
         <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>
         <p><a href="/mi-cuenta">Ver mi cuenta</a></p>
       </section>`;
@@ -4360,7 +4428,7 @@ async function loadAdminTarjeta() {
       <div class="trey-adm-pedido">
         <div><b>${escapeHtml(p.id.slice(0, 8).toUpperCase())}</b> · ${cli(p.app_users)}${p.app_users?.phone ? ` · ${escapeHtml(p.app_users.phone)}` : ""}<br>
           <small>${new Date(p.created_at).toLocaleString("es-CR")}</small>
-          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}</li>`).join("")}</ul>
+          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}</li>`).join("")}</ul>
           Total ${formatCRC(p.total)} · <b>pagó ${formatCRC(p.pagado_saldo)} con saldo</b>${p.resto ? ` · falta ${formatCRC(p.resto)} por SINPE` : ""}
           <br><small>Revisá que los precios sean los de la tienda antes de entregar.</small></div>
         <div class="trey-adm-acc">

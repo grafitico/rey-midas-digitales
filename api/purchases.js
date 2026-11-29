@@ -559,9 +559,13 @@ function juegosDeCuenta(juego, notas, lista = []) {
 
 async function inventarioCombo(req, res) {
   res.setHeader("Cache-Control", "public, max-age=300");
-  if (invComboCache.data && Date.now() - invComboCache.t < INV_COMBO_TTL_MS) {
-    return res.status(200).json(invComboCache.data);
-  }
+  res.status(200).json(await datosInventario());
+}
+
+// Cupos libres por juego (la misma lista de Entrega inmediata). También la usa
+// api/tarjeta.js para saber si una secundaria se puede pagar con saldo.
+export async function datosInventario() {
+  if (invComboCache.data && Date.now() - invComboCache.t < INV_COMBO_TTL_MS) return invComboCache.data;
   let cuentas = [];
   try {
     cuentas = await sbAll(`cuentas?select=plataforma,juego,correo,tipo,notas&limit=20000`);
@@ -624,7 +628,7 @@ async function inventarioCombo(req, res) {
   }
   const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()] };
   invComboCache = { t: Date.now(), data };
-  res.status(200).json(data);
+  return data;
 }
 
 // ===== Ajustes manuales del Cofre de Oro (migrations/add_cofre_ajustes.sql) =====
