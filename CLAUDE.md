@@ -153,6 +153,11 @@
   `create` de ventas) vuelve a leer y reintenta. Así dos "Ya lo usé" a la vez
   no entregan el mismo código. Todo guardado nuevo de la bóveda debe pasar la
   `updated_at` leída.
+- **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
+  sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
+  ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
+  vencimiento opcional. `api/avisos.js` + migrations/add_avisos.sql (tabla
+  `avisos`, `app_users.avisos_leidos_hasta`). Enlaces solo de la tienda o WhatsApp.
 - **Compartir con ficha (29/11/2026):** el botón Compartir abre una ventanita
   que arma en un `<canvas>` una imagen como la tarjeta (portada, consola,
   descuento, Principal y Secundaria) y la comparte como FOTO con el texto y el

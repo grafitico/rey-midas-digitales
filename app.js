@@ -320,6 +320,10 @@ function renderAuthSlot() {
   try { localStorage.setItem(USER_NAME_KEY, name); } catch { /* sin localStorage */ }
   const initial = (name[0] || "?").toUpperCase();
   slot.innerHTML = `
+    <a href="/avisos" class="avisos-bell" id="avisosBell" aria-label="Avisos" title="Avisos">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="avisos-badge" id="avisosBadge" hidden></span>
+    </a>
     <div class="auth-menu">
       <button class="auth-trigger" id="authTrigger">
         <span class="avatar-fallback">${escapeHtml(initial)}</span>
@@ -340,6 +344,81 @@ function renderAuthSlot() {
   });
   document.addEventListener("click", () => { dropdown.hidden = true; }, { once: true });
   document.getElementById("logoutBtn").addEventListener("click", logout);
+  refrescarAvisos();
+}
+
+// ===== Buzón de avisos (api/avisos.js) =====
+// La campanita del menú muestra cuántos avisos nuevos hay; /avisos los lista y
+// los marca como leídos. Se consulta una vez por carga de página (y al volver a
+// la pestaña después de un rato), no en un bucle.
+let avisosCache = null, avisosT = 0;
+async function cargarAvisos(forzar = false) {
+  if (!currentUser) return null;
+  if (!forzar && avisosCache && Date.now() - avisosT < 5 * 60 * 1000) return avisosCache;
+  try {
+    avisosCache = await apiPost("/api/avisos", { action: "mios" });
+  } catch {
+    avisosCache = { avisos: [], no_leidos: 0, error: true }; // sin la migración o sin conexión: campanita sin número
+  }
+  avisosT = Date.now();
+  return avisosCache;
+}
+function pintarBadgeAvisos(n) {
+  const b = document.getElementById("avisosBadge");
+  if (!b) return;
+  b.hidden = !n;
+  b.textContent = n > 9 ? "9+" : String(n || "");
+  document.getElementById("avisosBell")?.setAttribute("aria-label", n ? `Avisos (${n} nuevos)` : "Avisos");
+}
+async function refrescarAvisos(forzar = false) {
+  const d = await cargarAvisos(forzar);
+  pintarBadgeAvisos(d?.no_leidos || 0);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && currentUser && Date.now() - avisosT > 5 * 60 * 1000) refrescarAvisos(true);
+});
+
+function fechaAviso(iso) {
+  const d = new Date(iso), dias = Math.floor((Date.now() - d) / 86400000);
+  if (dias <= 0) return "Hoy";
+  if (dias === 1) return "Ayer";
+  if (dias < 7) return `Hace ${dias} días`;
+  return d.toLocaleDateString("es-CR", { day: "numeric", month: "short" });
+}
+
+async function renderAvisos() {
+  setPageMeta("Avisos | Rey Midas Digitales");
+  if (!currentUser) { navigate("/login"); return; }
+  app.innerHTML = `
+    <section class="container avisos-page">
+      <h1>🔔 Avisos</h1>
+      <div id="avisosLista" class="avisos-lista"><p class="avisos-vacio">Cargando…</p></div>
+    </section>`;
+  const d = await cargarAvisos(true);
+  const box = document.getElementById("avisosLista");
+  if (!box) return;
+  const lista = d?.avisos || [];
+  if (!lista.length) {
+    box.innerHTML = `<p class="avisos-vacio">No tenés avisos por ahora. Aquí te vamos a contar del ranking, la entrega inmediata y las ofertas.</p>`;
+  } else {
+    box.innerHTML = lista.map(a => `
+      <article class="aviso${a.nuevo ? " aviso--nuevo" : ""}">
+        <div class="aviso-icono" aria-hidden="true">${escapeHtml(a.icono || "📣")}</div>
+        <div class="aviso-cuerpo">
+          <div class="aviso-meta">${a.nuevo ? `<span class="aviso-chip">Nuevo</span>` : ""}${a.para_mi ? `<span class="aviso-chip aviso-chip--mio">Para vos</span>` : ""}<span>${escapeHtml(fechaAviso(a.created_at))}</span></div>
+          <h2>${escapeHtml(a.titulo)}</h2>
+          ${a.cuerpo ? `<p>${escapeHtml(a.cuerpo).replace(/\n/g, "<br>")}</p>` : ""}
+          ${a.enlace ? `<a class="cta aviso-btn" href="${escapeAttr(a.enlace)}"${/^https:/i.test(a.enlace) ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(a.boton || "Ver")}</a>` : ""}
+        </div>
+      </article>`).join("");
+  }
+  // Abrió el buzón: todo queda leído.
+  if (d && d.no_leidos) {
+    apiPost("/api/avisos", { action: "leer" }).catch(() => {});
+    d.no_leidos = 0;
+    d.avisos.forEach(a => { a.nuevo = false; });
+  }
+  pintarBadgeAvisos(0);
 }
 
 // WhatsApp footer + floating button + duplicate link
@@ -554,6 +633,7 @@ function parseRoute() {
   }
   if (partes[0] === "entrega-inmediata") return { name: "entrega-inmediata" };
   if (partes[0] === "ranking") return { name: "ranking" };
+  if (partes[0] === "avisos") return { name: "avisos" };
   if (partes[0] === "ofertas") {
     const page = (partes[1] === "p" && partes[2]) ? parseInt(partes[2], 10) || 1 : 1;
     return { name: "ofertas", page };
@@ -1229,6 +1309,7 @@ function render() {
   if (route.name === "combo") return renderCombo(route.precio);
   if (route.name === "entrega-inmediata") return renderEntregaInmediata();
   if (route.name === "ranking") return renderRanking();
+  if (route.name === "avisos") return renderAvisos();
   if (route.name === "login") return renderLogin();
   if (route.name === "crear-cuenta") return renderRegister();
   if (route.name === "completar-datos") return renderCompletarDatos();
@@ -6282,6 +6363,71 @@ function cardHTML(g) {
   `;
 }
 
+const PLANTILLAS_AVISO = [
+  { nombre: "🏆 Ranking", icono: "🏆", titulo: "¡Arrancó el ranking de embajadores!", cuerpo: "Compartí tu enlace e invitá a tus amigos: cada visita, registro y compra suma puntos. Los 3 primeros del mes ganan un bundle, un juego de Entrega inmediata y 1 mes de TV.", enlace: "/ranking", boton: "Ver el ranking" },
+  { nombre: "⚡ Entrega inmediata", icono: "⚡", titulo: "Juegos con entrega inmediata", cuerpo: "Tenemos cupos listos para entregarte hoy mismo. Mirá cuáles hay disponibles antes de que se acaben.", enlace: "/entrega-inmediata", boton: "Ver disponibles" },
+  { nombre: "🔥 Ofertas", icono: "🔥", titulo: "Nuevas ofertas esta semana", cuerpo: "Bajaron de precio varios juegos de PS5 y PS4. Aprovechá mientras duran.", enlace: "/ofertas", boton: "Ver ofertas" },
+  { nombre: "🪙 Cofre de Oro", icono: "🪙", titulo: "Tu Cofre de Oro", cuerpo: "Cada compra suma una moneda. Con 7 monedas canjeás un juego gratis del listado especial.", enlace: "/cofre", boton: "Ver el Cofre" },
+];
+
+async function loadAdminAvisos() {
+  const form = document.getElementById("avisoForm");
+  const box = document.getElementById("adminAvisos");
+  if (!form || !box) return;
+  if (!form.dataset.listo) {
+    form.dataset.listo = "1";
+    const pl = document.getElementById("avisosPlantillas");
+    pl.innerHTML = `<span class="field-hint">Plantillas:</span> ` + PLANTILLAS_AVISO.map((p, i) => `<button type="button" class="pc-btn" data-plantilla="${i}">${escapeHtml(p.nombre)}</button>`).join(" ");
+    pl.querySelectorAll("[data-plantilla]").forEach(b => b.addEventListener("click", () => {
+      const p = PLANTILLAS_AVISO[+b.dataset.plantilla];
+      for (const k of ["icono", "titulo", "cuerpo", "enlace", "boton"]) form.elements[k].value = p[k];
+      form.elements.titulo.focus();
+    }));
+    form.elements.para.addEventListener("change", () => { form.querySelector(".aviso-form-rm").hidden = form.elements.para.value !== "rm"; });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("avisoStatus");
+      const f = form.elements;
+      const para = f.para.value === "rm" ? `al cliente ${f.rm.value.trim() || "(sin RM)"}` : "a TODOS los clientes";
+      if (!confirm(`¿Publicar "${f.titulo.value.trim()}" ${para}?`)) return;
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true; st.textContent = "Publicando…"; st.className = "form-status";
+      try {
+        await apiPost("/api/avisos", { action: "crear", icono: f.icono.value, titulo: f.titulo.value, cuerpo: f.cuerpo.value, enlace: f.enlace.value, boton: f.boton.value, rm: f.para.value === "rm" ? f.rm.value : "", dias: f.dias.value });
+        st.textContent = "✅ Publicado"; st.className = "form-status ok";
+        form.reset(); form.querySelector(".aviso-form-rm").hidden = true;
+        loadAdminAvisos();
+      } catch (err) {
+        st.textContent = err.message; st.className = "form-status error";
+      } finally { btn.disabled = false; }
+    });
+  }
+  box.innerHTML = "Cargando…";
+  try {
+    const { avisos } = await apiPost("/api/avisos", { action: "admin" });
+    if (!avisos.length) { box.innerHTML = `<p class="field-hint">Todavía no publicaste avisos.</p>`; return; }
+    const ahora = Date.now();
+    box.innerHTML = avisos.map(a => {
+      const vencido = a.expira && Date.parse(a.expira) < ahora;
+      const estado = !a.activo ? "Quitado" : vencido ? "Vencido" : a.expira ? `Hasta el ${new Date(a.expira).toLocaleDateString("es-CR")}` : "Activo";
+      const para = a.user_id ? `Para ${escapeHtml(a.app_users?.full_name || "")} (${escapeHtml(fmtClientId(a.app_users?.customer_number))})` : "Para todos";
+      return `
+        <div class="aviso-admin${!a.activo || vencido ? " aviso-admin--off" : ""}">
+          <div><b>${escapeHtml(a.icono || "📣")} ${escapeHtml(a.titulo)}</b><br>
+            <small>${new Date(a.created_at).toLocaleString("es-CR")} · ${para} · ${estado}${a.enlace ? ` · ${escapeHtml(a.enlace)}` : ""}</small></div>
+          ${a.activo && !vencido ? `<button type="button" class="pc-btn" data-quitar-aviso="${escapeAttr(a.id)}">Quitar</button>` : ""}
+        </div>`;
+    }).join("");
+    box.querySelectorAll("[data-quitar-aviso]").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm("¿Quitar este aviso del buzón de los clientes?")) return;
+      try { await apiPost("/api/avisos", { action: "quitar", id: b.dataset.quitarAviso }); showToast("Aviso quitado"); loadAdminAvisos(); }
+      catch (err) { showToast(err.message); }
+    }));
+  } catch (err) {
+    box.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p>`;
+  }
+}
+
 // ============================================================
 // Toast
 // ============================================================
@@ -7323,6 +7469,7 @@ async function renderAdmin() {
         <button type="button" class="admin-tab" data-tab="bundles" role="tab" aria-selected="false">📦 Bundles</button>
         <button type="button" class="admin-tab" data-tab="ocultos" role="tab" aria-selected="false">🚫 Ocultos</button>
         <button type="button" class="admin-tab" data-tab="ranking" role="tab" aria-selected="false">🏆 Ranking</button>
+        <button type="button" class="admin-tab" data-tab="avisos" role="tab" aria-selected="false">🔔 Avisos</button>
         <button type="button" class="admin-tab" data-tab="asistente" role="tab" aria-selected="false">🤖 Asistente</button>
       </nav>
 
@@ -7618,6 +7765,43 @@ async function renderAdmin() {
         <h2>🏆 Ranking de embajadores</h2>
         <label>Mes <select id="adminRankingMes"></select></label>
         <div id="adminRanking"></div>
+      </div>
+
+      <div class="admin-panel" data-panel="avisos" role="tabpanel" hidden>
+        <h2>🔔 Avisos para los clientes</h2>
+        <p class="field-hint">Les aparecen en la campanita 🔔 de la tienda (con sesión iniciada) y en /avisos.</p>
+        <div class="avisos-plantillas" id="avisosPlantillas"></div>
+        <form id="avisoForm" class="aviso-form">
+          <div class="aviso-form-fila">
+            <label class="aviso-form-icono">Ícono <input name="icono" maxlength="8" placeholder="📣"></label>
+            <label class="aviso-form-titulo">Título <input name="titulo" maxlength="120" required placeholder="Ej.: Arrancó el ranking de diciembre"></label>
+          </div>
+          <label>Mensaje <textarea name="cuerpo" rows="3" maxlength="1000" placeholder="Lo que querés contarles"></textarea></label>
+          <div class="aviso-form-fila">
+            <label>Botón lleva a
+              <input name="enlace" list="avisoEnlaces" placeholder="/ranking">
+              <datalist id="avisoEnlaces">
+                <option value="/ranking">Ranking</option><option value="/entrega-inmediata">Entrega inmediata</option>
+                <option value="/ofertas">Ofertas</option><option value="/cofre">Cofre de Oro</option>
+                <option value="/combo">Combos</option><option value="/bundles/PS">Bundles PS</option><option value="/mi-cuenta">Mi cuenta</option>
+              </datalist>
+            </label>
+            <label>Texto del botón <input name="boton" maxlength="40" placeholder="Ver"></label>
+          </div>
+          <div class="aviso-form-fila">
+            <label>Para
+              <select name="para"><option value="">Todos los clientes</option><option value="rm">Un cliente (código RM)</option></select>
+            </label>
+            <label class="aviso-form-rm" hidden>Código RM <input name="rm" placeholder="RM0083"></label>
+            <label>Se quita solo a los
+              <select name="dias"><option value="0">No se quita</option><option value="3">3 días</option><option value="7" selected>7 días</option><option value="15">15 días</option><option value="30">30 días</option></select>
+            </label>
+          </div>
+          <button type="submit" class="login-submit-btn">Publicar aviso</button>
+          <p class="form-status" id="avisoStatus"></p>
+        </form>
+        <h3>Publicados</h3>
+        <div id="adminAvisos"></div>
       </div>
 
       <div class="admin-panel" data-panel="asistente" role="tabpanel" hidden>
@@ -8767,6 +8951,7 @@ function setupAdminTabs() {
       if (target === "ocultos") renderOcultos();
       if (target === "asistente") loadAsistente();
       if (target === "ranking") loadAdminRanking();
+      if (target === "avisos") loadAdminAvisos();
     });
   });
 }

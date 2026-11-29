@@ -6011,3 +6011,53 @@ html { scroll-behavior: smooth; }
 .share-sheet-actions { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
 .share-sheet-actions button { width: 100%; margin: 0; }
 .share-sheet-actions [hidden] { display: none !important; }
+
+/* ===== Buzón de avisos (campanita 🔔, /avisos y Admin → Avisos) ===== */
+.avisos-bell {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; margin-right: 0.35rem; border-radius: 50%;
+  color: var(--text); text-decoration: none; flex-shrink: 0;
+}
+.avisos-bell:hover { color: var(--gold); background: rgba(245, 196, 81, 0.08); }
+.avisos-badge {
+  position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--magenta); color: #fff; font-size: 0.7rem; font-weight: 800;
+  line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--bg);
+}
+@media (max-width: 420px) { .auth-slot .auth-name { max-width: 70px; } .avisos-bell { width: 34px; margin-right: 0.15rem; } }
+
+.avisos-page { max-width: 720px; padding-top: 1.5rem; padding-bottom: 3rem; }
+.avisos-page h1 { font-size: 1.6rem; margin-bottom: 1rem; }
+.avisos-lista { display: grid; gap: 0.8rem; }
+.avisos-vacio { color: var(--text-dim); padding: 1.5rem 0; }
+.aviso {
+  display: grid; grid-template-columns: 44px 1fr; gap: 0.8rem; padding: 1rem;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+}
+.aviso--nuevo { border-color: rgba(245, 196, 81, 0.55); box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.18); }
+.aviso-icono { font-size: 1.7rem; line-height: 44px; text-align: center; background: var(--bg-elev); border-radius: 12px; height: 44px; }
+.aviso-cuerpo { min-width: 0; }
+.aviso-cuerpo h2 { font-size: 1.05rem; margin: 0.15rem 0 0.35rem; }
+.aviso-cuerpo p { color: var(--text-dim); font-size: 0.92rem; overflow-wrap: anywhere; }
+.aviso-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; color: var(--text-dim); font-size: 0.75rem; }
+.aviso-chip { background: var(--gold); color: #111; font-weight: 800; border-radius: 6px; padding: 0 0.45rem; font-size: 0.68rem; text-transform: uppercase; }
+.aviso-chip--mio { background: var(--cyan); }
+.aviso-btn { display: inline-block; margin-top: 0.7rem; padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+.avisos-plantillas { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.6rem 0 0.8rem; }
+.aviso-form { display: grid; gap: 0.7rem; max-width: 640px; }
+.aviso-form label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--text-dim); }
+.aviso-form input, .aviso-form textarea, .aviso-form select {
+  width: 100%; padding: 0.55rem 0.7rem; background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; font: inherit;
+}
+.aviso-form-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; }
+.aviso-form-fila .aviso-form-icono { max-width: 90px; }
+.aviso-form-fila:has(.aviso-form-icono) { grid-template-columns: 90px 1fr; }
+.aviso-form [hidden] { display: none !important; }
+.aviso-admin {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.8rem;
+  padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.5rem;
+}
+.aviso-admin small { color: var(--text-dim); }
+.aviso-admin--off { opacity: 0.55; }
