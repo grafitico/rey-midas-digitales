@@ -168,8 +168,9 @@
   el cliente compra una tarjeta NUEVA para el RM de otro (ve solo "Ana M."),
   paga por SINPE y queda pendiente hasta "✅ Pago recibido: acreditar" en
   Admin; ahí se acredita al otro con el premio y les llega el aviso a los dos.
-  En computadora el menú no tiene lugar para el enlace
-  (se ve en el menú del celular, el pie, Mi cuenta y el carrito).
+  El menú de arriba no tiene lugar para otra opción
+  (entrada "🎁 Tarjetas de regalo" en el desplegable Suscripciones, franja
+  dorada en el inicio, pie, Mi cuenta y carrito).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

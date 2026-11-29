@@ -1359,6 +1359,13 @@ function renderHome(page = 1) {
   app.innerHTML = `
     ${heroHTML()}
     ${trustBarHTML()}
+    <div class="container">
+      <a class="trey-promo" href="/tarjeta">
+        <span class="trey-promo-icono" aria-hidden="true">🎁</span>
+        <span class="trey-promo-texto"><strong>Tarjetas de regalo Rey Midas</strong><span>Recargá y recibí hasta ₡6 000 extra · Regalala a quien querás</span></span>
+        <span class="trey-promo-btn">Ver tarjetas</span>
+      </a>
+    </div>
     <section class="container catalog-section">
       <div class="section-title">
         <h2>Catálogo destacado</h2>
@@ -3974,7 +3981,7 @@ function bindCanjeTarjeta(root, alTerminar) {
 }
 
 async function renderTarjeta() {
-  setPageMeta("👑 Tarjeta del Rey | Rey Midas Digitales",
+  setPageMeta("🎁 Tarjetas de regalo · Tarjeta del Rey | Rey Midas Digitales",
     "Recargá saldo para tus juegos y te regalamos saldo extra: hasta ₡6 000 de premio. Ideal para regalar. Solo en Rey Midas Digitales.");
   const tabla = await cargarTablaTarjeta();
   const t = currentUser ? await cargarTarjeta(true) : null;
@@ -3984,6 +3991,7 @@ async function renderTarjeta() {
     <section class="container trey-page">
       <div class="trey-hero">
         <div class="trey-hero-texto">
+          <span class="trey-eyebrow">🎁 Tarjetas de regalo</span>
           <h1>👑 Tarjeta del Rey</h1>
           <p class="trey-lead">Saldo prepago para tus juegos. <strong>Recargá y te regalamos saldo extra</strong>, pagá desde el carrito y regalala a quien querás.</p>
           <ul class="trey-ventajas">

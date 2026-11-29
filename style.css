@@ -6160,10 +6160,22 @@ html { scroll-behavior: smooth; }
 .trey-regalo-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .trey-regalo-btns button { width: auto; margin: 0; }
 .nav-tarjeta { color: var(--gold) !important; }
-/* "👑 Tarjeta" en el menú solo en el celular (menú desplegable): en
-   computadora no entra sin bajar el buscador a otra línea. Ahí se llega por
-   el pie de página, Mi cuenta y el carrito. */
-@media (min-width: 769px) { .topnav > a.nav-tarjeta { display: none; } }
+/* Tarjetas de regalo: entrada en Suscripciones (el menú de arriba no tiene
+   lugar para otra opción) y franja dorada en el inicio. */
+.dropdown-menu a.nav-regalo { color: var(--gold); font-weight: 700; }
+.trey-promo {
+  display: flex; align-items: center; gap: 1rem; margin: 1.2rem auto 0; padding: 0.9rem 1.1rem;
+  border-radius: 16px; text-decoration: none; color: #1a1206;
+  background: linear-gradient(135deg, #ffe7a0 0%, #f5c451 50%, #c99634 100%);
+  box-shadow: 0 10px 30px rgba(245, 196, 81, 0.2);
+}
+.trey-promo:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245, 196, 81, 0.3); }
+.trey-promo-icono { font-size: 2rem; line-height: 1; }
+.trey-promo-texto { flex: 1; min-width: 0; display: grid; }
+.trey-promo-texto strong { font-size: 1.02rem; font-weight: 900; }
+.trey-promo-texto span { font-size: 0.85rem; opacity: 0.85; }
+.trey-promo-btn { flex-shrink: 0; background: #1a1206; color: var(--gold); font-weight: 800; font-size: 0.85rem; padding: 0.55rem 0.9rem; border-radius: 999px; }
+@media (max-width: 480px) { .trey-promo { flex-wrap: wrap; } .trey-promo-btn { width: 100%; text-align: center; } }
 
 /* Regalar una Tarjeta del Rey (ventanita de /tarjeta) */
 .regalo-card h2 { font-size: 1.15rem; margin-bottom: 0.8rem; padding-right: 2rem; }
@@ -6180,3 +6192,4 @@ html { scroll-behavior: smooth; }
 .trey-sub { font-size: 0.85rem; color: var(--text-dim); margin: 0.7rem 0 0.2rem; }
 .trey-envio-img img { max-width: 240px; }
 .trey-movs li > span { min-width: 0; }
+.trey-eyebrow { display: inline-block; color: var(--magenta); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.2rem; }
