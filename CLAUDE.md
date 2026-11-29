@@ -158,6 +158,8 @@
   descuento, Principal y Secundaria) y la comparte como FOTO con el texto y el
   enlace (`shareGame` en `app.js`). Si Sony/Microsoft no dejan leer la portada,
   la trae `/api/cover?img=` (solo hosts de tiendas, 4 MB, 12 s). La vista previa
+  de los enlaces (`og:image`, `absImg` en `middleware.js`) también pide las
+  portadas de las tiendas por ahí, desde reymidascr.com. La vista previa
   usa `data:` porque la CSP no permite `blob:` en `img-src`.
 - La CSP (`script-src 'self'`) bloquea `onerror=`/`onclick=` escritos en el
   HTML: usar `data-fallback` (manejador único al principio de `app.js`) o

@@ -124,8 +124,14 @@ function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+// Portadas de Sony/Microsoft/Nintendo: se sirven desde reymidascr.com
+// (/api/cover?img=) en vez de su servidor. WhatsApp a veces no lograba bajar
+// la imagen directo de la tienda y la vista previa salía sin foto; las de
+// SEARCADE, servidas desde el propio dominio, siempre salían.
+const TIENDA_IMG = /^https:\/\/(image\.api\.playstation\.com|store-images\.s-microsoft\.com|store-images\.microsoft\.com|www\.nintendo\.com|assets\.nintendo\.(com|eu))\//i;
 function absImg(src) {
   if (!src) return BASE + "/assets/og-share.jpg"; // 1200×630, la que muestran grande WhatsApp y Facebook
+  if (TIENDA_IMG.test(src)) return `${BASE}/api/cover?img=${encodeURIComponent(src)}`;
   return /^https?:\/\//.test(src) ? src : (BASE + src);
 }
 function setName(html, name, content) {
