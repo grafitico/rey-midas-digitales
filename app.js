@@ -6470,13 +6470,6 @@ async function armarFichaCompartir(d) {
   const fade = ctx.createLinearGradient(0, IMG - 160, 0, IMG);
   fade.addColorStop(0, "rgba(7,7,12,0)"); fade.addColorStop(1, "rgba(7,7,12,0.95)");
   ctx.fillStyle = fade; ctx.fillRect(0, IMG - 160, W, 160);
-  // Logo arriba a la izquierda.
-  if (logo && img) {
-    const lw = 190, lh = lw * logo.naturalHeight / logo.naturalWidth;
-    ctx.fillStyle = "rgba(0,0,0,0.55)";
-    rectRedondo(ctx, 28, 28, lw + 28, lh + 20, 22); ctx.fill();
-    ctx.drawImage(logo, 42, 38, lw, lh);
-  }
   // Descuento arriba a la derecha.
   if (d.desc) {
     ctx.font = `800 54px ${fuente}`;
@@ -6521,9 +6514,13 @@ async function armarFichaCompartir(d) {
     ctx.fillStyle = color; ctx.font = `800 30px ${fuente}`; ctx.fillText(etq, x + 28, top + 46);
     ctx.fillStyle = "#fff"; ctx.font = `800 52px ${fuente}`; ctx.fillText(textoAjustado(ctx, precio, ancho - 56), x + 28, top + 104);
   });
-  // Pie.
+  // Pie: logo a la derecha (abajo, para no tapar la portada).
   ctx.fillStyle = "#8b8b95"; ctx.font = `600 30px ${fuente}`;
   ctx.fillText("reymidascr.com · Entrega inmediata por WhatsApp", 40, H - 30);
+  if (logo && img) {
+    const lh = 62, lw = lh * logo.naturalWidth / logo.naturalHeight;
+    ctx.drawImage(logo, W - 40 - lw, H - 22 - lh, lw, lh);
+  }
   return new Promise(ok => c.toBlob(b => ok(b), "image/jpeg", 0.86));
 }
 
