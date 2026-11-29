@@ -75,6 +75,12 @@ function load() {
   return cache;
 }
 
+// Un juego del catálogo por su id ({ title, platform, priceUSD, … } o null):
+// lo usa la entrega automática para comprobar el precio del carrito.
+export function juegoPorId(id) {
+  try { return load().data.games?.[id] || null; } catch { return null; }
+}
+
 // ===== Portada de un juego por su nombre (para "Mis compras") =====
 // Las compras guardan el nombre del juego como lo escribió el admin
 // ("God of War Ragnarök- PS4 y PS5", "FC 26 Standar"…). Se limpia igual que en

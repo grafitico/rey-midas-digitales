@@ -19,12 +19,14 @@
 //   { action: "regalar", rm, monto, mensaje? }    cliente: pide el regalo (queda pendiente de pago)
 //   { action: "regalo-cancelar", id }             cliente: cancela su pedido de regalo sin pagar
 //   { action: "envio", id, estado }               admin: "acreditado" (pago recibido) o "cancelado"
+//   { action: "entrega-auto", activa? }           admin: lee o cambia el interruptor de la ⚡ entrega automática
 //
 // El saldo solo sirve para comprar en la tienda: no se retira ni se transfiere.
 import crypto from "crypto";
 import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter } from "./_lib.js";
 import { entregaDe } from "./_inventario.js";
 import { datosInventario } from "./purchases.js";
+import { entregaAutoActiva, cambiarEntregaAuto, entregarAuto, deshacerEntregas } from "./_entrega.js";
 
 // Montos que se venden y su premio por recarga (lo que se suma al saldo gratis).
 export const TABLA_TARJETA = [
@@ -65,6 +67,7 @@ export default async function handler(req, res) {
     if (a === "regalar") return await regalar(req, res, body);
     if (a === "regalo-cancelar") return await regaloCancelar(req, res, body);
     if (a === "envio") return await resolverEnvio(req, res, body);
+    if (a === "entrega-auto") return await ajusteEntregaAuto(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
     if (tarjetaMissing(err)) return res.status(503).json({ error: "La Tarjeta del Rey todavía no está activa: corré migrations/add_tarjeta_rey.sql en Supabase (SQL Editor → New query → Run).", falta_migracion: true });
@@ -194,8 +197,55 @@ async function pagar(req, res, body) {
     await sb(`tarjeta_pedidos?id=eq.${pedido.id}`, { method: "PATCH", body: JSON.stringify({ estado: "cancelado", nota: "Sin saldo al pagar", resuelto_at: new Date().toISOString() }) }).catch(() => {});
     throw err;
   }
-  await avisar(user.id, `Pagaste ${fmt(usar)} con tu Tarjeta del Rey`, `Pedido ${pedido.id.slice(0, 8).toUpperCase()}: ${items.length} juego(s).${total - usar ? ` Faltan ${fmt(total - usar)} por SINPE.` : ""} Te escribimos por WhatsApp para entregarte. Saldo: ${fmt(nuevo)}.`);
-  res.status(200).json({ ok: true, pedido: { id: pedido.id, codigo: pedido.id.slice(0, 8).toUpperCase(), total, pagado_saldo: usar, resto: total - usar }, saldo: nuevo });
+  const cod = pedido.id.slice(0, 8).toUpperCase();
+  // ⚡ Entrega automática: solo si se pagó TODO con saldo y está encendida.
+  let entregados = [], estadoPedido = "pendiente";
+  if (total === usar && items.some(i => i.entrega === "inmediata")) {
+    let activa = false;
+    try { activa = await entregaAutoActiva(); } catch (err) { console.error("[entrega-auto] ajustes:", err.message); }
+    if (activa) {
+      await entregarAuto(user, items, cod);
+      entregados = items.filter(i => i.auto?.ok);
+      if (entregados.length) {
+        const todos = entregados.length === items.length;
+        if (todos) estadoPedido = "entregado";
+        await sb(`tarjeta_pedidos?id=eq.${pedido.id}`, { method: "PATCH", body: JSON.stringify({ items, ...(todos ? { estado: "entregado", resuelto_at: new Date().toISOString(), nota: "⚡ Entrega automática" } : {}) }) });
+        await avisarAdmins(`⚡ Venta automática: ${entregados.map(i => `${i.title} ${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${i.auto.platform}`).join(", ")}`,
+          `${alias(user.full_name)} (${rmDe(user.customer_number)}) pagó ${fmt(entregados.reduce((s, i) => s + i.priceCRC, 0))} con saldo. Pedido ${cod}.${todos ? "" : " Quedan juegos por entregar a mano."}`);
+      } else if (items.some(i => i.auto)) {
+        await sb(`tarjeta_pedidos?id=eq.${pedido.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
+      }
+    }
+  }
+  if (entregados.length) {
+    await avisar(user.id, `⚡ ¡Listo! ${entregados.length === 1 ? "Tu juego ya está" : "Tus juegos ya están"} en Mis compras`,
+      `${entregados.map(i => i.title).join(", ")}: entrá a Mi cuenta para ver el correo, la contraseña y tus códigos.${entregados.length < items.length ? " Los demás te los entregamos por WhatsApp (de 1 a 3 horas máximo)." : ""} Saldo: ${fmt(nuevo)}.`, "/mi-cuenta", "Ver mis compras");
+  } else {
+    await avisar(user.id, `Pagaste ${fmt(usar)} con tu Tarjeta del Rey`, `Pedido ${cod}: ${items.length} juego(s).${total - usar ? ` Faltan ${fmt(total - usar)} por SINPE.` : ""} Te escribimos por WhatsApp para entregarte. Saldo: ${fmt(nuevo)}.`);
+  }
+  res.status(200).json({ ok: true, pedido: { id: pedido.id, codigo: cod, total, pagado_saldo: usar, resto: total - usar, estado: estadoPedido,
+    entregados: entregados.map(i => ({ id: i.id, title: i.title, modality: i.auto.modality, platform: i.auto.platform })) }, saldo: nuevo });
+}
+
+const rmDe = n => `RM-${String(n || 0).padStart(4, "0")}`;
+async function avisarAdmins(titulo, cuerpo) {
+  try {
+    const admins = await sb(`app_users?is_admin=eq.true&select=id`);
+    for (const a of admins) await avisar(a.id, titulo, cuerpo, "/admin", "Ver en Admin");
+  } catch (err) { console.error("[entrega-auto] aviso admin:", err.message); }
+}
+
+async function ajusteEntregaAuto(req, res, body) {
+  await requireAdmin(req);
+  if (typeof body.activa === "boolean") {
+    try { await cambiarEntregaAuto(body.activa); }
+    catch (err) {
+      if (/tienda_ajustes/i.test(`${err.message} ${err?.data?.message || ""}`)) return res.status(503).json({ error: "Falta activar esta función: corré migrations/add_entrega_auto.sql en Supabase (SQL Editor → New query → Run).", falta_migracion: true });
+      throw err;
+    }
+  }
+  const activa = await entregaAutoActiva();
+  res.status(200).json({ activa: activa === true, falta_migracion: activa === null });
 }
 
 // ---- Admin ----
@@ -299,8 +349,15 @@ async function resolverPedido(req, res, body) {
   if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Pedido inválido" });
   const estado = body.estado === "cancelado" ? "cancelado" : body.estado === "entregado" ? "entregado" : null;
   if (!estado) return res.status(400).json({ error: "Estado inválido" });
-  // Solo si sigue pendiente: así el saldo no se devuelve dos veces.
-  const p = (await sb(`tarjeta_pedidos?id=eq.${body.id}&estado=eq.pendiente&select=id,user_id,pagado_saldo`, {
+  // Un pedido entregado SOLO por la entrega automática también se puede
+  // cancelar (deshacer): se borran sus ventas automáticas y vuelve el saldo.
+  const actual = (await sb(`tarjeta_pedidos?id=eq.${body.id}&select=id,estado,items`))[0];
+  if (!actual) return res.status(404).json({ error: "Ese pedido no existe." });
+  const conAuto = (actual.items || []).some(i => i.auto?.ok);
+  const puede = actual.estado === "pendiente" || (actual.estado === "entregado" && conAuto && estado === "cancelado");
+  if (!puede) return res.status(409).json({ error: "Ese pedido ya no está pendiente." });
+  // Solo si sigue en el estado leído: así el saldo no se devuelve dos veces.
+  const p = (await sb(`tarjeta_pedidos?id=eq.${body.id}&estado=eq.${actual.estado}&select=id,user_id,pagado_saldo,items`, {
     method: "PATCH", headers: { Prefer: "return=representation" },
     body: JSON.stringify({ estado, nota: texto(body.nota, 200) || null, resuelto_at: new Date().toISOString() }),
   }))[0];
@@ -308,6 +365,10 @@ async function resolverPedido(req, res, body) {
   let saldo = null;
   const cod = p.id.slice(0, 8).toUpperCase();
   if (estado === "cancelado") {
+    if (conAuto) {
+      const items = await deshacerEntregas(p.items);
+      await sb(`tarjeta_pedidos?id=eq.${p.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
+    }
     saldo = await mover(p.user_id, p.pagado_saldo, "reembolso", { nota: `Pedido ${cod} cancelado`, pedido: p.id });
     await avisar(p.user_id, `Te devolvimos ${fmt(p.pagado_saldo)} a tu Tarjeta del Rey`, `El pedido ${cod} se canceló y el saldo volvió a tu tarjeta. Saldo: ${fmt(saldo)}.`);
   } else {

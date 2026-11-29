@@ -4305,6 +4305,30 @@ async function pagarConTarjeta(pagables) {
       `✅ Pagado con saldo: ${formatCRC(p.pagado_saldo)}`,
       ...(p.resto ? [`💳 Me falta pagar por SINPE: ${formatCRC(p.resto)}`] : []),
     ].join("\n");
+    const entregados = p.entregados || [];
+    const listos = new Set(entregados.map(e => `${e.id}|${e.modality}`));
+    const faltan = items.filter(i => !listos.has(`${i.id}|${i.modality}`));
+    if (entregados.length) {
+      const msgFaltan = [
+        `Hola Rey Midas, pagué con mi Tarjeta del Rey 👑 el pedido ${p.codigo}${currentUser?.customer_number ? ` (${fmtClientId(currentUser.customer_number)})` : ""}.`,
+        `⚡ Ya me llegó: ${entregados.map(e => e.title).join(", ")}.`,
+        ...(faltan.length ? ["", "Me falta:", ...faltan.map((i, idx) => `${idx + 1}. ${i.title} (${i.platform}) — ${i.modality === "principal" ? "CUENTA PRINCIPAL" : "CUENTA SECUNDARIA"} — ${formatCRC(i.priceCRC)}${i.entrega ? ` — ${ETIQUETA_ENTREGA[i.entrega]}` : ""}`)] : []),
+      ].join("\n");
+      app.innerHTML = `
+        <section class="container trey-ok">
+          <div class="trey-ok-icono">⚡</div>
+          <h1>¡Listo! ${entregados.length === 1 ? "Tu juego ya está" : "Tus juegos ya están"} en Mis compras</h1>
+          <ul class="trey-ok-lista">${entregados.map(e => `<li>✅ ${escapeHtml(e.title)} · ${e.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(e.platform)}</li>`).join("")}</ul>
+          <p>Entrá a Mi cuenta para ver el correo, la contraseña y tus códigos de verificación.</p>
+          <a class="cta" href="/mi-cuenta">Ver mis compras</a>
+          <p>Pagaste <strong>${formatCRC(p.pagado_saldo)}</strong> · Saldo que te queda: <strong>${formatCRC(r.saldo)}</strong></p>
+          ${faltan.length ? `<p class="trey-ok-paso">🕐 ${faltan.length === 1 ? "Otro juego es" : `Otros ${faltan.length} juegos son`} por pedido: avisanos y te ${faltan.length === 1 ? "lo" : "los"} entregamos en 1 a 3 horas máximo.</p>
+            <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgFaltan)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`
+            : `<p class="trey-cart-nota">¿Dudas para activarlo? <a href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msgFaltan)}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>`}
+        </section>`;
+      window.scrollTo({ top: 0 });
+      return;
+    }
     app.innerHTML = `
       <section class="container trey-ok">
         <div class="trey-ok-icono">✅</div>
@@ -4323,6 +4347,34 @@ async function pagarConTarjeta(pagables) {
     tarjetaCache = null;
     montarPagoTarjeta(total);
   }
+}
+
+// Admin → 👑 Tarjeta: interruptor de la ⚡ entrega automática.
+async function montarInterruptorAuto() {
+  const box = document.getElementById("treyAuto");
+  if (!box) return;
+  let d;
+  try { d = await apiPost("/api/tarjeta", { action: "entrega-auto" }); }
+  catch (err) { box.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p>`; return; }
+  const pintar = () => {
+    box.innerHTML = `
+      <div class="trey-auto-fila">
+        <div>
+          <b>⚡ Entrega automática: ${d.activa ? `<span class="trey-auto-on">ENCENDIDA</span>` : `<span class="trey-auto-off">APAGADA</span>`}</b>
+          <p class="field-hint">${d.falta_migracion ? "Para usarla, corré migrations/add_entrega_auto.sql en Supabase." :
+            d.activa ? "Lo que se paga TODO con saldo y tiene cupo listo para la consola del cliente se entrega solo: la venta se carga sola (contraseña y 2 códigos) y te llega un aviso 🔔. Lo demás queda pendiente como siempre."
+                     : "Todo lo pagado con saldo queda pendiente para que lo entregués vos."}</p>
+        </div>
+        ${d.falta_migracion ? "" : `<button type="button" class="${d.activa ? "cta-secondary" : "login-submit-btn"}" id="treyAutoBtn">${d.activa ? "Apagar" : "Encender"}</button>`}
+      </div>`;
+    box.querySelector("#treyAutoBtn")?.addEventListener("click", async () => {
+      const activar = !d.activa;
+      if (activar && !confirm("¿Encender la entrega automática? Los juegos con cupo listo pagados con saldo se van a entregar solos, sin que los revisés.")) return;
+      try { d = await apiPost("/api/tarjeta", { action: "entrega-auto", activa: activar }); showToast(d.activa ? "Entrega automática encendida" : "Entrega automática apagada"); pintar(); }
+      catch (err) { showToast(err.message); }
+    });
+  };
+  pintar();
 }
 
 // Imagen de la tarjeta de regalo (para mandarla por WhatsApp o imprimirla).
@@ -4423,12 +4475,14 @@ async function loadAdminTarjeta() {
       <div><b>${(d.envios || []).filter(e => e.estado === "pendiente").length}</b><span>regalos esperando pago</span></div>
     </div>
 
+    <div class="trey-auto" id="treyAuto"><span class="field-hint">Cargando la entrega automática…</span></div>
+
     <h3>⏳ Pedidos pagados con saldo</h3>
     ${pend.length ? pend.map(p => `
       <div class="trey-adm-pedido">
         <div><b>${escapeHtml(p.id.slice(0, 8).toUpperCase())}</b> · ${cli(p.app_users)}${p.app_users?.phone ? ` · ${escapeHtml(p.app_users.phone)}` : ""}<br>
           <small>${new Date(p.created_at).toLocaleString("es-CR")}</small>
-          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}</li>`).join("")}</ul>
+          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.auto?.ok ? ` · <b class="trey-auto-ok">⚡ entregado solo (${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)})</b>` : i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}</li>`).join("")}</ul>
           Total ${formatCRC(p.total)} · <b>pagó ${formatCRC(p.pagado_saldo)} con saldo</b>${p.resto ? ` · falta ${formatCRC(p.resto)} por SINPE` : ""}
           <br><small>Revisá que los precios sean los de la tienda antes de entregar.</small></div>
         <div class="trey-adm-acc">
@@ -4436,6 +4490,18 @@ async function loadAdminTarjeta() {
           <button type="button" class="pc-btn" data-pedido="${escapeAttr(p.id)}" data-estado="cancelado">↩️ Cancelar y devolver</button>
         </div>
       </div>`).join("") : `<p class="field-hint">No hay pedidos pendientes.</p>`}
+
+    ${(() => {
+      const autos = d.pedidos.filter(p => p.estado === "entregado" && (p.items || []).some(i => i.auto?.ok)).slice(0, 20);
+      if (!autos.length) return "";
+      return `<h3>⚡ Entregas automáticas</h3>` + autos.map(p => `
+        <div class="trey-adm-pedido trey-adm-auto">
+          <div><b>${escapeHtml(p.id.slice(0, 8).toUpperCase())}</b> · ${cli(p.app_users)} · ${formatCRC(p.pagado_saldo)}<br>
+            <small>${new Date(p.created_at).toLocaleString("es-CR")}</small>
+            <ul>${p.items.filter(i => i.auto?.ok).map(i => `<li>${escapeHtml(i.title)} — ${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)}${i.auto.juego ? ` · cuenta de ${escapeHtml(i.auto.juego)}` : ""}</li>`).join("")}</ul></div>
+          <div class="trey-adm-acc"><button type="button" class="pc-btn" data-pedido="${escapeAttr(p.id)}" data-estado="cancelado" data-deshacer="1">↩️ Deshacer y devolver saldo</button></div>
+        </div>`).join("");
+    })()}
 
     <h3>🎁 Regalos entre clientes</h3>
     ${(() => {
@@ -4532,10 +4598,11 @@ async function loadAdminTarjeta() {
     async (r, st) => { st.textContent = `✅ ${r.cliente}: saldo ${formatCRC(r.saldo)}`; setTimeout(loadAdminTarjeta, 1800); });
   box.querySelectorAll("[data-pedido]").forEach(b => b.addEventListener("click", async () => {
     const cancelar = b.dataset.estado === "cancelado";
-    if (!confirm(cancelar ? "¿Cancelar este pedido? El saldo vuelve a la tarjeta del cliente." : "¿Marcar este pedido como entregado? (Cargá la venta como siempre.)")) return;
+    if (!confirm(b.dataset.deshacer ? "¿Deshacer esta entrega automática? Se borran sus ventas (el cupo y los códigos vuelven a quedar libres) y el saldo vuelve a la tarjeta del cliente. Avisale por WhatsApp." : cancelar ? "¿Cancelar este pedido? El saldo vuelve a la tarjeta del cliente." : "¿Marcar este pedido como entregado? (Cargá la venta como siempre.)")) return;
     try { await apiPost("/api/tarjeta", { action: "pedido", id: b.dataset.pedido, estado: b.dataset.estado }); showToast(cancelar ? "Pedido cancelado y saldo devuelto" : "Pedido entregado"); loadAdminTarjeta(); }
     catch (err) { showToast(err.message); }
   }));
+  montarInterruptorAuto();
   box.querySelectorAll("[data-envio]").forEach(b => b.addEventListener("click", async () => {
     const ok = b.dataset.estado === "acreditado";
     if (!confirm(ok ? "¿Ya recibiste el SINPE? Se le acredita al cliente que recibe el regalo (con el premio) y les llega el aviso a los dos." : "¿Cancelar este pedido de regalo?")) return;

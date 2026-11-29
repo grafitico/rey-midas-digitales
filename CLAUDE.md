@@ -177,8 +177,19 @@
   disponible en este momento, solo principal" (cambiar a principal o consultar
   por WhatsApp) y NO se puede pagar con saldo; el servidor lo vuelve a revisar
   (`api/_inventario.js`, misma regla que `invTitleKey`/`entregaCarrito` en
-  app.js) y guarda `entrega` en cada ítem del pedido. Pendiente (paso 2):
-  entrega automática de lo ⚡ pagado con saldo, con interruptor en Admin.
+  app.js) y guarda `entrega` en cada ítem del pedido.
+- **⚡ Entrega automática (30/11/2026):** interruptor en Admin → 👑 Tarjeta
+  (`tienda_ajustes.entrega_auto`, migrations/add_entrega_auto.sql; sin la
+  tabla queda apagada). Encendida: lo pagado TODO con saldo (nunca con resto
+  por SINPE), con cupo para la consola del perfil del cliente y con el precio
+  igual o mayor al que calcula el servidor (`precioEsperado`: og-index +
+  `principalCRC`/`secundariaCRC` de api/chat.js) se carga solo con
+  `crearVentaInterna` (la misma función del formulario de Admin: contraseña,
+  2 códigos, Cofre, ranking). Si dos compras toman el último cupo a la vez,
+  gana la venta más vieja (`ventaSobra`) y la otra queda pendiente. "Deshacer
+  y devolver saldo" (cancelar el pedido) borra las ventas automáticas, libera
+  sus códigos y anula los puntos del ranking. Avisos 🔔 al cliente y a los
+  admin. `api/_entrega.js`.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

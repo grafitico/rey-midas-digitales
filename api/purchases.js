@@ -123,8 +123,20 @@ async function create(req, res, body) {
   } else {
     return res.status(400).json({ error: staff.admin ? "Email del cliente requerido" : "Código RM del cliente requerido" });
   }
-  if (!body.account_email || !String(body.account_email).trim()) return res.status(400).json({ error: "Falta el correo de la cuenta" });
-  if (!body.platform) return res.status(400).json({ error: "Falta la plataforma" });
+  const r = await crearVentaInterna(users[0], body);
+  if (staff.assistant) console.log(`[asistente] venta cargada (acceso ${staff.tid}): ${body.platform} ${body.modality || ""} → cliente ${users[0].id}`);
+  res.status(200).json({ ok: true, id: r.id, codigos: r.codigos });
+}
+
+// Carga una venta para un cliente ({ id, customer_number }): contraseña de la
+// cuenta registrada (o de la última venta), bóveda de códigos (2 libres a la
+// venta), moneda del Cofre (es una compra) y puntos del ranking si vino
+// invitado. La usan el formulario de Admin (create) y la entrega automática de
+// la Tarjeta del Rey (api/_entrega.js). Errores con .status.
+export async function crearVentaInterna(cliente, body) {
+  const falla = (status, msg) => { const e = new Error(msg); e.status = status; return e; };
+  if (!body.account_email || !String(body.account_email).trim()) throw falla(400, "Falta el correo de la cuenta");
+  if (!body.platform) throw falla(400, "Falta la plataforma");
   if (!body.account_password) {
     const acc = String(body.account_email).trim().toLowerCase();
     const cuenta = await cuentaByEmail(acc);
@@ -134,7 +146,7 @@ async function create(req, res, body) {
       const hit = prev.find(r => String(r.account_email || "").trim().toLowerCase() === acc && r.account_password);
       pwd = hit ? decryptSecret(hit.account_password) : "";
     }
-    if (!pwd) return res.status(400).json({ error: "Falta la contraseña: esa cuenta no está registrada ni tiene ventas anteriores." });
+    if (!pwd) throw falla(400, "Falta la contraseña: esa cuenta no está registrada ni tiene ventas anteriores.");
     body.account_password = pwd;
   }
   if (!body.purchase_date) body.purchase_date = new Date().toISOString().slice(0, 10);
@@ -149,7 +161,7 @@ async function create(req, res, body) {
     if (!codigosMissing(err)) throw err;
   }
   const row = {
-    user_id: users[0].id,
+    user_id: cliente.id,
     purchase_date: body.purchase_date,
     platform: body.platform,
     modality: body.modality || null,
@@ -174,7 +186,7 @@ async function create(req, res, body) {
     // vuelve a leer y a asignar (no se repite la venta).
     let dados;
     for (let i = 1; ; i++) {
-      dados = asignar(boveda.lista, pedidos, { venta: ventaId, rm: users[0].customer_number });
+      dados = asignar(boveda.lista, pedidos, { venta: ventaId, rm: cliente.customer_number });
       try { await guardarBoveda(boveda.cuenta.id, boveda.lista, boveda.cuenta.updated_at); break; } catch (err) {
         if (err?.code !== BOVEDA_CONFLICTO || i >= 4) throw err;
         await new Promise(r => setTimeout(r, 50 + Math.random() * 150 * i));
@@ -187,9 +199,31 @@ async function create(req, res, body) {
     codigos = { entregados: dados.length, ...resumenBoveda(boveda.lista) };
   }
   // Ranking: si el cliente llegó invitado por otro, +50 al que lo invitó.
-  await registrarCompra({ purchaseId: ventaId, userId: users[0].id, esCanje: !!row.is_redemption });
-  if (staff.assistant) console.log(`[asistente] venta cargada (acceso ${staff.tid}): ${row.platform} ${row.modality || ""} → cliente ${users[0].id}`);
-  res.status(200).json({ ok: true, id: ventaId, codigos });
+  await registrarCompra({ purchaseId: ventaId, userId: cliente.id, esCanje: !!row.is_redemption });
+  invComboCache = { t: 0, data: null, cuentas: null }; // el inventario cambió
+  return { id: ventaId, codigos };
+}
+
+// Deshace una venta automática: la borra, devuelve sus códigos a "libre" en la
+// bóveda (no los vio nadie más) y anula los puntos del ranking de esa compra.
+export async function deshacerVentaInterna(ventaId) {
+  const v = (await sb(`purchases?id=eq.${ventaId}&select=id,account_email`))[0];
+  if (!v) return false;
+  try {
+    await conBoveda(async () => {
+      const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase());
+      if (!b || !leerBoveda(b.cuenta)) return;
+      let cambio = false;
+      for (const x of b.lista) if (x.venta === ventaId && x.e === "entregado") { x.e = "libre"; delete x.venta; delete x.rm; delete x.f; cambio = true; }
+      if (cambio) await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
+    });
+  } catch (err) {
+    if (!codigosMissing(err) && err?.status !== 500) throw err;
+  }
+  await sb(`purchases?id=eq.${ventaId}`, { method: "DELETE" });
+  await sb(`ranking_eventos?purchase_id=eq.${ventaId}`, { method: "PATCH", body: JSON.stringify({ anulado: true }) }).catch(() => {});
+  invComboCache = { t: 0, data: null, cuentas: null };
+  return true;
 }
 
 // Cuenta registrada de ese correo (se crea si solo existía en ventas) con su
@@ -564,8 +598,9 @@ async function inventarioCombo(req, res) {
 
 // Cupos libres por juego (la misma lista de Entrega inmediata). También la usa
 // api/tarjeta.js para saber si una secundaria se puede pagar con saldo.
-export async function datosInventario() {
-  if (invComboCache.data && Date.now() - invComboCache.t < INV_COMBO_TTL_MS) return invComboCache.data;
+export async function datosInventario(fresco = false) {
+  if (!fresco && invComboCache.data && Date.now() - invComboCache.t < INV_COMBO_TTL_MS) return invComboCache.data;
+  const porCuenta = []; // cupos libres por cuenta (con correo): solo para el servidor, nunca al público
   let cuentas = [];
   try {
     cuentas = await sbAll(`cuentas?select=plataforma,juego,correo,tipo,notas&limit=20000`);
@@ -577,14 +612,14 @@ export async function datosInventario() {
   const key = e => String(e || "").trim().toLowerCase();
   for (const c of cuentas) {
     if (!key(c.correo)) continue;
-    acc.set(key(c.correo), { fam: c.plataforma, juego: c.juego, notas: c.notas, tipo: c.tipo, bundle: BUNDLE_CUENTA_RE.test(c.notas || ""), ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
+    acc.set(key(c.correo), { correo: String(c.correo).trim(), fam: c.plataforma, juego: c.juego, notas: c.notas, tipo: c.tipo, bundle: BUNDLE_CUENTA_RE.test(c.notas || ""), ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
   }
   for (const v of ventas) {
     const k = key(v.account_email);
     if (!k) continue;
     const plat = String(v.platform || "");
     const fam = /xbox/i.test(plat) ? "Xbox" : /nintendo|switch/i.test(plat) ? "Nintendo" : "PlayStation";
-    if (!acc.has(k)) acc.set(k, { fam, juego: v.game_name, tipo: "auto", ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
+    if (!acc.has(k)) acc.set(k, { correo: String(v.account_email).trim(), fam, juego: v.game_name, tipo: "auto", ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
     const a = acc.get(k);
     if (!a.juego && v.game_name) a.juego = v.game_name;
     // Lista de juegos de la venta (cuentas de 2 juegos cargadas a mano, ej. "Call of Duty Bundle 2x1").
@@ -619,6 +654,7 @@ export async function datosInventario() {
       libres.sec = libres.sec_ps4 || libres.sec_ps5 ? secLibre : 0;
     }
     if (!Object.values(libres).some(n => n > 0)) continue;
+    porCuenta.push({ correo: a.correo, fam: a.fam, tipo: a.tipo, juego: a.juego, juegos: juegosDeCuenta(a.juego, a.notas, a.lista), libres });
     for (const nombre of juegosDeCuenta(a.juego, a.notas, a.lista)) {
       const k = nombre.toLowerCase();
       const j = juegos.get(k) || { juego: nombre, plataforma: a.fam, ps4: 0, ps5: 0, xbox: 0, sec: 0, sec_ps4: 0, sec_ps5: 0 };
@@ -627,8 +663,14 @@ export async function datosInventario() {
     }
   }
   const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()] };
-  invComboCache = { t: Date.now(), data };
+  invComboCache = { t: Date.now(), data, cuentas: porCuenta };
   return data;
+}
+
+// Cuentas con cupo libre, recién calculadas (para la entrega automática).
+export async function cuentasConCupo() {
+  await datosInventario(true);
+  return invComboCache.cuentas || [];
 }
 
 // ===== Ajustes manuales del Cofre de Oro (migrations/add_cofre_ajustes.sql) =====

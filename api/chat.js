@@ -153,7 +153,7 @@ function officialCapCRC(usd, platform) {
     : Math.max(roundTo500(oficial * cfg.cheapPct), 500);
   return Math.max(roundTo500(oficial) - rebaja, 0);
 }
-function principalCRC(usd, platform = "") {
+export function principalCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 0)
     : Math.round(usd * PRICING.exchangeRate * PRICING.principalMarkup);
@@ -161,7 +161,7 @@ function principalCRC(usd, platform = "") {
   const cap = officialCapCRC(usd, platform);
   return withMinCRC(Math.min(Math.max(base, floor), cap), usd);
 }
-function secundariaCRC(usd, platform = "") {
+export function secundariaCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 1)
     : Math.round(usd * PRICING.exchangeRate * PRICING.secundariaMarkup);

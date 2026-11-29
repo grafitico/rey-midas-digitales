@@ -6205,3 +6205,13 @@ html { scroll-behavior: smooth; }
 .cart-sin-sec-btns .pc-btn { text-decoration: none; font-size: 0.75rem; }
 .cart-tiempos { font-size: 0.8rem; color: var(--text-dim); margin: 0.6rem 0; }
 .trey-cart-nota { font-size: 0.78rem; color: var(--text-dim); }
+
+/* ⚡ Entrega automática */
+.trey-auto { margin: 0.4rem 0 1.2rem; padding: 0.9rem; border-radius: 14px; border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.05); }
+.trey-auto-fila { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.trey-auto-fila > div { flex: 1; min-width: 220px; }
+.trey-auto-fila button { width: auto; margin: 0; padding: 0.55rem 1.2rem; }
+.trey-auto-on { color: var(--green); } .trey-auto-off { color: var(--text-dim); }
+.trey-auto-ok { color: var(--green); }
+.trey-adm-auto { border-color: rgba(0, 217, 126, 0.45); }
+.trey-ok-lista { list-style: none; display: grid; gap: 0.3rem; font-weight: 700; }
