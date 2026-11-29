@@ -92,6 +92,22 @@ const CONFIG = {
   perPage: 50,
 };
 
+// Respaldo de imágenes rotas. La CSP del sitio (script-src 'self') bloquea los
+// onerror="..." escritos en el HTML, así que se manejan acá: data-fallback
+// "no-img" marca al padre (banner sin foto) y "cover" cambia la carátula por
+// un recuadro con el texto de data-fallback-text (la consola).
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
+  if (img.dataset.fallback === "no-img") img.parentElement?.classList.add("no-img");
+  else if (img.dataset.fallback === "cover") {
+    const span = document.createElement("span");
+    span.className = "pc-cover pc-cover--none";
+    span.textContent = img.dataset.fallbackText || "";
+    img.replaceWith(span);
+  }
+}, true);
+
 // ============================================================
 // Estado global
 // ============================================================
@@ -4811,7 +4827,7 @@ function heroHTML() {
       <section class="hero-slider" id="heroSlider">
         ${banners.map((b, i) => `
           <div class="hero-slide ${i === 0 ? "active" : ""}" data-index="${i}">
-            <img src="${escapeAttr(b.image)}" alt="${escapeAttr(b.title || "")}" loading="${i === 0 ? "eager" : "lazy"}"${i === 0 ? ' fetchpriority="high"' : ""} onerror="this.parentElement.classList.add('no-img')">
+            <img src="${escapeAttr(b.image)}" alt="${escapeAttr(b.title || "")}" loading="${i === 0 ? "eager" : "lazy"}"${i === 0 ? ' fetchpriority="high"' : ""} data-fallback="no-img">
             <div class="hero-slide-overlay">
               <div class="container">
                 ${b.title ? `<h1 class="hero-title">${escapeHtml(b.title)}</h1>` : ""}
@@ -6925,7 +6941,7 @@ function purchaseCardHTML(p, open = false) {
   const title = (p.game_name || "").trim() || (p.games || "").split("\n")[0].trim() || "Cuenta de juego";
   const modLabel = p.modality ? `<span class="cart-modality ${escapeAttr(p.modality)}">${escapeHtml(modalityLabel(p.platform, p.modality))}</span>` : "";
   const cover = p.cover
-    ? `<img class="pc-cover" src="${escapeAttr(p.cover)}" alt="" width="80" height="80" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pc-cover pc-cover--none',textContent:${escapeAttr(JSON.stringify(p.platform || ""))}}))">`
+    ? `<img class="pc-cover" src="${escapeAttr(p.cover)}" alt="" width="80" height="80" loading="lazy" decoding="async" data-fallback="cover" data-fallback-text="${escapeAttr(p.platform || "")}">`
     : `<span class="pc-cover pc-cover--none">${escapeHtml(p.platform || "")}</span>`;
   const guide = PURCHASE_GUIDES[purchaseGuideKey(p)] || [];
   const codes = String(p.verifier_codes || "").split("\n").map(x => x.trim()).filter(Boolean);

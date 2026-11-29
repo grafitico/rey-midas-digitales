@@ -6,7 +6,7 @@ import crypto from "crypto";
 import { registrarCompra } from "./_ranking.js";
 import { selectClients } from "./clients.js";
 import { findCover } from "./og.js";
-import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado } from "./_codigos.js";
+import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO } from "./_codigos.js";
 import { MAIL_DOMAIN, cleanLocal, makePassword, mailboxExists, createMailbox, mailStatus, readSonyMail, canCreateMail, testCpanel, catchAllActivo, CATCHALL_LOCAL } from "./_correo.js";
 
 // account_password y verifier_codes son las credenciales reales de la cuenta
@@ -170,9 +170,18 @@ async function create(req, res, body) {
   let codigos = null;
   if (boveda && ventaId) {
     const pedidos = Math.max(0, Math.min(5, parseInt(body.codigos_entregar ?? CODIGOS_POR_VENTA, 10) || 0));
-    const dados = asignar(boveda.lista, pedidos, { venta: ventaId, rm: users[0].customer_number });
+    // La venta ya existe: ante un choque con otro cambio de la misma bóveda se
+    // vuelve a leer y a asignar (no se repite la venta).
+    let dados;
+    for (let i = 1; ; i++) {
+      dados = asignar(boveda.lista, pedidos, { venta: ventaId, rm: users[0].customer_number });
+      try { await guardarBoveda(boveda.cuenta.id, boveda.lista, boveda.cuenta.updated_at); break; } catch (err) {
+        if (err?.code !== BOVEDA_CONFLICTO || i >= 4) throw err;
+        await new Promise(r => setTimeout(r, 50 + Math.random() * 150 * i));
+        boveda = await prepararBoveda(acc, body);
+      }
+    }
     if (dados.length) await sb(`purchases?id=eq.${ventaId}`, { method: "PATCH", body: JSON.stringify({ verifier_codes: encryptSecret(dados.join("\n")) }) });
-    await guardarBoveda(boveda.cuenta.id, boveda.lista);
     await aplicarRecortes(boveda.recortes); // recién con la bóveda guardada
     await sincronizarVentas(boveda.reasignadas, boveda.lista);
     codigos = { entregados: dados.length, ...resumenBoveda(boveda.lista) };
@@ -793,8 +802,17 @@ async function bovedaDe(email) {
   if (!lista) ({ lista, recortes } = sembrarDesdeVentas(await ventasDeCuenta(email)));
   return { cuenta, lista, recortes };
 }
-async function conBoveda(fn) {
-  try { return await fn(); } catch (err) { if (codigosMissing(err)) throw codigosMissingError(); throw err; }
+// Corre fn (lee la bóveda, la cambia, la guarda y responde). Si otro pedido
+// guardó la misma bóveda en el medio (BOVEDA_CONFLICTO, ver guardarBoveda),
+// vuelve a correr fn desde la lectura: el choque se detecta antes de responder.
+async function conBoveda(fn, intentos = 4) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (err) {
+      if (codigosMissing(err)) throw codigosMissingError();
+      if (err?.code !== BOVEDA_CONFLICTO || i >= intentos) throw err;
+      await new Promise(r => setTimeout(r, 50 + Math.random() * 150 * i));
+    }
+  }
 }
 
 // Solo admin: todos los códigos de una cuenta con su estado.
@@ -821,7 +839,7 @@ async function codigosGuardar(req, res, body) {
     const b = await bovedaDe(email);
     if (!b) return res.status(404).json({ error: "Esa cuenta no está registrada: registrala primero en Cuentas." });
     const { agregados, repetidos, reasignadas } = cargarSet(b.lista, nuevos, body.modo === "agregar" ? "agregar" : "reemplazar");
-    await guardarBoveda(b.cuenta.id, b.lista);
+    await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
     await aplicarRecortes(b.recortes);
     await sincronizarVentas(reasignadas, b.lista);
     res.status(200).json({
@@ -846,7 +864,7 @@ async function codigosEntregar(req, res, body) {
     if (!b) return res.status(404).json({ error: "La cuenta de esa venta no está registrada." });
     const dados = asignar(b.lista, n, { venta: id, rm: v.app_users?.customer_number });
     if (!dados.length) return res.status(409).json({ error: "Esa cuenta no tiene códigos libres: generá un set nuevo en Sony y cargalo en la cuenta.", resumen: resumenBoveda(b.lista) });
-    await guardarBoveda(b.cuenta.id, b.lista);
+    await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
     await aplicarRecortes(b.recortes.filter(r => r.venta !== id));
     // Si la venta estaba entre los recortes, parte de lo que le quedó.
     const base = b.recortes.find(r => r.venta === id)?.codigos ?? parseCodigos(decryptSecret(v.verifier_codes) || "");
@@ -874,7 +892,7 @@ async function codigoUsado(req, res, body) {
     if (b) {
       await aplicarRecortes(b.recortes);
       r = reponerUsado(b.lista, codigo, id, v.app_users?.customer_number);
-      if (r.ok) await guardarBoveda(b.cuenta.id, b.lista);
+      if (r.ok) await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
     }
     // Sin bóveda (o código que la bóveda no conoce): solo sale de la compra.
     const lista = b?.lista || [];
@@ -902,7 +920,7 @@ async function codigosMarcar(req, res, body) {
     if (body.estado === "usado") r = reponerUsado(b.lista, codigo, x.venta, x.rm);
     else if (body.estado === "entregado") r = { ok: desmarcarUsado(b.lista, codigo) };
     if (!r.ok) return res.status(409).json({ error: "Ese código no se puede cambiar a ese estado." });
-    await guardarBoveda(b.cuenta.id, b.lista);
+    await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
     await aplicarRecortes(b.recortes);
     await sincronizarVentas([{ venta: x.venta }], b.lista);
     res.status(200).json({ ok: true, repuestos: r.repuestos || 0, motivo: r.motivo || null, codigos: b.lista, resumen: resumenBoveda(b.lista) });

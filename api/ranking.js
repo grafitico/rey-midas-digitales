@@ -10,7 +10,7 @@ import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfi
 import { BOT_RE } from "../middleware.js";
 import {
   PUNTOS, TOPE_VISITAS_DIA, MINIMO_PARA_GANAR, NIVELES, PREMIOS, nivelDe, mesDe, codigoDe,
-  usuarioPorCodigo, huella, rankingMissing,
+  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing,
 } from "./_ranking.js";
 
 const limiteVisitas = createRateLimiter({ perMinute: 20, perHour: 200, globalPerHour: 20000 });
@@ -54,6 +54,10 @@ async function visita(req, res, body) {
   const hace24 = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const repetida = await sb(`ranking_eventos?ref_user_id=eq.${ref.id}&tipo=eq.visita&visitante=eq.${quien}&created_at=gte.${hace24}&select=id&limit=1`);
   if (repetida.length) return ok();
+  // El vid lo inventa el navegador: desde una misma IP, como mucho
+  // VISITAS_POR_IP_DIA visitas por embajador en 24 h.
+  const mismaIp = await sb(`ranking_eventos?ref_user_id=eq.${ref.id}&tipo=eq.visita&visitante=like.${huellaIp(ip)}*&created_at=gte.${hace24}&select=id&limit=${VISITAS_POR_IP_DIA}`);
+  if (mismaIp.length >= VISITAS_POR_IP_DIA) return ok();
   const hoy = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10); // día en Costa Rica
   const desde = new Date(`${hoy}T06:00:00Z`).toISOString();
   const deHoy = await sb(`ranking_eventos?ref_user_id=eq.${ref.id}&tipo=eq.visita&created_at=gte.${desde}&select=id&limit=${TOPE_VISITAS_DIA}`);

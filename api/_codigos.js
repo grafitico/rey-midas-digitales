@@ -82,12 +82,26 @@ export function resumenBoveda(lista) {
   return r;
 }
 
-export async function guardarBoveda(cuentaId, lista) {
-  await sb(`cuentas?id=eq.${cuentaId}`, {
+// version = cuentas.updated_at tal como se leyó. Con version, solo guarda si
+// nadie cambió la cuenta desde entonces: si dos clientes de la misma cuenta
+// tocan "Ya lo usé" a la vez, el segundo NO pisa al primero (eso entregaba el
+// mismo código libre a dos ventas). Ante el choque lanza BOVEDA_CONFLICTO y
+// quien llama vuelve a leer la bóveda y reintenta (ver conBoveda).
+export async function guardarBoveda(cuentaId, lista, version) {
+  const filtro = version ? `&updated_at=eq.${encodeURIComponent(version)}` : "";
+  const filas = await sb(`cuentas?id=eq.${cuentaId}${filtro}&select=id`, {
     method: "PATCH",
+    headers: { Prefer: "return=representation" },
     body: JSON.stringify({ codigos: encryptSecret(JSON.stringify({ v: 1, codigos: lista })), updated_at: new Date().toISOString() }),
   });
+  if (version && Array.isArray(filas) && !filas.length) {
+    const e = new Error("La bóveda de esa cuenta cambió mientras tanto. Probá de nuevo.");
+    e.status = 409;
+    e.code = BOVEDA_CONFLICTO;
+    throw e;
+  }
 }
+export const BOVEDA_CONFLICTO = "BOVEDA_CONFLICTO";
 
 function hoy() { return new Date().toISOString().slice(0, 10); }
 

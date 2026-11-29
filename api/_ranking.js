@@ -50,21 +50,43 @@ export async function usuarioPorCodigo(codigo) {
   return (await sb(`app_users?customer_number=eq.${n}&select=id,customer_number,full_name`))[0] || null;
 }
 
-// Huella anónima de quien abre el enlace: no se guarda la IP.
-export function huella(ip, dispositivo) {
-  const sal = process.env.AUTH_SECRET || process.env.ACCOUNT_SECRET || "rey-midas";
-  return crypto.createHash("sha256").update(`${sal}|${ip}|${dispositivo || ""}`).digest("hex").slice(0, 32);
+// Huella anónima de quien abre el enlace: no se guarda la IP. Son 32
+// caracteres: los primeros 16 salen SOLO de la IP (huellaIp) y los otros 16 de
+// IP + dispositivo. El dispositivo (vid) lo manda el navegador y se puede
+// inventar: por eso los topes por persona se cuentan con el prefijo de la IP.
+const sal = () => process.env.AUTH_SECRET || process.env.ACCOUNT_SECRET || "rey-midas";
+const sha = (t) => crypto.createHash("sha256").update(t).digest("hex");
+export function huellaIp(ip) {
+  return sha(`${sal()}|ip|${ip}`).slice(0, 16);
 }
+export function huella(ip, dispositivo) {
+  return huellaIp(ip) + sha(`${sal()}|${ip}|${dispositivo || ""}`).slice(0, 16);
+}
+
+// Puntos que una misma conexión (IP) le puede dar a un embajador: visitas en
+// 24 h y registros en el mes. En Costa Rica muchas casas y celulares comparten
+// IP, así que no es 1; pero un script desde una sola IP ya no llena el ranking.
+export const VISITAS_POR_IP_DIA = 3;
+export const REGISTROS_POR_IP_MES = 2;
 
 // Un cliente nuevo se registró con el código (o el enlace) de otro: +10 al que
 // invitó. Nunca rompe el registro: ante cualquier problema, se omite.
-export async function registrarInvitado(nuevo, codigo) {
+// ip: la del que se registra. Desde una misma IP, solo REGISTROS_POR_IP_MES
+// registros por mes suman para el mismo embajador (cuentas falsas en serie);
+// el invitado queda igual enlazado, así su compra sí suma +50.
+export async function registrarInvitado(nuevo, codigo, ip = "") {
   try {
     const ref = await usuarioPorCodigo(codigo);
     if (!ref || ref.id === nuevo.id) return false;
     await sb(`app_users?id=eq.${nuevo.id}`, { method: "PATCH", body: JSON.stringify({ referido_por: ref.id }) });
+    const mes = mesDe();
+    const visitante = ip ? huella(ip, "registro") : null;
+    if (visitante) {
+      const previos = await sb(`ranking_eventos?ref_user_id=eq.${ref.id}&tipo=eq.registro&mes=eq.${mes}&visitante=like.${huellaIp(ip)}*&select=id&limit=${REGISTROS_POR_IP_MES}`);
+      if (previos.length >= REGISTROS_POR_IP_MES) return false;
+    }
     await sb(`ranking_eventos`, { method: "POST", body: JSON.stringify({
-      ref_user_id: ref.id, tipo: "registro", puntos: PUNTOS.registro, mes: mesDe(), user_id: nuevo.id,
+      ref_user_id: ref.id, tipo: "registro", puntos: PUNTOS.registro, mes, user_id: nuevo.id, visitante,
     }) });
     return true;
   } catch (err) {

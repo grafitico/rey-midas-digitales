@@ -14,7 +14,7 @@ import {
   sb, hashPassword, verifyPassword, makeSessionToken,
   requireAuth, handleError, readJson, checkConfig,
   setSessionCookie, clearSessionCookie, signPayload, verifyToken,
-  validateClientData, missingClientData, parseCookies,
+  validateClientData, missingClientData, parseCookies, clientIp, createRateLimiter,
 } from "./_lib.js";
 import { registrarInvitado } from "./_ranking.js";
 
@@ -111,7 +111,16 @@ async function login(req, res, body) {
 // solo la secuencia de la tabla (app_users_customer_number_seq).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Altas por IP: frena cuentas falsas en serie (spam y puntos del ranking) sin
+// molestar a una familia que se registra junta.
+const limiteRegistros = createRateLimiter({ perMinute: 3, perHour: 10, globalPerHour: 300 });
+
 async function register(req, res, body) {
+  const lim = limiteRegistros(clientIp(req));
+  if (lim) {
+    res.setHeader("Retry-After", String(lim.retryAfter));
+    return res.status(429).json({ error: "Demasiados registros seguidos desde esta conexión. Probá de nuevo en un rato." });
+  }
   const email = String(body.email || "").trim().toLowerCase();
   const password = String(body.password || "");
   if (!email || !EMAIL_RE.test(email)) {
@@ -140,7 +149,7 @@ async function register(req, res, body) {
   const user = inserted[0];
   // Ranking: código de invitación escrito en el formulario, o el del enlace con
   // el que llegó (cookie rmd_ref que pone la tienda al abrir un ?r=).
-  await registrarInvitado(user, body.codigo_invitacion || parseCookies(req).rmd_ref);
+  await registrarInvitado(user, body.codigo_invitacion || parseCookies(req).rmd_ref, clientIp(req));
   const token = makeSessionToken(user.id);
   setSessionCookie(res, token); // sesión en cookie HttpOnly, no en localStorage
   res.status(200).json({
@@ -325,7 +334,7 @@ async function finishGoogleFlow(res, code, state) {
       }),
     });
     user = inserted[0];
-    await registrarInvitado(user, parseCookies(req).rmd_ref); // ranking: llegó por un enlace ?r=
+    await registrarInvitado(user, parseCookies(req).rmd_ref, clientIp(req)); // ranking: llegó por un enlace ?r=
   }
 
   const token = makeSessionToken(user.id);

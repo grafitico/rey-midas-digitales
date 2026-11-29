@@ -130,6 +130,18 @@
   invitado +10 (auth.js) y venta a un invitado +50 (purchases.js create; canjes
   no). Mensual, página /ranking (arcade), Mi cuenta y Admin → 🏆 Ranking
   (anular puntos). Premios: 1.º un bundle, 2.º un juego de Entrega inmediata,
-  3.º 1 mes de TV; mínimo 30 pts.
+  3.º 1 mes de TV; mínimo 30 pts. Contra trampas (29/11/2026): el `vid` lo
+  manda el navegador, así que los topes se cuentan por IP (los 16 primeros
+  caracteres de `visitante` son la huella de la IP): 3 visitas por IP y
+  embajador en 24 h, 2 registros con puntos por IP y embajador al mes (el
+  invitado queda enlazado igual), y el registro admite 3/min y 10/h por IP.
+- **Bóveda sin pisarse (29/11/2026):** `guardarBoveda` guarda solo si
+  `cuentas.updated_at` no cambió desde que se leyó; si chocó, `conBoveda` (y el
+  `create` de ventas) vuelve a leer y reintenta. Así dos "Ya lo usé" a la vez
+  no entregan el mismo código. Todo guardado nuevo de la bóveda debe pasar la
+  `updated_at` leída.
+- La CSP (`script-src 'self'`) bloquea `onerror=`/`onclick=` escritos en el
+  HTML: usar `data-fallback` (manejador único al principio de `app.js`) o
+  `addEventListener`.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
