@@ -157,10 +157,12 @@ export function signPayload(payload) {
 }
 
 export function makeSessionToken(userId) {
+  const now = Date.now();
   return signPayload({
     sub: userId,
-    exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30, // 30 días
-    iat: Math.floor(Date.now() / 1000),
+    exp: Math.floor(now / 1000) + 60 * 60 * 24 * 30, // 30 días
+    iat: Math.floor(now / 1000),
+    iatms: now, // para comparar con sesiones_desde (ver sesionVigente)
   });
 }
 
@@ -215,6 +217,10 @@ export function clearSessionCookie(res) {
     `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`);
 }
 
+// Cuántas opciones de columnas de requireAuth saltar porque faltan migraciones.
+// Se vuelve a probar cada 10 min, por si la migración se corrió mientras tanto.
+let columnasAuth = 0, columnasAuthT = 0;
+
 export async function requireAuth(req) {
   const token = getSessionToken(req);
   const payload = verifyToken(token);
@@ -226,13 +232,23 @@ export async function requireAuth(req) {
     throw err;
   }
   // phone/console (migración add_client_fields.sql) viajan para saber si el
-  // cliente completó sus datos; si las columnas no existen, se sigue sin ellas.
+  // cliente completó sus datos; sesiones_desde (add_sesiones_desde.sql) corta
+  // las sesiones viejas. Si alguna columna no existe, se sigue sin ella.
+  const base = "id,email,full_name,is_admin,customer_number";
   let users;
-  try {
-    users = await sb(`app_users?id=eq.${payload.sub}&select=id,email,full_name,is_admin,customer_number,phone,console`);
-  } catch (err) {
-    if (!/phone|console|does not exist/i.test(err.message || "")) throw err;
-    users = await sb(`app_users?id=eq.${payload.sub}&select=id,email,full_name,is_admin,customer_number`);
+  if (columnasAuth && Date.now() - columnasAuthT > 10 * 60 * 1000) columnasAuth = 0;
+  const opciones = [`${base},phone,console,sesiones_desde`, `${base},phone,console`, base].slice(columnasAuth);
+  for (const [i, cols] of opciones.entries()) {
+    try {
+      users = await sb(`app_users?id=eq.${payload.sub}&select=${cols}`);
+      break;
+    } catch (err) {
+      if (cols === base || !/phone|console|sesiones_desde|does not exist|42703|PGRST204/i.test(`${err.message || ""} ${err?.data?.code || ""}`)) throw err;
+      // Columna que no existe: se recuerda (hasta que el proceso se reinicie)
+      // para no repetir la consulta fallida en cada pedido.
+      columnasAuth = Math.min(columnasAuth + i + 1, 2);
+      columnasAuthT = Date.now();
+    }
   }
   const user = users[0];
   if (!user) {
@@ -240,7 +256,36 @@ export async function requireAuth(req) {
     err.status = 401;
     throw err;
   }
+  // "Cerrar sesión en todos los dispositivos" (o cambio de contraseña): toda
+  // sesión emitida antes de sesiones_desde deja de valer.
+  if (!sesionVigente(payload, user)) {
+    const err = new Error("Sesión inválida o expirada");
+    err.status = 401;
+    throw err;
+  }
+  delete user.sesiones_desde;
   return user;
+}
+
+export function sesionVigente(payload, user) {
+  if (!user?.sesiones_desde) return true;
+  const desde = Date.parse(user.sesiones_desde);
+  // iatms (milisegundos) lo traen las sesiones nuevas; las viejas solo iat (s).
+  const emitida = payload?.iatms || (payload?.iat || 0) * 1000;
+  return !(desde > 0) || emitida >= desde;
+}
+
+// Corta todas las sesiones del usuario emitidas hasta ahora. Devuelve false si
+// falta la migración add_sesiones_desde.sql (la columna no existe).
+export async function cortarSesiones(userId) {
+  try {
+    await sb(`app_users?id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ sesiones_desde: new Date().toISOString() }) });
+    columnasAuth = 0; // la columna existe (migración recién corrida): volver a leerla
+    return true;
+  } catch (err) {
+    if (/sesiones_desde|does not exist|42703|PGRST204/i.test(`${err.message || ""} ${err?.data?.code || ""}`)) return false;
+    throw err;
+  }
 }
 
 export async function requireAdmin(req) {

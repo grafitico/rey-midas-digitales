@@ -5,7 +5,10 @@
 // La columna discount_code sigue en la tabla por los suscriptores viejos,
 // pero ya no se genera ni se devuelve.
 
-import { sb, requireAdmin, handleError, readJson, checkConfig } from "./_lib.js";
+import { sb, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter } from "./_lib.js";
+
+// Suscripciones por IP: frena a quien llene la tabla con correos inventados.
+const limiteSuscripciones = createRateLimiter({ perMinute: 3, perHour: 10, globalPerHour: 500 });
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -21,6 +24,11 @@ export default async function handler(req, res) {
 }
 
 async function subscribe(req, res, body) {
+  const lim = limiteSuscripciones(clientIp(req));
+  if (lim) {
+    res.setHeader("Retry-After", String(lim.retryAfter));
+    return res.status(429).json({ error: "Demasiados intentos seguidos. Probá de nuevo en un rato." });
+  }
   const email = String(body.email || "").trim().toLowerCase();
   const source = String(body.source || "unknown").slice(0, 30);
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

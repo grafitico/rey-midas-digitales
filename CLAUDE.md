@@ -34,6 +34,15 @@
   abiertas. El robot `vigilar-api.yml` avisa por correo si la API no responde.
   Si vuelve a pasar: cPanel → Setup Node.js App → Restart; si no deja, ticket a
   Banahosting para que termine los procesos.
+- **Rutas y 404 (29/11/2026):** `deploy/.htaccess` manda a `index.html` solo
+  las rutas que conoce `parseRoute()` en `app.js`; las demás responden 404 (con
+  la tienda mostrando "Página no encontrada"). Ruta nueva en `parseRoute()` →
+  sumarla también a la lista de `.htaccess`, o va a dar 404.
+- **Sesiones (29/11/2026):** "Cerrar sesión en todos los dispositivos" (Mi
+  cuenta, acción `logout-all`) y el cambio de contraseña guardan
+  `app_users.sesiones_desde`; `requireAuth` rechaza las cookies emitidas antes.
+  Necesita migrations/add_sesiones_desde.sql (sin ella todo sigue igual y
+  `logout-all` avisa que falta).
 - DNS: el dominio usa los servidores de **Cloudflare** (no los de Banahosting);
   los registros se cambian en dash.cloudflare.com, no en el editor de zonas de
   cPanel.

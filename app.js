@@ -594,7 +594,9 @@ function parseRoute() {
   if (partes[0] === "p" && partes[1]) {
     return { name: "home", page: parseInt(partes[1], 10) || 1 };
   }
-  return { name: "home", page: 1 };
+  // Dirección que la tienda no conoce: el servidor ya respondió 404
+  // (deploy/.htaccess) y acá se muestra "no encontrada" en vez del inicio.
+  return { name: "notfound" };
 }
 
 function navigateActive() {
@@ -1235,7 +1237,18 @@ function render() {
   if (route.name === "mi-cuenta" && currentUser?.needs_profile) { navigate("/completar-datos"); return; }
   if (route.name === "mi-cuenta") return renderMyAccount();
   if (route.name === "admin") return renderAdmin();
+  if (route.name === "notfound") return renderNotFound();
   return renderHome(route.page);
+}
+
+function renderNotFound() {
+  setPageMeta("Página no encontrada | Rey Midas Digitales", "Esa página no existe en Rey Midas Digitales.");
+  app.innerHTML = `
+    <section class="container empty-state">
+      <h2>Página no encontrada</h2>
+      <p>Esa dirección no existe o cambió. Buscá tu juego en el catálogo.</p>
+      <a class="cta" href="/">Ir al inicio</a>
+    </section>`;
 }
 
 function renderHome(page = 1) {
@@ -6805,6 +6818,7 @@ async function renderMyAccount() {
         <p>${escapeHtml(currentUser.full_name || currentUser.email)}${currentUser.customer_number ? ` · <span class="cp-id">${escapeHtml(fmtClientId(currentUser.customer_number))}</span>` : ""}</p>
         <div class="account-actions">
           <button class="cta-secondary small" id="changePwdBtn">Cambiar contraseña</button>
+          <button class="cta-secondary small" id="logoutAllBtn" title="Si perdiste un celular o creés que alguien entró con tu cuenta">Cerrar sesión en todos los dispositivos</button>
           <div id="acctDownload" class="account-download">
             <button type="button" id="acctDownloadBtn" class="account-download-btn">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -6835,6 +6849,14 @@ async function renderMyAccount() {
     const box = document.getElementById("pwdBox");
     box.hidden = !box.hidden;
     if (!box.hidden) document.getElementById("newPwd").focus();
+  });
+  document.getElementById("logoutAllBtn").addEventListener("click", async () => {
+    if (!confirm("Se va a cerrar tu sesión en todos los celulares y computadoras, también en este. ¿Seguimos?")) return;
+    try {
+      await apiPost("/api/auth", { action: "logout-all" });
+    } catch (err) { showToast(err.message); return; }
+    showToast("Listo: cerramos tu sesión en todos los dispositivos.");
+    logout();
   });
   document.getElementById("cancelPwdBtn").addEventListener("click", () => {
     document.getElementById("pwdBox").hidden = true;

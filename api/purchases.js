@@ -931,7 +931,8 @@ async function codigosMarcar(req, res, body) {
 // códigos que hoy están en sus ventas. dry_run (por defecto) solo cuenta.
 // No devuelve códigos.
 async function codigosMigrar(req, res, body) {
-  await requireStaff(req);
+  // Solo admin: con dry_run:false reescribe la bóveda de TODAS las cuentas.
+  await requireAdmin(req);
   const dry = body.dry_run !== false;
   return conBoveda(async () => {
     await bovedaDisponible();

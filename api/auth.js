@@ -1,7 +1,7 @@
 // Endpoint de autenticación. Maneja login, info de sesión,
 // cambio de contraseña y bootstrap del primer admin.
 //
-// POST /api/auth con { action: "login" | "me" | "change-password" | "bootstrap" | "logout", ... }
+// POST /api/auth con { action: "login" | "me" | "change-password" | "bootstrap" | "logout" | "logout-all", ... }
 //
 // El login con Google (googleFlow, más abajo) vive en este mismo archivo —
 // no en api/auth-google.js aparte — porque el plan Hobby de Vercel tope a
@@ -14,7 +14,7 @@ import {
   sb, hashPassword, verifyPassword, makeSessionToken,
   requireAuth, handleError, readJson, checkConfig,
   setSessionCookie, clearSessionCookie, signPayload, verifyToken,
-  validateClientData, missingClientData, parseCookies, clientIp, createRateLimiter,
+  validateClientData, missingClientData, parseCookies, clientIp, createRateLimiter, cortarSesiones,
 } from "./_lib.js";
 import { registrarInvitado } from "./_ranking.js";
 
@@ -34,6 +34,7 @@ export default async function handler(req, res) {
     if (action === "change-password") return await changePassword(req, res, body);
     if (action === "bootstrap") return await bootstrap(req, res, body);
     if (action === "logout") return logout(req, res);
+    if (action === "logout-all") return await logoutAll(req, res);
     if (action === "has-users") return await hasUsers(req, res);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
@@ -186,6 +187,18 @@ function logout(req, res) {
   res.status(200).json({ ok: true });
 }
 
+// Cierra la sesión en TODOS los dispositivos (también en este): toda cookie
+// emitida hasta ahora deja de valer. Sirve si se perdió un celular o se
+// sospecha que alguien entró con la cuenta.
+async function logoutAll(req, res) {
+  const user = await requireAuth(req);
+  if (!(await cortarSesiones(user.id))) {
+    return res.status(503).json({ error: "Falta activar esta función: corré migrations/add_sesiones_desde.sql en Supabase (SQL Editor → New query → Run)." });
+  }
+  clearSessionCookie(res);
+  res.status(200).json({ ok: true });
+}
+
 async function changePassword(req, res, body) {
   const user = await requireAuth(req);
   const password = String(body.password || "");
@@ -196,6 +209,8 @@ async function changePassword(req, res, body) {
     method: "PATCH",
     body: JSON.stringify({ password_hash: hashPassword(password) }),
   });
+  // Contraseña nueva: se cierran las demás sesiones y esta sigue con una cookie nueva.
+  if (await cortarSesiones(user.id)) setSessionCookie(res, makeSessionToken(user.id));
   res.status(200).json({ ok: true });
 }
 

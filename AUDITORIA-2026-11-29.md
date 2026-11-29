@@ -28,23 +28,26 @@ el entorno de trabajo no cargan las imágenes de Sony/Microsoft.
    detección en dash.cloudflare.com (sección de Bots: "JavaScript
    detections"; el nombre exacto del menú puede variar).
 
-### Media
-
-2. **Las direcciones que no existen responden 200** con la tienda (soft 404):
-   Google puede indexar basura. Responder 404 en las rutas desconocidas.
-3. **Las sesiones no se pueden revocar:** la cookie de admin vale 30 días
-   aunque se cierre sesión; si se roba, solo se corta cambiando `AUTH_SECRET`
-   (saca a todos). Guardar una versión de sesión por usuario.
+2. **Correr `migrations/add_sesiones_desde.sql` en Supabase** para activar
+   "Cerrar sesión en todos los dispositivos" (ver abajo).
 
 ### Baja
 
-4. `/api/newsletter` (subscribe) sin límite por IP.
-5. El token del asistente puede llamar `codigos-entregar`, `codigos-migrar` y
-   `correo-sugerir` (no figuran en CLAUDE.md). `codigos-migrar` con
-   `dry_run:false` reescribe la bóveda de todas las cuentas: dejarlo solo para
-   admin.
-6. `ps-catalog.json` todavía pesa 1,3 MB comprimido (5,4 MB sin comprimir).
-7. `verifyToken` compara la firma sin tiempo constante (riesgo teórico).
+3. **La web sigue consultando RAWG en vivo:** al abrir el inicio y Mi cuenta
+   el navegador hace decenas de llamadas a `/api/rawg` (una por juego
+   destacado). Hoy no gasta cupo porque falta `RAWG_API_KEY`, pero cada una
+   es un pedido a la app Node.js. Precalcularlo en un JSON como `covers.json`.
+4. `ps-catalog.json` todavía pesa 1,3 MB comprimido (5,4 MB sin comprimir).
+5. `verifyToken` compara la firma sin tiempo constante (riesgo teórico).
+
+## Corregido en la segunda tanda (29/11/2026)
+
+| Problema | Arreglo |
+|---|---|
+| Las direcciones que no existían respondían 200 con la tienda (soft 404) | `.htaccess` solo manda a `index.html` las rutas conocidas; el resto da 404 y la tienda muestra "Página no encontrada" |
+| Una sesión robada valía 30 días aunque se cerrara sesión | Botón "Cerrar sesión en todos los dispositivos" en Mi cuenta; cambiar la contraseña también corta las demás sesiones (requiere la migración) |
+| `/api/newsletter` sin límite | 3 por minuto y 10 por hora por IP |
+| El token del asistente podía correr `codigos-migrar` (reescribe la bóveda de todas las cuentas) | Solo admin |
 
 ## Resuelto desde la auditoría del 9/11
 
