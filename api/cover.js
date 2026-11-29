@@ -4,6 +4,10 @@
 //   GET /api/cover?psnId=<id>&full=1     → ficha completa de PS Store (español): descripción,
 //                                          distribuidora, géneros, fecha, capturas y video
 //   GET /api/cover?vandal=<titulo>       → ficha de respaldo desde vandal.elespanol.com (español)
+//   GET /api/cover?img=<url>             → la imagen tal cual, desde reymidascr.com: el
+//                                          botón Compartir arma la ficha en un <canvas> y
+//                                          Sony/Microsoft no siempre permiten leer sus
+//                                          imágenes desde otra página (CORS)
 
 import { requireAdmin, handleError, clientIp, createRateLimiter } from "./_lib.js";
 import { findNintendoCover } from "./_nintendo-cover.js";
@@ -26,6 +30,9 @@ export default async function handler(req, res) {
   // y en el hosting compartido muchas a la vez agotan los procesos.
   const lim = coverLimit(clientIp(req));
   if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiadas consultas, probá en un momento." }); }
+
+  const imgUrl = (req.query.img || "").toString();
+  if (imgUrl) return proxyImagen(imgUrl, res);
 
   // ── Diagnóstico: estructura real del apolloState de PSN para un título ───────
   //    /api/cover?psnDebug=<titulo>  (busca el juego, abre su producto y resume)
@@ -511,4 +518,31 @@ async function findVandalPages(title) {
     const links = [...html.matchAll(/href=["'](\/(?:juegos|fichas)\/[^"'#?]+\/[^"'#?]+)["']/gi)].map(m => m[1]);
     return [...new Set(links)].slice(0, 3).map(u => (u.startsWith("http") ? u : `${VANDAL_BASE}${u}`));
   } catch { return []; }
+}
+
+// ── Proxy de carátulas para la ficha de "Compartir" ─────────────────────────
+// Solo de los servidores de imágenes de las tiendas (no es un proxy abierto),
+// hasta 4 MB y 12 s. La CDN de Cloudflare la guarda 7 días (Cache-Control).
+const IMG_HOSTS = /^(image\.api\.playstation\.com|store-images\.s-microsoft\.com|store-images\.microsoft\.com|images-eds-ssl\.xboxlive\.com|media\.rawg\.io|images\.igdb\.com|www\.nintendo\.com|assets\.nintendo\.(com|eu)|fs-prod-cdn\.nintendo-europe\.com|img-eshop\.cdn\.nintendo\.net|sm\.ign\.com|m\.media-amazon\.com|media\.gamestop\.com)$/i;
+const IMG_MAX = 4 * 1024 * 1024;
+async function proxyImagen(raw, res) {
+  let u;
+  try { u = new URL(raw); } catch { return res.status(400).json({ error: "URL inválida" }); }
+  if (u.protocol !== "https:" || !IMG_HOSTS.test(u.hostname)) return res.status(400).json({ error: "Host no permitido" });
+  try {
+    const r = await fetch(u, { headers: { "User-Agent": UA, Accept: "image/*" }, signal: AbortSignal.timeout(12000) });
+    // Si redirigió, el destino también tiene que ser de una tienda.
+    if (!IMG_HOSTS.test(new URL(r.url || u).hostname)) return res.status(400).json({ error: "Host no permitido" });
+    const tipo = r.headers.get("content-type") || "";
+    if (!r.ok || !/^image\//i.test(tipo)) return res.status(502).json({ error: "No se pudo traer la imagen" });
+    if (Number(r.headers.get("content-length") || 0) > IMG_MAX) return res.status(413).json({ error: "Imagen demasiado grande" });
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > IMG_MAX) return res.status(413).json({ error: "Imagen demasiado grande" });
+    res.setHeader("Content-Type", tipo);
+    res.setHeader("Cache-Control", "public, max-age=604800, s-maxage=604800");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    return res.status(200).send(buf);
+  } catch {
+    return res.status(504).json({ error: "La imagen tardó demasiado" });
+  }
 }

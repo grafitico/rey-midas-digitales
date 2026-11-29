@@ -6393,22 +6393,153 @@ function productUrl(g) {
 
 function shareButtonHTML(g, principal, extraClass = "") {
   const priceLabel = principal != null ? formatCRC(principal) : "";
+  const sec = g._manualPrices ? g.priceCRC_secundaria : secundariaCRC(g.priceUSD, g.platform);
   return `
-    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(productUrl(g))}" data-share-title="${escapeAttr(g.title)}" data-share-price="${escapeAttr(priceLabel)}" aria-label="Compartir ${escapeAttr(g.title)}" title="Compartir">
+    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(productUrl(g))}" data-share-title="${escapeAttr(g.title)}" data-share-price="${escapeAttr(priceLabel)}" data-share-sec="${escapeAttr(sec != null ? formatCRC(sec) : "")}" data-share-img="${escapeAttr(g.imageUrl || "")}" data-share-plat="${escapeAttr(g.platform || "")}" data-share-desc="${escapeAttr(g.onSale && g.discount ? String(g.discount) : "")}" aria-label="Compartir ${escapeAttr(g.title)}" title="Compartir">
       ${ICONS.share}
     </button>
   `;
 }
 
-async function shareGame(url, title, priceLabel) {
-  url = conInvitacion(url); // con sesión iniciada, el enlace suma puntos en el ranking
+// ===== Compartir con la ficha como imagen =====
+// Al tocar Compartir se arma en un <canvas> una imagen como la tarjeta de la
+// tienda (portada, consola, descuento, Principal y Secundaria con su precio) y
+// se comparte como FOTO con el texto y el enlace (WhatsApp la muestra completa,
+// sin depender de la vista previa del enlace). Se abre una ventanita con la
+// ficha y los botones: iPhone solo deja compartir archivos en el mismo toque,
+// y armar la ficha lleva un momento, así que el envío es un segundo toque.
+function cargarImagenCompartir(url) {
+  const intentar = (src, cors) => new Promise((ok, mal) => {
+    const im = new Image();
+    if (cors) im.crossOrigin = "anonymous";
+    const t = setTimeout(() => mal(new Error("tiempo")), 9000);
+    im.onload = () => { clearTimeout(t); ok(im); };
+    im.onerror = () => { clearTimeout(t); mal(new Error("error")); };
+    im.src = src;
+  });
+  if (!url) return Promise.reject(new Error("sin imagen"));
+  const abs = new URL(url, location.href);
+  if (abs.origin === location.origin) return intentar(abs.href, false);
+  // Directo si la tienda (Sony/Microsoft) permite leerla; si no, por /api/cover.
+  return intentar(abs.href, true).catch(() => intentar(`/api/cover?img=${encodeURIComponent(abs.href)}`, false));
+}
+
+function textoAjustado(ctx, texto, ancho) {
+  if (ctx.measureText(texto).width <= ancho) return texto;
+  let t = texto;
+  while (t.length > 1 && ctx.measureText(t + "…").width > ancho) t = t.slice(0, -1);
+  return t.trimEnd() + "…";
+}
+function rectRedondo(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function armarFichaCompartir(d) {
+  const W = 1080, H = 1350, IMG = 1000;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const fuente = getComputedStyle(document.body).fontFamily || "sans-serif";
+  ctx.fillStyle = "#07070c";
+  ctx.fillRect(0, 0, W, H);
+  // Portada (recortada como object-fit: cover).
+  const [img, logo] = await Promise.all([
+    cargarImagenCompartir(d.img).catch(() => null),
+    cargarImagenCompartir("/assets/logo-sm.webp").catch(() => null),
+  ]);
+  if (img) {
+    const esc = Math.max(W / img.naturalWidth, IMG / img.naturalHeight);
+    const iw = img.naturalWidth * esc, ih = img.naturalHeight * esc;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, IMG); ctx.clip(); // que no se meta en el panel de precios
+    ctx.drawImage(img, (W - iw) / 2, (IMG - ih) / 2, iw, ih);
+    ctx.restore();
+  } else {
+    const g = ctx.createLinearGradient(0, 0, W, IMG);
+    g.addColorStop(0, "#1c1c26"); g.addColorStop(1, "#07070c");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, IMG);
+    if (logo) ctx.drawImage(logo, W / 2 - 220, IMG / 2 - 220 * logo.naturalHeight / logo.naturalWidth, 440, 440 * logo.naturalHeight / logo.naturalWidth);
+  }
+  // Degradado inferior para que el panel no corte en seco.
+  const fade = ctx.createLinearGradient(0, IMG - 160, 0, IMG);
+  fade.addColorStop(0, "rgba(7,7,12,0)"); fade.addColorStop(1, "rgba(7,7,12,0.95)");
+  ctx.fillStyle = fade; ctx.fillRect(0, IMG - 160, W, 160);
+  // Logo arriba a la izquierda.
+  if (logo && img) {
+    const lw = 190, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    rectRedondo(ctx, 28, 28, lw + 28, lh + 20, 22); ctx.fill();
+    ctx.drawImage(logo, 42, 38, lw, lh);
+  }
+  // Descuento arriba a la derecha.
+  if (d.desc) {
+    ctx.font = `800 54px ${fuente}`;
+    const txt = `-${d.desc}%`, tw = ctx.measureText(txt).width;
+    const g = ctx.createLinearGradient(W - tw - 100, 0, W - 30, 0);
+    g.addColorStop(0, "#ff2a8e"); g.addColorStop(1, "#c41872");
+    ctx.fillStyle = g; rectRedondo(ctx, W - tw - 90, 32, tw + 60, 84, 22); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(txt, W - tw - 60, 76);
+  }
+  // Consola abajo a la izquierda de la portada.
+  if (d.plat) {
+    ctx.font = `800 40px ${fuente}`;
+    const tw = ctx.measureText(d.plat).width;
+    ctx.fillStyle = "rgba(0,0,0,0.8)"; rectRedondo(ctx, 34, IMG - 110, tw + 48, 72, 18); ctx.fill();
+    ctx.strokeStyle = "rgba(0,229,255,0.7)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#00e5ff"; ctx.textBaseline = "middle"; ctx.fillText(d.plat, 58, IMG - 73);
+  }
+  // Nombre del juego: una línea, o dos más chicas si no cabe.
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#f0f0f2";
+  ctx.font = `800 50px ${fuente}`;
+  let top = IMG + 96;
+  if (ctx.measureText(d.title).width <= W - 80) {
+    ctx.fillText(d.title, 40, IMG + 66);
+  } else {
+    ctx.font = `800 44px ${fuente}`;
+    const palabras = d.title.split(/\s+/);
+    let l1 = "";
+    while (palabras.length && ctx.measureText((l1 ? l1 + " " : "") + palabras[0]).width <= W - 80) l1 += (l1 ? " " : "") + palabras.shift();
+    if (!l1) l1 = textoAjustado(ctx, palabras.shift() || "", W - 80);
+    ctx.fillText(l1, 40, IMG + 58);
+    if (palabras.length) ctx.fillText(textoAjustado(ctx, palabras.join(" "), W - 80), 40, IMG + 112);
+    top = IMG + 140;
+  }
+  // Precios: Principal (dorado) y Secundaria (celeste), como en la tarjeta.
+  const filas = [["PRINCIPAL", d.price, "#f5c451", "rgba(245,196,81,0.12)"], ["SECUNDARIA", d.sec, "#00e5ff", "rgba(0,229,255,0.10)"]].filter(f => f[1]);
+  const alto = 124, gap = 24, ancho = (W - 80 - gap * (filas.length - 1)) / Math.max(filas.length, 1);
+  filas.forEach(([etq, precio, color, fondo], i) => {
+    const x = 40 + i * (ancho + gap);
+    ctx.fillStyle = fondo; rectRedondo(ctx, x, top, ancho, alto, 20); ctx.fill();
+    ctx.strokeStyle = color; ctx.globalAlpha = 0.45; ctx.lineWidth = 3; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = color; ctx.font = `800 30px ${fuente}`; ctx.fillText(etq, x + 28, top + 46);
+    ctx.fillStyle = "#fff"; ctx.font = `800 52px ${fuente}`; ctx.fillText(textoAjustado(ctx, precio, ancho - 56), x + 28, top + 104);
+  });
+  // Pie.
+  ctx.fillStyle = "#8b8b95"; ctx.font = `600 30px ${fuente}`;
+  ctx.fillText("reymidascr.com · Entrega inmediata por WhatsApp", 40, H - 30);
+  return new Promise(ok => c.toBlob(b => ok(b), "image/jpeg", 0.86));
+}
+
+function textoCompartir(d, url) {
+  const lineas = [`🎮 ${d.title}`];
+  if (d.price) lineas.push(`✅ Principal: ${d.price}`);
+  if (d.sec) lineas.push(`✅ Secundaria: ${d.sec}`);
+  lineas.push(`👉 ${url}`);
+  return lineas.join("\n");
+}
+
+async function compartirSoloEnlace(url, title, priceLabel) {
   const text = priceLabel ? `${title} — ${priceLabel}` : title;
   if (navigator.share) {
-    try {
-      await navigator.share({ title, text, url });
-    } catch (err) {
-      if (err && err.name !== "AbortError") showToast("No se pudo compartir", "error");
-    }
+    try { await navigator.share({ title, text, url }); }
+    catch (err) { if (err && err.name !== "AbortError") showToast("No se pudo compartir", "error"); }
     return;
   }
   try {
@@ -6419,12 +6550,75 @@ async function shareGame(url, title, priceLabel) {
   }
 }
 
+async function shareGame(d) {
+  const url = conInvitacion(d.url); // con sesión iniciada, el enlace suma puntos en el ranking
+  const previo = document.getElementById("shareSheet");
+  if (previo) previo.remove();
+  const hoja = document.createElement("div");
+  hoja.id = "shareSheet";
+  hoja.className = "share-sheet";
+  hoja.innerHTML = `
+    <div class="share-sheet-backdrop" data-cerrar></div>
+    <div class="share-sheet-card" role="dialog" aria-label="Compartir ${escapeAttr(d.title)}">
+      <button type="button" class="popup-close" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="share-sheet-preview"><span class="share-sheet-wait">Armando la ficha…</span></div>
+      <div class="share-sheet-actions">
+        <button type="button" class="login-submit-btn" id="shareImgBtn" disabled>Compartir imagen</button>
+        <button type="button" class="cta-secondary" id="shareLinkBtn">Compartir enlace</button>
+        <button type="button" class="cta-secondary" id="shareDlBtn" disabled>Descargar imagen</button>
+      </div>
+    </div>`;
+  document.body.appendChild(hoja);
+  const cerrar = () => hoja.remove();
+  hoja.querySelectorAll("[data-cerrar]").forEach(el => el.addEventListener("click", cerrar));
+  hoja.querySelector("#shareLinkBtn").addEventListener("click", () => { cerrar(); compartirSoloEnlace(url, d.title, d.price); });
+
+  let blob = null;
+  try { blob = await armarFichaCompartir(d); } catch { blob = null; }
+  if (!hoja.isConnected) return;
+  const prev = hoja.querySelector(".share-sheet-preview");
+  if (!blob) {
+    prev.innerHTML = `<span class="share-sheet-wait">No se pudo armar la imagen. Compartí el enlace.</span>`;
+    return;
+  }
+  const objUrl = URL.createObjectURL(blob);
+  // Vista previa como data: (la CSP no permite imágenes blob:).
+  const dataUrl = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(""); fr.readAsDataURL(blob); });
+  if (!hoja.isConnected) return;
+  prev.innerHTML = dataUrl ? `<img src="${dataUrl}" alt="Ficha de ${escapeAttr(d.title)}">` : "";
+  const nombre = (d.title || "juego").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 50) || "juego";
+  const file = new File([blob], `${nombre}-reymidas.jpg`, { type: "image/jpeg" });
+  const texto = textoCompartir(d, url);
+  const imgBtn = hoja.querySelector("#shareImgBtn"), dlBtn = hoja.querySelector("#shareDlBtn");
+  dlBtn.disabled = false;
+  dlBtn.addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = objUrl; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    navigator.clipboard?.writeText(texto).then(() => showToast("Imagen descargada y texto copiado")).catch(() => {});
+  });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    imgBtn.disabled = false;
+    imgBtn.addEventListener("click", async () => {
+      try {
+        await navigator.share({ files: [file], text: texto });
+        cerrar();
+      } catch (err) {
+        if (err && err.name !== "AbortError") showToast("No se pudo compartir la imagen", "error");
+      }
+    });
+  } else {
+    imgBtn.hidden = true; // computadora: descargar la imagen o compartir el enlace
+  }
+}
+
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-share-url]");
   if (!btn) return;
   e.preventDefault();
   e.stopPropagation();
-  shareGame(btn.dataset.shareUrl, btn.dataset.shareTitle, btn.dataset.sharePrice || "");
+  const b = btn.dataset;
+  shareGame({ url: b.shareUrl, title: b.shareTitle, price: b.sharePrice || "", sec: b.shareSec || "", img: b.shareImg || "", plat: b.sharePlat || "", desc: b.shareDesc || "" });
 });
 
 // Actualiza <title> y las meta tags og:title / description / og:url de la página.

@@ -153,6 +153,12 @@
   `create` de ventas) vuelve a leer y reintenta. Así dos "Ya lo usé" a la vez
   no entregan el mismo código. Todo guardado nuevo de la bóveda debe pasar la
   `updated_at` leída.
+- **Compartir con ficha (29/11/2026):** el botón Compartir abre una ventanita
+  que arma en un `<canvas>` una imagen como la tarjeta (portada, consola,
+  descuento, Principal y Secundaria) y la comparte como FOTO con el texto y el
+  enlace (`shareGame` en `app.js`). Si Sony/Microsoft no dejan leer la portada,
+  la trae `/api/cover?img=` (solo hosts de tiendas, 4 MB, 12 s). La vista previa
+  usa `data:` porque la CSP no permite `blob:` en `img-src`.
 - La CSP (`script-src 'self'`) bloquea `onerror=`/`onclick=` escritos en el
   HTML: usar `data-fallback` (manejador único al principio de `app.js`) o
   `addEventListener`.
