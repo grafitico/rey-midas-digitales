@@ -153,6 +153,19 @@
   `create` de ventas) vuelve a leer y reintenta. Así dos "Ya lo usé" a la vez
   no entregan el mismo código. Todo guardado nuevo de la bóveda debe pasar la
   `updated_at` leída.
+- **👑 Tarjeta del Rey (29/11/2026):** saldo prepago. Tabla en
+  `api/tarjeta.js` (`TABLA_TARJETA`): ₡7 500 (+0), ₡10 000 (+500), ₡20 000
+  (+1 500), ₡30 000 (+3 000), ₡50 000 (+6 000); premio solo al recargar (no
+  hay cashback por compra: para eso está el Cofre). El dueño acredita en
+  Admin → 👑 Tarjeta después del SINPE; el cliente paga desde el carrito
+  ("Pagar con mi Tarjeta del Rey"; si no alcanza, el resto por SINPE) y el
+  pedido queda pendiente hasta "Entregado" o "Cancelar y devolver" (la venta
+  se carga como siempre). Regalos: códigos RMD-XXXX-XXXX con imagen para
+  WhatsApp. Todo movimiento pasa por la función SQL `tarjeta_mover` (bloqueo
+  por cliente: no hay doble gasto). Migración: migrations/add_tarjeta_rey.sql.
+  El saldo no se retira ni se transfiere (si se pudiera, sería un servicio
+  financiero regulado). En computadora el menú no tiene lugar para el enlace
+  (se ve en el menú del celular, el pie, Mi cuenta y el carrito).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

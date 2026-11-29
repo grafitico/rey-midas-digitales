@@ -6061,3 +6061,106 @@ html { scroll-behavior: smooth; }
 }
 .aviso-admin small { color: var(--text-dim); }
 .aviso-admin--off { opacity: 0.55; }
+
+/* ===== 👑 Tarjeta del Rey ===== */
+.trey-card {
+  position: relative; overflow: hidden; width: 100%; max-width: 420px; aspect-ratio: 1.586;
+  border-radius: 20px; padding: 6% 7%; color: #1a1206;
+  background: linear-gradient(135deg, #ffe7a0 0%, #f5c451 45%, #b8862b 100%);
+  box-shadow: 0 18px 50px rgba(245, 196, 81, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  display: grid; grid-template-rows: auto 1fr auto auto auto; container-type: inline-size;
+}
+.trey-brillo {
+  position: absolute; inset: -40%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+  animation: trey-brillo 5s ease-in-out infinite;
+}
+@keyframes trey-brillo { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+@media (prefers-reduced-motion: reduce) { .trey-brillo { animation: none; display: none; } }
+.trey-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+.trey-marca { font-weight: 900; letter-spacing: 0.04em; font-size: clamp(0.8rem, 5cqi, 1.15rem); }
+.trey-logo { height: clamp(28px, 15cqi, 54px); width: auto; }
+.trey-chip { width: 15%; aspect-ratio: 1.35; border-radius: 6px; background: rgba(26, 18, 6, 0.22); align-self: center; }
+.trey-saldo-lbl { font-size: clamp(0.65rem, 3.6cqi, 0.85rem); font-weight: 700; opacity: 0.75; position: relative; }
+.trey-saldo { font-size: clamp(1.6rem, 11cqi, 2.6rem); font-weight: 900; line-height: 1.1; position: relative; }
+.trey-bottom { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 800; font-size: clamp(0.6rem, 3.4cqi, 0.82rem); letter-spacing: 0.05em; opacity: 0.85; position: relative; }
+.trey-bottom span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.trey-page { padding-top: 1.5rem; padding-bottom: 3rem; }
+.trey-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 2rem; }
+.trey-hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--gold); margin-bottom: 0.6rem; }
+.trey-lead { color: var(--text); font-size: 1.05rem; margin-bottom: 1rem; }
+.trey-ventajas { list-style: none; display: grid; gap: 0.4rem; color: var(--text-dim); }
+.trey-hero-card { display: flex; justify-content: center; }
+.trey-h2 { margin: 0.5rem 0 1rem; font-size: 1.35rem; }
+.trey-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-bottom: 2rem; }
+.trey-opcion {
+  position: relative; display: grid; gap: 0.55rem; padding: 1.1rem 1rem 1rem; text-align: center;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+}
+.trey-opcion--top { border-color: rgba(245, 196, 81, 0.55); box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.15), 0 10px 30px rgba(245, 196, 81, 0.08); }
+.trey-bono { justify-self: center; background: var(--magenta); color: #fff; font-weight: 800; font-size: 0.78rem; border-radius: 999px; padding: 0.2rem 0.7rem; }
+.trey-bono--sin { background: var(--bg-elev); color: var(--text-dim); }
+.trey-pagas { color: var(--text-dim); font-size: 0.9rem; }
+.trey-recibis { color: var(--text-dim); font-size: 0.8rem; }
+.trey-recibis span { display: block; color: var(--gold); font-weight: 900; font-size: 1.7rem; line-height: 1.2; }
+.trey-btn { display: block; width: 100%; text-align: center; margin: 0; padding: 0.6rem 0.8rem; font-size: 0.88rem; }
+.trey-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.trey-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; }
+.trey-box h2 { font-size: 1.15rem; margin-bottom: 0.7rem; }
+.trey-pasos { padding-left: 1.2rem; display: grid; gap: 0.5rem; color: var(--text-dim); }
+.trey-letra { color: var(--text-dim); font-size: 0.8rem; margin-top: 0.9rem; }
+.trey-canje { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
+.trey-canje label { font-size: 0.88rem; color: var(--text-dim); }
+.trey-canje-fila { display: flex; gap: 0.5rem; }
+.trey-canje input {
+  flex: 1; min-width: 0; width: 0; padding: 0.6rem 0.7rem; background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; font: inherit; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.trey-canje .login-submit-btn { width: auto; margin: 0; padding: 0.6rem 1rem; }
+@media (max-width: 760px) { .trey-hero, .trey-cols { grid-template-columns: 1fr; } .trey-hero-card { order: -1; } }
+
+.trey-acct > * { min-width: 0; }
+.trey-acct-card { width: 100%; }
+.trey-acct { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 1.2rem; align-items: start; margin: 1.2rem 0; padding: 1.1rem; background: var(--bg-card); border: 1px solid rgba(245, 196, 81, 0.35); border-radius: 18px; }
+.trey-acct-info h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+.trey-acct-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.trey-acct-btns .cta, .trey-acct-btns .cta-secondary { margin: 0; padding: 0.5rem 1rem; font-size: 0.88rem; }
+.trey-pend { color: var(--gold); font-size: 0.88rem; margin: 0.3rem 0; }
+.trey-det { margin-top: 0.8rem; }
+.trey-det summary { cursor: pointer; color: var(--text-dim); font-size: 0.9rem; }
+.trey-movs { list-style: none; margin-top: 0.5rem; display: grid; gap: 0.35rem; }
+.trey-movs li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+.trey-movs small { display: block; color: var(--text-dim); font-size: 0.75rem; }
+.trey-movs .pos { color: var(--green); } .trey-movs .neg { color: var(--magenta); }
+.trey-vacio { color: var(--text-dim); font-size: 0.88rem; margin-top: 0.4rem; }
+@media (max-width: 640px) { .trey-acct { grid-template-columns: 1fr; } }
+
+.trey-cart { margin: 0.8rem 0; padding: 0.9rem; border-radius: 14px; border: 1px solid rgba(245, 196, 81, 0.5); background: rgba(245, 196, 81, 0.06); display: grid; gap: 0.6rem; }
+.trey-cart-saldo { font-size: 0.95rem; }
+.trey-cart-btn { width: 100%; margin: 0; text-align: center; }
+.trey-cart-hint { font-size: 0.85rem; color: var(--text-dim); margin: 0.6rem 0; }
+.trey-ok { text-align: center; padding: 2.5rem 0 3rem; max-width: 560px; display: grid; gap: 0.8rem; justify-items: center; }
+.trey-ok-icono { font-size: 3rem; }
+.trey-ok h1 { color: var(--gold); }
+.trey-ok-paso { font-weight: 700; margin-top: 0.4rem; }
+
+.trey-adm-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin: 0.6rem 0 1.2rem; }
+.trey-adm-resumen div { background: var(--bg-elev); border-radius: 12px; padding: 0.8rem; display: grid; }
+.trey-adm-resumen b { color: var(--gold); font-size: 1.3rem; }
+.trey-adm-resumen span { color: var(--text-dim); font-size: 0.8rem; }
+.trey-adm-pedido { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; padding: 0.8rem; border: 1px solid rgba(245, 196, 81, 0.45); border-radius: 12px; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.trey-adm-pedido ul { margin: 0.4rem 0 0.4rem 1.1rem; color: var(--text-dim); }
+.trey-adm-pedido small { color: var(--text-dim); }
+.trey-adm-acc { display: flex; flex-direction: column; gap: 0.4rem; }
+.trey-adm-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.4rem 0; }
+.trey-adm-forms h3, .trey-ajuste h3 { margin-bottom: 0.2rem; }
+.trey-ajuste { margin-top: 1.4rem; }
+.trey-regalo-img img { width: 100%; max-width: 320px; border-radius: 12px; display: block; margin: 0.6rem 0; }
+.trey-regalo-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.trey-regalo-btns button { width: auto; margin: 0; }
+.nav-tarjeta { color: var(--gold) !important; }
+/* "👑 Tarjeta" en el menú solo en el celular (menú desplegable): en
+   computadora no entra sin bajar el buscador a otra línea. Ahí se llega por
+   el pie de página, Mi cuenta y el carrito. */
+@media (min-width: 769px) { .topnav > a.nav-tarjeta { display: none; } }

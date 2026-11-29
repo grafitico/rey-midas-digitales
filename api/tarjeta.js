@@ -1,0 +1,282 @@
+// Tarjeta del Rey: saldo prepago y tarjetas de regalo (migrations/add_tarjeta_rey.sql).
+//
+// POST /api/tarjeta
+//   { action: "tabla" }                           público: montos y premios
+//   { action: "mia" }                             cliente: saldo, movimientos y pedidos
+//   { action: "canjear", codigo }                 cliente: canjea una tarjeta de regalo
+//   { action: "pagar", items }                    cliente: paga el carrito con su saldo
+//                                                 (si no alcanza, usa lo que hay y el resto va por SINPE)
+//   admin:
+//   { action: "admin" }                           saldos, pedidos y regalos
+//   { action: "recargar", rm, monto, nota? }      acredita una tarjeta de la tabla (+ su premio)
+//   { action: "ajustar", rm, monto, nota }        suma o resta a mano (corrección)
+//   { action: "regalo-crear", monto, para?, mensaje? } genera un código de regalo
+//   { action: "regalo-anular", id }
+//   { action: "pedido", id, estado }              "entregado" o "cancelado" (devuelve el saldo)
+//
+// El saldo solo sirve para comprar en la tienda: no se retira ni se transfiere.
+import crypto from "crypto";
+import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter } from "./_lib.js";
+
+// Montos que se venden y su premio por recarga (lo que se suma al saldo gratis).
+export const TABLA_TARJETA = [
+  { monto: 7500, bono: 0 },
+  { monto: 10000, bono: 500 },
+  { monto: 20000, bono: 1500 },
+  { monto: 30000, bono: 3000 },
+  { monto: 50000, bono: 6000 },
+];
+const UUID = /^[0-9a-f-]{36}$/i;
+const limiteCanje = createRateLimiter({ perMinute: 5, perHour: 20, globalPerHour: 1000 });
+const limitePago = createRateLimiter({ perMinute: 5, perHour: 30, globalPerHour: 2000 });
+
+export function tarjetaMissing(err) {
+  const t = `${err?.message || ""} ${err?.data?.message || ""} ${err?.data?.code || ""}`;
+  return /tarjeta_/i.test(t) && /does not exist|could not find|PGRST20[0-9]|42P01|42883|42703/i.test(t);
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  try {
+    checkConfig();
+    const body = await readJson(req);
+    const a = body.action;
+    if (a === "tabla") return res.status(200).json({ tabla: TABLA_TARJETA });
+    if (a === "mia") return await mia(req, res);
+    if (a === "canjear") return await canjear(req, res, body);
+    if (a === "pagar") return await pagar(req, res, body);
+    if (a === "admin") return await admin(req, res);
+    if (a === "recargar") return await recargar(req, res, body);
+    if (a === "ajustar") return await ajustar(req, res, body);
+    if (a === "regalo-crear") return await regaloCrear(req, res, body);
+    if (a === "regalo-anular") return await regaloAnular(req, res, body);
+    if (a === "pedido") return await resolverPedido(req, res, body);
+    return res.status(400).json({ error: "Acción desconocida" });
+  } catch (err) {
+    if (tarjetaMissing(err)) return res.status(503).json({ error: "La Tarjeta del Rey todavía no está activa: corré migrations/add_tarjeta_rey.sql en Supabase (SQL Editor → New query → Run).", falta_migracion: true });
+    handleError(res, err);
+  }
+}
+
+// ---- Saldo ----
+async function saldoDe(userId) {
+  const filas = await sbAll(`tarjeta_movimientos?user_id=eq.${userId}&select=monto`);
+  return filas.reduce((s, f) => s + (f.monto || 0), 0);
+}
+
+// Anota un movimiento (atómico, en la base). Devuelve el saldo nuevo.
+export async function mover(userId, monto, tipo, { nota = null, pedido = null, regalo = null } = {}) {
+  try {
+    return await sb(`rpc/tarjeta_mover`, { method: "POST", body: JSON.stringify({ p_user: userId, p_monto: monto, p_tipo: tipo, p_nota: nota, p_pedido: pedido, p_regalo: regalo }) });
+  } catch (err) {
+    if (/SALDO_INSUFICIENTE/.test(`${err.message} ${err?.data?.message || ""}`)) {
+      const e = new Error("No te alcanza el saldo.");
+      e.status = 409; e.code = "SALDO_INSUFICIENTE";
+      throw e;
+    }
+    throw err;
+  }
+}
+
+const fmt = n => "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+// Aviso en el buzón 🔔 del cliente. Si el buzón no está activo, se omite.
+async function avisar(userId, titulo, cuerpo, enlace = "/mi-cuenta", boton = "Ver mi tarjeta") {
+  try {
+    await sb(`avisos`, { method: "POST", body: JSON.stringify({ titulo, cuerpo, enlace, boton, icono: "👑", user_id: userId }) });
+  } catch { /* sin migración del buzón: no pasa nada */ }
+}
+
+async function usuarioPorRm(rm) {
+  const n = parseInt(String(rm || "").replace(/\D/g, ""), 10);
+  const u = n > 0 ? (await sb(`app_users?customer_number=eq.${n}&select=id,full_name,customer_number,email`))[0] : null;
+  if (!u) { const e = new Error(`No hay cliente con el código RM-${String(n || 0).padStart(4, "0")}.`); e.status = 404; throw e; }
+  return u;
+}
+
+// ---- Cliente ----
+async function mia(req, res) {
+  const user = await requireAuth(req);
+  const movimientos = await sb(`tarjeta_movimientos?user_id=eq.${user.id}&select=id,tipo,monto,saldo,nota,created_at&order=created_at.desc&limit=40`);
+  const pedidos = await sb(`tarjeta_pedidos?user_id=eq.${user.id}&select=id,items,total,pagado_saldo,resto,estado,created_at&order=created_at.desc&limit=10`);
+  res.setHeader("Cache-Control", "no-store");
+  res.status(200).json({ saldo: await saldoDe(user.id), movimientos, pedidos, tabla: TABLA_TARJETA });
+}
+
+const CODIGO_RE = /^RMD-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+export function normalizarCodigo(c) {
+  const s = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const cuerpo = s.startsWith("RMD") ? s.slice(3) : s;
+  return cuerpo.length === 8 ? `RMD-${cuerpo.slice(0, 4)}-${cuerpo.slice(4)}` : "";
+}
+
+async function canjear(req, res, body) {
+  const user = await requireAuth(req);
+  const lim = limiteCanje(clientIp(req));
+  if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiados intentos. Probá de nuevo en un rato." }); }
+  const codigo = normalizarCodigo(body.codigo);
+  if (!CODIGO_RE.test(codigo)) return res.status(400).json({ error: "Ese código no tiene el formato RMD-XXXX-XXXX." });
+  // Se marca canjeado solo si estaba activo: dos canjes a la vez no pasan los dos.
+  const marcadas = await sb(`tarjeta_regalos?codigo=eq.${codigo}&estado=eq.activo&select=id,monto,bono`, {
+    method: "PATCH", headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ estado: "canjeado", canjeado_por: user.id, canjeado_at: new Date().toISOString() }),
+  });
+  const r = marcadas[0];
+  if (!r) return res.status(404).json({ error: "Ese código no existe o ya fue canjeado." });
+  let saldo = await mover(user.id, r.monto, "regalo", { nota: `Tarjeta de regalo ${codigo}`, regalo: r.id });
+  if (r.bono) saldo = await mover(user.id, r.bono, "bono", { nota: `Premio de la tarjeta ${codigo}`, regalo: r.id });
+  await avisar(user.id, `Canjeaste una Tarjeta del Rey de ${fmt(r.monto)}`, `Se sumaron ${fmt(r.monto + r.bono)} a tu saldo${r.bono ? ` (incluye ${fmt(r.bono)} de premio)` : ""}. Tu saldo ahora: ${fmt(saldo)}.`);
+  res.status(200).json({ ok: true, acreditado: r.monto + r.bono, saldo });
+}
+
+// Ítems del carrito: lo justo para que el dueño sepa qué entregar. El precio de
+// cada uno lo calcula la tienda; el dueño confirma al entregar (el pedido queda
+// pendiente) y puede cancelarlo, con lo que el saldo vuelve.
+const texto = (v, max) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+export function limpiarItems(items) {
+  if (!Array.isArray(items) || !items.length || items.length > 20) return null;
+  const out = [];
+  for (const i of items) {
+    const precio = Math.round(Number(i?.priceCRC));
+    const modality = i?.modality === "secundaria" ? "secundaria" : i?.modality === "principal" ? "principal" : null;
+    if (!modality || !Number.isFinite(precio) || precio < 1000 || precio > 500000) return null;
+    const title = texto(i.title, 200);
+    if (!title) return null;
+    out.push({ id: texto(i.id, 120), title, platform: texto(i.platform, 30), modality, priceCRC: precio });
+  }
+  return out;
+}
+
+async function pagar(req, res, body) {
+  const user = await requireAuth(req);
+  const lim = limitePago(clientIp(req));
+  if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiados intentos. Probá de nuevo en un rato." }); }
+  const items = limpiarItems(body.items);
+  if (!items) return res.status(400).json({ error: "El carrito no es válido. Recargá la página." });
+  const total = items.reduce((s, i) => s + i.priceCRC, 0);
+  const saldo = await saldoDe(user.id);
+  const usar = Math.min(saldo, total);
+  if (usar <= 0) return res.status(409).json({ error: "Tu Tarjeta del Rey no tiene saldo." });
+  const pedido = (await sb(`tarjeta_pedidos`, {
+    method: "POST", headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ user_id: user.id, items, total, pagado_saldo: usar, resto: total - usar }),
+  }))[0];
+  let nuevo;
+  try {
+    nuevo = await mover(user.id, -usar, "compra", { nota: `Pedido ${pedido.id.slice(0, 8).toUpperCase()}`, pedido: pedido.id });
+  } catch (err) {
+    // Otro pago gastó el saldo en el medio: el pedido no vale.
+    await sb(`tarjeta_pedidos?id=eq.${pedido.id}`, { method: "PATCH", body: JSON.stringify({ estado: "cancelado", nota: "Sin saldo al pagar", resuelto_at: new Date().toISOString() }) }).catch(() => {});
+    throw err;
+  }
+  await avisar(user.id, `Pagaste ${fmt(usar)} con tu Tarjeta del Rey`, `Pedido ${pedido.id.slice(0, 8).toUpperCase()}: ${items.length} juego(s).${total - usar ? ` Faltan ${fmt(total - usar)} por SINPE.` : ""} Te escribimos por WhatsApp para entregarte. Saldo: ${fmt(nuevo)}.`);
+  res.status(200).json({ ok: true, pedido: { id: pedido.id, codigo: pedido.id.slice(0, 8).toUpperCase(), total, pagado_saldo: usar, resto: total - usar }, saldo: nuevo });
+}
+
+// ---- Admin ----
+async function admin(req, res) {
+  await requireAdmin(req);
+  const movs = await sbAll(`tarjeta_movimientos?select=user_id,monto,tipo,created_at`);
+  const por = new Map();
+  for (const m of movs) {
+    const t = por.get(m.user_id) || { user_id: m.user_id, saldo: 0, recargado: 0, gastado: 0, ultimo: m.created_at };
+    t.saldo += m.monto;
+    if (m.tipo === "recarga" || m.tipo === "regalo") t.recargado += m.monto;
+    if (m.tipo === "compra") t.gastado -= m.monto;
+    if (m.tipo === "reembolso") t.gastado -= m.monto;
+    if (m.created_at > t.ultimo) t.ultimo = m.created_at;
+    por.set(m.user_id, t);
+  }
+  const ids = [...por.keys()];
+  const users = ids.length ? await sb(`app_users?id=in.(${ids.join(",")})&select=id,full_name,customer_number,email`) : [];
+  const um = new Map(users.map(u => [u.id, u]));
+  const saldos = [...por.values()].map(s => ({ ...s, cliente: um.get(s.user_id) || null })).sort((a, b) => b.saldo - a.saldo);
+  const pedidos = await sb(`tarjeta_pedidos?select=id,items,total,pagado_saldo,resto,estado,nota,created_at,resuelto_at,app_users(full_name,customer_number,phone)&order=created_at.desc&limit=60`);
+  const regalos = await sb(`tarjeta_regalos?select=id,codigo,monto,bono,estado,para,mensaje,canjeado_at,created_at,app_users(full_name,customer_number)&order=created_at.desc&limit=60`);
+  const circulante = saldos.reduce((s, x) => s + Math.max(0, x.saldo), 0);
+  const sinCanjear = regalos.filter(r => r.estado === "activo").reduce((s, r) => s + r.monto + r.bono, 0);
+  res.status(200).json({ tabla: TABLA_TARJETA, saldos, pedidos, regalos, circulante, regalos_sin_canjear: sinCanjear });
+}
+
+function deLaTabla(monto) {
+  const t = TABLA_TARJETA.find(x => x.monto === parseInt(monto, 10));
+  if (!t) { const e = new Error("Ese monto no está en la tabla de la Tarjeta del Rey."); e.status = 400; throw e; }
+  return t;
+}
+
+async function recargar(req, res, body) {
+  await requireAdmin(req);
+  const t = deLaTabla(body.monto);
+  const u = await usuarioPorRm(body.rm);
+  const nota = texto(body.nota, 200) || null;
+  let saldo = await mover(u.id, t.monto, "recarga", { nota: nota || `Tarjeta de ${fmt(t.monto)}` });
+  if (t.bono) saldo = await mover(u.id, t.bono, "bono", { nota: `Premio por recargar ${fmt(t.monto)}` });
+  await avisar(u.id, `Recargaste tu Tarjeta del Rey: +${fmt(t.monto + t.bono)}`, `Tarjeta de ${fmt(t.monto)}${t.bono ? ` + ${fmt(t.bono)} de premio` : ""}. Tu saldo ahora: ${fmt(saldo)}. Ya podés pagar tus juegos desde el carrito.`, "/carrito", "Ir a comprar");
+  res.status(200).json({ ok: true, cliente: u.full_name, acreditado: t.monto + t.bono, saldo });
+}
+
+async function ajustar(req, res, body) {
+  await requireAdmin(req);
+  const monto = parseInt(body.monto, 10);
+  const nota = texto(body.nota, 200);
+  if (!monto || Math.abs(monto) > 500000) return res.status(400).json({ error: "Monto inválido" });
+  if (!nota) return res.status(400).json({ error: "Escribí el motivo del ajuste." });
+  const u = await usuarioPorRm(body.rm);
+  const saldo = await mover(u.id, monto, "ajuste", { nota });
+  res.status(200).json({ ok: true, cliente: u.full_name, saldo });
+}
+
+// Código sin letras que se confunden (0/O, 1/I/L).
+const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function codigoNuevo() {
+  const b = crypto.randomBytes(8);
+  const c = [...b].map(x => ALFABETO[x % ALFABETO.length]).join("");
+  return `RMD-${c.slice(0, 4)}-${c.slice(4)}`;
+}
+
+async function regaloCrear(req, res, body) {
+  await requireAdmin(req);
+  const t = deLaTabla(body.monto);
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = (await sb(`tarjeta_regalos`, {
+        method: "POST", headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ codigo: codigoNuevo(), monto: t.monto, bono: t.bono, para: texto(body.para, 60) || null, mensaje: texto(body.mensaje, 160) || null }),
+      }))[0];
+      return res.status(200).json({ ok: true, regalo: r });
+    } catch (err) {
+      if (err?.data?.code !== "23505") throw err; // código repetido (rarísimo): otro
+    }
+  }
+  res.status(500).json({ error: "No se pudo generar el código. Probá de nuevo." });
+}
+
+async function regaloAnular(req, res, body) {
+  await requireAdmin(req);
+  if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Tarjeta inválida" });
+  const r = await sb(`tarjeta_regalos?id=eq.${body.id}&estado=eq.activo&select=id`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ estado: "anulado" }) });
+  if (!r.length) return res.status(409).json({ error: "Esa tarjeta ya fue canjeada o anulada." });
+  res.status(200).json({ ok: true });
+}
+
+async function resolverPedido(req, res, body) {
+  await requireAdmin(req);
+  if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Pedido inválido" });
+  const estado = body.estado === "cancelado" ? "cancelado" : body.estado === "entregado" ? "entregado" : null;
+  if (!estado) return res.status(400).json({ error: "Estado inválido" });
+  // Solo si sigue pendiente: así el saldo no se devuelve dos veces.
+  const p = (await sb(`tarjeta_pedidos?id=eq.${body.id}&estado=eq.pendiente&select=id,user_id,pagado_saldo`, {
+    method: "PATCH", headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ estado, nota: texto(body.nota, 200) || null, resuelto_at: new Date().toISOString() }),
+  }))[0];
+  if (!p) return res.status(409).json({ error: "Ese pedido ya no está pendiente." });
+  let saldo = null;
+  const cod = p.id.slice(0, 8).toUpperCase();
+  if (estado === "cancelado") {
+    saldo = await mover(p.user_id, p.pagado_saldo, "reembolso", { nota: `Pedido ${cod} cancelado`, pedido: p.id });
+    await avisar(p.user_id, `Te devolvimos ${fmt(p.pagado_saldo)} a tu Tarjeta del Rey`, `El pedido ${cod} se canceló y el saldo volvió a tu tarjeta. Saldo: ${fmt(saldo)}.`);
+  } else {
+    await avisar(p.user_id, `Tu pedido ${cod} fue entregado`, "¡Gracias por comprar con tu Tarjeta del Rey! Revisá los datos de tu cuenta en Mi cuenta.", "/mi-cuenta", "Ver mis compras");
+  }
+  res.status(200).json({ ok: true, saldo });
+}

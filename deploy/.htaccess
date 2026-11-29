@@ -51,7 +51,7 @@ AddType video/mp4 .mp4
   # 404 de abajo (sirve index.html igual, con estado 404, y la tienda muestra
   # "Página no encontrada"): así Google no indexa direcciones inventadas.
   # Si se agrega una ruta en parseRoute() (app.js), sumarla acá.
-  RewriteRule ^(carrito|plataforma|producto|nintendo|ps-bundle|xbox-bundle|bundles|entrega-inmediata|ranking|avisos|ofertas|como-comprar|faq|terminos|privacidad|garantia|nosotros|playstation-plus|game-pass|vip|reservaciones|reserva|buscar|categoria|resenas|reviews|cofre|combo|login|crear-cuenta|mi-cuenta|completar-datos|admin|p)(/.*)?$ /index.html [L]
+  RewriteRule ^(carrito|plataforma|producto|nintendo|ps-bundle|xbox-bundle|bundles|entrega-inmediata|ranking|avisos|tarjeta|ofertas|como-comprar|faq|terminos|privacidad|garantia|nosotros|playstation-plus|game-pass|vip|reservaciones|reserva|buscar|categoria|resenas|reviews|cofre|combo|login|crear-cuenta|mi-cuenta|completar-datos|admin|p)(/.*)?$ /index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
