@@ -13,6 +13,12 @@
 //   { action: "regalo-crear", monto, para?, mensaje? } genera un código de regalo
 //   { action: "regalo-anular", id }
 //   { action: "pedido", id, estado }              "entregado" o "cancelado" (devuelve el saldo)
+//   Regalar a otro cliente (migrations/add_tarjeta_envios.sql): el cliente compra
+//   una tarjeta NUEVA para otro (no pasa su saldo); paga por SINPE y el dueño confirma.
+//   { action: "destinatario", rm }                cliente: nombre corto del RM (para confirmar)
+//   { action: "regalar", rm, monto, mensaje? }    cliente: pide el regalo (queda pendiente de pago)
+//   { action: "regalo-cancelar", id }             cliente: cancela su pedido de regalo sin pagar
+//   { action: "envio", id, estado }               admin: "acreditado" (pago recibido) o "cancelado"
 //
 // El saldo solo sirve para comprar en la tienda: no se retira ni se transfiere.
 import crypto from "crypto";
@@ -29,6 +35,8 @@ export const TABLA_TARJETA = [
 const UUID = /^[0-9a-f-]{36}$/i;
 const limiteCanje = createRateLimiter({ perMinute: 5, perHour: 20, globalPerHour: 1000 });
 const limitePago = createRateLimiter({ perMinute: 5, perHour: 30, globalPerHour: 2000 });
+const limiteDestinatario = createRateLimiter({ perMinute: 10, perHour: 60, globalPerHour: 3000 });
+const MAX_REGALOS_PENDIENTES = 5;
 
 export function tarjetaMissing(err) {
   const t = `${err?.message || ""} ${err?.data?.message || ""} ${err?.data?.code || ""}`;
@@ -51,6 +59,10 @@ export default async function handler(req, res) {
     if (a === "regalo-crear") return await regaloCrear(req, res, body);
     if (a === "regalo-anular") return await regaloAnular(req, res, body);
     if (a === "pedido") return await resolverPedido(req, res, body);
+    if (a === "destinatario") return await destinatario(req, res, body);
+    if (a === "regalar") return await regalar(req, res, body);
+    if (a === "regalo-cancelar") return await regaloCancelar(req, res, body);
+    if (a === "envio") return await resolverEnvio(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
     if (tarjetaMissing(err)) return res.status(503).json({ error: "La Tarjeta del Rey todavía no está activa: corré migrations/add_tarjeta_rey.sql en Supabase (SQL Editor → New query → Run).", falta_migracion: true });
@@ -99,8 +111,9 @@ async function mia(req, res) {
   const user = await requireAuth(req);
   const movimientos = await sb(`tarjeta_movimientos?user_id=eq.${user.id}&select=id,tipo,monto,saldo,nota,created_at&order=created_at.desc&limit=40`);
   const pedidos = await sb(`tarjeta_pedidos?user_id=eq.${user.id}&select=id,items,total,pagado_saldo,resto,estado,created_at&order=created_at.desc&limit=10`);
+  const envios = await enviosDe(user.id);
   res.setHeader("Cache-Control", "no-store");
-  res.status(200).json({ saldo: await saldoDe(user.id), movimientos, pedidos, tabla: TABLA_TARJETA });
+  res.status(200).json({ saldo: await saldoDe(user.id), movimientos, pedidos, tabla: TABLA_TARJETA, ...envios });
 }
 
 const CODIGO_RE = /^RMD-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
@@ -195,7 +208,17 @@ async function admin(req, res) {
   const regalos = await sb(`tarjeta_regalos?select=id,codigo,monto,bono,estado,para,mensaje,canjeado_at,created_at,app_users(full_name,customer_number)&order=created_at.desc&limit=60`);
   const circulante = saldos.reduce((s, x) => s + Math.max(0, x.saldo), 0);
   const sinCanjear = regalos.filter(r => r.estado === "activo").reduce((s, r) => s + r.monto + r.bono, 0);
-  res.status(200).json({ tabla: TABLA_TARJETA, saldos, pedidos, regalos, circulante, regalos_sin_canjear: sinCanjear });
+  let envios = [];
+  try {
+    const filas = await sb(`tarjeta_envios?select=id,de_user_id,para_user_id,monto,bono,mensaje,estado,created_at,resuelto_at&order=created_at.desc&limit=60`);
+    const ids = [...new Set(filas.flatMap(e => [e.de_user_id, e.para_user_id]))];
+    const us = ids.length ? await sb(`app_users?id=in.(${ids.join(",")})&select=id,full_name,customer_number,phone`) : [];
+    const m = new Map(us.map(u => [u.id, u]));
+    envios = filas.map(e => ({ ...e, de: m.get(e.de_user_id) || null, para: m.get(e.para_user_id) || null }));
+  } catch (err) {
+    if (!tarjetaMissing(err)) throw err; // sin add_tarjeta_envios.sql: la lista va vacía
+  }
+  res.status(200).json({ tabla: TABLA_TARJETA, saldos, pedidos, regalos, envios, circulante, regalos_sin_canjear: sinCanjear });
 }
 
 function deLaTabla(monto) {
@@ -279,4 +302,100 @@ async function resolverPedido(req, res, body) {
     await avisar(p.user_id, `Tu pedido ${cod} fue entregado`, "¡Gracias por comprar con tu Tarjeta del Rey! Revisá los datos de tu cuenta en Mi cuenta.", "/mi-cuenta", "Ver mis compras");
   }
   res.status(200).json({ ok: true, saldo });
+}
+
+// ---- Regalar a otro cliente ----
+// Nombre corto para mostrar a otro cliente: "Ana M." (nunca el correo ni el apellido completo).
+export function alias(nombre) {
+  const p = String(nombre || "").trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return "Cliente";
+  const cap = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  return p[1] ? `${cap(p[0])} ${p[1].charAt(0).toUpperCase()}.` : cap(p[0]);
+}
+const codigoEnvio = id => `REG-${String(id).slice(0, 6).toUpperCase()}`;
+
+async function enviosDe(userId) {
+  try {
+    const filas = await sb(`tarjeta_envios?or=(de_user_id.eq.${userId},para_user_id.eq.${userId})&select=id,de_user_id,para_user_id,monto,bono,mensaje,estado,created_at&order=created_at.desc&limit=30`);
+    const ids = [...new Set(filas.flatMap(e => [e.de_user_id, e.para_user_id]))];
+    const us = ids.length ? await sb(`app_users?id=in.(${ids.join(",")})&select=id,full_name,customer_number`) : [];
+    const m = new Map(us.map(u => [u.id, u]));
+    const vista = e => ({ id: e.id, codigo: codigoEnvio(e.id), monto: e.monto, bono: e.bono, mensaje: e.mensaje, estado: e.estado, created_at: e.created_at,
+      de: alias(m.get(e.de_user_id)?.full_name), para: alias(m.get(e.para_user_id)?.full_name), para_rm: m.get(e.para_user_id)?.customer_number || null });
+    return {
+      regalos_enviados: filas.filter(e => e.de_user_id === userId).map(vista),
+      // Los recibidos se ven recién cuando el pago se confirmó.
+      regalos_recibidos: filas.filter(e => e.para_user_id === userId && e.estado === "acreditado").map(vista),
+    };
+  } catch (err) {
+    if (tarjetaMissing(err)) return { regalos_enviados: [], regalos_recibidos: [], envios_inactivos: true };
+    throw err;
+  }
+}
+
+async function buscarDestinatario(req, user, rm) {
+  const n = parseInt(String(rm || "").replace(/\D/g, ""), 10);
+  if (!(n > 0)) { const e = new Error("Escribí el código RM de la persona (ej. RM-0083)."); e.status = 400; throw e; }
+  const u = (await sb(`app_users?customer_number=eq.${n}&select=id,full_name,customer_number`))[0];
+  if (!u) { const e = new Error(`No hay ningún cliente con el código RM-${String(n).padStart(4, "0")}.`); e.status = 404; throw e; }
+  if (u.id === user.id) { const e = new Error("Ese es tu propio código. Para cargarte saldo, recargá tu tarjeta."); e.status = 400; throw e; }
+  return u;
+}
+
+async function destinatario(req, res, body) {
+  const user = await requireAuth(req);
+  const lim = limiteDestinatario(clientIp(req));
+  if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiadas búsquedas. Probá de nuevo en un rato." }); }
+  const u = await buscarDestinatario(req, user, body.rm);
+  res.status(200).json({ alias: alias(u.full_name), rm: u.customer_number });
+}
+
+async function regalar(req, res, body) {
+  const user = await requireAuth(req);
+  const lim = limiteDestinatario(clientIp(req));
+  if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiados intentos. Probá de nuevo en un rato." }); }
+  const t = deLaTabla(body.monto);
+  const u = await buscarDestinatario(req, user, body.rm);
+  const pendientes = await sb(`tarjeta_envios?de_user_id=eq.${user.id}&estado=eq.pendiente&select=id&limit=${MAX_REGALOS_PENDIENTES}`);
+  if (pendientes.length >= MAX_REGALOS_PENDIENTES) return res.status(409).json({ error: "Ya tenés varios regalos esperando el pago. Pagalos o cancelalos antes de pedir otro." });
+  const e = (await sb(`tarjeta_envios`, {
+    method: "POST", headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ de_user_id: user.id, para_user_id: u.id, monto: t.monto, bono: t.bono, mensaje: texto(body.mensaje, 160) || null }),
+  }))[0];
+  res.status(200).json({ ok: true, envio: { id: e.id, codigo: codigoEnvio(e.id), monto: t.monto, bono: t.bono, para: alias(u.full_name), para_rm: u.customer_number } });
+}
+
+async function regaloCancelar(req, res, body) {
+  const user = await requireAuth(req);
+  if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Regalo inválido" });
+  const r = await sb(`tarjeta_envios?id=eq.${body.id}&de_user_id=eq.${user.id}&estado=eq.pendiente&select=id`, {
+    method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ estado: "cancelado", resuelto_at: new Date().toISOString() }),
+  });
+  if (!r.length) return res.status(409).json({ error: "Ese regalo ya no se puede cancelar." });
+  res.status(200).json({ ok: true });
+}
+
+async function resolverEnvio(req, res, body) {
+  await requireAdmin(req);
+  if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Regalo inválido" });
+  const estado = body.estado === "acreditado" ? "acreditado" : body.estado === "cancelado" ? "cancelado" : null;
+  if (!estado) return res.status(400).json({ error: "Estado inválido" });
+  // Solo si sigue pendiente: así no se acredita dos veces.
+  const e = (await sb(`tarjeta_envios?id=eq.${body.id}&estado=eq.pendiente&select=id,de_user_id,para_user_id,monto,bono,mensaje`, {
+    method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ estado, resuelto_at: new Date().toISOString() }),
+  }))[0];
+  if (!e) return res.status(409).json({ error: "Ese regalo ya no está pendiente." });
+  const us = await sb(`app_users?id=in.(${e.de_user_id},${e.para_user_id})&select=id,full_name`);
+  const de = alias(us.find(u => u.id === e.de_user_id)?.full_name), para = alias(us.find(u => u.id === e.para_user_id)?.full_name);
+  const cod = codigoEnvio(e.id);
+  if (estado === "cancelado") {
+    await avisar(e.de_user_id, `Se canceló tu regalo ${cod}`, `El regalo de ${fmt(e.monto)} para ${para} no se completó. Si ya pagaste, escribinos por WhatsApp.`, "/tarjeta", "Ver la Tarjeta del Rey");
+    return res.status(200).json({ ok: true });
+  }
+  let saldo = await mover(e.para_user_id, e.monto, "regalo", { nota: `Regalo de ${de} (${cod})` });
+  if (e.bono) saldo = await mover(e.para_user_id, e.bono, "bono", { nota: `Premio del regalo ${cod}` });
+  await avisar(e.para_user_id, `🎁 ${de} te regaló una Tarjeta del Rey de ${fmt(e.monto + e.bono)}`,
+    `${e.mensaje ? `“${e.mensaje}”\n` : ""}Ya está en tu saldo${e.bono ? ` (incluye ${fmt(e.bono)} de premio)` : ""}. Tu saldo ahora: ${fmt(saldo)}.`, "/mi-cuenta", "Ver mi regalo");
+  await avisar(e.de_user_id, `Tu regalo para ${para} ya llegó 🎁`, `Le acreditamos ${fmt(e.monto + e.bono)} en su Tarjeta del Rey. ¡Gracias por regalar con Rey Midas!`, "/mi-cuenta", "Ver mis regalos");
+  res.status(200).json({ ok: true, para, acreditado: e.monto + e.bono });
 }

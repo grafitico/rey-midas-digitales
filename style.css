@@ -6164,3 +6164,19 @@ html { scroll-behavior: smooth; }
    computadora no entra sin bajar el buscador a otra línea. Ahí se llega por
    el pie de página, Mi cuenta y el carrito. */
 @media (min-width: 769px) { .topnav > a.nav-tarjeta { display: none; } }
+
+/* Regalar una Tarjeta del Rey (ventanita de /tarjeta) */
+.regalo-card h2 { font-size: 1.15rem; margin-bottom: 0.8rem; padding-right: 2rem; }
+.regalo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.9rem; }
+.regalo-tab { padding: 0.55rem 0.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.regalo-tab.is-active { border-color: var(--gold); color: var(--gold); background: rgba(245, 196, 81, 0.08); }
+.regalo-panel { display: grid; gap: 0.7rem; }
+.regalo-panel .cta-wa { text-align: center; }
+.regalo-para { color: var(--gold); font-weight: 800; }
+.regalo-card .trey-canje-fila input { flex: 1; min-width: 0; width: 0; padding: 0.55rem 0.7rem; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.regalo-card .trey-canje-fila .cta-secondary { margin: 0; padding: 0.5rem 0.8rem; }
+.regalo-ok { display: grid; gap: 0.6rem; }
+.regalo-ok .cta-wa { text-align: center; }
+.trey-sub { font-size: 0.85rem; color: var(--text-dim); margin: 0.7rem 0 0.2rem; }
+.trey-envio-img img { max-width: 240px; }
+.trey-movs li > span { min-width: 0; }

@@ -164,7 +164,11 @@
   WhatsApp. Todo movimiento pasa por la función SQL `tarjeta_mover` (bloqueo
   por cliente: no hay doble gasto). Migración: migrations/add_tarjeta_rey.sql.
   El saldo no se retira ni se transfiere (si se pudiera, sería un servicio
-  financiero regulado). En computadora el menú no tiene lugar para el enlace
+  financiero regulado). Regalar a otro cliente (migrations/add_tarjeta_envios.sql):
+  el cliente compra una tarjeta NUEVA para el RM de otro (ve solo "Ana M."),
+  paga por SINPE y queda pendiente hasta "✅ Pago recibido: acreditar" en
+  Admin; ahí se acredita al otro con el premio y les llega el aviso a los dos.
+  En computadora el menú no tiene lugar para el enlace
   (se ve en el menú del celular, el pie, Mi cuenta y el carrito).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de

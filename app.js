@@ -4006,7 +4006,7 @@ async function renderTarjeta() {
             <div class="trey-pagas">Pagás <strong>${formatCRC(x.monto)}</strong></div>
             <div class="trey-recibis">Recibís<br><span>${formatCRC(x.monto + x.bono)}</span></div>
             <a class="cta cta-wa trey-btn" href="${waTarjetaUrl(x, false)}" target="_blank" rel="noopener">Recargar mi tarjeta</a>
-            <a class="cta-secondary trey-btn" href="${waTarjetaUrl(x, true)}" target="_blank" rel="noopener">🎁 Regalarla</a>
+            <button type="button" class="cta-secondary trey-btn" data-regalar="${x.monto}">🎁 Regalarla</button>
           </div>`).join("")}
       </div>
 
@@ -4028,6 +4028,95 @@ async function renderTarjeta() {
       </div>
     </section>`;
   bindCanjeTarjeta(app, () => { if (parseRoute().name === "tarjeta") renderTarjeta(); });
+  app.querySelectorAll("[data-regalar]").forEach(b => b.addEventListener("click", () => abrirRegalo(+b.dataset.regalar, tabla)));
+}
+
+// Regalar una tarjeta NUEVA: a un cliente de la tienda (por su RM, se le
+// acredita sola cuando confirmamos el SINPE) o a alguien sin cuenta (código).
+function abrirRegalo(monto, tabla) {
+  document.getElementById("regaloSheet")?.remove();
+  const hoja = document.createElement("div");
+  hoja.id = "regaloSheet";
+  hoja.className = "share-sheet";
+  const opciones = tabla.map(x => `<option value="${x.monto}"${x.monto === monto ? " selected" : ""}>${formatCRC(x.monto)}${x.bono ? ` → recibe ${formatCRC(x.monto + x.bono)}` : ""}</option>`).join("");
+  hoja.innerHTML = `
+    <div class="share-sheet-backdrop" data-cerrar></div>
+    <div class="share-sheet-card regalo-card" role="dialog" aria-label="Regalar una Tarjeta del Rey">
+      <button type="button" class="popup-close" data-cerrar aria-label="Cerrar">✕</button>
+      <h2>🎁 Regalar una Tarjeta del Rey</h2>
+      <div class="regalo-tabs" role="tablist">
+        <button type="button" class="regalo-tab is-active" data-modo="cliente">A un cliente de Rey Midas</button>
+        <button type="button" class="regalo-tab" data-modo="codigo">A alguien sin cuenta</button>
+      </div>
+      <div class="regalo-panel" data-panel-modo="cliente">
+        ${currentUser ? `
+        <form id="regaloForm" class="aviso-form">
+          <label>Código RM de la persona
+            <div class="trey-canje-fila"><input name="rm" placeholder="RM-0083" autocomplete="off" required><button type="button" class="cta-secondary" id="regaloBuscar">Buscar</button></div>
+          </label>
+          <p class="regalo-para" id="regaloPara" hidden></p>
+          <label>Tarjeta <select name="monto">${opciones}</select></label>
+          <label>Mensaje (opcional) <input name="mensaje" maxlength="160" placeholder="¡Feliz cumple, mae!"></label>
+          <button type="submit" class="login-submit-btn" disabled>Pedir regalo</button>
+          <p class="form-status" id="regaloSt"></p>
+          <p class="field-hint">Pagás por SINPE y, cuando lo confirmamos, se le acredita sola con el premio incluido y le llega un aviso 🔔 con tu mensaje.</p>
+        </form>` : `<p>Para regalarle a un cliente por su código RM, <a href="/login">iniciá sesión</a>.</p>`}
+      </div>
+      <div class="regalo-panel" data-panel-modo="codigo" hidden>
+        <p>Te mandamos un código RMD-XXXX-XXXX con una imagen lista para enviar por WhatsApp. La persona lo canjea al crear su cuenta.</p>
+        <label class="aviso-form">Tarjeta <select id="regaloCodMonto">${opciones}</select></label>
+        <a class="cta cta-wa" id="regaloCodWa" target="_blank" rel="noopener">Pedirla por WhatsApp</a>
+      </div>
+    </div>`;
+  document.body.appendChild(hoja);
+  const cerrar = () => hoja.remove();
+  hoja.querySelectorAll("[data-cerrar]").forEach(el => el.addEventListener("click", cerrar));
+  hoja.querySelectorAll(".regalo-tab").forEach(t => t.addEventListener("click", () => {
+    hoja.querySelectorAll(".regalo-tab").forEach(x => x.classList.toggle("is-active", x === t));
+    hoja.querySelectorAll("[data-panel-modo]").forEach(p => { p.hidden = p.dataset.panelModo !== t.dataset.modo; });
+  }));
+  const fila = m => tabla.find(x => x.monto === +m) || { monto: +m, bono: 0 };
+  const codSel = hoja.querySelector("#regaloCodMonto"), codWa = hoja.querySelector("#regaloCodWa");
+  const pintarWa = () => { codWa.href = waTarjetaUrl(fila(codSel.value), true); };
+  codSel.addEventListener("change", pintarWa); pintarWa();
+
+  const form = hoja.querySelector("#regaloForm");
+  if (!form) return;
+  const st = hoja.querySelector("#regaloSt"), para = hoja.querySelector("#regaloPara"), enviar = form.querySelector("button[type=submit]");
+  let elegido = null;
+  const buscar = async () => {
+    st.textContent = ""; para.hidden = true; enviar.disabled = true; elegido = null;
+    if (!form.elements.rm.value.trim()) return;
+    try {
+      const r = await apiPost("/api/tarjeta", { action: "destinatario", rm: form.elements.rm.value });
+      elegido = r; para.hidden = false;
+      para.textContent = `🎁 Para: ${r.alias} (${fmtClientId(r.rm)})`;
+      enviar.disabled = false;
+    } catch (err) { st.className = "form-status error"; st.textContent = err.message; }
+  };
+  hoja.querySelector("#regaloBuscar").addEventListener("click", buscar);
+  form.elements.rm.addEventListener("change", buscar);
+  form.elements.rm.addEventListener("input", () => { enviar.disabled = true; para.hidden = true; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!elegido) return buscar();
+    const f = fila(form.elements.monto.value);
+    if (!confirm(`¿Pedir una Tarjeta del Rey de ${formatCRC(f.monto)} para ${elegido.alias}? La pagás por SINPE.`)) return;
+    enviar.disabled = true; st.className = "form-status"; st.textContent = "Un momento…";
+    try {
+      const r = await apiPost("/api/tarjeta", { action: "regalar", rm: elegido.rm, monto: f.monto, mensaje: form.elements.mensaje.value });
+      const en = r.envio;
+      const msg = `Hola Rey Midas, quiero pagar un REGALO de Tarjeta del Rey 🎁\nPedido: ${en.codigo}\nPara: ${en.para} (${fmtClientId(en.para_rm)})\nMonto: ${formatCRC(en.monto)}${en.bono ? ` (recibe ${formatCRC(en.monto + en.bono)} con el premio)` : ""}\nDe: ${currentUser.full_name || ""} (${fmtClientId(currentUser.customer_number)})\n¿Me pasan los datos del SINPE?`;
+      form.outerHTML = `
+        <div class="regalo-ok">
+          <p class="form-status ok">✅ Pedido de regalo <strong>${escapeHtml(en.codigo)}</strong> para <strong>${escapeHtml(en.para)}</strong></p>
+          <p>Pagá <strong>${formatCRC(en.monto)}</strong> por SINPE y avisanos: cuando lo confirmamos, le llega solo${en.bono ? ` con ${formatCRC(en.bono)} de premio` : ""}.</p>
+          <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Pagar por WhatsApp</a>
+          <p class="field-hint">Lo ves en Mi cuenta → Tu Tarjeta del Rey → Regalos.</p>
+        </div>`;
+      tarjetaCache = null;
+    } catch (err) { st.className = "form-status error"; st.textContent = err.message; enviar.disabled = false; }
+  });
 }
 
 const TIPO_MOV = { recarga: "Recarga", bono: "Premio", compra: "Compra", reembolso: "Devolución", regalo: "Tarjeta de regalo", ajuste: "Ajuste" };
@@ -4060,10 +4149,38 @@ async function renderMiTarjeta() {
         ${pend.length ? `<p class="trey-pend">⏳ ${pend.length} pedido(s) pagado(s) con saldo esperando entrega.</p>` : ""}
         ${canjeTarjetaHTML()}
         <details class="trey-det"><summary>Movimientos</summary>${movimientosHTML(t.movimientos)}</details>
+        ${regalosCuentaHTML(t)}
       </div>
     </div>`;
   if (escrito) box.querySelector("#treyCodigo").value = escrito;
   bindCanjeTarjeta(box, renderMiTarjeta);
+  box.querySelectorAll("[data-envio-cancelar]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("¿Cancelar este pedido de regalo? (Si ya pagaste, escribinos por WhatsApp.)")) return;
+    try { await apiPost("/api/tarjeta", { action: "regalo-cancelar", id: b.dataset.envioCancelar }); showToast("Regalo cancelado"); renderMiTarjeta(); }
+    catch (err) { showToast(err.message); }
+  }));
+  box.querySelectorAll("[data-envio-ver]").forEach(b => b.addEventListener("click", () => {
+    const r = (t.regalos_recibidos || []).find(x => x.id === b.dataset.envioVer);
+    const cont = box.querySelector(`[data-envio-img="${b.dataset.envioVer}"]`);
+    // Sin código: el regalo ya está acreditado (el "REG-…" es solo el número de pedido).
+    if (r && cont) mostrarImagenRegalo({ ...r, codigo: null, para: currentUser.full_name?.split(/\s+/)[0] || "" }, cont);
+  }));
+}
+
+function regalosCuentaHTML(t) {
+  const env = t.regalos_enviados || [], rec = t.regalos_recibidos || [];
+  const est = { pendiente: "⏳ Esperando el pago", acreditado: "✅ Entregado", cancelado: "Cancelado" };
+  return `
+    <details class="trey-det"${rec.length ? " open" : ""}><summary>🎁 Regalos${rec.length || env.length ? ` (${rec.length + env.length})` : ""}</summary>
+      <p class="trey-vacio">¿Querés regalarle saldo a alguien? <a href="/tarjeta">Elegí una tarjeta</a> y tocá "🎁 Regalarla".</p>
+      ${rec.length ? `<h4 class="trey-sub">Recibidos</h4><ul class="trey-movs">${rec.map(r => `
+        <li><span>De ${escapeHtml(r.de)} · ${escapeHtml(formatCRC(r.monto + r.bono))}${r.mensaje ? `<small>“${escapeHtml(r.mensaje)}”</small>` : ""}<small>${new Date(r.created_at).toLocaleDateString("es-CR")}</small>
+          <span class="trey-envio-img" data-envio-img="${escapeAttr(r.id)}"></span></span>
+          <button type="button" class="pc-btn" data-envio-ver="${escapeAttr(r.id)}">Ver tarjeta</button></li>`).join("")}</ul>` : ""}
+      ${env.length ? `<h4 class="trey-sub">Enviados</h4><ul class="trey-movs">${env.map(e => `
+        <li><span>${escapeHtml(e.codigo)} · para ${escapeHtml(e.para)} · ${escapeHtml(formatCRC(e.monto))}<small>${est[e.estado] || e.estado} · ${new Date(e.created_at).toLocaleDateString("es-CR")}</small></span>
+          ${e.estado === "pendiente" ? `<button type="button" class="pc-btn" data-envio-cancelar="${escapeAttr(e.id)}">Cancelar</button>` : ""}</li>`).join("")}</ul>` : ""}
+    </details>`;
 }
 
 // Carrito: pagar con el saldo.
@@ -4164,6 +4281,15 @@ async function armarImagenRegalo(r) {
   ctx.textAlign = "center"; let yy = y + h + 90;
   if (r.para) { ctx.fillStyle = "#f0f0f2"; ctx.font = `800 52px ${fuente}`; ctx.fillText(textoAjustado(ctx, `Para: ${r.para}`, W - 120), W / 2, yy); yy += 66; }
   if (r.mensaje) { ctx.fillStyle = "#c8c8d0"; ctx.font = `italic 500 38px ${fuente}`; ctx.fillText(textoAjustado(ctx, `“${r.mensaje}”`, W - 120), W / 2, yy); yy += 60; }
+  if (!r.codigo) {
+    // Regalo de otro cliente: ya está en el saldo, no hay código que canjear.
+    yy = Math.max(yy + 20, H - 300);
+    ctx.fillStyle = "rgba(245,196,81,0.12)"; rectRedondo(ctx, 140, yy, W - 280, 140, 24); ctx.fill();
+    ctx.fillStyle = "#ffd770"; ctx.font = `900 54px ${fuente}`; ctx.fillText(textoAjustado(ctx, r.de ? `De: ${r.de}` : "¡Es tuya!", W - 320), W / 2, yy + 88);
+    ctx.fillStyle = "#8b8b95"; ctx.font = `600 32px ${fuente}`;
+    ctx.fillText("Ya está en tu Tarjeta del Rey · reymidascr.com", W / 2, H - 70);
+    return new Promise(ok => c.toBlob(b => ok(b), "image/jpeg", 0.9));
+  }
   // Código.
   yy = Math.max(yy + 20, H - 300);
   ctx.setLineDash([16, 12]); ctx.strokeStyle = "#f5c451"; ctx.lineWidth = 4;
@@ -4180,21 +4306,23 @@ async function mostrarImagenRegalo(r, cont) {
   const blob = await armarImagenRegalo(r).catch(() => null);
   if (!blob) { cont.innerHTML = `<p class="form-status error">No se pudo armar la imagen.</p>`; return; }
   const dataUrl = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
-  const file = new File([blob], `tarjeta-del-rey-${r.codigo}.jpg`, { type: "image/jpeg" });
-  const texto = `🎁 ¡Te regalaron una Tarjeta del Rey de ${formatCRC(r.monto + (r.bono || 0))}!\nCódigo: ${r.codigo}\nCanjealo en https://reymidascr.com/tarjeta`;
+  const file = new File([blob], `tarjeta-del-rey-${r.codigo || "regalo"}.jpg`, { type: "image/jpeg" });
+  const texto = r.codigo
+    ? `🎁 ¡Te regalaron una Tarjeta del Rey de ${formatCRC(r.monto + (r.bono || 0))}!\nCódigo: ${r.codigo}\nCanjealo en https://reymidascr.com/tarjeta`
+    : `🎁 ¡Me regalaron una Tarjeta del Rey de ${formatCRC(r.monto + (r.bono || 0))}${r.de ? ` (de ${r.de})` : ""}! https://reymidascr.com/tarjeta`;
   const puede = navigator.canShare && navigator.canShare({ files: [file] });
   cont.innerHTML = `
     <div class="trey-regalo-img"><img src="${dataUrl}" alt="Tarjeta de regalo ${escapeAttr(r.codigo)}"></div>
     <div class="trey-regalo-btns">
       ${puede ? `<button type="button" class="login-submit-btn" data-rg="share">Compartir imagen</button>` : ""}
       <button type="button" class="cta-secondary" data-rg="dl">Descargar imagen</button>
-      <button type="button" class="cta-secondary" data-rg="copy">Copiar código</button>
+      ${r.codigo ? `<button type="button" class="cta-secondary" data-rg="copy">Copiar código</button>` : ""}
     </div>`;
   cont.querySelector('[data-rg="dl"]').addEventListener("click", () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
     document.body.appendChild(a); a.click(); a.remove();
   });
-  cont.querySelector('[data-rg="copy"]').addEventListener("click", () => navigator.clipboard?.writeText(texto).then(() => showToast("Código y texto copiados")).catch(() => showToast(r.codigo)));
+  cont.querySelector('[data-rg="copy"]')?.addEventListener("click", () => navigator.clipboard?.writeText(texto).then(() => showToast("Código y texto copiados")).catch(() => showToast(r.codigo)));
   cont.querySelector('[data-rg="share"]')?.addEventListener("click", async () => {
     try { await navigator.share({ files: [file], text: texto }); } catch (err) { if (err?.name !== "AbortError") showToast("No se pudo compartir", "error"); }
   });
@@ -4216,6 +4344,7 @@ async function loadAdminTarjeta() {
       <div><b>${formatCRC(d.circulante)}</b><span>saldo de clientes sin gastar</span></div>
       <div><b>${formatCRC(d.regalos_sin_canjear)}</b><span>en regalos sin canjear</span></div>
       <div><b>${pend.length}</b><span>pedidos por entregar</span></div>
+      <div><b>${(d.envios || []).filter(e => e.estado === "pendiente").length}</b><span>regalos esperando pago</span></div>
     </div>
 
     <h3>⏳ Pedidos pagados con saldo</h3>
@@ -4231,6 +4360,24 @@ async function loadAdminTarjeta() {
           <button type="button" class="pc-btn" data-pedido="${escapeAttr(p.id)}" data-estado="cancelado">↩️ Cancelar y devolver</button>
         </div>
       </div>`).join("") : `<p class="field-hint">No hay pedidos pendientes.</p>`}
+
+    <h3>🎁 Regalos entre clientes</h3>
+    ${(() => {
+      const envs = d.envios || [];
+      const pe = envs.filter(e => e.estado === "pendiente");
+      const hist = envs.filter(e => e.estado !== "pendiente").slice(0, 10);
+      return (pe.length ? pe.map(e => `
+        <div class="trey-adm-pedido">
+          <div><b>REG-${escapeHtml(e.id.slice(0, 6).toUpperCase())}</b> · ${formatCRC(e.monto)}${e.bono ? ` (recibe ${formatCRC(e.monto + e.bono)})` : ""}<br>
+            De ${cli(e.de)}${e.de?.phone ? ` · ${escapeHtml(e.de.phone)}` : ""}<br>Para ${cli(e.para)}
+            ${e.mensaje ? `<br><small>“${escapeHtml(e.mensaje)}”</small>` : ""}<br><small>${new Date(e.created_at).toLocaleString("es-CR")} · Confirmá el SINPE de ${formatCRC(e.monto)} antes de acreditar.</small></div>
+          <div class="trey-adm-acc">
+            <button type="button" class="pc-btn" data-envio="${escapeAttr(e.id)}" data-estado="acreditado">✅ Pago recibido: acreditar</button>
+            <button type="button" class="pc-btn" data-envio="${escapeAttr(e.id)}" data-estado="cancelado">Cancelar</button>
+          </div>
+        </div>`).join("") : `<p class="field-hint">No hay regalos esperando el pago.</p>`)
+        + (hist.length ? `<details class="trey-det"><summary>Últimos regalos</summary><ul class="trey-movs">${hist.map(e => `<li><span>REG-${escapeHtml(e.id.slice(0, 6).toUpperCase())} · ${cli(e.de)} → ${cli(e.para)}<small>${e.estado === "acreditado" ? "Acreditado" : "Cancelado"} · ${new Date(e.resuelto_at || e.created_at).toLocaleDateString("es-CR")}</small></span><b>${formatCRC(e.monto + e.bono)}</b></li>`).join("")}</ul></details>` : "");
+    })()}
 
     <div class="trey-adm-forms">
       <form id="treyRecargaForm" class="aviso-form">
@@ -4311,6 +4458,12 @@ async function loadAdminTarjeta() {
     const cancelar = b.dataset.estado === "cancelado";
     if (!confirm(cancelar ? "¿Cancelar este pedido? El saldo vuelve a la tarjeta del cliente." : "¿Marcar este pedido como entregado? (Cargá la venta como siempre.)")) return;
     try { await apiPost("/api/tarjeta", { action: "pedido", id: b.dataset.pedido, estado: b.dataset.estado }); showToast(cancelar ? "Pedido cancelado y saldo devuelto" : "Pedido entregado"); loadAdminTarjeta(); }
+    catch (err) { showToast(err.message); }
+  }));
+  box.querySelectorAll("[data-envio]").forEach(b => b.addEventListener("click", async () => {
+    const ok = b.dataset.estado === "acreditado";
+    if (!confirm(ok ? "¿Ya recibiste el SINPE? Se le acredita al cliente que recibe el regalo (con el premio) y les llega el aviso a los dos." : "¿Cancelar este pedido de regalo?")) return;
+    try { const r = await apiPost("/api/tarjeta", { action: "envio", id: b.dataset.envio, estado: b.dataset.estado }); showToast(ok ? `Regalo acreditado a ${r.para}: ${formatCRC(r.acreditado)}` : "Regalo cancelado"); loadAdminTarjeta(); }
     catch (err) { showToast(err.message); }
   }));
   box.querySelectorAll("[data-regalo-anular]").forEach(b => b.addEventListener("click", async () => {
