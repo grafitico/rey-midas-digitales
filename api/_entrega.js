@@ -64,8 +64,13 @@ function cuentaDelJuego(cuenta, item) {
   // Speed"), pero entregar solo con esa regla daría el juego equivocado.
   const key = invTitleKey(item.title);
   if (!key) return false;
-  return (cuenta.juegos || [cuenta.juego]).some(j => invTitleKey(j) === key);
+  // El año entre paréntesis distingue juegos distintos que la clave junta:
+  // "Resident Evil 4 (2005)" ≠ "Resident Evil 4" (el remake).
+  const anio = anioDe(item.title);
+  return (cuenta.juegos || [cuenta.juego]).some(j => invTitleKey(j) === key && anioDe(j) === anio);
 }
+
+const anioDe = t => (String(t || "").match(/\((19|20)\d{2}\)/) || [""])[0];
 
 // Cupo a usar según la consola del cliente: { platform, modality } o null.
 export function cupoPara(cuenta, item, consola) {

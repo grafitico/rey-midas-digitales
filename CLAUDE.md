@@ -198,7 +198,10 @@
   etiqueta ⚡ del carrito acepta palabras de más ("Payback" ↔ "Need for
   Speed"), así que nunca usarla para entregar. Consola (30/11/2026): un
   cliente de PS5 recibe el cupo PS5 de un juego de PS4 (se juega en PS5); uno
-  de PS4 solo cupos PS4. Lo mismo en las etiquetas ⚡/🕐 del carrito. Admin muestra por qué un
+  de PS4 solo cupos PS4. Lo mismo en las etiquetas ⚡/🕐 del carrito.
+  `invTitleKey` borra los paréntesis, así que "Resident Evil 4 (2005)" y
+  "Resident Evil 4" (remake) dan la misma clave: la entrega automática exige
+  además el mismo año entre paréntesis (`anioDe` en api/_entrega.js). Admin muestra por qué un
   juego no se entregó solo (`MOTIVO_NO_AUTO`).
 - **Bundles PS en el carrito (30/11/2026):** en /ps-bundle/BPS… hay
   "🛒 Agregar al carrito (Principal)" (id de carrito `bundle:BPS005`,
