@@ -3618,7 +3618,7 @@ function bundleCardHTML(b, type = "nintendo") {
     ` : ""}
     ${b.priceCRC_secundaria != null ? `
       <div class="price-row secundaria">
-        <span class="price-tag">Secundaria</span>
+        <span class="price-tag">${type === "xbox" ? "Segundo plano" : "Secundaria"}</span>
         <span class="price-value">${formatCRC(b.priceCRC_secundaria)}</span>
       </div>
     ` : ""}
@@ -3709,7 +3709,7 @@ async function renderBundle(id, type = "nintendo") {
       ` : ""}
       ${b.priceCRC_secundaria != null ? `
         <div class="price-card secundaria">
-          <div class="price-label">Cuenta Secundaria</div>
+          <div class="price-label">${type === "xbox" ? "Segundo plano" : "Cuenta Secundaria"}</div>
           <div class="price-amount">${formatCRC(b.priceCRC_secundaria)}</div>
           <div class="price-note">Más económico · jugás con internet, desde la cuenta que te damos</div>
         </div>
