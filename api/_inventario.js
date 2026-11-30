@@ -21,13 +21,16 @@ export function invTitleKey(t) {
 // Suma los cupos de los juegos del inventario que corresponden a ese título.
 // El título del catálogo puede tener palabras DE MÁS que el del inventario,
 // nunca de menos ("Black Ops" no es "Black Ops II").
-export function cuposDe(juegos, titulo) {
+// Xbox y PlayStation van aparte: "Mortal Kombat 1" puede estar en una cuenta
+// de cada una y sus cupos no se suman (antes una secundaria PS hacía ver
+// "inmediata" la secundaria Xbox).
+export function cuposDe(juegos, titulo, xbox = false) {
   const key = invTitleKey(titulo);
   if (!key) return null;
   const m = new Map();
   for (const j of juegos || []) {
     const k = invTitleKey(j.juego);
-    if (!k) continue;
+    if (!k || (j.plataforma === "Xbox") !== xbox) continue;
     const p = m.get(k) || { ps4: 0, ps5: 0, xbox: 0, sec: 0, sec_ps4: 0, sec_ps5: 0 };
     for (const c of Object.keys(p)) p[c] += j[c] || 0;
     m.set(k, p);
@@ -42,8 +45,8 @@ export function cuposDe(juegos, titulo) {
 // consola (opcional, la del perfil del cliente): un cliente de PS5 puede usar
 // el cupo PS5 de un juego de PS4; uno de PS4 solo cupos PS4.
 export function entregaDe(juegos, { title, platform, modality }, consola = "") {
-  const inv = cuposDe(juegos, title);
   const pl = String(platform || "");
+  const inv = cuposDe(juegos, title, /xbox/i.test(pl));
   const c = String(consola || "").toUpperCase();
   const xbox = /xbox/i.test(pl);
   let ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");

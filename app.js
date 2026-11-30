@@ -3892,10 +3892,9 @@ function entregaCarrito(item) {
     return inv && ((p5 && inv.ps5 > 0) || (p4 && inv.ps4 > 0)) ? "inmediata" : "pedido";
   }
   const key = invTitleKey(item.title);
-  let inv = key && comboInventory ? comboInventory.get(key) : null;
-  if (!inv && key && comboInventory) for (const [k, v] of comboInventory) if (key.startsWith(k + " ")) { inv = v; break; }
   const pl = String(item.platform || "");
   const xbox = /xbox/i.test(pl);
+  const inv = comboInvDe(key, xbox);
   let ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
   if (c === "PS5" && !xbox) { ps5 = ps5 || ps4; ps4 = false; }
   else if (c === "PS4" && !xbox) { ps5 = false; }
@@ -4998,7 +4997,7 @@ function saveComboState(state) {
 // Inventario: juegos con primarias LIBRES en cuentas ya compradas (servidor,
 // action "inventario-combo"). El combo los muestra primero con "⚡ Entrega
 // inmediata": venderlos no requiere comprar otra licencia.
-let comboInventory = null; // Map: clave del título → { ps4, ps5, xbox }
+let comboInventory = null; // Map: "clave del título|Xbox" o "…|PlayStation" → { ps4, ps5, xbox, sec… }
 let comboBundles = {}; // BPS005 → principales libres { ps4, ps5 } (cuentas con "Web: BPS005")
 let comboInventoryPromise = null;
 function ensureComboInventory() {
@@ -5015,9 +5014,12 @@ function ensureComboInventory() {
       .catch(() => { setTimeout(() => { comboInventoryPromise = null; }, 30000); return { juegos: [] }; })
       .then(d => {
       const m = new Map();
+      // Clave "título|Xbox" o "título|PlayStation": el mismo juego en una cuenta
+      // de cada plataforma no se mezcla (sus cupos no se suman).
       for (const j of d.juegos || []) {
-        const k = invTitleKey(j.juego);
-        if (!k) continue;
+        const k0 = invTitleKey(j.juego);
+        if (!k0) continue;
+        const k = `${k0}|${j.plataforma === "Xbox" ? "Xbox" : "PlayStation"}`;
         const prev = m.get(k) || { juego: j.juego, plataforma: j.plataforma || "PlayStation", ps4: 0, ps5: 0, xbox: 0, sec: 0, sec_ps4: 0, sec_ps5: 0 };
         m.set(k, { ...prev, ps4: prev.ps4 + (j.ps4 || 0), ps5: prev.ps5 + (j.ps5 || 0), xbox: prev.xbox + (j.xbox || 0), sec: prev.sec + (j.sec || 0),
           sec_ps4: prev.sec_ps4 + (j.sec_ps4 || 0), sec_ps5: prev.sec_ps5 + (j.sec_ps5 || 0) });
@@ -5029,6 +5031,18 @@ function ensureComboInventory() {
   }
   return comboInventoryPromise;
 }
+// Cupos de un juego (clave de título) en el inventario de su plataforma.
+// Estricto: el título buscado puede tener palabras de más, nunca de menos.
+function comboInvDe(key, xbox) {
+  if (!key || !comboInventory) return null;
+  const f = xbox ? "Xbox" : "PlayStation";
+  let inv = comboInventory.get(`${key}|${f}`);
+  if (!inv) for (const [mk, v] of comboInventory) {
+    const i = mk.lastIndexOf("|");
+    if (mk.slice(i + 1) === f && key.startsWith(mk.slice(0, i) + " ")) { inv = v; break; }
+  }
+  return inv || null;
+}
 // ¿Hay una primaria libre de este juego para su consola?
 function comboInStock(g) {
   if (!comboInventory?.size) return false;
@@ -5037,10 +5051,9 @@ function comboInStock(g) {
   // Hunt"), nunca de menos: "Black Ops" no es "Black Ops II".
   const key = invTitleKey(g.title);
   if (!key) return false;
-  let inv = comboInventory.get(key);
-  if (!inv) for (const [k, v] of comboInventory) if (key.startsWith(k + " ")) { inv = v; break; }
-  if (!inv) return false;
   const pl = String(g.platform || "");
+  const inv = comboInvDe(key, /xbox/i.test(pl));
+  if (!inv) return false;
   if (/xbox/i.test(pl)) return inv.xbox > 0;
   return (pl.includes("PS5") && inv.ps5 > 0) || (pl.includes("PS4") && inv.ps4 > 0);
 }
@@ -5385,14 +5398,26 @@ function stockIndex() {
   }
   return stockIdx;
 }
+// Palabras de edición de un título ("standard", "deluxe"…): la clave las
+// borra, así que "Forza Horizon 5 Standard Edition" y "… Deluxe Edition" dan
+// la misma. Gana la del catálogo con las mismas palabras que la cuenta: si
+// no, se publicaba la Deluxe (más cara) por una cuenta Standard.
+function stockEdicion(t) {
+  return new Set(invCleanTitle(t).filter(w => w && INV_EDITION_WORDS.has(w)));
+}
 function stockCatalogGame(key, inv) {
   let best = null;
+  const ed = stockEdicion(inv.juego || "");
   for (const g of stockIndex().get(key) || []) {
     const gk = invTitleKey(g.title);
     if (!gk || (gk !== key && !gk.startsWith(key + " "))) continue;
     const pl = String(g.platform || "");
     if (inv.plataforma === "Xbox" ? !/xbox/i.test(pl) : !/PS/.test(pl)) continue;
-    const score = (gk === key ? 0 : 1000) + g.title.length;
+    const edG = stockEdicion(g.title);
+    let difer = 0;
+    for (const w of ed) if (!edG.has(w)) difer++;
+    for (const w of edG) if (!ed.has(w)) difer++;
+    const score = (gk === key ? 0 : 1000) + difer * 100 + g.title.length;
     if (!best || score < best.score) best = { g, score };
   }
   return best?.g || null;
@@ -5420,7 +5445,8 @@ async function renderEntregaInmediata() {
     const grid = document.getElementById("stockGrid");
     if (!grid) return;
     const items = [];
-    for (const [key, inv] of comboInventory || []) {
+    for (const [mk, inv] of comboInventory || []) {
+      const key = mk.slice(0, mk.lastIndexOf("|"));
       const g = stockCatalogGame(key, inv);
       // Sin juego del catálogo no hay precio ni portada: no se publica. El
       // dueño lo ve en el panel y puede corregir el nombre de la cuenta.
