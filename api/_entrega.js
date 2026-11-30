@@ -160,7 +160,15 @@ export async function entregarAuto(cliente, items, codigoPedido) {
   return items;
 }
 
+// Devuelve los ítems marcados como deshechos; `items.borradas` dice cuántas
+// ventas se borraron de verdad (para que el panel lo muestre).
 export async function deshacerEntregas(items) {
-  for (const i of items || []) if (i.auto?.ok && i.auto.venta) { await deshacerVentaInterna(i.auto.venta); i.auto = { ...i.auto, ok: false, deshecha: true }; }
+  let borradas = 0;
+  for (const i of items || []) if (i.auto?.ok && i.auto.venta) {
+    if (await deshacerVentaInterna(i.auto.venta)) borradas++;
+    else console.error("[entrega-auto] deshacer: la venta", i.auto.venta, "ya no existía");
+    i.auto = { ...i.auto, ok: false, deshecha: true };
+  }
+  Object.defineProperty(items || [], "borradas", { value: borradas, enumerable: false });
   return items;
 }

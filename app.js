@@ -4690,7 +4690,13 @@ async function loadAdminTarjeta() {
   box.querySelectorAll("[data-pedido]").forEach(b => b.addEventListener("click", async () => {
     const cancelar = b.dataset.estado === "cancelado";
     if (!confirm(b.dataset.deshacer ? "¿Deshacer esta entrega automática? Se borran sus ventas (el cupo y los códigos vuelven a quedar libres) y el saldo vuelve a la tarjeta del cliente. Avisale por WhatsApp." : cancelar ? "¿Cancelar este pedido? El saldo vuelve a la tarjeta del cliente." : "¿Marcar este pedido como entregado? (Cargá la venta como siempre.)")) return;
-    try { await apiPost("/api/tarjeta", { action: "pedido", id: b.dataset.pedido, estado: b.dataset.estado }); showToast(cancelar ? "Pedido cancelado y saldo devuelto" : "Pedido entregado"); loadAdminTarjeta(); }
+    try {
+      const r = await apiPost("/api/tarjeta", { action: "pedido", id: b.dataset.pedido, estado: b.dataset.estado });
+      const borradas = r.ventas_borradas ? ` · ${r.ventas_borradas} venta(s) borrada(s) de Compras` : "";
+      showToast(cancelar ? `Pedido cancelado y saldo devuelto${borradas}` : "Pedido entregado", "success");
+      loadAdminTarjeta();
+      if (r.ventas_borradas) refrescarVentasAdmin();
+    }
     catch (err) { showToast(err.message); }
   }));
   montarInterruptorAuto();
@@ -4705,6 +4711,7 @@ async function loadAdminTarjeta() {
       const malos = r.items.filter(i => i.auto && !i.auto.ok).map(i => `${i.title}: ${MOTIVO_NO_AUTO[i.auto.motivo] || i.auto.motivo}`);
       showToast(r.entregados ? `⚡ ${r.entregados} entregado(s)${malos.length ? ` · ${malos.length} no` : ""}` : `No se pudo: ${malos.join(" · ") || "sin cambios"}`, r.entregados ? "success" : "error");
       loadAdminTarjeta();
+      if (r.entregados) refrescarVentasAdmin();
     } catch (err) { showToast(err.message, "error"); b.disabled = false; b.textContent = "⚡ Entregar automático"; }
   }));
   box.querySelectorAll("[data-envio]").forEach(b => b.addEventListener("click", async () => {
@@ -9757,6 +9764,15 @@ function renderPurchaseCards(purchases, box, onDelete) {
     const p = purchases.find(x => x.id === btn.dataset.editId);
     btn.addEventListener("click", () => openEditModal(p));
   });
+}
+
+// La Tarjeta del Rey crea y borra ventas (entrega automática / deshacer):
+// Compras, el reporte de Ventas y el inventario se cargaron al entrar a Admin
+// y quedarían mostrando lo de antes hasta recargar la página.
+function refrescarVentasAdmin() {
+  loadAdminPurchases();
+  salesReportLoaded = false;
+  invLoaded = false;
 }
 
 async function loadAdminPurchases() {

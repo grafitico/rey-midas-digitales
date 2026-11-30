@@ -420,11 +420,12 @@ async function resolverPedido(req, res, body) {
     body: JSON.stringify({ estado, nota: texto(body.nota, 200) || null, resuelto_at: new Date().toISOString() }),
   }))[0];
   if (!p) return res.status(409).json({ error: "Ese pedido ya no está pendiente." });
-  let saldo = null;
+  let saldo = null, ventasBorradas = 0;
   const cod = p.id.slice(0, 8).toUpperCase();
   if (estado === "cancelado") {
     if (conAuto) {
       const items = await deshacerEntregas(p.items);
+      ventasBorradas = items.borradas || 0;
       await sb(`tarjeta_pedidos?id=eq.${p.id}`, { method: "PATCH", body: JSON.stringify({ items }) });
     }
     saldo = await mover(p.user_id, p.pagado_saldo, "reembolso", { nota: `Pedido ${cod} cancelado`, pedido: p.id });
@@ -432,7 +433,7 @@ async function resolverPedido(req, res, body) {
   } else {
     await avisar(p.user_id, `Tu pedido ${cod} fue entregado`, "¡Gracias por comprar con tu Tarjeta del Rey! Revisá los datos de tu cuenta en Mi cuenta.", "/mi-cuenta", "Ver mis compras");
   }
-  res.status(200).json({ ok: true, saldo });
+  res.status(200).json({ ok: true, saldo, ventas_borradas: ventasBorradas });
 }
 
 // ---- Regalar a otro cliente ----
