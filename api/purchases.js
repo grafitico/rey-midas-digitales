@@ -631,11 +631,11 @@ export async function datosInventario(fresco = false) {
     else a.pri++;
   }
   const juegos = new Map();
+  const bundles = {}; // BPS005 → principales libres { ps4, ps5 } (sin correos: es público)
   for (const a of acc.values()) {
-    if (a.full || !a.juego || a.fam === "Nintendo") continue;
-    if (SUSCRIPCION_RE.test(a.juego)) continue; // Game Pass, PS Plus…: no son juegos para entrega inmediata
-    // Cuentas enlazadas a un bundle de la web (/bundles/PS): se venden como bundle.
-    if (a.bundle) continue;
+    if (a.full || a.fam === "Nintendo") continue;
+    if (!a.juego && !a.bundle) continue;
+    if (a.juego && SUSCRIPCION_RE.test(a.juego)) continue; // Game Pass, PS Plus…: no son juegos para entrega inmediata
     // La secundaria se vende DESPUÉS de las principales (regla del dueño,
     // 22/11/2026): en PlayStation, la de una consola solo se ofrece cuando las
     // 2 principales de esa consola ya están vendidas; en Xbox, el Segundo plano
@@ -654,6 +654,19 @@ export async function datosInventario(fresco = false) {
       libres.sec = libres.sec_ps4 || libres.sec_ps5 ? secLibre : 0;
     }
     if (!Object.values(libres).some(n => n > 0)) continue;
+    // Cuentas enlazadas a un bundle de la web ("Web: BPS005"): se venden como
+    // bundle (solo principales), no como juegos sueltos.
+    if (a.bundle) {
+      const bundleId = (String(a.notas || "").match(/\bWeb:\s*(BPS\d{3,})/i) || [])[1]?.toUpperCase();
+      if (!bundleId || a.fam === "Xbox") continue;
+      const prin = { ps4: libres.ps4 || 0, ps5: libres.ps5 || 0 };
+      if (!prin.ps4 && !prin.ps5) continue;
+      const b = bundles[bundleId] || { ps4: 0, ps5: 0 };
+      b.ps4 += prin.ps4; b.ps5 += prin.ps5;
+      bundles[bundleId] = b;
+      porCuenta.push({ correo: a.correo, fam: a.fam, tipo: a.tipo, juego: a.juego, juegos: [], bundleId, libres: prin });
+      continue;
+    }
     porCuenta.push({ correo: a.correo, fam: a.fam, tipo: a.tipo, juego: a.juego, juegos: juegosDeCuenta(a.juego, a.notas, a.lista), libres });
     for (const nombre of juegosDeCuenta(a.juego, a.notas, a.lista)) {
       const k = nombre.toLowerCase();
@@ -662,7 +675,7 @@ export async function datosInventario(fresco = false) {
       juegos.set(k, j);
     }
   }
-  const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()] };
+  const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()], bundles };
   invComboCache = { t: Date.now(), data, cuentas: porCuenta };
   return data;
 }

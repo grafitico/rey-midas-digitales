@@ -75,6 +75,14 @@ function load() {
   return cache;
 }
 
+// Un bundle PS de la web por su id (BPS005), tal como está en ps-bundles.json.
+export function bundlePorId(id) {
+  try {
+    const m = load().data.bundles?.ps || {};
+    return m[id] || m[String(id).toUpperCase()] || Object.values(m).find(b => String(b.id).toUpperCase() === String(id).toUpperCase()) || null;
+  } catch { return null; }
+}
+
 // Un juego del catálogo por su id ({ title, platform, priceUSD, … } o null):
 // lo usa la entrega automática para comprobar el precio del carrito.
 export function juegoPorId(id) {

@@ -3744,6 +3744,12 @@ async function renderBundle(id, type = "nintendo") {
 
           ${priceBlock}
 
+          ${type === "ps" && Number(b.priceCRC_principal ?? b.priceCRC) > 0 ? `
+            <div class="bundle-carrito">
+              <button type="button" class="cta" id="bundleAddBtn">🛒 Agregar al carrito (Principal · ${formatCRC(Number(b.priceCRC_principal ?? b.priceCRC))})</button>
+              <div class="cart-entrega" id="bundleEntrega"></div>
+              <p class="bundle-carrito-nota">Por la tienda el bundle se vende como cuenta principal. ¿Querés la secundaria? Pedila por WhatsApp.</p>
+            </div>` : ""}
           <div class="bundle-cta-row">
             <a class="cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${waMsg}" target="_blank" rel="noopener">
               Comprar por WhatsApp
@@ -3770,6 +3776,31 @@ async function renderBundle(id, type = "nintendo") {
       </div>
     </section>
   `;
+  if (type === "ps") montarBundleCarrito(b);
+}
+
+// Bundle PS de la web en el carrito: id "bundle:BPS005", solo principal.
+function bundleItemDe(b) {
+  return { id: `bundle:${b.id}`, title: b.title || `Bundle ${b.id}`, platform: "PS5/PS4", imageUrl: b.coverUrl || "",
+    _manualPrices: true, priceCRC_principal: Number(b.priceCRC_principal ?? b.priceCRC) };
+}
+async function montarBundleCarrito(b) {
+  const btn = document.getElementById("bundleAddBtn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    if (addToCart(bundleItemDe(b), "principal")) {
+      showToast("Bundle agregado al carrito");
+      btn.textContent = "Agregado ✓ · Ver carrito";
+      btn.onclick = () => navigate("/carrito");
+    } else {
+      showToast("Ese bundle ya está en tu carrito");
+    }
+  });
+  await ensureComboInventory().catch(() => null);
+  const box = document.getElementById("bundleEntrega");
+  if (!box) return;
+  const e = entregaCarrito({ ...bundleItemDe(b), modality: "principal" });
+  box.innerHTML = `<span class="cart-entrega-tag cart-entrega--${e}">${ETIQUETA_ENTREGA[e]}</span>`;
 }
 
 function bindAddButtons(game) {
@@ -3842,6 +3873,12 @@ function renderCart() {
 // preparar la cuenta (1 a 3 h). Una secundaria sin cupo no se puede pagar con
 // saldo: casi nunca hay. Misma regla que api/_inventario.js (entregaDe).
 function entregaCarrito(item) {
+  if (/^bundle:/i.test(String(item.id))) {
+    if (item.modality === "secundaria") return "sin-secundaria";
+    const inv = comboBundles[String(item.id).replace(/^bundle:/i, "").toUpperCase()];
+    const pl = String(item.platform || "");
+    return inv && ((pl.includes("PS5") && inv.ps5 > 0) || (pl.includes("PS4") && inv.ps4 > 0)) ? "inmediata" : "pedido";
+  }
   const key = invTitleKey(item.title);
   let inv = key && comboInventory ? comboInventory.get(key) : null;
   if (!inv && key && comboInventory) for (const [k, v] of comboInventory) if (key.startsWith(k + " ")) { inv = v; break; }
@@ -4920,6 +4957,7 @@ function saveComboState(state) {
 // action "inventario-combo"). El combo los muestra primero con "⚡ Entrega
 // inmediata": venderlos no requiere comprar otra licencia.
 let comboInventory = null; // Map: clave del título → { ps4, ps5, xbox }
+let comboBundles = {}; // BPS005 → principales libres { ps4, ps5 } (cuentas con "Web: BPS005")
 let comboInventoryPromise = null;
 function ensureComboInventory() {
   if (!comboInventoryPromise) {
@@ -4943,6 +4981,7 @@ function ensureComboInventory() {
           sec_ps4: prev.sec_ps4 + (j.sec_ps4 || 0), sec_ps5: prev.sec_ps5 + (j.sec_ps5 || 0) });
       }
       comboInventory = m;
+      comboBundles = d.bundles || {};
       return m;
     });
   }

@@ -24,7 +24,7 @@
 // El saldo solo sirve para comprar en la tienda: no se retira ni se transfiere.
 import crypto from "crypto";
 import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter } from "./_lib.js";
-import { entregaDe } from "./_inventario.js";
+import { entregaItem, esBundle } from "./_inventario.js";
 import { datosInventario } from "./purchases.js";
 import { entregaAutoActiva, cambiarEntregaAuto, entregarAuto, deshacerEntregas } from "./_entrega.js";
 
@@ -173,12 +173,14 @@ async function pagar(req, res, body) {
   if (!items) return res.status(400).json({ error: "El carrito no es válido. Recargá la página." });
   // Cada juego queda marcado con cómo se entrega: ⚡ con cupo listo o 🕐 por
   // pedido (1 a 3 h). Una secundaria sin cupo no se cobra: casi nunca hay.
-  let juegos = null;
-  try { juegos = (await datosInventario()).juegos; } catch (err) { console.error("[tarjeta] inventario:", err.message); }
+  let datos = null;
+  try { datos = await datosInventario(); } catch (err) { console.error("[tarjeta] inventario:", err.message); }
   for (const i of items) {
-    i.entrega = juegos ? entregaDe(juegos, i) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
+    i.entrega = datos ? entregaItem(datos, i) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
     if (i.entrega === "sin-secundaria") {
-      return res.status(409).json({ error: `No hay secundaria disponible de "${i.title}" en este momento, solo principal. Cambiala a principal o consultanos por WhatsApp.`, sin_secundaria: i.id });
+      return res.status(409).json({ error: esBundle(i)
+        ? `"${i.title}" se vende solo como cuenta principal.`
+        : `No hay secundaria disponible de "${i.title}" en este momento, solo principal. Cambiala a principal o consultanos por WhatsApp.`, sin_secundaria: i.id });
     }
   }
   const total = items.reduce((s, i) => s + i.priceCRC, 0);

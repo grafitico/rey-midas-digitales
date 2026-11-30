@@ -198,6 +198,13 @@
   etiqueta ⚡ del carrito acepta palabras de más ("Payback" ↔ "Need for
   Speed"), así que nunca usarla para entregar. Admin muestra por qué un
   juego no se entregó solo (`MOTIVO_NO_AUTO`).
+- **Bundles PS en el carrito (30/11/2026):** en /ps-bundle/BPS… hay
+  "🛒 Agregar al carrito (Principal)" (id de carrito `bundle:BPS005`,
+  plataforma "PS5/PS4"; solo principal, la secundaria va por WhatsApp). El
+  cupo sale de las cuentas con "Web: BPS005" en las notas (`bundles` del
+  inventario público: solo números, sin correos) y la entrega automática usa
+  esa cuenta con el precio de ps-bundles.json (`bundlePorId` en api/og.js).
+  Una cuenta de bundle nunca se vende como juego suelto.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

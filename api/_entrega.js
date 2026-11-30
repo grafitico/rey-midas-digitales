@@ -14,8 +14,8 @@
 // Lo que no se entrega solo queda pendiente para el dueño, como antes.
 import { sb } from "./_lib.js";
 import { cuentasConCupo, crearVentaInterna, deshacerVentaInterna } from "./purchases.js";
-import { invTitleKey } from "./_inventario.js";
-import { juegoPorId } from "./og.js";
+import { invTitleKey, esBundle, bundleIdDe } from "./_inventario.js";
+import { juegoPorId, bundlePorId } from "./og.js";
 import { principalCRC, secundariaCRC } from "./chat.js";
 
 export function ajustesMissing(err) {
@@ -42,12 +42,21 @@ export async function cambiarEntregaAuto(activa) {
 
 // Precio que la tienda cobra por ese juego y modalidad (null = no se puede saber).
 export function precioEsperado(item) {
+  if (esBundle(item)) {
+    if (item.modality !== "principal") return null; // los bundles se venden solo como principal
+    const b = bundlePorId(bundleIdDe(item));
+    const p = b ? Number(b.priceCRC_principal ?? b.priceCRC) : 0;
+    return p > 0 ? p : null;
+  }
   const g = juegoPorId(item.id);
   if (!g || !(g.priceUSD > 0) || g.comingSoon) return null;
   return item.modality === "secundaria" ? secundariaCRC(g.priceUSD, g.platform) : principalCRC(g.priceUSD, g.platform);
 }
 
 function cuentaDelJuego(cuenta, item) {
+  // Bundle de la web: la cuenta enlazada con "Web: BPS005" en sus notas.
+  if (esBundle(item)) return !!cuenta.bundleId && cuenta.bundleId === bundleIdDe(item);
+  if (cuenta.bundleId) return false; // una cuenta de bundle no se vende como juego suelto
   const xbox = /xbox/i.test(item.platform || "");
   if (xbox !== (cuenta.fam === "Xbox")) return false;
   // Nombre EXACTO (sin palabras de edición). La tienda, para mostrar ⚡, acepta
@@ -115,9 +124,11 @@ export async function entregarAuto(cliente, items, codigoPedido) {
       }
       if (!elegido) { item.auto = { ok: false, motivo: cuentas.some(cu => cuentaDelJuego(cu, item)) ? "consola" : "sin-cupo" }; continue; }
       const { cuenta, cupo } = elegido;
+      const bundle = esBundle(item) ? bundlePorId(bundleIdDe(item)) : null;
       const venta = await crearVentaInterna({ id: cliente.id, customer_number: cliente.customer_number }, {
         account_email: cuenta.correo, platform: cupo.platform, modality: cupo.modality,
-        game_name: cuenta.juego || item.title, amount: item.priceCRC,
+        game_name: bundle ? (bundle.title || `Bundle ${bundle.id}`) : (cuenta.juego || item.title), amount: item.priceCRC,
+        ...(bundle?.games?.length ? { games: bundle.games.map(g => g.name || g).join("\n") } : {}),
         notes: `⚡ Entrega automática · Tarjeta del Rey · pedido ${codigoPedido} · ${item.title}`,
       });
       if (await ventaSobra(cuenta.correo, cuenta.tipo, venta.id)) {

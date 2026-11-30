@@ -6216,3 +6216,8 @@ html { scroll-behavior: smooth; }
 .trey-adm-auto { border-color: rgba(0, 217, 126, 0.45); }
 .trey-ok-lista { list-style: none; display: grid; gap: 0.3rem; font-weight: 700; }
 .trey-motivo { color: var(--magenta); }
+
+/* Bundles PS: agregar al carrito (solo principal) */
+.bundle-carrito { display: grid; gap: 0.45rem; margin: 1rem 0 0.4rem; }
+.bundle-carrito .cta { width: 100%; text-align: center; margin: 0; }
+.bundle-carrito-nota { font-size: 0.78rem; color: var(--text-dim); }
