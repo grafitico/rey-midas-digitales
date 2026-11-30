@@ -77,7 +77,10 @@ export function cupoPara(cuenta, item, consola) {
     if (item.modality === "secundaria") return l.sec > 0 ? { platform: "Xbox", modality: "secundaria" } : null;
     return l.xbox > 0 ? { platform: "Xbox", modality: "principal" } : null;
   }
-  if ((c !== "PS5" && c !== "PS4") || !pl.includes(c)) return null;
+  // Un juego de PS4 también se juega en PS5: al cliente de PS5 se le da el
+  // cupo PS5 de la cuenta. Al de PS4 solo le sirven juegos que digan PS4.
+  if (c !== "PS5" && c !== "PS4") return null;
+  if (c === "PS5" ? !(pl.includes("PS5") || pl.includes("PS4")) : !pl.includes("PS4")) return null;
   if (item.modality === "secundaria") return (c === "PS5" ? l.sec_ps5 : l.sec_ps4) > 0 ? { platform: c, modality: "secundaria" } : null;
   return (c === "PS5" ? l.ps5 : l.ps4) > 0 ? { platform: c, modality: "principal" } : null;
 }

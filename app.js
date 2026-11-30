@@ -3873,17 +3873,24 @@ function renderCart() {
 // preparar la cuenta (1 a 3 h). Una secundaria sin cupo no se puede pagar con
 // saldo: casi nunca hay. Misma regla que api/_inventario.js (entregaDe).
 function entregaCarrito(item) {
+  // Con la consola del perfil: un cliente de PS5 puede usar el cupo PS5 de un
+  // juego de PS4; uno de PS4 solo cupos PS4 (igual que api/_inventario.js).
+  const c = String(currentUser?.console || "").toUpperCase();
   if (/^bundle:/i.test(String(item.id))) {
     if (item.modality === "secundaria") return "sin-secundaria";
     const inv = comboBundles[String(item.id).replace(/^bundle:/i, "").toUpperCase()];
     const pl = String(item.platform || "");
-    return inv && ((pl.includes("PS5") && inv.ps5 > 0) || (pl.includes("PS4") && inv.ps4 > 0)) ? "inmediata" : "pedido";
+    const p5 = pl.includes("PS5") && c !== "PS4", p4 = pl.includes("PS4") && c !== "PS5";
+    return inv && ((p5 && inv.ps5 > 0) || (p4 && inv.ps4 > 0)) ? "inmediata" : "pedido";
   }
   const key = invTitleKey(item.title);
   let inv = key && comboInventory ? comboInventory.get(key) : null;
   if (!inv && key && comboInventory) for (const [k, v] of comboInventory) if (key.startsWith(k + " ")) { inv = v; break; }
   const pl = String(item.platform || "");
-  const xbox = /xbox/i.test(pl), ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  const xbox = /xbox/i.test(pl);
+  let ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  if (c === "PS5" && !xbox) { ps5 = ps5 || ps4; ps4 = false; }
+  else if (c === "PS4" && !xbox) { ps5 = false; }
   if (item.modality === "secundaria") {
     const hay = inv && (xbox ? inv.sec > 0 : (ps5 && inv.sec_ps5 > 0) || (ps4 && inv.sec_ps4 > 0) || (!ps4 && !ps5 && inv.sec > 0));
     return hay ? "inmediata" : "sin-secundaria";

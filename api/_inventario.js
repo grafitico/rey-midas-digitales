@@ -39,10 +39,16 @@ export function cuposDe(juegos, titulo) {
 
 // "inmediata" si hay cupo listo para esa modalidad y consola; si no:
 // principal → "pedido" (hay que comprar la licencia), secundaria → "sin-secundaria".
-export function entregaDe(juegos, { title, platform, modality }) {
+// consola (opcional, la del perfil del cliente): un cliente de PS5 puede usar
+// el cupo PS5 de un juego de PS4; uno de PS4 solo cupos PS4.
+export function entregaDe(juegos, { title, platform, modality }, consola = "") {
   const inv = cuposDe(juegos, title);
   const pl = String(platform || "");
-  const xbox = /xbox/i.test(pl), ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  const c = String(consola || "").toUpperCase();
+  const xbox = /xbox/i.test(pl);
+  let ps5 = pl.includes("PS5"), ps4 = pl.includes("PS4");
+  if (c === "PS5" && !xbox) { ps5 = ps5 || ps4; ps4 = false; }
+  else if (c === "PS4" && !xbox) { ps5 = false; }
   if (modality === "secundaria") {
     const hay = inv && (xbox ? inv.sec > 0 : (ps5 && inv.sec_ps5 > 0) || (ps4 && inv.sec_ps4 > 0) || (!ps4 && !ps5 && inv.sec > 0));
     return hay ? "inmediata" : "sin-secundaria";
@@ -56,11 +62,13 @@ export function entregaDe(juegos, { title, platform, modality }) {
 // principal libre de alguna de las consolas del ítem.
 export const esBundle = item => /^bundle:/i.test(String(item?.id || ""));
 export const bundleIdDe = item => String(item?.id || "").replace(/^bundle:/i, "").toUpperCase();
-export function entregaItem(datos, item) {
-  if (!esBundle(item)) return entregaDe(datos?.juegos || [], item);
+export function entregaItem(datos, item, consola = "") {
+  if (!esBundle(item)) return entregaDe(datos?.juegos || [], item, consola);
   if (item.modality === "secundaria") return "sin-secundaria";
   const inv = datos?.bundles?.[bundleIdDe(item)];
+  const c = String(consola || "").toUpperCase();
   const pl = String(item.platform || "");
-  const hay = inv && ((pl.includes("PS5") && inv.ps5 > 0) || (pl.includes("PS4") && inv.ps4 > 0));
+  const p5 = pl.includes("PS5") && c !== "PS4", p4 = pl.includes("PS4") && c !== "PS5";
+  const hay = inv && ((p5 && inv.ps5 > 0) || (p4 && inv.ps4 > 0));
   return hay ? "inmediata" : "pedido";
 }

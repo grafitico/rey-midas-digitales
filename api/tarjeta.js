@@ -176,7 +176,7 @@ async function pagar(req, res, body) {
   let datos = null;
   try { datos = await datosInventario(); } catch (err) { console.error("[tarjeta] inventario:", err.message); }
   for (const i of items) {
-    i.entrega = datos ? entregaItem(datos, i) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
+    i.entrega = datos ? entregaItem(datos, i, user.console) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
     if (i.entrega === "sin-secundaria") {
       return res.status(409).json({ error: esBundle(i)
         ? `"${i.title}" se vende solo como cuenta principal.`
