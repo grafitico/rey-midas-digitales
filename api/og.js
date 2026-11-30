@@ -75,10 +75,11 @@ function load() {
   return cache;
 }
 
-// Un bundle PS de la web por su id (BPS005), tal como está en ps-bundles.json.
+// Un bundle de la web por su id, tal como está en ps-bundles.json (BPS005)
+// o xbox-bundles.json (BXB001).
 export function bundlePorId(id) {
   try {
-    const m = load().data.bundles?.ps || {};
+    const m = load().data.bundles?.[/^BXB/i.test(String(id)) ? "xbox" : "ps"] || {};
     return m[id] || m[String(id).toUpperCase()] || Object.values(m).find(b => String(b.id).toUpperCase() === String(id).toUpperCase()) || null;
   } catch { return null; }
 }

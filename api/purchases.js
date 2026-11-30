@@ -571,8 +571,9 @@ const INV_COMBO_TTL_MS = 10 * 60 * 1000;
 const SUSCRIPCION_RE = /game\s*pass|ps\s*plus|playstation\s*plus|ea\s*play|ubisoft\s*\+|nintendo\s*switch\s*online|suscripci[oó]n|membres[ií]a|\b\d+\s*(meses|months?)\b/i;
 let invComboCache = { t: 0, data: null };
 
-// Cuenta enlazada a un bundle de la web ("Web: BPS005") o con lista de varios juegos.
-const BUNDLE_CUENTA_RE = /\bWeb:\s*BPS\d/i;
+// Cuenta enlazada a un bundle de la web ("Web: BPS005", Xbox "Web: BXB001")
+// o con lista de varios juegos.
+const BUNDLE_CUENTA_RE = /\bWeb:\s*B(?:PS|XB)\d/i;
 // Título que ya dice que son varios juegos: "A + B", "Bundle 5X1", "Combo…", "Triple Pack".
 // Juegos de una cuenta para Entrega inmediata. Un título "A + B" (cuenta de 2
 // juegos) se ofrece bajo cada uno, igual que los de "Juegos: a | b" en notas.
@@ -635,7 +636,7 @@ export async function datosInventario(fresco = false) {
     else a.pri++;
   }
   const juegos = new Map();
-  const bundles = {}; // BPS005 → principales libres { ps4, ps5 } (sin correos: es público)
+  const bundles = {}; // BPS005 → principales libres { ps4, ps5 }; BXB001 → { xbox } (sin correos: es público)
   for (const a of acc.values()) {
     if (a.full || a.fam === "Nintendo") continue;
     if (!a.juego && !a.bundle) continue;
@@ -661,12 +662,13 @@ export async function datosInventario(fresco = false) {
     // Cuentas enlazadas a un bundle de la web ("Web: BPS005"): se venden como
     // bundle (solo principales), no como juegos sueltos.
     if (a.bundle) {
-      const bundleId = (String(a.notas || "").match(/\bWeb:\s*(BPS\d{3,})/i) || [])[1]?.toUpperCase();
-      if (!bundleId || a.fam === "Xbox") continue;
-      const prin = { ps4: libres.ps4 || 0, ps5: libres.ps5 || 0 };
-      if (!prin.ps4 && !prin.ps5) continue;
-      const b = bundles[bundleId] || { ps4: 0, ps5: 0 };
-      b.ps4 += prin.ps4; b.ps5 += prin.ps5;
+      const bundleId = (String(a.notas || "").match(/\bWeb:\s*(B(?:PS|XB)\d{3,})/i) || [])[1]?.toUpperCase();
+      // El bundle tiene que ser de la plataforma de la cuenta (BXB → Xbox).
+      if (!bundleId || (a.fam === "Xbox") !== bundleId.startsWith("BXB")) continue;
+      const prin = a.fam === "Xbox" ? { xbox: libres.xbox || 0 } : { ps4: libres.ps4 || 0, ps5: libres.ps5 || 0 };
+      if (!Object.values(prin).some(n => n > 0)) continue;
+      const b = bundles[bundleId] || (a.fam === "Xbox" ? { xbox: 0 } : { ps4: 0, ps5: 0 });
+      for (const [c, n] of Object.entries(prin)) b[c] += n;
       bundles[bundleId] = b;
       porCuenta.push({ correo: a.correo, fam: a.fam, tipo: a.tipo, juego: a.juego, juegos: [], bundleId, libres: prin });
       continue;
