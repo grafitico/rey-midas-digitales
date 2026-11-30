@@ -6225,3 +6225,6 @@ html { scroll-behavior: smooth; }
 .trey-cart-consola select { padding: 0.5rem 0.6rem; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
 .trey-btn-auto { border-color: rgba(0, 229, 255, 0.5) !important; color: var(--cyan) !important; }
 .trey-adm-consola { padding: 0.35rem 0.5rem; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 0.8rem; }
+
+/* Compartir en la página de un bundle: abajo a la derecha (arriba va el −40%). */
+.product-image .bundle-share-btn { top: auto; bottom: 1rem; right: 1rem; }

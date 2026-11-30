@@ -3634,6 +3634,7 @@ function bundleCardHTML(b, type = "nintendo") {
         ${cover}
         <span class="badge-platform">${badges[type]}</span>
         ${b.discountPct ? `<span class="badge-discount">−${b.discountPct}%</span>` : ""}
+        ${bundleShareButtonHTML(b, type, "card-share-btn")}
       </div>
       <div class="card-body">
         <div class="card-title">${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</div>
@@ -3729,6 +3730,7 @@ async function renderBundle(id, type = "nintendo") {
         <div class="product-image">
           ${cover}
           ${b.discountPct ? `<span class="badge-discount badge-discount-lg">−${b.discountPct}%</span>` : ""}
+          ${bundleShareButtonHTML(b, type, "product-share-btn bundle-share-btn")}
         </div>
         <div class="product-info">
           <span class="product-platform">${escapeHtml(src.platform)}</span>
@@ -7420,6 +7422,22 @@ function shareButtonHTML(g, principal, extraClass = "") {
   `;
 }
 
+// Compartir un bundle (Nintendo, PS o Xbox) con la misma ficha que los juegos:
+// la lista de juegos va en el texto y en Xbox la segunda opción es "Segundo plano".
+const BUNDLE_RUTAS = { nintendo: "nintendo", ps: "ps-bundle", xbox: "xbox-bundle" };
+const BUNDLE_PLAT = { nintendo: "Switch", ps: "PS5/PS4", xbox: "Xbox" };
+function bundleShareButtonHTML(b, type = "nintendo", extraClass = "") {
+  const hasDual = b.priceCRC_principal !== undefined || b.priceCRC_secundaria !== undefined;
+  const pri = hasDual ? b.priceCRC_principal : b.priceCRC;
+  const titulo = b.title || `Bundle ${b.id}`;
+  const juegos = (b.games || []).map(g => g.name).filter(Boolean).join(" | ");
+  return `
+    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(`${location.origin}/${BUNDLE_RUTAS[type] || "nintendo"}/${encodeURIComponent(b.id)}`)}" data-share-title="${escapeAttr(titulo)}" data-share-price="${escapeAttr(pri != null ? formatCRC(pri) : "")}" data-share-sec="${escapeAttr(hasDual && b.priceCRC_secundaria != null ? formatCRC(b.priceCRC_secundaria) : "")}" data-share-sec-label="${type === "xbox" ? "Segundo plano" : ""}" data-share-img="${escapeAttr(b.coverUrl || "")}" data-share-plat="${escapeAttr(BUNDLE_PLAT[type] || "")}" data-share-desc="${escapeAttr(b.discountPct ? String(b.discountPct) : "")}" data-share-juegos="${escapeAttr(juegos)}" aria-label="Compartir ${escapeAttr(titulo)}" title="Compartir">
+      ${ICONS.share}
+    </button>
+  `;
+}
+
 // ===== Compartir con la ficha como imagen =====
 // Al tocar Compartir se arma en un <canvas> una imagen como la tarjeta de la
 // tienda (portada, consola, descuento, Principal y Secundaria con su precio) y
@@ -7524,7 +7542,7 @@ async function armarFichaCompartir(d) {
     top = IMG + 140;
   }
   // Precios: Principal (dorado) y Secundaria (celeste), como en la tarjeta.
-  const filas = [["PRINCIPAL", d.price, "#f5c451", "rgba(245,196,81,0.12)"], ["SECUNDARIA", d.sec, "#00e5ff", "rgba(0,229,255,0.10)"]].filter(f => f[1]);
+  const filas = [["PRINCIPAL", d.price, "#f5c451", "rgba(245,196,81,0.12)"], [String(d.secLabel || "Secundaria").toUpperCase(), d.sec, "#00e5ff", "rgba(0,229,255,0.10)"]].filter(f => f[1]);
   const alto = 124, gap = 24, ancho = (W - 80 - gap * (filas.length - 1)) / Math.max(filas.length, 1);
   filas.forEach(([etq, precio, color, fondo], i) => {
     const x = 40 + i * (ancho + gap);
@@ -7545,8 +7563,10 @@ async function armarFichaCompartir(d) {
 
 function textoCompartir(d, url) {
   const lineas = [`🎮 ${d.title}`];
+  const juegos = String(d.juegos || "").split("|").map(x => x.trim()).filter(Boolean);
+  if (juegos.length) lineas.push(`🕹️ Incluye: ${juegos.join(", ")}`);
   if (d.price) lineas.push(`✅ Principal: ${d.price}`);
-  if (d.sec) lineas.push(`✅ Secundaria: ${d.sec}`);
+  if (d.sec) lineas.push(`✅ ${d.secLabel || "Secundaria"}: ${d.sec}`);
   lineas.push(`👉 ${url}`);
   return lineas.join("\n");
 }
@@ -7634,7 +7654,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   e.stopPropagation();
   const b = btn.dataset;
-  shareGame({ url: b.shareUrl, title: b.shareTitle, price: b.sharePrice || "", sec: b.shareSec || "", img: b.shareImg || "", plat: b.sharePlat || "", desc: b.shareDesc || "" });
+  shareGame({ url: b.shareUrl, title: b.shareTitle, price: b.sharePrice || "", sec: b.shareSec || "", img: b.shareImg || "", plat: b.sharePlat || "", desc: b.shareDesc || "", secLabel: b.shareSecLabel || "", juegos: b.shareJuegos || "" });
 });
 
 // Actualiza <title> y las meta tags og:title / description / og:url de la página.
