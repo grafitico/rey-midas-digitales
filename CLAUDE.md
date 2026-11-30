@@ -217,6 +217,10 @@
   inventario público: solo números, sin correos) y la entrega automática usa
   esa cuenta con el precio de ps-bundles.json (`bundlePorId` en api/og.js).
   Una cuenta de bundle nunca se vende como juego suelto.
+  Bundles Xbox (30/11/2026): igual con ids BXB001… en xbox-bundles.json y
+  "Web: BXB001" en las notas de una cuenta Xbox (plataforma del ítem "Xbox",
+  cupo `{ xbox }`; solo se entrega solo a un cliente de Xbox). Un BXB en una
+  cuenta PlayStation (o BPS en una Xbox) se ignora.
 - **Cuenta = correo + plataforma (30/11/2026):** el dueño a veces usa el
   mismo correo para una cuenta de PlayStation y otra de Xbox. El índice único
   de `cuentas` es (correo, plataforma) (migrations/add_cuentas_por_plataforma.sql;

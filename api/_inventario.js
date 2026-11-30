@@ -60,7 +60,7 @@ export function entregaDe(juegos, { title, platform, modality }, consola = "") {
   return hay ? "inmediata" : "pedido";
 }
 
-// Bundles PS de la web en el carrito: id "bundle:BPS005". Solo se venden como
+// Bundles de la web en el carrito: id "bundle:BPS005" (o Xbox "bundle:BXB001"). Solo se venden como
 // principal; hay cupo si una cuenta enlazada ("Web: BPS005") tiene una
 // principal libre de alguna de las consolas del ítem.
 export const esBundle = item => /^bundle:/i.test(String(item?.id || ""));
@@ -71,6 +71,8 @@ export function entregaItem(datos, item, consola = "") {
   const inv = datos?.bundles?.[bundleIdDe(item)];
   const c = String(consola || "").toUpperCase();
   const pl = String(item.platform || "");
+  // Bundle Xbox (BXB001): cupo de Principal; un cliente de PS no lo puede usar.
+  if (/xbox/i.test(pl)) return inv && inv.xbox > 0 && (c === "" || c === "XBOX") ? "inmediata" : "pedido";
   const p5 = pl.includes("PS5") && c !== "PS4", p4 = pl.includes("PS4") && c !== "PS5";
   const hay = inv && ((p5 && inv.ps5 > 0) || (p4 && inv.ps4 > 0));
   return hay ? "inmediata" : "pedido";

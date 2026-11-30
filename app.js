@@ -3744,7 +3744,7 @@ async function renderBundle(id, type = "nintendo") {
 
           ${priceBlock}
 
-          ${type === "ps" && Number(b.priceCRC_principal ?? b.priceCRC) > 0 ? `
+          ${(type === "ps" || type === "xbox") && Number(b.priceCRC_principal ?? b.priceCRC) > 0 ? `
             <div class="bundle-carrito">
               <button type="button" class="cta" id="bundleAddBtn">🛒 Agregar al carrito (Principal · ${formatCRC(Number(b.priceCRC_principal ?? b.priceCRC))})</button>
               <div class="cart-entrega" id="bundleEntrega"></div>
@@ -3776,12 +3776,13 @@ async function renderBundle(id, type = "nintendo") {
       </div>
     </section>
   `;
-  if (type === "ps") montarBundleCarrito(b);
+  if (type === "ps" || type === "xbox") montarBundleCarrito(b);
 }
 
-// Bundle PS de la web en el carrito: id "bundle:BPS005", solo principal.
+// Bundle de la web en el carrito: id "bundle:BPS005" (Xbox "bundle:BXB001"), solo principal.
+const esBundleXbox = id => /^(bundle:)?BXB/i.test(String(id || ""));
 function bundleItemDe(b) {
-  return { id: `bundle:${b.id}`, title: b.title || `Bundle ${b.id}`, platform: "PS5/PS4", imageUrl: b.coverUrl || "",
+  return { id: `bundle:${b.id}`, title: b.title || `Bundle ${b.id}`, platform: esBundleXbox(b.id) ? "Xbox" : "PS5/PS4", imageUrl: b.coverUrl || "",
     _manualPrices: true, priceCRC_principal: Number(b.priceCRC_principal ?? b.priceCRC) };
 }
 async function montarBundleCarrito(b) {
@@ -3888,6 +3889,8 @@ function entregaCarrito(item) {
     if (item.modality === "secundaria") return "sin-secundaria";
     const inv = comboBundles[String(item.id).replace(/^bundle:/i, "").toUpperCase()];
     const pl = String(item.platform || "");
+    // Bundle Xbox: cupo de Principal (un cliente de PlayStation no lo usa).
+    if (/xbox/i.test(pl)) return inv && inv.xbox > 0 && c !== "PS5" && c !== "PS4" ? "inmediata" : "pedido";
     const p5 = pl.includes("PS5") && c !== "PS4", p4 = pl.includes("PS4") && c !== "PS5";
     return inv && ((p5 && inv.ps5 > 0) || (p4 && inv.ps4 > 0)) ? "inmediata" : "pedido";
   }
@@ -4998,7 +5001,7 @@ function saveComboState(state) {
 // action "inventario-combo"). El combo los muestra primero con "⚡ Entrega
 // inmediata": venderlos no requiere comprar otra licencia.
 let comboInventory = null; // Map: "clave del título|Xbox" o "…|PlayStation" → { ps4, ps5, xbox, sec… }
-let comboBundles = {}; // BPS005 → principales libres { ps4, ps5 } (cuentas con "Web: BPS005")
+let comboBundles = {}; // BPS005 → principales libres { ps4, ps5 }; BXB001 → { xbox } (cuentas con "Web: BPS005"/"Web: BXB001")
 let comboInventoryPromise = null;
 function ensureComboInventory() {
   if (!comboInventoryPromise) {
@@ -10386,7 +10389,7 @@ function invBuildAccounts() {
     // Origen: las cuentas del Excel (de antes del sistema) no se mezclan con
     // las nuevas en inversión/ganancia. Bundle web: "Web: BPS005" en notas.
     acc.origen = /Origen:\s*Excel/i.test(c?.notas || "") ? "excel" : "nueva";
-    acc.bundleId = (String(c?.notas || "").match(/\bWeb:\s*(BPS\d{3,})/i) || [])[1] || "";
+    acc.bundleId = (String(c?.notas || "").match(/\bWeb:\s*(B(?:PS|XB)\d{3,})/i) || [])[1] || "";
     acc.used = { ps4: [], ps5: [], pri: [], sec: [], full: [] };
     for (const s of acc.sales) acc.used[invSlotOf(s)].push(s);
     // Tipo de cuenta → cupos. En PlayStation lo dice el catálogo; si el juego
@@ -10809,8 +10812,9 @@ function invSlotOptions(acc) {
 // ("Bundle Play Station ⚔️ BPS005") y la lista de juegos de sus notas.
 function invBundleName(acc) {
   if (!acc?.bundleId) return "";
-  const b = (adminBundlesCache.ps || []).find(x => String(x.id).toUpperCase() === acc.bundleId.toUpperCase());
-  return b?.title || `Bundle Play Station ⚔️ ${acc.bundleId}`;
+  const xb = esBundleXbox(acc.bundleId);
+  const b = (adminBundlesCache[xb ? "xbox" : "ps"] || []).find(x => String(x.id).toUpperCase() === acc.bundleId.toUpperCase());
+  return b?.title || `Bundle ${xb ? "Xbox" : "Play Station"} ⚔️ ${acc.bundleId}`;
 }
 function invBundleGames(acc) {
   const m = String(acc?.cuenta?.notas || "").match(/Juegos:\s*(.+)$/i);
