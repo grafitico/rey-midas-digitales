@@ -217,7 +217,7 @@ async function pagar(req, res, body) {
   const cod = pedido.id.slice(0, 8).toUpperCase();
   // ⚡ Entrega automática: solo si se pagó TODO con saldo y está encendida.
   let entregados = [], estadoPedido = "pendiente";
-  if (total === usar && items.some(i => i.entrega === "inmediata")) {
+  if (total === usar) {
     let activa = false;
     try { activa = await entregaAutoActiva(); } catch (err) { console.error("[entrega-auto] ajustes:", err.message); }
     if (activa) {

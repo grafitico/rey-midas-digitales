@@ -193,7 +193,11 @@
   pedidos en la prueba del dueño): el botón se bloquea al primer toque y el
   servidor no cobra un pedido igual (mismos juegos y precios) del mismo
   cliente en 2 minutos; si llegan a la vez, vale el más viejo y el otro se
-  anula antes de cobrar.
+  anula antes de cobrar. La entrega automática exige el nombre EXACTO del
+  juego (sin palabras de edición) y usa el inventario recién calculado; la
+  etiqueta ⚡ del carrito acepta palabras de más ("Payback" ↔ "Need for
+  Speed"), así que nunca usarla para entregar. Admin muestra por qué un
+  juego no se entregó solo (`MOTIVO_NO_AUTO`).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

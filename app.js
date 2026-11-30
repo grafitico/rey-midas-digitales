@@ -4362,6 +4362,14 @@ async function pagarConTarjetaSeguro(items) {
   }
 }
 
+const MOTIVO_NO_AUTO = {
+  precio: "el precio pagado no coincide con el de la tienda (revisalo).",
+  consola: "no hay cupo libre para la consola del perfil del cliente.",
+  "sin-cupo": "no hay una cuenta con ese juego exacto y cupo libre.",
+  "cupo-ganado": "otra compra se llevó el último cupo en el mismo instante.",
+  error: "error al cargar la venta (mirá el registro de la app).",
+};
+
 // Admin → 👑 Tarjeta: interruptor de la ⚡ entrega automática.
 async function montarInterruptorAuto() {
   const box = document.getElementById("treyAuto");
@@ -4495,7 +4503,7 @@ async function loadAdminTarjeta() {
       <div class="trey-adm-pedido">
         <div><b>${escapeHtml(p.id.slice(0, 8).toUpperCase())}</b> · ${cli(p.app_users)}${p.app_users?.phone ? ` · ${escapeHtml(p.app_users.phone)}` : ""}<br>
           <small>${new Date(p.created_at).toLocaleString("es-CR")}</small>
-          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.auto?.ok ? ` · <b class="trey-auto-ok">⚡ entregado solo (${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)})</b>` : i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}</li>`).join("")}</ul>
+          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.auto?.ok ? ` · <b class="trey-auto-ok">⚡ entregado solo (${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)})</b>` : i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}${i.auto && !i.auto.ok && MOTIVO_NO_AUTO[i.auto.motivo] ? `<br><small class="trey-motivo">No se entregó solo: ${MOTIVO_NO_AUTO[i.auto.motivo]}</small>` : ""}</li>`).join("")}</ul>
           Total ${formatCRC(p.total)} · <b>pagó ${formatCRC(p.pagado_saldo)} con saldo</b>${p.resto ? ` · falta ${formatCRC(p.resto)} por SINPE` : ""}
           <br><small>Revisá que los precios sean los de la tienda antes de entregar.</small></div>
         <div class="trey-adm-acc">

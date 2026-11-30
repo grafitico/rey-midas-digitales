@@ -6215,3 +6215,4 @@ html { scroll-behavior: smooth; }
 .trey-auto-ok { color: var(--green); }
 .trey-adm-auto { border-color: rgba(0, 217, 126, 0.45); }
 .trey-ok-lista { list-style: none; display: grid; gap: 0.3rem; font-weight: 700; }
+.trey-motivo { color: var(--magenta); }

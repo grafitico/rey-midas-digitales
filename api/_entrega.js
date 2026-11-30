@@ -50,9 +50,12 @@ export function precioEsperado(item) {
 function cuentaDelJuego(cuenta, item) {
   const xbox = /xbox/i.test(item.platform || "");
   if (xbox !== (cuenta.fam === "Xbox")) return false;
+  // Nombre EXACTO (sin palabras de edición). La tienda, para mostrar ⚡, acepta
+  // que el carrito tenga palabras de más ("Need for Speed Payback" ↔ "Need for
+  // Speed"), pero entregar solo con esa regla daría el juego equivocado.
   const key = invTitleKey(item.title);
   if (!key) return false;
-  return (cuenta.juegos || [cuenta.juego]).some(j => { const k = invTitleKey(j); return k && (key === k || key.startsWith(k + " ")); });
+  return (cuenta.juegos || [cuenta.juego]).some(j => invTitleKey(j) === key);
 }
 
 // Cupo a usar según la consola del cliente: { platform, modality } o null.
@@ -97,7 +100,9 @@ async function ventaSobra(correo, tipo, ventaId) {
 // ({ ok: true, venta, platform, modality } o { ok: false, motivo }).
 export async function entregarAuto(cliente, items, codigoPedido) {
   for (const item of items) {
-    if (item.entrega !== "inmediata") continue;
+    // No se mira la etiqueta ⚡/🕐 (sale de un inventario guardado hasta 10
+    // min): se busca cupo con el inventario recién calculado.
+    if (item.entrega === "sin-secundaria") continue;
     try {
       const esperado = precioEsperado(item);
       if (esperado == null || item.priceCRC < esperado) { item.auto = { ok: false, motivo: "precio" }; continue; }
