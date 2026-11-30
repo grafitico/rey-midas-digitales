@@ -226,6 +226,11 @@
   "PS5/PS4" → PlayStation); `by-account` y `codigos-*` aceptan `plataforma`.
   El inventario usa la clave `correo|Plataforma` (servidor y `a.key` en
   app.js); `invFindAccount(ref, fam)` acepta esa clave o un correo suelto.
+  El inventario público (`comboInventory` en app.js, `cuposDe` en
+  api/_inventario.js) también separa Xbox de PlayStation: "Mortal Kombat 1"
+  en una cuenta de cada una no suma cupos. En /entrega-inmediata, entre
+  ediciones con la misma clave ("Forza Horizon 5 Standard/Deluxe") gana la
+  que tiene las mismas palabras de edición que la cuenta (`stockEdicion`).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
