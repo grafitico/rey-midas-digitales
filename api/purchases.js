@@ -6,7 +6,7 @@ import crypto from "crypto";
 import { registrarCompra } from "./_ranking.js";
 import { selectClients } from "./clients.js";
 import { findCover } from "./og.js";
-import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO } from "./_codigos.js";
+import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, famDe, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO } from "./_codigos.js";
 import { MAIL_DOMAIN, cleanLocal, makePassword, mailboxExists, createMailbox, mailStatus, readSonyMail, canCreateMail, testCpanel, catchAllActivo, CATCHALL_LOCAL } from "./_correo.js";
 
 // account_password y verifier_codes son las credenciales reales de la cuenta
@@ -139,11 +139,12 @@ export async function crearVentaInterna(cliente, body) {
   if (!body.platform) throw falla(400, "Falta la plataforma");
   if (!body.account_password) {
     const acc = String(body.account_email).trim().toLowerCase();
-    const cuenta = await cuentaByEmail(acc);
+    const fam = famDe(body.platform);
+    const cuenta = await cuentaByEmail(acc, fam);
     let pwd = cuenta?.password ? decryptSecret(cuenta.password) : "";
     if (!pwd) {
-      const prev = await sb(`purchases?account_email=ilike.${likeExact(acc)}&select=account_email,account_password,created_at&order=created_at.desc&limit=20`);
-      const hit = prev.find(r => String(r.account_email || "").trim().toLowerCase() === acc && r.account_password);
+      const prev = await sb(`purchases?account_email=ilike.${likeExact(acc)}&select=account_email,account_password,platform,created_at&order=created_at.desc&limit=20`);
+      const hit = prev.find(r => String(r.account_email || "").trim().toLowerCase() === acc && famDe(r.platform) === fam && r.account_password);
       pwd = hit ? decryptSecret(hit.account_password) : "";
     }
     if (!pwd) throw falla(400, "Falta la contraseña: esa cuenta no está registrada ni tiene ventas anteriores.");
@@ -207,11 +208,11 @@ export async function crearVentaInterna(cliente, body) {
 // Deshace una venta automática: la borra, devuelve sus códigos a "libre" en la
 // bóveda (no los vio nadie más) y anula los puntos del ranking de esa compra.
 export async function deshacerVentaInterna(ventaId) {
-  const v = (await sb(`purchases?id=eq.${ventaId}&select=id,account_email`))[0];
+  const v = (await sb(`purchases?id=eq.${ventaId}&select=id,account_email,platform`))[0];
   if (!v) return false;
   try {
     await conBoveda(async () => {
-      const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase());
+      const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase(), famDe(v.platform));
       if (!b || !leerBoveda(b.cuenta)) return;
       let cambio = false;
       for (const x of b.lista) if (x.venta === ventaId && x.e === "entregado") { x.e = "libre"; delete x.venta; delete x.rm; delete x.f; cambio = true; }
@@ -231,10 +232,10 @@ export async function deshacerVentaInterna(ventaId) {
 // del formulario, si vino. Lanza codigosMissing si falta la migración.
 async function prepararBoveda(acc, body) {
   await bovedaDisponible(); // sin la columna, nada se toca (lanza codigosMissing)
-  let cuenta = await cuentaByEmail(acc);
+  const fam = famDe(body.platform);
+  let cuenta = await cuentaByEmail(acc, fam);
   const nuevos = parseCodigos(body.verifier_codes);
   if (!cuenta) {
-    const fam = /xbox/i.test(body.platform || "") ? "Xbox" : /switch|nintendo/i.test(body.platform || "") ? "Nintendo" : "PlayStation";
     const creada = await sb(`cuentas`, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({
       plataforma: fam, juego: cleanText(body.game_name, 200) || "(sin juego)", correo: String(body.account_email).trim(), tipo: "auto",
     }) });
@@ -242,7 +243,7 @@ async function prepararBoveda(acc, body) {
     if (!cuenta) return null;
   }
   let lista = leerBoveda(cuenta), recortes = [];
-  if (!lista) ({ lista, recortes } = sembrarDesdeVentas(await ventasDeCuenta(acc)));
+  if (!lista) ({ lista, recortes } = sembrarDesdeVentas(await ventasDeCuenta(acc, fam)));
   const reasignadas = nuevos.length ? cargarSet(lista, nuevos, "reemplazar").reasignadas : [];
   return { cuenta, lista, recortes, reasignadas };
 }
@@ -427,8 +428,11 @@ async function byAccount(req, res, body) {
   // se escapan para que no funcionen como comodines.
   const pattern = email.replace(/[\\%_]/g, m => "\\" + m);
   const rows = await sb(`purchases?account_email=ilike.${encodeURIComponent("*" + pattern + "*")}&select=*,app_users(email,full_name,customer_number)&order=purchase_date.asc&limit=50`);
-  const exact = rows.filter(r => String(r.account_email || "").trim().toLowerCase() === email);
-  const cuenta = await cuentaByEmail(email);
+  // plataforma (PlayStation/Xbox/Nintendo) o platform de una venta: un mismo
+  // correo puede ser una cuenta de cada plataforma.
+  const fam = CUENTA_PLATAFORMAS.includes(body.plataforma) ? body.plataforma : (body.platform ? famDe(body.platform) : "");
+  const exact = rows.filter(r => String(r.account_email || "").trim().toLowerCase() === email && (!fam || famDe(r.platform) === fam));
+  const cuenta = await cuentaByEmail(email, fam);
   res.status(200).json({
     purchases: exact.map(decryptPurchaseRow),
     cuenta: cuenta ? { ...cuenta, password: decryptSecret(cuenta.password) } : null,
@@ -612,13 +616,13 @@ export async function datosInventario(fresco = false) {
   const key = e => String(e || "").trim().toLowerCase();
   for (const c of cuentas) {
     if (!key(c.correo)) continue;
-    acc.set(key(c.correo), { correo: String(c.correo).trim(), fam: c.plataforma, juego: c.juego, notas: c.notas, tipo: c.tipo, bundle: BUNDLE_CUENTA_RE.test(c.notas || ""), ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
+    acc.set(`${key(c.correo)}|${c.plataforma}`, { correo: String(c.correo).trim(), fam: c.plataforma, juego: c.juego, notas: c.notas, tipo: c.tipo, bundle: BUNDLE_CUENTA_RE.test(c.notas || ""), ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
   }
   for (const v of ventas) {
-    const k = key(v.account_email);
-    if (!k) continue;
+    if (!key(v.account_email)) continue;
     const plat = String(v.platform || "");
-    const fam = /xbox/i.test(plat) ? "Xbox" : /nintendo|switch/i.test(plat) ? "Nintendo" : "PlayStation";
+    const fam = famDe(plat);
+    const k = `${key(v.account_email)}|${fam}`; // correo + plataforma: un correo puede tener una cuenta de cada una
     if (!acc.has(k)) acc.set(k, { correo: String(v.account_email).trim(), fam, juego: v.game_name, tipo: "auto", ps4: 0, ps5: 0, pri: 0, sec: 0, full: false });
     const a = acc.get(k);
     if (!a.juego && v.game_name) a.juego = v.game_name;
@@ -774,8 +778,15 @@ function likeExact(email) {
   return encodeURIComponent("*" + email.replace(/[\\%_]/g, m => "\\" + m) + "*");
 }
 
-// La cuenta registrada con ese correo (sin mayúsculas/espacios), o null.
-async function cuentaByEmail(email) {
+// Familia de una venta o cuenta: "PlayStation", "Xbox" o "Nintendo". Un mismo
+// correo puede ser una cuenta de PlayStation y otra de Xbox (el dueño reusa
+// correos entre plataformas): las cuentas se identifican por correo + familia
+// y las ventas se unen a su cuenta por correo + familia de su plataforma.
+export { famDe };
+
+// La cuenta registrada con ese correo (sin mayúsculas/espacios) y esa familia,
+// o null. Sin familia: la única que haya (o la primera, si hay varias).
+async function cuentaByEmail(email, fam = "") {
   let rows;
   try {
     rows = await sb(`cuentas?correo=ilike.${likeExact(email)}&select=*&limit=20`);
@@ -783,7 +794,8 @@ async function cuentaByEmail(email) {
     if (ajustesMissing(err)) return null;
     throw err;
   }
-  return rows.find(r => String(r.correo || "").trim().toLowerCase() === email) || null;
+  const mias = rows.filter(r => String(r.correo || "").trim().toLowerCase() === email);
+  return (fam ? mias.find(r => r.plataforma === fam) : mias[0]) || null;
 }
 
 function cuentasMissingError() {
@@ -823,17 +835,19 @@ async function cuentaSave(req, res, body) {
 
   try {
     // El correo no puede repetirse (además del índice único, para dar un mensaje claro).
-    const otra = await cuentaByEmail(correo.toLowerCase());
-    if (otra && otra.id !== id) return res.status(409).json({ error: "Ya hay una cuenta registrada con ese correo." });
+    // Un correo puede tener una cuenta por plataforma (PlayStation y Xbox, p. ej.).
+    const otra = await cuentaByEmail(correo.toLowerCase(), plataforma);
+    if (otra && otra.id !== id) return res.status(409).json({ error: `Ya hay una cuenta de ${plataforma} registrada con ese correo.` });
     if (id) {
-      const prev = await sb(`cuentas?id=eq.${id}&select=correo`);
+      const prev = await sb(`cuentas?id=eq.${id}&select=correo,plataforma`);
       if (!prev.length) return res.status(404).json({ error: "Esa cuenta ya no existe" });
       await sb(`cuentas?id=eq.${id}`, { method: "PATCH", body: JSON.stringify(row) });
       // Si cambió el correo, las ventas de esa cuenta se mueven al correo nuevo.
       const before = String(prev[0].correo || "").trim().toLowerCase();
       if (before && before !== correo.toLowerCase()) {
-        const ventas = await sb(`purchases?account_email=ilike.${likeExact(before)}&select=id,account_email&limit=200`);
-        const ids = ventas.filter(v => String(v.account_email || "").trim().toLowerCase() === before).map(v => v.id);
+        const ventas = await sb(`purchases?account_email=ilike.${likeExact(before)}&select=id,account_email,platform&limit=200`);
+        const famAntes = prev[0].plataforma || plataforma;
+        const ids = ventas.filter(v => String(v.account_email || "").trim().toLowerCase() === before && famDe(v.platform) === famAntes).map(v => v.id);
         if (ids.length) {
           await sb(`purchases?id=in.(${ids.join(",")})`, { method: "PATCH", body: JSON.stringify({ account_email: correo }) });
         }
@@ -844,7 +858,9 @@ async function cuentaSave(req, res, body) {
   } catch (err) {
     if (costoMissing(err)) throw costoMissingError();
     if (ajustesMissing(err)) throw cuentasMissingError();
-    if (err?.data?.code === "23505") return res.status(409).json({ error: "Ya hay una cuenta registrada con ese correo." });
+    if (err?.data?.code === "23505") return res.status(409).json({ error: /plataforma/i.test(JSON.stringify(err.data || {}))
+      ? `Ya hay una cuenta de ${plataforma} registrada con ese correo.`
+      : "Ya hay una cuenta registrada con ese correo. Para usar el mismo correo en otra plataforma, corré migrations/add_cuentas_por_plataforma.sql en Supabase." });
     throw err;
   }
   if (staff.assistant) console.log(`[asistente] cuenta ${id ? "editada" : "registrada"} (acceso ${staff.tid}): ${correo}`);
@@ -853,12 +869,12 @@ async function cuentaSave(req, res, body) {
 
 // ===== Bóveda de códigos de verificación (api/_codigos.js) =====
 // Cuenta + bóveda lista para leer o modificar (sembrada la primera vez).
-async function bovedaDe(email) {
+async function bovedaDe(email, fam = "") {
   await bovedaDisponible();
-  const cuenta = await cuentaByEmail(email);
+  const cuenta = await cuentaByEmail(email, fam);
   if (!cuenta) return null;
   let lista = leerBoveda(cuenta), recortes = [];
-  if (!lista) ({ lista, recortes } = sembrarDesdeVentas(await ventasDeCuenta(email)));
+  if (!lista) ({ lista, recortes } = sembrarDesdeVentas(await ventasDeCuenta(email, cuenta.plataforma)));
   return { cuenta, lista, recortes };
 }
 // Corre fn (lee la bóveda, la cambia, la guarda y responde). Si otro pedido
@@ -879,8 +895,9 @@ async function codigosCuenta(req, res, body) {
   await requireAdmin(req);
   const email = String(body.account_email || "").trim().toLowerCase();
   if (!email) return res.status(400).json({ error: "Correo de la cuenta requerido" });
+  const fam = CUENTA_PLATAFORMAS.includes(body.plataforma) ? body.plataforma : (body.platform ? famDe(body.platform) : "");
   return conBoveda(async () => {
-    const b = await bovedaDe(email);
+    const b = await bovedaDe(email, fam);
     if (!b) return res.status(200).json({ registrada: false, codigos: [], resumen: resumenBoveda([]) });
     res.status(200).json({ registrada: true, codigos: b.lista, resumen: resumenBoveda(b.lista) });
   });
@@ -894,8 +911,9 @@ async function codigosGuardar(req, res, body) {
   const { codigos: nuevos, ignorados } = parseCodigosDetalle(body.codigos);
   if (!email) return res.status(400).json({ error: "Correo de la cuenta requerido" });
   if (!nuevos.length) return res.status(400).json({ error: `No reconocí ningún código (uno por línea).${ignorados.length ? ` No entraron: ${ignorados.slice(0, 12).join(", ")}` : ""}` });
+  const fam = CUENTA_PLATAFORMAS.includes(body.plataforma) ? body.plataforma : "";
   return conBoveda(async () => {
-    const b = await bovedaDe(email);
+    const b = await bovedaDe(email, fam);
     if (!b) return res.status(404).json({ error: "Esa cuenta no está registrada: registrala primero en Cuentas." });
     const { agregados, repetidos, reasignadas } = cargarSet(b.lista, nuevos, body.modo === "agregar" ? "agregar" : "reemplazar");
     await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
@@ -917,9 +935,9 @@ async function codigosEntregar(req, res, body) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: "Venta inválida" });
   const n = Math.max(1, Math.min(3, parseInt(body.n ?? 1, 10) || 1));
   return conBoveda(async () => {
-    const v = (await sb(`purchases?id=eq.${id}&select=id,account_email,verifier_codes,app_users(customer_number)`))[0];
+    const v = (await sb(`purchases?id=eq.${id}&select=id,account_email,platform,verifier_codes,app_users(customer_number)`))[0];
     if (!v) return res.status(404).json({ error: "Esa venta ya no existe" });
-    const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase());
+    const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase(), famDe(v.platform));
     if (!b) return res.status(404).json({ error: "La cuenta de esa venta no está registrada." });
     const dados = asignar(b.lista, n, { venta: id, rm: v.app_users?.customer_number });
     if (!dados.length) return res.status(409).json({ error: "Esa cuenta no tiene códigos libres: generá un set nuevo en Sony y cargalo en la cuenta.", resumen: resumenBoveda(b.lista) });
@@ -941,12 +959,12 @@ async function codigoUsado(req, res, body) {
   const id = String(body.purchase_id || "");
   const codigo = String(body.codigo || "").trim();
   if (!/^[0-9a-f-]{36}$/i.test(id) || !/^[A-Za-z0-9-]{4,20}$/.test(codigo)) return res.status(400).json({ error: "Datos inválidos" });
-  const v = (await sb(`purchases?id=eq.${id}&user_id=eq.${user.id}&select=id,account_email,verifier_codes,app_users(customer_number)`))[0];
+  const v = (await sb(`purchases?id=eq.${id}&user_id=eq.${user.id}&select=id,account_email,platform,verifier_codes,app_users(customer_number)`))[0];
   if (!v) return res.status(404).json({ error: "No encontramos esa compra." });
   const actuales = parseCodigos(decryptSecret(v.verifier_codes) || "");
   if (!actuales.includes(codigo)) return res.status(404).json({ error: "Ese código ya no está en tu compra. Recargá la página." });
   return conBoveda(async () => {
-    const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase());
+    const b = await bovedaDe(String(v.account_email || "").trim().toLowerCase(), famDe(v.platform));
     let r = { ok: false, repuestos: 0, motivo: null };
     if (b) {
       await aplicarRecortes(b.recortes);
@@ -970,8 +988,9 @@ async function codigosMarcar(req, res, body) {
   const email = String(body.account_email || "").trim().toLowerCase();
   const codigo = String(body.codigo || "").trim();
   if (!email || !codigo) return res.status(400).json({ error: "Faltan la cuenta o el código" });
+  const fam = CUENTA_PLATAFORMAS.includes(body.plataforma) ? body.plataforma : "";
   return conBoveda(async () => {
-    const b = await bovedaDe(email);
+    const b = await bovedaDe(email, fam);
     if (!b) return res.status(404).json({ error: "Esa cuenta no está registrada." });
     const x = b.lista.find(y => y.c === codigo);
     if (!x?.venta) return res.status(404).json({ error: "Ese código no está entregado a ninguna venta." });
@@ -1072,7 +1091,7 @@ async function cuentaNueva(req, res, body) {
   const costo = costoFields(body);
 
   // Nada a medias: primero todo lo que puede fallar sin efectos.
-  if (await cuentaByEmail(correo)) return res.status(409).json({ error: "Ya hay una cuenta registrada con ese correo." });
+  if (await cuentaByEmail(correo, plataforma)) return res.status(409).json({ error: `Ya hay una cuenta de ${plataforma} registrada con ese correo.` });
   if (crearCorreo && mailboxExists(local)) return res.status(409).json({ error: "Ese correo ya existe en el hosting. Elegí otro nombre." });
 
   if (crearCorreo && !canCreateMail()) {

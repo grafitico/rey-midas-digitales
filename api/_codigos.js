@@ -185,11 +185,22 @@ export function desmarcarUsado(lista, codigo) {
   return true;
 }
 
-// Ventas de una cuenta (todas), con el cliente: para sembrar la bóveda.
-export async function ventasDeCuenta(email) {
+// Familia de la plataforma de una venta ("PS5/PS4" → PlayStation). Un mismo
+// correo puede ser una cuenta de PlayStation y otra de Xbox: la cuenta es
+// correo + familia.
+export function famDe(platform) {
+  const p = String(platform || "");
+  if (/xbox/i.test(p)) return "Xbox";
+  if (/switch|nintendo/i.test(p)) return "Nintendo";
+  return "PlayStation";
+}
+
+// Ventas de una cuenta (todas, o solo las de esa familia), con el cliente:
+// para sembrar la bóveda.
+export async function ventasDeCuenta(email, fam = "") {
   const pat = encodeURIComponent("*" + email.replace(/[\\%_]/g, m => "\\" + m) + "*");
-  const rows = await sb(`purchases?account_email=ilike.${pat}&select=id,account_email,purchase_date,created_at,verifier_codes,app_users(email,customer_number)&order=created_at.asc&limit=200`);
-  return rows.filter(r => String(r.account_email || "").trim().toLowerCase() === email);
+  const rows = await sb(`purchases?account_email=ilike.${pat}&select=id,account_email,platform,purchase_date,created_at,verifier_codes,app_users(email,customer_number)&order=created_at.asc&limit=200`);
+  return rows.filter(r => String(r.account_email || "").trim().toLowerCase() === email && (!fam || famDe(r.platform) === fam));
 }
 
 // Primera vez: arma la bóveda con los códigos que hoy están en las ventas.

@@ -217,6 +217,15 @@
   inventario público: solo números, sin correos) y la entrega automática usa
   esa cuenta con el precio de ps-bundles.json (`bundlePorId` en api/og.js).
   Una cuenta de bundle nunca se vende como juego suelto.
+- **Cuenta = correo + plataforma (30/11/2026):** el dueño a veces usa el
+  mismo correo para una cuenta de PlayStation y otra de Xbox. El índice único
+  de `cuentas` es (correo, plataforma) (migrations/add_cuentas_por_plataforma.sql;
+  sin ella, registrar la segunda da 409 y avisa de la migración). Todo lo que
+  busca una cuenta por correo pasa también la familia: `cuentaByEmail(correo,
+  fam)`, `bovedaDe`, `ventasDeCuenta` y `famDe(platform)` (en api/_codigos.js:
+  "PS5/PS4" → PlayStation); `by-account` y `codigos-*` aceptan `plataforma`.
+  El inventario usa la clave `correo|Plataforma` (servidor y `a.key` en
+  app.js); `invFindAccount(ref, fam)` acepta esa clave o un correo suelto.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con

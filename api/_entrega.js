@@ -14,6 +14,7 @@
 // Lo que no se entrega solo queda pendiente para el dueño, como antes.
 import { sb } from "./_lib.js";
 import { cuentasConCupo, crearVentaInterna, deshacerVentaInterna } from "./purchases.js";
+import { famDe } from "./_codigos.js";
 import { invTitleKey, esBundle, bundleIdDe } from "./_inventario.js";
 import { juegoPorId, bundlePorId } from "./og.js";
 import { principalCRC, secundariaCRC } from "./chat.js";
@@ -96,7 +97,7 @@ export function cupoPara(cuenta, item, consola) {
 // llegan a la misma respuesta) y la otra se deshace.
 async function ventaSobra(correo, tipo, ventaId) {
   const pat = encodeURIComponent("*" + String(correo).trim().toLowerCase().replace(/[\\%_]/g, m => "\\" + m) + "*");
-  const ventas = (await sb(`purchases?account_email=ilike.${pat}&select=id,account_email,platform,modality,created_at&limit=200`))
+  let ventas = (await sb(`purchases?account_email=ilike.${pat}&select=id,account_email,platform,modality,created_at&limit=200`))
     .filter(v => String(v.account_email || "").trim().toLowerCase() === String(correo).trim().toLowerCase());
   const clase = v => {
     const mod = String(v.modality || "").toLowerCase(), plat = String(v.platform || "");
@@ -104,9 +105,11 @@ async function ventaSobra(correo, tipo, ventaId) {
     if (mod.startsWith("secund")) return "sec";
     return /xbox/i.test(plat) ? "xbox" : /ps5/i.test(plat) ? "ps5" : /ps4/i.test(plat) ? "ps4" : "otra";
   };
-  if (ventas.some(v => clase(v) === "full")) return true;
   const mia = ventas.find(v => v.id === ventaId);
   if (!mia) return true;
+  // Solo las ventas de la misma cuenta (correo + plataforma).
+  ventas = ventas.filter(v => famDe(v.platform) === famDe(mia.platform));
+  if (ventas.some(v => clase(v) === "full")) return true;
   const tope = { sec: 1, xbox: 1, ps5: 2, ps4: tipo === "ps5only" ? 0 : 2 }[clase(mia)] ?? 0;
   const misma = ventas.filter(v => clase(v) === clase(mia))
     .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || String(a.id).localeCompare(String(b.id)));

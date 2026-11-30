@@ -8983,7 +8983,7 @@ function bundleCuentasHTML(id) {
   const accs = invAccounts().filter(a => a.bundleId && a.bundleId.toUpperCase() === String(id).toUpperCase());
   if (!accs.length) return `<span class="abr-meta abr-acc">Sin cuenta enlazada (poné "Web: ${escapeHtml(id)}" en las notas de la cuenta)</span>`;
   return accs.map(a => `<span class="abr-meta abr-acc">Cuenta: <b>${escapeHtml(a.email)}</b> · ${a.freeTotal ? `${a.freeTotal} ${a.freeTotal === 1 ? "libre" : "libres"}` : "llena"}
-    ${a.freeTotal ? `<button type="button" class="pc-btn" data-bundle-sell="${escapeAttr(a.email)}">＋ Vender</button>` : ""}</span>`).join("");
+    ${a.freeTotal ? `<button type="button" class="pc-btn" data-bundle-sell="${escapeAttr(a.key)}">＋ Vender</button>` : ""}</span>`).join("");
 }
 
 function gamesToText(games) {
@@ -10042,9 +10042,24 @@ function invMarkStale() {
   invLoaded = false;
   invAccCache = null;
 }
-function invFindAccount(email) {
-  const e = String(email || "").trim().toLowerCase();
-  return e ? invAccounts().find(a => a.email.toLowerCase() === e) || null : null;
+// Una cuenta es correo + plataforma: el mismo correo puede ser una cuenta de
+// PlayStation y otra de Xbox. `ref` es la clave "correo|Plataforma" (a.key) o
+// un correo suelto; con correo suelto y `fam`, gana la de esa plataforma.
+function invRef(ref) {
+  const [email, fam = ""] = String(ref || "").split("|");
+  return { email: email.trim(), fam };
+}
+function invFamKey(platform) {
+  const f = invFamily(platform);
+  return f === "Otro" ? "PlayStation" : f;
+}
+function invFindAccount(ref, fam = "") {
+  const r = invRef(ref);
+  const e = r.email.toLowerCase();
+  if (!e) return null;
+  const mias = invAccounts().filter(a => a.email.toLowerCase() === e);
+  const f = r.fam || fam;
+  return (f && mias.find(a => a.family === f)) || mias[0] || null;
 }
 const INV_LIMIT = 200;
 // Cupos por cuenta según el tipo de juego (reglas del negocio):
@@ -10263,10 +10278,10 @@ function setupInventory() {
     const ex = e.target.closest("[data-inv-sec-excepcion]");
     if (ex) {
       e.preventDefault();
-      const email = ex.dataset.invSecExcepcion;
+      const ref = ex.dataset.invSecExcepcion, email = invRef(ref).email;
       if (!confirm(`Excepción: vender la SECUNDARIA de ${email} antes de que se vendan las principales.\n\nOjo: las principales siguen libres para vender después. ¿Seguir?`)) return;
-      invSecExcepcion.add(email.toLowerCase());
-      invSellSlot(email, "sec");
+      invSecExcepcion.add(ref.toLowerCase());
+      invSellSlot(ref, "sec");
       return;
     }
     if (!ed && !se) return;
@@ -10319,13 +10334,14 @@ function invBuildAccounts() {
   for (const c of invCuentas || []) {
     const email = String(c.correo || "").trim();
     if (!email) continue;
-    map.set(email.toLowerCase(), { email, sales: [], cuenta: c });
+    const key = `${email.toLowerCase()}|${c.plataforma || "PlayStation"}`;
+    map.set(key, { key, email, sales: [], cuenta: c });
   }
   // …después las ventas, unidas por el correo de la cuenta.
   for (const p of invRows) {
     const email = String(p.account_email || "").trim();
-    const key = email.toLowerCase() || `(sin correo) ${p.id}`;
-    if (!map.has(key)) map.set(key, { email: email || "(sin correo)", sales: [] });
+    const key = email ? `${email.toLowerCase()}|${invFamKey(p.platform)}` : `(sin correo) ${p.id}`;
+    if (!map.has(key)) map.set(key, { key, email: email || "(sin correo)", sales: [] });
     map.get(key).sales.push(p);
   }
   const accounts = [];
@@ -10657,7 +10673,7 @@ function invAccountCard(a, inRange) {
     const used = a.used[k] || [];
     const cap = a.cap[k] || 0;
     used.forEach((s, i) => slots.push(`
-      <div class="inv-slot is-used${i >= cap ? " is-over" : ""}" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.email)}" title="Editar esta venta">
+      <div class="inv-slot is-used${i >= cap ? " is-over" : ""}" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.key)}" title="Editar esta venta">
         <span class="inv-slot-name">${invSlotLabel(k, a.family)}${cap > 1 || used.length > 1 ? ` ${i + 1}` : ""}${i >= cap ? " (no corresponde)" : ""}</span>
         ${invSaleLine(s, inRange && !inRange(s))}
       </div>`));
@@ -10665,7 +10681,7 @@ function invAccountCard(a, inRange) {
     const secEspera = k === "sec" && !a.full && invSlotOptions(a).filter(o => o.slot === "sec").every(o => invSecWaiting(a, o.platform));
     for (let i = used.length; i < cap; i++) {
       if (secEspera) {
-        slots.push(`<div class="inv-slot is-blocked" role="button" tabindex="0" data-inv-sec-excepcion="${escapeAttr(a.email)}" title="La secundaria se vende después de las principales. Tocá para venderla igual (excepción).">
+        slots.push(`<div class="inv-slot is-blocked" role="button" tabindex="0" data-inv-sec-excepcion="${escapeAttr(a.key)}" title="La secundaria se vende después de las principales. Tocá para venderla igual (excepción).">
           <span class="inv-slot-name">${invSlotLabel(k, a.family)}</span>
           <strong>DESPUÉS</strong><span class="inv-slot-cta">de las principales · <u>vender igual</u></span>
         </div>`);
@@ -10674,14 +10690,14 @@ function invAccountCard(a, inRange) {
       slots.push(a.full ? `<div class="inv-slot is-blocked">
         <span class="inv-slot-name">${invSlotLabel(k, a.family)}${cap > 1 ? ` ${i + 1}` : ""}</span>
         <strong>—</strong>
-      </div>` : `<div class="inv-slot is-free" role="button" tabindex="0" data-inv-sell="${escapeAttr(a.email)}" data-inv-slot="${escapeAttr(k)}" title="Vender este cupo">
+      </div>` : `<div class="inv-slot is-free" role="button" tabindex="0" data-inv-sell="${escapeAttr(a.key)}" data-inv-slot="${escapeAttr(k)}" title="Vender este cupo">
         <span class="inv-slot-name">${invSlotLabel(k, a.family)}${cap > 1 ? ` ${i + 1}` : ""}</span>
         <strong>LIBRE</strong><span class="inv-slot-cta">＋ Vender</span>
       </div>`);
     }
   }
   for (const s of (a.family === "Nintendo" ? [] : a.used.full)) {
-    slots.push(`<div class="inv-slot is-used" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.email)}" title="Editar esta venta"><span class="inv-slot-name">Cuenta completa${s.modality ? ` · ${escapeHtml(String(s.modality))}` : ""}</span>${invSaleLine(s, inRange && !inRange(s))}</div>`);
+    slots.push(`<div class="inv-slot is-used" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.key)}" title="Editar esta venta"><span class="inv-slot-name">Cuenta completa${s.modality ? ` · ${escapeHtml(String(s.modality))}` : ""}</span>${invSaleLine(s, inRange && !inRange(s))}</div>`);
   }
   return `
     <article class="inv-card${a.freeTotal ? "" : " is-full"}">
@@ -10689,7 +10705,7 @@ function invAccountCard(a, inRange) {
         <div>
           <h4>${a.bundleId ? `<span class="inv-bundle-code">${escapeHtml(a.bundleId)}</span> ` : ""}${escapeHtml(a.game || "(sin juego)")}</h4>
           <span class="inv-email copy-able" data-copy="${escapeAttr(a.email)}">${escapeHtml(a.email)}</span>
-          <button type="button" class="inv-acc-edit" data-inv-cuenta="${escapeAttr(a.email)}">${a.cuenta ? "✎ Editar cuenta" : "✎ Registrar cuenta"}</button>
+          <button type="button" class="inv-acc-edit" data-inv-cuenta="${escapeAttr(a.key)}">${a.cuenta ? "✎ Editar cuenta" : "✎ Registrar cuenta"}</button>
           ${a.cuenta ? invCodigosChip(a) : ""}
         </div>
         <div class="inv-badges">
@@ -10713,8 +10729,9 @@ function invAccountCard(a, inRange) {
 
 
 // Ventas de una cuenta, completas (con contraseña), desde el servidor.
-async function invFetchAccount(email) {
-  const r = await apiPost("/api/purchases", { action: "by-account", account_email: email });
+async function invFetchAccount(ref, fam = "") {
+  const r0 = invRef(ref);
+  const r = await apiPost("/api/purchases", { action: "by-account", account_email: r0.email, plataforma: r0.fam || fam || undefined });
   return { purchases: r.purchases || [], cuenta: r.cuenta || null };
 }
 async function invFetchAccountSales(email) {
@@ -10777,18 +10794,18 @@ function invBundleGames(acc) {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pf-sec-excepcion]");
   if (!b) return;
-  const email = b.dataset.pfSecExcepcion;
+  const ref = b.dataset.pfSecExcepcion, email = invRef(ref).email;
   if (!confirm(`Excepción: vender la SECUNDARIA de ${email} antes de que se vendan las principales.\n\nOjo: las principales siguen libres para vender después. ¿Seguir?`)) return;
-  invSecExcepcion.add(email.toLowerCase());
-  pfApplyAccount(email, "sec");
+  invSecExcepcion.add(ref.toLowerCase());
+  pfApplyAccount(ref, "sec");
 });
 
-async function invSellSlot(email, slot) {
+async function invSellSlot(ref, slot) {
   document.querySelector('.admin-tab[data-tab="compras"]')?.click();
   const input = document.getElementById("pfAccountEmail");
   if (!input) return;
-  input.value = email;
-  await pfApplyAccount(email, slot);
+  input.value = invRef(ref).email;
+  await pfApplyAccount(ref, slot);
   document.getElementById("purchaseForm")?.scrollIntoView({ behavior: "smooth", block: "start" });
   showToast("Elegí el cliente y el monto para terminar la venta");
 }
@@ -10816,15 +10833,17 @@ function setupPurchaseAccountPicker() {
   input.addEventListener("keydown", e => { if (e.key === "Escape") box.hidden = true; });
   input.addEventListener("blur", () => setTimeout(() => {
     box.hidden = true;
-    const acc = invFindAccount(input.value);
-    if (acc && acc !== pfAccount) pfApplyAccount(acc.email);
+    // Correo escrito a mano: si hay una cuenta de cada plataforma, gana la de la consola elegida.
+    const acc = (pfAccount && pfAccount.email.toLowerCase() === input.value.trim().toLowerCase()) ? pfAccount
+      : invFindAccount(input.value, invFamKey(form?.querySelector('[name="platform"]')?.value));
+    if (acc && acc !== pfAccount) pfApplyAccount(acc.key);
     else if (!acc) pfRenderSlots();
   }, 180));
   box.addEventListener("mousedown", e => e.preventDefault()); // que el blur no gane al clic
   box.addEventListener("click", e => {
     const b = e.target.closest("[data-pf-acc]");
     if (!b) return;
-    input.value = b.dataset.pfAcc;
+    input.value = invRef(b.dataset.pfAcc).email;
     box.hidden = true;
     pfApplyAccount(b.dataset.pfAcc);
   });
@@ -10859,7 +10878,7 @@ async function pfSuggest(text) {
     return;
   }
   box.innerHTML = list.map(a => `
-    <button type="button" class="pf-acc-opt" data-pf-acc="${escapeAttr(a.email)}">
+    <button type="button" class="pf-acc-opt" data-pf-acc="${escapeAttr(a.key)}">
       <span class="pf-acc-mail">${escapeHtml(a.email)}</span>
       <span class="pf-acc-game">${a.bundleId ? `${escapeHtml(a.bundleId)} · ` : ""}${escapeHtml(a.game || "(sin juego)")}</span>
       <span class="inv-chip ${a.freeTotal ? "is-free" : "is-full"}">${a.freeTotal ? `${a.freeTotal} ${a.freeTotal === 1 ? "libre" : "libres"}` : "Llena"}</span>
@@ -10885,7 +10904,7 @@ async function pfApplyAccount(email, preferSlot) {
   pfRenderSlots();
   const req = ++pfAccountReq;
   try {
-    const { purchases: sales, cuenta } = await invFetchAccount(acc.email);
+    const { purchases: sales, cuenta } = await invFetchAccount(acc.key);
     if (req !== pfAccountReq || pfAccount !== acc) return;
     const last = sales[sales.length - 1];
     const fill = (name, value) => {
@@ -10924,7 +10943,7 @@ function pfResetAccount() {
 // secundaria antes de las principales. Dura hasta recargar el panel.
 const invSecExcepcion = new Set();
 function invSecWaiting(acc, platform) {
-  if (invSecExcepcion.has(String(acc?.email || "").toLowerCase())) return false;
+  if (invSecExcepcion.has(String(acc?.key || "").toLowerCase())) return false;
   const libre = k => Math.max(0, (acc.cap?.[k] || 0) - (acc.used?.[k]?.length || 0));
   if (acc.family === "PlayStation") return acc.kind === "psplus" ? false : libre(/ps5/i.test(platform) ? "ps5" : "ps4") > 0;
   if (acc.family === "Xbox") return libre("pri") > 0;
@@ -11021,14 +11040,14 @@ function pfRenderSlots() {
     </div>
     <div class="pf-slot-grid">${chips}</div>
     ${!acc.isNew && !acc.full && opts.some(o => o.slot === "sec" && !(acc.used?.sec?.length) && invSecWaiting(acc, o.platform))
-      ? `<p class="field-hint">¿Excepción a la regla? <button type="button" class="pc-btn" data-pf-sec-excepcion="${escapeAttr(acc.email)}">Vender la secundaria igual</button></p>` : ""}
+      ? `<p class="field-hint">¿Excepción a la regla? <button type="button" class="pc-btn" data-pf-sec-excepcion="${escapeAttr(acc.key)}">Vender la secundaria igual</button></p>` : ""}
     <p class="field-hint" id="pfAccNote">${acc.isNew ? "Tocá el cupo que vendés: se ponen solas la plataforma y la modalidad." : "Tocá un cupo libre: se ponen solas la plataforma y la modalidad."}</p>`;
   box.hidden = false;
 }
 
 // Texto de aviso si el cupo (plataforma + modalidad) ya está lleno en esa cuenta.
 function pfSlotTaken(email, platform, modality) {
-  const acc = invFindAccount(email);
+  const acc = pfAccount && pfAccount.email.toLowerCase() === String(email || "").trim().toLowerCase() ? pfAccount : invFindAccount(email, invFamKey(platform));
   if (!acc) return "";
   if (acc.full) return "Esa cuenta ya se vendió completa (Individual/Bundle).";
   let slot = invSlotOf({ platform, modality });
@@ -11070,12 +11089,15 @@ function invCodigosChip(a) {
   const r = a.cuenta?.codigos_resumen;
   const txt = !r ? "🔑 Códigos" : r.libres ? `🔑 ${r.libres} ${r.libres === 1 ? "código libre" : "códigos libres"}` : "🔑 Sin códigos libres";
   const warn = r && r.libres <= 2;
-  return `<button type="button" class="inv-acc-edit inv-codes${warn ? " is-warn" : ""}" data-inv-codigos="${escapeAttr(a.email)}"
+  return `<button type="button" class="inv-acc-edit inv-codes${warn ? " is-warn" : ""}" data-inv-codigos="${escapeAttr(a.key)}"
     title="${warn ? "Quedan pocos: generá un set nuevo en Sony y cargalo acá" : "Ver y cargar los códigos de la cuenta"}">${escapeHtml(txt)}</button>`;
 }
 
 const COD_ESTADOS = { libre: "Libre", entregado: "Entregado", usado: "Usado", expuesto: "Expuesto", anulado: "Anulado" };
-async function openCodigosModal(email) {
+async function openCodigosModal(ref) {
+  const accC = invFindAccount(ref);
+  const email = accC?.email || invRef(ref).email;
+  const plataforma = accC?.family || invRef(ref).fam || undefined;
   let modal = document.getElementById("codigosModal");
   if (!modal) {
     modal = document.createElement("dialog");
@@ -11122,7 +11144,7 @@ async function openCodigosModal(email) {
       if (usado && !confirm(`¿Marcar ${b.dataset.cod} como usado? Sale de la compra del cliente y, si hay libres, recibe otro.`)) return;
       b.disabled = true;
       try {
-        const r2 = await apiPost("/api/purchases", { action: "codigos-marcar", account_email: email, codigo: b.dataset.cod, estado: b.dataset.codMarcar });
+        const r2 = await apiPost("/api/purchases", { action: "codigos-marcar", account_email: email, plataforma, codigo: b.dataset.cod, estado: b.dataset.codMarcar });
         invMarkStale();
         pintar(r2, usado ? (r2.repuestos ? "✓ Marcado usado: el cliente recibió otro código." : r2.motivo === "tope" ? "✓ Marcado usado. Esa venta ya recibió el máximo (5): no se le dio otro." : r2.motivo === "sin-libres" ? "✓ Marcado usado. No quedan libres: cargá un set nuevo." : "✓ Marcado usado.") : "✓ Volvió a la compra del cliente.");
       } catch (err) { b.disabled = false; showToast(err.message, "error"); }
@@ -11135,7 +11157,7 @@ async function openCodigosModal(email) {
       if (!agregar && !confirm("Todos los códigos anteriores sin usar quedan ANULADOS (Sony los invalida al generar un set nuevo), también los que tienen los clientes: cada cliente recibe sus códigos nuevos automáticamente. ¿Seguir?")) return;
       st.textContent = "Guardando..."; st.className = "form-status";
       try {
-        const r2 = await apiPost("/api/purchases", { action: "codigos-guardar", account_email: email, codigos: texto, modo: agregar ? "agregar" : "reemplazar" });
+        const r2 = await apiPost("/api/purchases", { action: "codigos-guardar", account_email: email, plataforma, codigos: texto, modo: agregar ? "agregar" : "reemplazar" });
         invMarkStale();
         await cargar(`✓ ${r2.agregados} ${r2.agregados === 1 ? "código nuevo" : "códigos nuevos"} guardados.`
           + (r2.repetidos ? ` ${r2.repetidos} ya ${r2.repetidos === 1 ? "estaba" : "estaban"} en la lista.` : "")
@@ -11147,7 +11169,7 @@ async function openCodigosModal(email) {
   };
   const cargar = async (msg) => {
     try {
-      pintar(await apiPost("/api/purchases", { action: "codigos-cuenta", account_email: email }), msg);
+      pintar(await apiPost("/api/purchases", { action: "codigos-cuenta", account_email: email, plataforma }), msg);
     } catch (err) {
       modal.innerHTML = `<h3>🔑 Códigos</h3><p class="form-status error">${escapeHtml(err.message)}</p><div class="edit-modal-actions"><button type="button" class="admin-modal-cancel" id="codCerrar">Cerrar</button></div>`;
       modal.querySelector("#codCerrar").addEventListener("click", () => modal.close());
@@ -11170,7 +11192,7 @@ async function openCuentaModal(acc) {
   let password = "";
   if (acc) {
     try {
-      const r = await invFetchAccount(acc.email);
+      const r = await invFetchAccount(acc.key);
       if (r.cuenta) { c = r.cuenta; password = r.cuenta.password || ""; }
       else password = r.purchases[r.purchases.length - 1]?.account_password || "";
     } catch (err) { showToast(err.message); }
@@ -11374,7 +11396,7 @@ async function openCuentaModal(acc) {
         invMarkStale();
         await loadInventory();
         // Se abre la cuenta para ver la contraseña generada y crear la cuenta PSN.
-        const nueva = invFindAccount(r.correo);
+        const nueva = invFindAccount(r.correo, $("plataforma").value);
         if (nueva) openCuentaModal(nueva);
       } catch (err) {
         status.textContent = `Error: ${err.message}`;
