@@ -171,12 +171,17 @@ async function pagar(req, res, body) {
   if (lim) { res.setHeader("Retry-After", String(lim.retryAfter)); return res.status(429).json({ error: "Demasiados intentos. Probá de nuevo en un rato." }); }
   const items = limpiarItems(body.items);
   if (!items) return res.status(400).json({ error: "El carrito no es válido. Recargá la página." });
+  // Consola del perfil; si el perfil no tiene (p. ej. cuentas de admin), la
+  // que eligió en el carrito.
+  const consola = ["PS5", "PS4", "XBOX"].includes(String(user.console || "").toUpperCase())
+    ? String(user.console).toUpperCase()
+    : (["PS5", "PS4", "XBOX"].includes(String(body.consola || "").toUpperCase()) ? String(body.consola).toUpperCase() : "");
   // Cada juego queda marcado con cómo se entrega: ⚡ con cupo listo o 🕐 por
   // pedido (1 a 3 h). Una secundaria sin cupo no se cobra: casi nunca hay.
   let datos = null;
   try { datos = await datosInventario(); } catch (err) { console.error("[tarjeta] inventario:", err.message); }
   for (const i of items) {
-    i.entrega = datos ? entregaItem(datos, i, user.console) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
+    i.entrega = datos ? entregaItem(datos, i, consola) : (i.modality === "secundaria" ? "sin-secundaria" : "pedido");
     if (i.entrega === "sin-secundaria") {
       return res.status(409).json({ error: esBundle(i)
         ? `"${i.title}" se vende solo como cuenta principal.`
@@ -223,7 +228,7 @@ async function pagar(req, res, body) {
     let activa = false;
     try { activa = await entregaAutoActiva(); } catch (err) { console.error("[entrega-auto] ajustes:", err.message); }
     if (activa) {
-      await entregarAuto(user, items, cod);
+      await entregarAuto({ ...user, console: consola }, items, cod);
       entregados = items.filter(i => i.auto?.ok);
       if (entregados.length) {
         const todos = entregados.length === items.length;

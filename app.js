@@ -3872,10 +3872,18 @@ function renderCart() {
 // inventario de Entrega inmediata). 🕐 "pedido": hay que comprar la licencia y
 // preparar la cuenta (1 a 3 h). Una secundaria sin cupo no se puede pagar con
 // saldo: casi nunca hay. Misma regla que api/_inventario.js (entregaDe).
+// Consola para la entrega: la del perfil o, si el perfil no tiene (cuentas de
+// admin), la que se eligió en el carrito.
+const CONSOLA_KEY = "rmd_consola";
+function consolaCliente() {
+  const p = String(currentUser?.console || "").toUpperCase();
+  if (["PS5", "PS4", "XBOX"].includes(p)) return p;
+  try { const e = localStorage.getItem(CONSOLA_KEY) || ""; return ["PS5", "PS4", "XBOX"].includes(e) ? e : ""; } catch { return ""; }
+}
 function entregaCarrito(item) {
   // Con la consola del perfil: un cliente de PS5 puede usar el cupo PS5 de un
   // juego de PS4; uno de PS4 solo cupos PS4 (igual que api/_inventario.js).
-  const c = String(currentUser?.console || "").toUpperCase();
+  const c = consolaCliente();
   if (/^bundle:/i.test(String(item.id))) {
     if (item.modality === "secundaria") return "sin-secundaria";
     const inv = comboBundles[String(item.id).replace(/^bundle:/i, "").toUpperCase()];
@@ -4312,14 +4320,25 @@ async function montarPagoTarjeta(items) {
     return;
   }
   const alcanza = t.saldo >= total;
+  const sinConsolaPerfil = !["PS5", "PS4", "XBOX"].includes(String(currentUser?.console || "").toUpperCase());
+  const elegida = consolaCliente();
   box.innerHTML = `
     <div class="trey-cart">
       <div class="trey-cart-saldo">👑 Tu Tarjeta del Rey: <strong>${formatCRC(t.saldo)}</strong></div>
+      ${sinConsolaPerfil ? `<label class="trey-cart-consola">¿En qué consola vas a jugar?
+        <select id="treyConsola"><option value="">Elegí…</option>${["PS5", "PS4", "XBOX"].map(c => `<option value="${c}"${c === elegida ? " selected" : ""}>${c === "XBOX" ? "Xbox" : c}</option>`).join("")}</select></label>` : ""}
       ${fuera ? `<p class="trey-cart-nota">Se pagan ${pagables.length} juego(s); la secundaria sin cupo queda en el carrito.</p>` : ""}
       <button type="button" class="cta trey-cart-btn" id="pagarTarjetaBtn">${alcanza ? `Pagar ${formatCRC(total)} con mi saldo` : `Usar mi saldo (${formatCRC(t.saldo)}) y pagar ${formatCRC(total - t.saldo)} por SINPE`}</button>
       <p class="trey-cart-nota">Si no podemos entregarte, te devolvemos el saldo al instante.</p>
     </div>`;
-  document.getElementById("pagarTarjetaBtn").addEventListener("click", () => pagarConTarjeta(pagables));
+  document.getElementById("pagarTarjetaBtn").addEventListener("click", () => {
+    if (sinConsolaPerfil && !consolaCliente()) { showToast("Elegí en qué consola vas a jugar"); document.getElementById("treyConsola")?.focus(); return; }
+    pagarConTarjeta(pagables);
+  });
+  document.getElementById("treyConsola")?.addEventListener("change", (e) => {
+    try { localStorage.setItem(CONSOLA_KEY, e.target.value); } catch {}
+    renderCart(); // las etiquetas ⚡/🕐 dependen de la consola
+  });
 }
 
 let pagandoTarjeta = false; // evita el doble toque (creaba dos pedidos)
@@ -4346,7 +4365,7 @@ async function pagarConTarjetaSeguro(items) {
   const btn = document.getElementById("pagarTarjetaBtn");
   if (btn) { btn.disabled = true; btn.textContent = "Pagando…"; }
   try {
-    const r = await apiPost("/api/tarjeta", { action: "pagar", items: items.map(({ entrega, ...i }) => i) });
+    const r = await apiPost("/api/tarjeta", { action: "pagar", items: items.map(({ entrega, ...i }) => i), consola: consolaCliente() });
     // Salen del carrito solo los que se pagaron (una secundaria sin cupo queda).
     const pagados = new Set(items.map(i => `${i.id}|${i.modality}`));
     saveCart(loadCart().filter(i => !pagados.has(`${i.id}|${i.modality}`)));
@@ -4410,6 +4429,7 @@ const MOTIVO_NO_AUTO = {
   precio: "el precio pagado no coincide con el de la tienda (revisalo).",
   consola: "no hay cupo libre para la consola del perfil del cliente.",
   "sin-cupo": "no hay una cuenta con ese juego exacto y cupo libre.",
+  "sin-consola": "el cliente no tiene consola en su perfil.",
   "cupo-ganado": "otra compra se llevó el último cupo en el mismo instante.",
   error: "error al cargar la venta (mirá el registro de la app).",
 };

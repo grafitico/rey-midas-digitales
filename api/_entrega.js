@@ -130,7 +130,11 @@ export async function entregarAuto(cliente, items, codigoPedido) {
         const cupo = cupoPara(cu, item, cliente.console);
         if (cupo) { elegido = { cuenta: cu, cupo }; break; }
       }
-      if (!elegido) { item.auto = { ok: false, motivo: cuentas.some(cu => cuentaDelJuego(cu, item)) ? "consola" : "sin-cupo" }; continue; }
+      if (!elegido) {
+        const hayCuenta = cuentas.some(cu => cuentaDelJuego(cu, item));
+        item.auto = { ok: false, motivo: !hayCuenta ? "sin-cupo" : !cliente.console ? "sin-consola" : "consola" };
+        continue;
+      }
       const { cuenta, cupo } = elegido;
       const bundle = esBundle(item) ? bundlePorId(bundleIdDe(item)) : null;
       const venta = await crearVentaInterna({ id: cliente.id, customer_number: cliente.customer_number }, {

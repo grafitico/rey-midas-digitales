@@ -6221,3 +6221,5 @@ html { scroll-behavior: smooth; }
 .bundle-carrito { display: grid; gap: 0.45rem; margin: 1rem 0 0.4rem; }
 .bundle-carrito .cta { width: 100%; text-align: center; margin: 0; }
 .bundle-carrito-nota { font-size: 0.78rem; color: var(--text-dim); }
+.trey-cart-consola { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--text-dim); }
+.trey-cart-consola select { padding: 0.5rem 0.6rem; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
