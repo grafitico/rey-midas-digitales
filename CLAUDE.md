@@ -206,7 +206,10 @@
   sin consola en el perfil, el carrito pregunta "¿En qué consola vas a
   jugar?" (localStorage `rmd_consola`, va como `consola` en `pagar`); si el
   perfil tiene consola, manda la del perfil. Admin muestra por qué un
-  juego no se entregó solo (`MOTIVO_NO_AUTO`).
+  juego no se entregó solo (`MOTIVO_NO_AUTO`; motivo desconocido se muestra
+  tal cual). En cada pedido pendiente, "⚡ Entregar automático" (acción
+  `pedido-auto`) hace la misma entrega con un toque; si el cliente no tiene
+  consola en el perfil, la elige el admin ahí.
 - **Bundles PS en el carrito (30/11/2026):** en /ps-bundle/BPS… hay
   "🛒 Agregar al carrito (Principal)" (id de carrito `bundle:BPS005`,
   plataforma "PS5/PS4"; solo principal, la secundaria va por WhatsApp). El

@@ -4567,10 +4567,12 @@ async function loadAdminTarjeta() {
       <div class="trey-adm-pedido">
         <div><b>${escapeHtml(p.id.slice(0, 8).toUpperCase())}</b> · ${cli(p.app_users)}${p.app_users?.phone ? ` · ${escapeHtml(p.app_users.phone)}` : ""}<br>
           <small>${new Date(p.created_at).toLocaleString("es-CR")}</small>
-          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.auto?.ok ? ` · <b class="trey-auto-ok">⚡ entregado solo (${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)})</b>` : i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}${i.auto && !i.auto.ok && MOTIVO_NO_AUTO[i.auto.motivo] ? `<br><small class="trey-motivo">No se entregó solo: ${MOTIVO_NO_AUTO[i.auto.motivo]}</small>` : ""}</li>`).join("")}</ul>
+          <ul>${(p.items || []).map(i => `<li>${escapeHtml(i.title)} (${escapeHtml(i.platform)}) — ${i.modality === "principal" ? "Principal" : "Secundaria"} — ${formatCRC(i.priceCRC)}${i.auto?.ok ? ` · <b class="trey-auto-ok">⚡ entregado solo (${i.auto.modality === "secundaria" ? "Secundaria" : "Principal"} ${escapeHtml(i.auto.platform)})</b>` : i.entrega ? ` · <b>${i.entrega === "inmediata" ? "⚡ hay cupo" : "🕐 por pedido"}</b>` : ""}${i.auto && !i.auto.ok && !i.auto.deshecha ? `<br><small class="trey-motivo">No se entregó solo: ${MOTIVO_NO_AUTO[i.auto.motivo] || escapeHtml(String(i.auto.motivo || "motivo desconocido"))}</small>` : ""}</li>`).join("")}</ul>
           Total ${formatCRC(p.total)} · <b>pagó ${formatCRC(p.pagado_saldo)} con saldo</b>${p.resto ? ` · falta ${formatCRC(p.resto)} por SINPE` : ""}
           <br><small>Revisá que los precios sean los de la tienda antes de entregar.</small></div>
         <div class="trey-adm-acc">
+          <button type="button" class="pc-btn trey-btn-auto" data-pedido-auto="${escapeAttr(p.id)}">⚡ Entregar automático</button>
+          ${["PS5", "PS4", "XBOX"].includes(String(p.app_users?.console || "").toUpperCase()) ? `<small class="field-hint">Consola: ${escapeHtml(p.app_users.console)}</small>` : `<select class="trey-adm-consola" data-pedido-consola="${escapeAttr(p.id)}" aria-label="Consola del cliente"><option value="">Consola del cliente…</option><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="XBOX">Xbox</option></select>`}
           <button type="button" class="pc-btn" data-pedido="${escapeAttr(p.id)}" data-estado="entregado">✅ Entregado</button>
           <button type="button" class="pc-btn" data-pedido="${escapeAttr(p.id)}" data-estado="cancelado">↩️ Cancelar y devolver</button>
         </div>
@@ -4688,6 +4690,19 @@ async function loadAdminTarjeta() {
     catch (err) { showToast(err.message); }
   }));
   montarInterruptorAuto();
+  box.querySelectorAll("[data-pedido-auto]").forEach(b => b.addEventListener("click", async () => {
+    const id = b.dataset.pedidoAuto;
+    const sel = box.querySelector(`[data-pedido-consola="${id}"]`);
+    if (sel && !sel.value) { showToast("Elegí la consola del cliente"); sel.focus(); return; }
+    if (!confirm("¿Entregar este pedido automáticamente? Se busca cupo y se carga la venta sola (contraseña y 2 códigos). Si hay resto por SINPE, confirmá antes que lo recibiste.")) return;
+    b.disabled = true; b.textContent = "Entregando…";
+    try {
+      const r = await apiPost("/api/tarjeta", { action: "pedido-auto", id, consola: sel?.value || undefined });
+      const malos = r.items.filter(i => i.auto && !i.auto.ok).map(i => `${i.title}: ${MOTIVO_NO_AUTO[i.auto.motivo] || i.auto.motivo}`);
+      showToast(r.entregados ? `⚡ ${r.entregados} entregado(s)${malos.length ? ` · ${malos.length} no` : ""}` : `No se pudo: ${malos.join(" · ") || "sin cambios"}`, r.entregados ? "success" : "error");
+      loadAdminTarjeta();
+    } catch (err) { showToast(err.message, "error"); b.disabled = false; b.textContent = "⚡ Entregar automático"; }
+  }));
   box.querySelectorAll("[data-envio]").forEach(b => b.addEventListener("click", async () => {
     const ok = b.dataset.estado === "acreditado";
     if (!confirm(ok ? "¿Ya recibiste el SINPE? Se le acredita al cliente que recibe el regalo (con el premio) y les llega el aviso a los dos." : "¿Cancelar este pedido de regalo?")) return;

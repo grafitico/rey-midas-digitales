@@ -20,6 +20,7 @@
 //   { action: "regalo-cancelar", id }             cliente: cancela su pedido de regalo sin pagar
 //   { action: "envio", id, estado }               admin: "acreditado" (pago recibido) o "cancelado"
 //   { action: "entrega-auto", activa? }           admin: lee o cambia el interruptor de la ⚡ entrega automática
+//   { action: "pedido-auto", id, consola? }        admin: "⚡ Entregar automático" un pedido pendiente (busca cupo y carga la venta)
 //
 // El saldo solo sirve para comprar en la tienda: no se retira ni se transfiere.
 import crypto from "crypto";
@@ -68,6 +69,7 @@ export default async function handler(req, res) {
     if (a === "regalo-cancelar") return await regaloCancelar(req, res, body);
     if (a === "envio") return await resolverEnvio(req, res, body);
     if (a === "entrega-auto") return await ajusteEntregaAuto(req, res, body);
+    if (a === "pedido-auto") return await pedidoAuto(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
     if (tarjetaMissing(err)) return res.status(503).json({ error: "La Tarjeta del Rey todavía no está activa: corré migrations/add_tarjeta_rey.sql en Supabase (SQL Editor → New query → Run).", falta_migracion: true });
@@ -251,6 +253,36 @@ async function pagar(req, res, body) {
     entregados: entregados.map(i => ({ id: i.id, title: i.title, modality: i.auto.modality, platform: i.auto.platform })) }, saldo: nuevo });
 }
 
+// Admin: entregar con un toque un pedido pendiente (lo que la entrega
+// automática no pudo, o se pagó con el interruptor apagado). Misma lógica que
+// la automática: cupo de la consola, precio del servidor, último cupo seguro.
+// El admin confirma el SINPE del resto, si lo hay.
+async function pedidoAuto(req, res, body) {
+  await requireAdmin(req);
+  if (!UUID.test(String(body.id || ""))) return res.status(400).json({ error: "Pedido inválido" });
+  const p = (await sb(`tarjeta_pedidos?id=eq.${body.id}&select=id,user_id,items,estado,pagado_saldo,resto`))[0];
+  if (!p) return res.status(404).json({ error: "Ese pedido no existe." });
+  if (p.estado !== "pendiente") return res.status(409).json({ error: "Ese pedido ya no está pendiente." });
+  const cliente = (await sb(`app_users?id=eq.${p.user_id}&select=id,full_name,customer_number,console`))[0];
+  if (!cliente) return res.status(404).json({ error: "El cliente de ese pedido ya no existe." });
+  const val = c => ["PS5", "PS4", "XBOX"].includes(String(c || "").toUpperCase()) ? String(c).toUpperCase() : "";
+  const consola = val(cliente.console) || val(body.consola);
+  const items = p.items || [];
+  const faltan = items.filter(i => !i.auto?.ok);
+  await entregarAuto({ ...cliente, console: consola }, faltan, p.id.slice(0, 8).toUpperCase());
+  const todos = items.every(i => i.auto?.ok);
+  // Solo si sigue pendiente (que nadie lo haya cancelado mientras tanto).
+  const guardado = await sb(`tarjeta_pedidos?id=eq.${p.id}&estado=eq.pendiente&select=id`, { method: "PATCH", headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ items, ...(todos ? { estado: "entregado", resuelto_at: new Date().toISOString(), nota: "⚡ Entrega automática (desde Admin)" } : {}) }) });
+  const nuevos = faltan.filter(i => i.auto?.ok);
+  if (!guardado.length) { await deshacerEntregas(nuevos); return res.status(409).json({ error: "El pedido cambió mientras tanto; no se entregó." }); }
+  if (nuevos.length) {
+    await avisar(cliente.id, `⚡ ¡Listo! ${nuevos.length === 1 ? "Tu juego ya está" : "Tus juegos ya están"} en Mis compras`,
+      `${nuevos.map(i => i.title).join(", ")}: entrá a Mi cuenta para ver el correo, la contraseña y tus códigos.`, "/mi-cuenta", "Ver mis compras");
+  }
+  res.status(200).json({ ok: true, entregados: nuevos.length, todos, items: items.map(i => ({ title: i.title, auto: i.auto || null })) });
+}
+
 const rmDe = n => `RM-${String(n || 0).padStart(4, "0")}`;
 async function avisarAdmins(titulo, cuerpo) {
   try {
@@ -292,7 +324,7 @@ async function admin(req, res) {
   const users = ids.length ? await sb(`app_users?id=in.(${ids.join(",")})&select=id,full_name,customer_number,email`) : [];
   const um = new Map(users.map(u => [u.id, u]));
   const saldos = [...por.values()].map(s => ({ ...s, cliente: um.get(s.user_id) || null })).sort((a, b) => b.saldo - a.saldo);
-  const pedidos = await sb(`tarjeta_pedidos?select=id,items,total,pagado_saldo,resto,estado,nota,created_at,resuelto_at,app_users(full_name,customer_number,phone)&order=created_at.desc&limit=60`);
+  const pedidos = await sb(`tarjeta_pedidos?select=id,items,total,pagado_saldo,resto,estado,nota,created_at,resuelto_at,app_users(full_name,customer_number,phone,console)&order=created_at.desc&limit=60`);
   const regalos = await sb(`tarjeta_regalos?select=id,codigo,monto,bono,estado,para,mensaje,canjeado_at,created_at,app_users(full_name,customer_number)&order=created_at.desc&limit=60`);
   const circulante = saldos.reduce((s, x) => s + Math.max(0, x.saldo), 0);
   const sinCanjear = regalos.filter(r => r.estado === "activo").reduce((s, r) => s + r.monto + r.bono, 0);
