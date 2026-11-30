@@ -3750,7 +3750,7 @@ async function renderBundle(id, type = "nintendo") {
             <div class="bundle-carrito">
               <button type="button" class="cta" id="bundleAddBtn">🛒 Agregar al carrito (Principal · ${formatCRC(Number(b.priceCRC_principal ?? b.priceCRC))})</button>
               <div class="cart-entrega" id="bundleEntrega"></div>
-              <p class="bundle-carrito-nota">Por la tienda el bundle se vende como cuenta principal. ¿Querés la secundaria? Pedila por WhatsApp.</p>
+              <p class="bundle-carrito-nota">Por la tienda el bundle se vende como cuenta principal. ¿Querés ${type === "xbox" ? "el Segundo plano? Pedilo" : "la secundaria? Pedila"} por WhatsApp.</p>
             </div>` : ""}
           <div class="bundle-cta-row">
             <a class="cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${waMsg}" target="_blank" rel="noopener">
