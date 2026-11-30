@@ -185,10 +185,27 @@ async function pagar(req, res, body) {
   const saldo = await saldoDe(user.id);
   const usar = Math.min(saldo, total);
   if (usar <= 0) return res.status(409).json({ error: "Tu Tarjeta del Rey no tiene saldo." });
+  // Doble toque / doble envío: un pedido igual del mismo cliente en los
+  // últimos 2 minutos no se cobra otra vez.
+  const firma = firmaItems(items);
+  const hace2 = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+  const recientes = () => sb(`tarjeta_pedidos?user_id=eq.${user.id}&created_at=gte.${encodeURIComponent(hace2)}&estado=neq.cancelado&select=id,items,created_at&order=created_at.asc&limit=20`);
+  if ((await recientes()).some(p => firmaItems(p.items) === firma)) {
+    return res.status(409).json({ error: "Ya pagaste este mismo pedido hace un momento. Revisá Mi cuenta.", duplicado: true });
+  }
   const pedido = (await sb(`tarjeta_pedidos`, {
     method: "POST", headers: { Prefer: "return=representation" },
     body: JSON.stringify({ user_id: user.id, items, total, pagado_saldo: usar, resto: total - usar }),
   }))[0];
+  // Si dos envíos iguales llegaron a la vez, los dos pasaron el control de
+  // arriba: vale el pedido más viejo (las dos solicitudes llegan a la misma
+  // respuesta) y el otro se anula ANTES de cobrar.
+  const iguales = (await recientes()).filter(p => firmaItems(p.items) === firma)
+    .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || String(a.id).localeCompare(String(b.id)));
+  if (iguales.length > 1 && iguales[0].id !== pedido.id) {
+    await sb(`tarjeta_pedidos?id=eq.${pedido.id}`, { method: "PATCH", body: JSON.stringify({ estado: "cancelado", nota: "Duplicado (doble toque): no se cobró", resuelto_at: new Date().toISOString() }) });
+    return res.status(409).json({ error: "Ya pagaste este mismo pedido hace un momento. Revisá Mi cuenta.", duplicado: true });
+  }
   let nuevo;
   try {
     nuevo = await mover(user.id, -usar, "compra", { nota: `Pedido ${pedido.id.slice(0, 8).toUpperCase()}`, pedido: pedido.id });
@@ -247,6 +264,8 @@ async function ajusteEntregaAuto(req, res, body) {
   const activa = await entregaAutoActiva();
   res.status(200).json({ activa: activa === true, falta_migracion: activa === null });
 }
+
+const firmaItems = items => (items || []).map(i => `${i.id}|${i.modality}|${i.priceCRC}`).sort().join(",");
 
 // ---- Admin ----
 async function admin(req, res) {

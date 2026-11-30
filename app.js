@@ -4278,9 +4278,22 @@ async function montarPagoTarjeta(items) {
   document.getElementById("pagarTarjetaBtn").addEventListener("click", () => pagarConTarjeta(pagables));
 }
 
+let pagandoTarjeta = false; // evita el doble toque (creaba dos pedidos)
 async function pagarConTarjeta(pagables) {
+  if (pagandoTarjeta) return;
   const items = pagables && pagables.length ? pagables : loadCart();
   if (!items.length) return;
+  pagandoTarjeta = true;
+  const btn0 = document.getElementById("pagarTarjetaBtn");
+  if (btn0) btn0.disabled = true;
+  try { await pagarConTarjetaSeguro(items); }
+  finally {
+    pagandoTarjeta = false;
+    const b = document.getElementById("pagarTarjetaBtn");
+    if (b && b.textContent !== "Pagando…") b.disabled = false;
+  }
+}
+async function pagarConTarjetaSeguro(items) {
   const total = items.reduce((s, i) => s + i.priceCRC, 0);
   const saldo = tarjetaCache?.saldo || 0;
   const usar = Math.min(saldo, total);

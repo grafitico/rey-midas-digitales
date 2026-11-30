@@ -189,7 +189,11 @@
   gana la venta más vieja (`ventaSobra`) y la otra queda pendiente. "Deshacer
   y devolver saldo" (cancelar el pedido) borra las ventas automáticas, libera
   sus códigos y anula los puntos del ranking. Avisos 🔔 al cliente y a los
-  admin. `api/_entrega.js`.
+  admin. `api/_entrega.js`. Doble toque en "Pagar" (30/11/2026, creó dos
+  pedidos en la prueba del dueño): el botón se bloquea al primer toque y el
+  servidor no cobra un pedido igual (mismos juegos y precios) del mismo
+  cliente en 2 minutos; si llegan a la vez, vale el más viejo y el otro se
+  anula antes de cobrar.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
