@@ -10,8 +10,8 @@
 import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter, verifyToken, parseCookies } from "./_lib.js";
 import { BOT_RE } from "../middleware.js";
 import {
-  PUNTOS, TOPE_VISITAS_DIA, MINIMO_PARA_GANAR, NIVELES, PREMIOS, nivelDe, mesDe, codigoDe,
-  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing, analizarEmbajador,
+  PUNTOS, TOPE_VISITAS_DIA, NIVELES, PREMIOS, nivelDe, mesDe, codigoDe,
+  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing, analizarEmbajador, reglasDe, califica,
 } from "./_ranking.js";
 
 const limiteVisitas = createRateLimiter({ perMinute: 20, perHour: 200, globalPerHour: 20000 });
@@ -105,12 +105,12 @@ async function tabla(req, res, body) {
   res.setHeader("Cache-Control", "no-store");
   if (cacheTabla.data && cacheTabla.mes === mes && Date.now() - cacheTabla.t < 60000) return res.status(200).json(cacheTabla.data);
   const filas = (await sumarMes(mes)).slice(0, 10);
-  const prev = (await sumarMes(mesAnterior(mes))).filter(f => f.puntos >= MINIMO_PARA_GANAR).slice(0, 3);
+  const prev = (await sumarMes(mesAnterior(mes))).filter(f => califica(f, reglasDe(mesAnterior(mes)))).slice(0, 3);
   const n = await nombres([...filas, ...prev].map(f => f.id));
   const publico = f => ({ alias: alias(n.get(f.id)?.full_name, n.get(f.id)?.customer_number), puntos: f.puntos, nivel: nivelDe(f.puntos), compras: f.compra, registros: f.registro });
   const data = {
     mes, top: filas.map(publico), ganadores_mes_anterior: prev.map(publico), mes_anterior: mesAnterior(mes),
-    reglas: { puntos: PUNTOS, tope_visitas_dia: TOPE_VISITAS_DIA, minimo: MINIMO_PARA_GANAR, niveles: NIVELES, premios: PREMIOS },
+    reglas: { puntos: PUNTOS, tope_visitas_dia: TOPE_VISITAS_DIA, ...reglasDe(mes), niveles: NIVELES, premios: PREMIOS },
   };
   cacheTabla = { t: Date.now(), mes, data };
   res.status(200).json(data);
@@ -127,7 +127,7 @@ async function mio(req, res) {
     mes, codigo: codigoDe(user.customer_number), puntos: yo.puntos, posicion: i >= 0 ? i + 1 : null, total: filas.length,
     desglose: { visitas: yo.visita || 0, registros: yo.registro || 0, compras: yo.compra || 0 },
     nivel: nivelDe(yo.puntos), siguiente: sig ? { nombre: sig.nombre, faltan: sig.desde - yo.puntos } : null,
-    reglas: { puntos: PUNTOS, tope_visitas_dia: TOPE_VISITAS_DIA, minimo: MINIMO_PARA_GANAR },
+    reglas: { puntos: PUNTOS, tope_visitas_dia: TOPE_VISITAS_DIA, ...reglasDe(mes) },
   });
 }
 
@@ -135,14 +135,16 @@ async function admin(req, res, body) {
   await requireAdmin(req);
   const mes = MES_RE.test(String(body.mes || "")) ? body.mes : mesDe();
   const filas = await sumarMes(mes);
+  const ganadores = filas.filter(f => califica(f, reglasDe(mes))).slice(0, 3).map(f => f.id);
   const n = await nombres(filas.map(f => f.id));
   // Para revisar antes de premiar: cuántas visitas vienen de cuántas personas distintas.
   const vis = await sbAll(`ranking_eventos?mes=eq.${mes}&tipo=eq.visita&anulado=eq.false&select=ref_user_id,visitante&limit=100000`);
   const distintos = new Map();
   for (const v of vis) { if (!distintos.has(v.ref_user_id)) distintos.set(v.ref_user_id, new Set()); distintos.get(v.ref_user_id).add(v.visitante); }
   res.status(200).json({
-    mes, minimo: MINIMO_PARA_GANAR, premios: PREMIOS,
+    ...reglasDe(mes), mes, premios: PREMIOS,
     filas: filas.map((f, i) => ({
+      lugar: ganadores.indexOf(f.id) + 1 || null, // 1–3 si gana premio con las reglas del mes
       posicion: i + 1, ref_user_id: f.id, nombre: n.get(f.id)?.full_name || "", email: n.get(f.id)?.email || "",
       codigo: codigoDe(n.get(f.id)?.customer_number), puntos: f.puntos, nivel: nivelDe(f.puntos),
       visitas: f.visita || 0, visitantes_distintos: distintos.get(f.id)?.size || 0, registros: f.registro || 0, compras: f.compra || 0,

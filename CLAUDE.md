@@ -143,7 +143,9 @@
   invitado +10 (auth.js) y venta a un invitado +50 (purchases.js create; canjes
   no). Mensual, página /ranking (arcade), Mi cuenta y Admin → 🏆 Ranking
   (anular puntos). Premios: 1.º un bundle, 2.º un juego de Entrega inmediata,
-  3.º 1 mes de TV; mínimo 30 pts. Contra trampas (29/11/2026): el `vid` lo
+  3.º 1 mes de TV. Desde diciembre 2026 (`reglasDe(mes)` en api/_ranking.js):
+  registro +5 (antes +10) y para ganar 150 pts Y 3 compras de invitados en el
+  mes; noviembre 2026 y antes se cierran con 30 pts sin compras. Contra trampas (29/11/2026): el `vid` lo
   manda el navegador, así que los topes se cuentan por IP (los 16 primeros
   caracteres de `visitante` son la huella de la IP): 3 visitas por IP y
   embajador en 24 h, 2 registros con puntos por IP y embajador al mes (el
