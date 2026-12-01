@@ -45,14 +45,26 @@ function pareceCodigo(c) {
   const letras = c.replace(/-/g, "");
   return letras.length >= 6 && (letras === letras.toUpperCase() || letras === letras.toLowerCase()) && !PALABRAS.has(letras.toLowerCase());
 }
+// Forma de código sin mirar mayúsculas: Sony también da códigos de solo
+// letras mezcladas (aBcDeF), que pareceCodigo rechaza para no tomar palabras.
+const formaCodigo = c => /^[A-Za-z0-9-]{4,20}$/.test(c) && /[A-Za-z0-9]{4}/.test(c.replace(/-/g, "")) && !PALABRAS.has(c.replace(/-/g, "").toLowerCase());
+const limpiar = t => t.trim().replace(/^[-•*·]+/, "").replace(/[.)]+$/, "");
 export function parseCodigosDetalle(texto) {
   const codigos = [], ignorados = [];
-  for (const t of String(texto || "").split(/[\s,;|]+/)) {
-    const c = t.trim().replace(/^[-•*·]+/, "").replace(/[.)]+$/, "");
-    if (!c) continue;
-    if (/^\d{1,2}$/.test(c)) continue; // numeración "1." "2)"
-    if (pareceCodigo(c)) { if (!codigos.includes(c)) codigos.push(c); }
-    else if (!ignorados.includes(t.trim())) ignorados.push(t.trim());
+  const lineas = String(texto || "").split(/\r?\n/).map(l =>
+    l.split(/[\s,;|]+/).map(t => [t.trim(), limpiar(t)]).filter(([, c]) => c && !/^\d{1,2}$/.test(c))); // sin numeración "1." "2)"
+  const todos = lineas.flat().map(([, c]) => c);
+  // Un set de Sony pegado entero: 3 o más, todos con forma de código y del
+  // mismo largo → se aceptan todos, aunque mezclen mayúsculas y minúsculas.
+  const setParejo = todos.length >= 3 && todos.every(formaCodigo) && new Set(todos.map(c => c.length)).size === 1;
+  for (const toks of lineas) {
+    // Un código solo en su renglón (lo que pide el formulario) también entra
+    // con mayúsculas y minúsculas mezcladas; en una frase rige pareceCodigo.
+    const solo = toks.length === 1;
+    for (const [orig, c] of toks) {
+      if ((setParejo || solo) ? formaCodigo(c) : pareceCodigo(c)) { if (!codigos.includes(c)) codigos.push(c); }
+      else if (!ignorados.includes(orig)) ignorados.push(orig);
+    }
   }
   return { codigos, ignorados };
 }
