@@ -2,7 +2,7 @@
 // puntos. Lo usan api/ranking.js (visitas, tabla, panel), api/auth.js
 // (registro de un invitado) y api/purchases.js (compra de un invitado).
 import crypto from "crypto";
-import { sb } from "./_lib.js";
+import { sb, sbAll } from "./_lib.js";
 
 export const PUNTOS = { visita: 1, registro: 10, compra: 50 };
 export const TOPE_VISITAS_DIA = 30;      // puntos por visitas que un embajador suma por día
@@ -20,6 +20,55 @@ export function reglasDe(mes) {
   ] };
   return { lugares: [0, 1, 2].map(() => ({ minimo: 30, registros: 0, compras: 0 })) };
 }
+// Registros que no cuentan (desde diciembre 2026): de un mismo embajador,
+// solo vale el PRIMER invitado de cada conexión (prefijo de IP de la huella),
+// y no vale un invitado que se llama igual que otro anterior o que el propio
+// embajador. Se mira toda la historia del embajador, no solo el mes. Se
+// calcula al sumar (no al registrarse) porque con Google el nombre llega
+// después, en "completar datos".
+export const filtraRegistros = mes => String(mes) >= REGLAS_NUEVAS_DESDE;
+export const normNombre = n => String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-zñ ]/g, " ").replace(/\s+/g, " ").trim();
+// registros: los de UN embajador (cualquier mes). → Map(id del evento → motivo)
+export function registrosQueNoCuentan(registros, nombreDe, nombreEmbajador) {
+  const out = new Map(), ips = new Map(), noms = new Map();
+  const ne = normNombre(nombreEmbajador);
+  if (ne.length >= 5) noms.set(ne, "el embajador");
+  for (const r of [...registros].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))) {
+    const ip = r.visitante ? String(r.visitante).slice(0, 16) : "";
+    const nombre = nombreDe(r.user_id) || "";
+    const nom = normNombre(nombre);
+    const quien = nombre || "otro invitado";
+    if (ip && ips.has(ip)) out.set(r.id, `misma conexión que ${ips.get(ip)}`);
+    else if (nom.length >= 5 && noms.has(nom)) out.set(r.id, `se llama igual que ${noms.get(nom)}`);
+    if (ip && !ips.has(ip)) ips.set(ip, quien);
+    if (nom.length >= 5 && !noms.has(nom)) noms.set(nom, quien);
+  }
+  return out;
+}
+const trozos = (l, n) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, i * n + n));
+// Para los registros de un mes (de uno o varios embajadores): cuáles no
+// cuentan, mirando también los registros de meses anteriores.
+export async function registrosInvalidos(mes, regsMes) {
+  if (!regsMes.length) return new Map();
+  const refs = [...new Set(regsMes.map(r => r.ref_user_id))];
+  const previos = [];
+  for (const t of trozos(refs, 50)) {
+    previos.push(...await sbAll(`ranking_eventos?tipo=eq.registro&anulado=eq.false&mes=lt.${mes}&ref_user_id=in.(${t.join(",")})&select=id,ref_user_id,user_id,visitante,created_at&limit=100000`));
+  }
+  const todos = [...previos, ...regsMes];
+  const ids = [...new Set([...refs, ...todos.map(r => r.user_id).filter(Boolean)])];
+  const nombre = new Map();
+  for (const t of trozos(ids, 100)) for (const u of await sb(`app_users?id=in.(${t.join(",")})&select=id,full_name`)) nombre.set(u.id, u.full_name || "");
+  const delMes = new Set(regsMes.map(r => r.id));
+  const out = new Map();
+  for (const ref of refs) {
+    const m = registrosQueNoCuentan(todos.filter(r => r.ref_user_id === ref), id => nombre.get(id), nombre.get(ref));
+    for (const [id, motivo] of m) if (delMes.has(id)) out.set(id, motivo);
+  }
+  return out;
+}
+
 export const cumple = (f, req) => f.puntos >= req.minimo && (f.registro || 0) >= req.registros && (f.compra || 0) >= req.compras;
 // Premios del mes: cada lugar, en orden, es para el de más puntos (filas ya
 // ordenadas) que cumple sus requisitos y no ganó un lugar mejor. Un lugar sin
@@ -146,7 +195,10 @@ export async function registrarCompra({ purchaseId, userId, esCanje }) {
 const DIA_CR = iso => new Date(new Date(iso).getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
 const baseCorreo = e => String(e || "").toLowerCase().split("@")[0].replace(/[\d._+-]/g, "");
 const soloDigitos = t => String(t || "").replace(/\D/g, "").slice(-8);
-export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
+export function analizarEmbajador({ ref, eventos, usuarios, compras, mes, noCuentan = new Map() }) {
+  // Registros que no cuentan (misma conexión o mismo nombre): desde diciembre
+  // se descuentan; en meses anteriores solo se avisa.
+  const fuera = filtraRegistros(mes) ? noCuentan : new Map();
   const conexiones = new Map(); // prefijo de IP → letra
   const letra = v => {
     if (!v) return "";
@@ -159,7 +211,7 @@ export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
   };
   const ev = [...eventos].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
   ev.forEach(e => letra(e.visitante));
-  const vigentes = ev.filter(e => !e.anulado);
+  const vigentes = ev.filter(e => !e.anulado && !fuera.has(e.id));
   const puntos = vigentes.reduce((s, e) => s + (e.puntos || 0), 0);
   const anulados = ev.filter(e => e.anulado).reduce((s, e) => s + (e.puntos || 0), 0);
 
@@ -205,14 +257,18 @@ export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
     return {
       id, nombre: u.full_name || "", codigo: codigoDe(u.customer_number), email: u.email || "",
       telefono: u.phone || "", consola: u.console || "", registrado: u.created_at || r?.created_at || "",
-      conexion: r ? letra(r.visitante) : "", puntos: r && !r.anulado ? r.puntos : 0,
-      sin_puntos: !r ? "Se registró con su enlace pero no sumó (tope por conexión o de otro mes)" : r.anulado ? "Anulado" : "",
+      conexion: r ? letra(r.visitante) : "", puntos: r && !r.anulado && !fuera.has(r.id) ? r.puntos : 0,
+      sin_puntos: !r ? "Se registró con su enlace pero no sumó (tope por conexión o de otro mes)" : r.anulado ? "Anulado"
+        : noCuentan.has(r.id) ? `${fuera.has(r.id) ? "No cuenta" : "Con la regla de diciembre no contaría"}: ${noCuentan.get(r.id)}` : "",
       compras: cs.length, monto: cs.reduce((s, c) => s + (Number(c.amount) || 0), 0),
     };
   }).sort((a, b) => String(a.registrado).localeCompare(String(b.registrado)));
 
   const alertas = [];
   const aviso = (nivel, texto) => alertas.push({ nivel, texto });
+  if (noCuentan.size) aviso(fuera.size ? "alta" : "media", fuera.size
+    ? `${noCuentan.size} ${noCuentan.size === 1 ? "registro no cuenta" : "registros no cuentan"} (misma conexión que otro invitado o mismo nombre): no suman puntos ni registros.`
+    : `${noCuentan.size} ${noCuentan.size === 1 ? "registro no contaría" : "registros no contarían"} con la regla de diciembre (misma conexión o mismo nombre). Este mes se contó; si querés, anulalos.`);
   // Registros desde una misma conexión.
   const regPorCon = new Map();
   for (const r of regs) { const l = letra(r.visitante); if (l) regPorCon.set(l, (regPorCon.get(l) || 0) + 1); }
@@ -252,7 +308,7 @@ export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
       puntos, anulados, visitas: visitas.length, visitas_puntos: visitas.filter(v => !v.anulado).length,
       registros: regs.length, compras: comps.length, conexiones: conexiones.size,
       requisitos: (() => {
-        const f = { puntos, registro: regs.filter(x => !x.anulado).length, compra: comps.filter(x => !x.anulado).length };
+        const f = { puntos, registro: regs.filter(x => !x.anulado && !fuera.has(x.id)).length, compra: comps.filter(x => !x.anulado).length };
         const lugares = reglasDe(mes).lugares;
         return { lugares, registros_validos: f.registro, compras_validas: f.compra, mejor_lugar: lugares.findIndex(req => cumple(f, req)) + 1 || null };
       })(),

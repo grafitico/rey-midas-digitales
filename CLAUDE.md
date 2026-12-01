@@ -147,7 +147,12 @@
   (`reglasDe(mes)` y `ganadoresDe` en api/_ranking.js; copia en `RK_LUGARES`
   de app.js): 1.º 100 pts + 3 ventas a invitados, 2.º 90 pts + 3 registros +
   2 ventas, 3.º 50 pts + 3 registros + 1 venta; cada premio va al de más puntos
-  que lo cumple. Noviembre 2026 y antes se cierran con 30 pts sin compras. Contra trampas (29/11/2026): el `vid` lo
+  que lo cumple. Noviembre 2026 y antes se cierran con 30 pts sin compras.
+  Registros que no cuentan (desde diciembre, `registrosInvalidos` en
+  api/_ranking.js, se calcula al sumar): de un embajador vale solo el primer
+  invitado de cada conexión (toda su historia) y ninguno que se llame igual
+  que otro invitado o que el embajador; 🔍 Revisar dice por qué (en noviembre
+  solo avisa). Contra trampas (29/11/2026): el `vid` lo
   manda el navegador, así que los topes se cuentan por IP (los 16 primeros
   caracteres de `visitante` son la huella de la IP): 3 visitas por IP y
   embajador en 24 h, 2 registros con puntos por IP y embajador al mes (el

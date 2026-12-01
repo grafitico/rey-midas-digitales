@@ -11,7 +11,7 @@ import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfi
 import { BOT_RE } from "../middleware.js";
 import {
   PUNTOS, TOPE_VISITAS_DIA, NIVELES, PREMIOS, nivelDe, mesDe, codigoDe,
-  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing, analizarEmbajador, reglasDe, ganadoresDe,
+  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing, analizarEmbajador, reglasDe, ganadoresDe, filtraRegistros, registrosInvalidos,
 } from "./_ranking.js";
 
 const limiteVisitas = createRateLimiter({ perMinute: 20, perHour: 200, globalPerHour: 20000 });
@@ -80,9 +80,12 @@ function alias(nombre, numero) {
 }
 
 async function sumarMes(mes) {
-  const ev = await sbAll(`ranking_eventos?mes=eq.${mes}&anulado=eq.false&select=ref_user_id,tipo,puntos&limit=100000`);
+  const ev = await sbAll(`ranking_eventos?mes=eq.${mes}&anulado=eq.false&select=id,ref_user_id,tipo,puntos,user_id,visitante,created_at&limit=100000`);
+  // Desde diciembre: registros desde la misma conexión o con el mismo nombre no cuentan.
+  const fuera = filtraRegistros(mes) ? await registrosInvalidos(mes, ev.filter(e => e.tipo === "registro")) : new Map();
   const por = new Map();
   for (const e of ev) {
+    if (fuera.has(e.id)) continue;
     const t = por.get(e.ref_user_id) || { id: e.ref_user_id, puntos: 0, visita: 0, registro: 0, compra: 0 };
     t.puntos += e.puntos; t[e.tipo] = (t[e.tipo] || 0) + 1;
     por.set(e.ref_user_id, t);
@@ -165,7 +168,7 @@ async function detalle(req, res, body) {
   const campos = u => u && { id: u.id, full_name: u.full_name, customer_number: u.customer_number, email: u.email, phone: u.phone, console: u.console, created_at: u.created_at, referido_por: u.referido_por };
   const [refs, eventos, referidos] = await Promise.all([
     sb(`app_users?id=eq.${id}&select=*`),
-    sbAll(`ranking_eventos?ref_user_id=eq.${id}&mes=eq.${mes}&select=tipo,puntos,visitante,user_id,purchase_id,ruta,anulado,created_at&order=created_at.asc&limit=100000`),
+    sbAll(`ranking_eventos?ref_user_id=eq.${id}&mes=eq.${mes}&select=id,ref_user_id,tipo,puntos,visitante,user_id,purchase_id,ruta,anulado,created_at&order=created_at.asc&limit=100000`),
     sb(`app_users?referido_por=eq.${id}&select=*&limit=500`),
   ]);
   if (!refs.length) return res.status(404).json({ error: "Ese cliente ya no existe" });
@@ -174,7 +177,9 @@ async function detalle(req, res, body) {
   const otros = faltan.length ? await sb(`app_users?id=in.(${faltan.join(",")})&select=*`) : [];
   const usuarios = [...referidos, ...otros].map(campos);
   const compras = ids.length ? await sb(`purchases?user_id=in.(${ids.join(",")})&select=user_id,amount,purchase_date&limit=2000`) : [];
-  res.status(200).json(analizarEmbajador({ ref: campos(refs[0]), eventos, usuarios, compras, mes }));
+  // Registros que no cuentan (o no contarían, antes de diciembre): misma conexión o mismo nombre.
+  const noCuentan = await registrosInvalidos(mes, eventos.filter(e => e.tipo === "registro" && !e.anulado));
+  res.status(200).json(analizarEmbajador({ ref: campos(refs[0]), eventos, usuarios, compras, mes, noCuentan }));
 }
 
 async function anular(req, res, body) {
