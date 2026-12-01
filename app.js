@@ -7246,7 +7246,7 @@ function cardHTML(g) {
 }
 
 const PLANTILLAS_AVISO = [
-  { nombre: "🏆 Ranking", icono: "🏆", titulo: "¡Arrancó el ranking de embajadores!", cuerpo: "Compartí tu enlace e invitá a tus amigos: cada visita, registro y compra suma puntos. Los 3 primeros del mes ganan un bundle, un juego de Entrega inmediata y 1 mes de TV (hacen falta 150 puntos y 3 compras de tus invitados).", enlace: "/ranking", boton: "Ver el ranking" },
+  { nombre: "🏆 Ranking", icono: "🏆", titulo: "¡Arrancó el ranking de embajadores!", cuerpo: "Compartí tu enlace e invitá a tus amigos: cada visita, registro y compra suma puntos. Los 3 primeros del mes ganan un bundle, un juego de Entrega inmediata y 1 mes de TV (hacen falta 100 puntos y 3 compras de tus invitados).", enlace: "/ranking", boton: "Ver el ranking" },
   { nombre: "⚡ Entrega inmediata", icono: "⚡", titulo: "Juegos con entrega inmediata", cuerpo: "Tenemos cupos listos para entregarte hoy mismo. Mirá cuáles hay disponibles antes de que se acaben.", enlace: "/entrega-inmediata", boton: "Ver disponibles" },
   { nombre: "🔥 Ofertas", icono: "🔥", titulo: "Nuevas ofertas esta semana", cuerpo: "Bajaron de precio varios juegos de PS5 y PS4. Aprovechá mientras duran.", enlace: "/ofertas", boton: "Ver ofertas" },
   { nombre: "🪙 Cofre de Oro", icono: "🪙", titulo: "Tu Cofre de Oro", cuerpo: "Cada compra suma una moneda. Con 7 monedas canjeás un juego gratis del listado especial.", enlace: "/cofre", boton: "Ver el Cofre" },
@@ -12007,7 +12007,7 @@ async function renderRanking() {
           <h2>¿Cómo sumo puntos?</h2>
           <div class="rk-how-grid">
             <div class="rk-how-card"><b>+1</b><span>Una persona nueva abre tu enlace</span><small>máximo 30 por día</small></div>
-            <div class="rk-how-card"><b>+5</b><span>Se registra con tu código o tu enlace</span><small>una vez por persona</small></div>
+            <div class="rk-how-card"><b>+10</b><span>Se registra con tu código o tu enlace</span><small>una vez por persona</small></div>
             <div class="rk-how-card is-gold"><b>+50</b><span>Tu invitado compra</span><small>por cada compra</small></div>
           </div>
           <h2>Premios del mes</h2>
@@ -12016,7 +12016,7 @@ async function renderRanking() {
             <li><span>🥈</span><p>Un juego a elegir de <a href="/entrega-inmediata">Entrega inmediata</a></p></li>
             <li><span>🥉</span><p>1 mes de TV por streaming</p></li>
           </ol>
-          <p class="rk-rules">Niveles del mes: Bronce (10 pts), Plata (50), Oro (150) y Rey Midas (300). Para ganar premio hay que tener al menos <b id="rkMinimo">150</b> puntos <b>y</b> <b id="rkCompras">3</b> compras de tus invitados en el mes.
+          <p class="rk-rules">Niveles del mes: Bronce (10 pts), Plata (50), Oro (150) y Rey Midas (300). Para ganar premio hay que tener al menos <b id="rkMinimo">100</b> puntos <b>y</b> <b id="rkCompras">3</b> compras de tus invitados en el mes.
             El ranking arranca de cero el día 1 de cada mes. No cuentan las visitas propias, repetidas ni de robots; los puntos sospechosos se anulan.
             Los ganadores se anuncian los primeros días del mes y el premio se entrega por WhatsApp.</p>
         </div>
@@ -12038,7 +12038,7 @@ async function renderRanking() {
   // Al podio (y al premio) solo sube quien llega al mínimo del mes: con menos
   // puntos se ve en la tabla, pero no parece que va ganando.
   // Desde diciembre 2026 también hacen falta compras de invitados (reglas.compras_minimas).
-  const minimo = Number(data.reglas?.minimo) || 150;
+  const minimo = Number(data.reglas?.minimo) || 100;
   const comprasMin = Number(data.reglas?.compras_minimas) || 0;
   const podio = top.filter(f => f.puntos >= minimo && (f.compras || 0) >= comprasMin);
   const requisito = comprasMin ? `${minimo} puntos y ${comprasMin} compras de tus invitados` : `${minimo} puntos`;

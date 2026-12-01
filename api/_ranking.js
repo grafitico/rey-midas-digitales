@@ -4,16 +4,14 @@
 import crypto from "crypto";
 import { sb } from "./_lib.js";
 
-// Registro +5 desde el 01/12/2026 (antes +10): los eventos guardan sus
-// puntos, así que los meses anteriores no cambian.
-export const PUNTOS = { visita: 1, registro: 5, compra: 50 };
+export const PUNTOS = { visita: 1, registro: 10, compra: 50 };
 export const TOPE_VISITAS_DIA = 30;      // puntos por visitas que un embajador suma por día
 // Para ganar premio (01/12/2026): ganaba con 30 puntos sin ninguna venta, así
-// que desde diciembre hacen falta 150 puntos Y 3 compras de invitados en el
+// que desde diciembre hacen falta 100 puntos Y 3 compras de invitados en el
 // mes. Noviembre 2026 y antes se cierran con las reglas que estaban publicadas.
 const REGLAS_NUEVAS_DESDE = "2026-12";
 export function reglasDe(mes) {
-  return String(mes) >= REGLAS_NUEVAS_DESDE ? { minimo: 150, compras_minimas: 3 } : { minimo: 30, compras_minimas: 0 };
+  return String(mes) >= REGLAS_NUEVAS_DESDE ? { minimo: 100, compras_minimas: 3 } : { minimo: 30, compras_minimas: 0 };
 }
 export const MINIMO_PARA_GANAR = reglasDe("9999-12").minimo; // reglas vigentes
 export const califica = (f, reglas) => f.puntos >= reglas.minimo && (f.compra || 0) >= reglas.compras_minimas;
