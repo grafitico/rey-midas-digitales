@@ -11327,6 +11327,10 @@ async function openCuentaModal(acc) {
         <input name="fecha_compra" type="date" value="${escapeAttr(v.fecha_compra)}">
       </label>
     </div>
+    ${!c ? `<label>Códigos de verificación (opcional)
+      <textarea name="codigos" rows="4" placeholder="Pegá los 10 códigos de Sony, uno por línea" autocomplete="off"></textarea>
+      <small class="field-hint">Se guardan en la bóveda de la cuenta (🔑) al registrarla.</small>
+    </label>` : ""}
     <label>Notas
       <textarea name="notas" rows="2" placeholder="Opcional">${escapeHtml(v.notas)}</textarea>
     </label>
@@ -11435,6 +11439,20 @@ async function openCuentaModal(acc) {
   modal.querySelector("#cuentaCancelBtn").addEventListener("click", () => modal.close());
   modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
   const status = modal.querySelector("#cuentaStatus");
+  // Cuenta nueva: los códigos pegados van a la bóveda apenas existe la cuenta.
+  // Si fallan, la cuenta ya quedó registrada: se avisa y se cargan desde 🔑.
+  const guardarCodigos = async (correo, plataforma) => {
+    const texto = $("codigos")?.value.trim();
+    if (!texto) return "";
+    try {
+      const r = await apiPost("/api/purchases", { action: "codigos-guardar", account_email: correo, plataforma, codigos: texto, modo: "agregar" });
+      return ` · ${r.agregados} ${r.agregados === 1 ? "código guardado" : "códigos guardados"}`
+        + (r.ignorados?.length ? ` (⚠️ no ${r.ignorados.length === 1 ? "entró" : "entraron"}: ${r.ignorados.join(", ")})` : "");
+    } catch (err) {
+      alert(`La cuenta quedó registrada, pero los códigos no se guardaron: ${err.message}\nCargalos desde 🔑 en la cuenta.`);
+      return "";
+    }
+  };
   modal.querySelector("#cuentaSaveBtn").addEventListener("click", async () => {
     if (!$("juego").value.trim() || !$("correo").value.trim()) {
       status.textContent = "Poné el juego y el correo de la cuenta.";
@@ -11457,7 +11475,8 @@ async function openCuentaModal(acc) {
           costo_usd: $("costo_usd").value,
           fecha_compra: $("fecha_compra").value,
         });
-        showToast(r.correo_por_comodin ? `Cuenta ${r.correo} lista ✓ (sus correos llegan a ${r.correo_por_comodin})` : `Correo ${r.correo} creado ✓`);
+        const cods = await guardarCodigos(r.correo, $("plataforma").value);
+        showToast((r.correo_por_comodin ? `Cuenta ${r.correo} lista ✓ (sus correos llegan a ${r.correo_por_comodin})` : `Correo ${r.correo} creado ✓`) + cods);
         modal.close();
         invMarkStale();
         await loadInventory();
@@ -11484,7 +11503,8 @@ async function openCuentaModal(acc) {
         costo_usd: $("costo_usd").value,
         fecha_compra: $("fecha_compra").value,
       });
-      showToast(c ? "Cuenta actualizada ✓" : "Cuenta registrada ✓");
+      const cods = c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value);
+      showToast((c ? "Cuenta actualizada ✓" : "Cuenta registrada ✓") + cods);
       modal.close();
       invMarkStale();
       loadInventory();
