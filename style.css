@@ -5971,6 +5971,10 @@ html { scroll-behavior: smooth; }
 .rk-admin-wrap { overflow-x: auto; margin-top: 10px; }
 .rk-admin small { color: var(--text-dim); }
 .rk-admin-top { background: rgba(245,196,81,.08); }
+.rk-revision { width: min(760px, 94vw); }
+.rk-revision h4 { margin: 16px 0 4px; }
+.rk-alertas { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.rk-alertas li { background: rgba(255,255,255,.04); border-radius: 8px; padding: 8px 10px; }
 @media (max-width: 640px) {
   .rk-row { grid-template-columns: 38px 1fr 64px 62px; font-size: .86rem; padding: 7px 2px; }
   .rk-how-grid { grid-template-columns: 1fr; }

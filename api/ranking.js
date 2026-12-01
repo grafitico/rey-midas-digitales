@@ -6,11 +6,12 @@
 //   { action: "mio" }                             cliente con sesión: su puntaje y su enlace
 //   { action: "admin", mes? }                     admin: detalle por embajador
 //   { action: "anular", ref_user_id, mes, tipo? } admin: anula puntos (no los borra)
+//   { action: "detalle", ref_user_id, mes }       admin: invitados, visitas por día y alertas
 import { sb, sbAll, requireAuth, requireAdmin, handleError, readJson, checkConfig, clientIp, createRateLimiter, verifyToken, parseCookies } from "./_lib.js";
 import { BOT_RE } from "../middleware.js";
 import {
   PUNTOS, TOPE_VISITAS_DIA, MINIMO_PARA_GANAR, NIVELES, PREMIOS, nivelDe, mesDe, codigoDe,
-  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing,
+  usuarioPorCodigo, huella, huellaIp, VISITAS_POR_IP_DIA, rankingMissing, analizarEmbajador,
 } from "./_ranking.js";
 
 const limiteVisitas = createRateLimiter({ perMinute: 20, perHour: 200, globalPerHour: 20000 });
@@ -26,6 +27,7 @@ export default async function handler(req, res) {
     if (body.action === "mio") return await mio(req, res);
     if (body.action === "admin") return await admin(req, res, body);
     if (body.action === "anular") return await anular(req, res, body);
+    if (body.action === "detalle") return await detalle(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
     if (rankingMissing(err)) return res.status(503).json({ error: "El ranking todavía no está activo (falta migrations/add_ranking.sql)." });
@@ -146,6 +148,27 @@ async function admin(req, res, body) {
       visitas: f.visita || 0, visitantes_distintos: distintos.get(f.id)?.size || 0, registros: f.registro || 0, compras: f.compra || 0,
     })),
   });
+}
+
+// Admin → 🏆 Ranking → 🔍 Revisar: todo lo de un embajador en un mes.
+async function detalle(req, res, body) {
+  await requireAdmin(req);
+  const id = String(body.ref_user_id || "");
+  const mes = String(body.mes || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !MES_RE.test(mes)) return res.status(400).json({ error: "Datos inválidos" });
+  const campos = u => u && { id: u.id, full_name: u.full_name, customer_number: u.customer_number, email: u.email, phone: u.phone, console: u.console, created_at: u.created_at, referido_por: u.referido_por };
+  const [refs, eventos, referidos] = await Promise.all([
+    sb(`app_users?id=eq.${id}&select=*`),
+    sbAll(`ranking_eventos?ref_user_id=eq.${id}&mes=eq.${mes}&select=tipo,puntos,visitante,user_id,purchase_id,ruta,anulado,created_at&order=created_at.asc&limit=100000`),
+    sb(`app_users?referido_por=eq.${id}&select=*&limit=500`),
+  ]);
+  if (!refs.length) return res.status(404).json({ error: "Ese cliente ya no existe" });
+  const ids = [...new Set([...eventos.filter(e => e.user_id).map(e => e.user_id), ...referidos.map(u => u.id)])];
+  const faltan = ids.filter(x => !referidos.some(u => u.id === x));
+  const otros = faltan.length ? await sb(`app_users?id=in.(${faltan.join(",")})&select=*`) : [];
+  const usuarios = [...referidos, ...otros].map(campos);
+  const compras = ids.length ? await sb(`purchases?user_id=in.(${ids.join(",")})&select=user_id,amount,purchase_date&limit=2000`) : [];
+  res.status(200).json(analizarEmbajador({ ref: campos(refs[0]), eventos, usuarios, compras, mes }));
 }
 
 async function anular(req, res, body) {

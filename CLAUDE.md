@@ -148,6 +148,11 @@
   caracteres de `visitante` son la huella de la IP): 3 visitas por IP y
   embajador en 24 h, 2 registros con puntos por IP y embajador al mes (el
   invitado queda enlazado igual), y el registro admite 3/min y 10/h por IP.
+  Revisión (01/12/2026): Admin → 🏆 Ranking → "🔍 Revisar" (acción `detalle`,
+  `analizarEmbajador` en api/_ranking.js) muestra invitados (contacto, compras,
+  conexión), visitas por día, conexiones como letras (misma letra = misma IP,
+  sin mostrarla) y alertas: registros desde la misma conexión o seguidos,
+  correos/teléfonos repetidos (también con el embajador), visitas concentradas.
 - **Bóveda sin pisarse (29/11/2026):** `guardarBoveda` guarda solo si
   `cuentas.updated_at` no cambió desde que se leyó; si chocó, `conBoveda` (y el
   `create` de ventas) vuelve a leer y reintenta. Así dos "Ya lo usé" a la vez

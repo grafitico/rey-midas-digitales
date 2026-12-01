@@ -111,3 +111,123 @@ export async function registrarCompra({ purchaseId, userId, esCanje }) {
     return false;
   }
 }
+
+// ===== Revisión de un embajador (Admin → 🏆 Ranking → 🔍 Revisar) =====
+// Arma el detalle de un mes a partir de sus eventos, sus invitados y las
+// compras de esos invitados, y marca lo que parece trampa. No guarda nada.
+// Las conexiones se muestran como "A", "B"… (prefijo de IP de la huella):
+// nunca se ve la IP. Una misma conexión puede ser una casa o un celular
+// compartido, por eso son alertas para revisar, no anulaciones automáticas.
+const DIA_CR = iso => new Date(new Date(iso).getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+const baseCorreo = e => String(e || "").toLowerCase().split("@")[0].replace(/[\d._+-]/g, "");
+const soloDigitos = t => String(t || "").replace(/\D/g, "").slice(-8);
+export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
+  const conexiones = new Map(); // prefijo de IP → letra
+  const letra = v => {
+    if (!v) return "";
+    const k = String(v).slice(0, 16);
+    if (!conexiones.has(k)) {
+      const i = conexiones.size;
+      conexiones.set(k, i < 26 ? String.fromCharCode(65 + i) : `Z${i - 25}`);
+    }
+    return conexiones.get(k);
+  };
+  const ev = [...eventos].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  ev.forEach(e => letra(e.visitante));
+  const vigentes = ev.filter(e => !e.anulado);
+  const puntos = vigentes.reduce((s, e) => s + (e.puntos || 0), 0);
+  const anulados = ev.filter(e => e.anulado).reduce((s, e) => s + (e.puntos || 0), 0);
+
+  const visitas = ev.filter(e => e.tipo === "visita");
+  const regs = ev.filter(e => e.tipo === "registro");
+  const comps = ev.filter(e => e.tipo === "compra");
+
+  const porDiaMap = new Map();
+  for (const v of visitas) {
+    const d = DIA_CR(v.created_at);
+    const x = porDiaMap.get(d) || { dia: d, visitas: 0, conexiones: new Set(), anuladas: 0 };
+    x.visitas++; x.conexiones.add(letra(v.visitante)); if (v.anulado) x.anuladas++;
+    porDiaMap.set(d, x);
+  }
+  const porDia = [...porDiaMap.values()].map(x => ({ dia: x.dia, visitas: x.visitas, conexiones: x.conexiones.size, anuladas: x.anuladas }));
+
+  const porConexion = new Map();
+  for (const e of ev) {
+    const l = letra(e.visitante);
+    if (!l) continue;
+    const x = porConexion.get(l) || { conexion: l, visitas: 0, registros: 0, dias: new Set(), personas: new Set() };
+    if (e.tipo === "visita") { x.visitas++; x.dias.add(DIA_CR(e.created_at)); x.personas.add(e.visitante); }
+    if (e.tipo === "registro") x.registros++;
+    porConexion.set(l, x);
+  }
+  const conex = [...porConexion.values()]
+    .map(x => ({ conexion: x.conexion, visitas: x.visitas, registros: x.registros, dias: x.dias.size, dispositivos: x.personas.size }))
+    .sort((a, b) => b.visitas + b.registros * 10 - (a.visitas + a.registros * 10));
+
+  const rutasMap = new Map();
+  for (const v of visitas) { const r = v.ruta || "/"; rutasMap.set(r, (rutasMap.get(r) || 0) + 1); }
+  const rutas = [...rutasMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([ruta, n]) => ({ ruta, n }));
+
+  const userMap = new Map(usuarios.map(u => [u.id, u]));
+  const comprasDe = new Map();
+  for (const c of compras) { const l = comprasDe.get(c.user_id) || []; l.push(c); comprasDe.set(c.user_id, l); }
+  const regDe = new Map(regs.map(r => [r.user_id, r]));
+  const ids = [...new Set([...regs.map(r => r.user_id), ...usuarios.filter(u => u.referido_por === ref.id).map(u => u.id)])].filter(Boolean);
+  const invitados = ids.map(id => {
+    const u = userMap.get(id) || {};
+    const r = regDe.get(id);
+    const cs = comprasDe.get(id) || [];
+    return {
+      id, nombre: u.full_name || "", codigo: codigoDe(u.customer_number), email: u.email || "",
+      telefono: u.phone || "", consola: u.console || "", registrado: u.created_at || r?.created_at || "",
+      conexion: r ? letra(r.visitante) : "", puntos: r && !r.anulado ? r.puntos : 0,
+      sin_puntos: !r ? "Se registró con su enlace pero no sumó (tope por conexión o de otro mes)" : r.anulado ? "Anulado" : "",
+      compras: cs.length, monto: cs.reduce((s, c) => s + (Number(c.amount) || 0), 0),
+    };
+  }).sort((a, b) => String(a.registrado).localeCompare(String(b.registrado)));
+
+  const alertas = [];
+  const aviso = (nivel, texto) => alertas.push({ nivel, texto });
+  // Registros desde una misma conexión.
+  const regPorCon = new Map();
+  for (const r of regs) { const l = letra(r.visitante); if (l) regPorCon.set(l, (regPorCon.get(l) || 0) + 1); }
+  for (const [l, n] of regPorCon) if (n >= 2) aviso("alta", `${n} invitados se registraron desde la misma conexión (${l}). Puede ser una familia, o cuentas hechas por la misma persona.`);
+  // Registros seguidos.
+  const ordenados = invitados.filter(i => i.registrado).map(i => ({ ...i, t: new Date(i.registrado).getTime() }));
+  for (let i = 1; i < ordenados.length; i++) {
+    const min = (ordenados[i].t - ordenados[i - 1].t) / 60000;
+    if (min >= 0 && min < 15) aviso("media", `${ordenados[i - 1].nombre || ordenados[i - 1].email} y ${ordenados[i].nombre || ordenados[i].email} se registraron con ${Math.round(min)} min de diferencia.`);
+  }
+  // Correos o teléfonos parecidos entre invitados o con el embajador.
+  const personas = [{ nombre: `${ref.full_name || "el embajador"} (embajador)`, email: ref.email, telefono: ref.phone }, ...invitados];
+  for (let i = 0; i < personas.length; i++) for (let j = i + 1; j < personas.length; j++) {
+    const a = personas[i], b = personas[j];
+    const ta = soloDigitos(a.telefono), tb = soloDigitos(b.telefono);
+    if (ta.length >= 8 && ta === tb) aviso("alta", `${a.nombre || a.email} y ${b.nombre || b.email} tienen el mismo teléfono.`);
+    const ca = baseCorreo(a.email), cb = baseCorreo(b.email);
+    if (ca.length >= 4 && ca === cb) aviso("alta", `Correos casi iguales: ${a.email} y ${b.email}.`);
+  }
+  // Invitados que nunca compraron ni completaron sus datos.
+  const sinNada = invitados.filter(i => !i.compras && !i.telefono);
+  if (sinNada.length) aviso("media", `${sinNada.length} ${sinNada.length === 1 ? "invitado no tiene" : "invitados no tienen"} teléfono ni compras.`);
+  const sinCompra = invitados.filter(i => !i.compras);
+  if (invitados.length && sinCompra.length === invitados.length) aviso("baja", "Ningún invitado ha comprado todavía (lo normal en un registro real es que compre en algún momento).");
+  // Visitas concentradas.
+  const top = conex[0];
+  if (visitas.length >= 5 && top && top.visitas / visitas.length > 0.4) aviso("media", `El ${Math.round(top.visitas / visitas.length * 100)}% de las visitas vienen de una sola conexión (${top.conexion}).`);
+  const diasTope = porDia.filter(d => d.visitas >= TOPE_VISITAS_DIA);
+  if (diasTope.length) aviso("media", `${diasTope.length} ${diasTope.length === 1 ? "día llegó" : "días llegaron"} al tope de ${TOPE_VISITAS_DIA} visitas.`);
+  if (anulados) aviso("baja", `Ya hay ${anulados} puntos anulados este mes.`);
+  if (!alertas.length) aviso("ok", "No se ve nada raro: visitas repartidas, registros desde conexiones distintas y sin datos repetidos.");
+
+  return {
+    mes,
+    embajador: { nombre: ref.full_name || "", codigo: codigoDe(ref.customer_number), email: ref.email || "", telefono: ref.phone || "", desde: ref.created_at || "" },
+    resumen: {
+      puntos, anulados, visitas: visitas.length, visitas_puntos: visitas.filter(v => !v.anulado).length,
+      registros: regs.length, compras: comps.length, conexiones: conexiones.size,
+      puntos_por: { visitas: vigentes.filter(e => e.tipo === "visita").reduce((s, e) => s + e.puntos, 0), registros: vigentes.filter(e => e.tipo === "registro").reduce((s, e) => s + e.puntos, 0), compras: vigentes.filter(e => e.tipo === "compra").reduce((s, e) => s + e.puntos, 0) },
+    },
+    alertas, invitados, por_dia: porDia, conexiones: conex, rutas,
+  };
+}

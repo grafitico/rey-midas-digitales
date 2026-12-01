@@ -12136,9 +12136,11 @@ async function loadAdminRanking() {
             <td>${escapeHtml(f.nombre || f.email)}<br><small>${escapeHtml(f.codigo)} · ${escapeHtml(f.email)}</small>${f.posicion <= 3 && f.puntos >= d.minimo ? `<br><small>Premio: ${escapeHtml(d.premios[f.posicion - 1])}</small>` : ""}</td>
             <td><b>${f.puntos}</b><br><small>${escapeHtml(f.nivel)}</small></td>
             <td>${f.visitas} (${f.visitantes_distintos})</td><td>${f.registros}</td><td>${f.compras}</td>
-            <td><button type="button" class="pc-btn" data-rk-anular="${escapeAttr(f.ref_user_id)}" data-rk-tipo="visita">Anular visitas</button>
+            <td><button type="button" class="pc-btn" data-rk-revisar="${escapeAttr(f.ref_user_id)}">🔍 Revisar</button>
+                <button type="button" class="pc-btn" data-rk-anular="${escapeAttr(f.ref_user_id)}" data-rk-tipo="visita">Anular visitas</button>
                 <button type="button" class="pc-btn" data-rk-anular="${escapeAttr(f.ref_user_id)}" data-rk-tipo="">Anular todo</button></td>
           </tr>`).join("")}</tbody></table></div>`;
+    box.querySelectorAll("[data-rk-revisar]").forEach(b => b.addEventListener("click", () => abrirRevisionRanking(b.dataset.rkRevisar, sel.value)));
     box.querySelectorAll("[data-rk-anular]").forEach(b => b.addEventListener("click", async () => {
       if (!confirm(b.dataset.rkTipo ? "¿Anular los puntos por visitas de este cliente en este mes?" : "¿Anular TODOS los puntos de este cliente en este mes?")) return;
       try { await apiPost("/api/ranking", { action: "anular", ref_user_id: b.dataset.rkAnular, mes: sel.value, tipo: b.dataset.rkTipo || undefined }); showToast("Puntos anulados"); loadAdminRanking(); }
@@ -12147,6 +12149,54 @@ async function loadAdminRanking() {
   } catch (err) {
     box.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p>`;
   }
+}
+
+// 🔍 Revisar: invitados, visitas por día, conexiones y alertas de un
+// embajador en el mes (acción "detalle" de /api/ranking). Las conexiones son
+// letras (A, B…): la misma letra = misma IP, sin mostrar la IP.
+async function abrirRevisionRanking(refId, mes) {
+  let modal = document.getElementById("rkRevisionModal");
+  if (!modal) {
+    modal = document.createElement("dialog");
+    modal.id = "rkRevisionModal";
+    modal.className = "edit-modal admin-form rk-revision";
+    document.body.appendChild(modal);
+    modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-rk-cerrar]")) modal.close(); });
+  }
+  modal.innerHTML = `<p>Cargando…</p>`;
+  modal.showModal();
+  let d;
+  try { d = await apiPost("/api/ranking", { action: "detalle", ref_user_id: refId, mes }); }
+  catch (err) { modal.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p><button type="button" data-rk-cerrar>Cerrar</button>`; return; }
+  const fecha = iso => iso ? new Date(iso).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Costa_Rica" }) : "—";
+  const icono = { alta: "🚩", media: "⚠️", baja: "ℹ️", ok: "✅" };
+  const r = d.resumen, e = d.embajador;
+  const tabla = (cab, filas) => filas.length
+    ? `<div class="rk-admin-wrap"><table class="cod-table rk-admin"><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table></div>`
+    : `<p class="field-hint">Nada en este mes.</p>`;
+  modal.innerHTML = `
+    <h3>🔍 ${escapeHtml(e.nombre || e.email)} · ${escapeHtml(e.codigo)}</h3>
+    <p class="field-hint">${escapeHtml(e.email)}${e.telefono ? ` · ${escapeHtml(e.telefono)}` : ""} · cliente desde ${fecha(e.desde)} · ${escapeHtml(mesLargo(d.mes))}</p>
+    <p><b>${r.puntos} puntos</b>: ${r.puntos_por.visitas} por visitas, ${r.puntos_por.registros} por registros y ${r.puntos_por.compras} por compras${r.anulados ? ` · ${r.anulados} anulados` : ""}.
+      ${r.visitas} visitas desde ${r.conexiones} ${r.conexiones === 1 ? "conexión" : "conexiones"} distintas.</p>
+    <h4>Alertas</h4>
+    <ul class="rk-alertas">${d.alertas.map(a => `<li>${icono[a.nivel] || "•"} ${escapeHtml(a.texto)}</li>`).join("")}</ul>
+    <h4>Invitados (${d.invitados.length})</h4>
+    ${tabla(["Cliente", "Contacto", "Registro", "Conexión", "Puntos", "Compras"], d.invitados.map(i => `<tr>
+      <td>${escapeHtml(i.nombre || "—")}<br><small>${escapeHtml(i.codigo)}</small></td>
+      <td><small>${escapeHtml(i.email)}<br>${escapeHtml(i.telefono || "sin teléfono")}${i.consola ? ` · ${escapeHtml(i.consola)}` : ""}</small></td>
+      <td><small>${fecha(i.registrado)}</small></td>
+      <td>${escapeHtml(i.conexion || "—")}</td>
+      <td>${i.puntos}${i.sin_puntos ? `<br><small>${escapeHtml(i.sin_puntos)}</small>` : ""}</td>
+      <td>${i.compras ? `${i.compras} · ${formatCRC(i.monto)}` : "0"}</td></tr>`))}
+    <h4>Visitas por día</h4>
+    ${tabla(["Día", "Visitas", "Conexiones"], d.por_dia.map(x => `<tr><td>${escapeHtml(x.dia)}</td><td>${x.visitas}${x.anuladas ? ` <small>(${x.anuladas} anuladas)</small>` : ""}</td><td>${x.conexiones}</td></tr>`))}
+    <h4>Conexiones</h4>
+    <p class="field-hint">Cada letra es una conexión a internet distinta (sin mostrar la IP). Varias visitas o registros con la misma letra vienen de la misma casa o del mismo celular.</p>
+    ${tabla(["Conexión", "Visitas", "Dispositivos", "Días", "Registros"], d.conexiones.map(x => `<tr><td><b>${escapeHtml(x.conexion)}</b></td><td>${x.visitas}</td><td>${x.dispositivos}</td><td>${x.dias}</td><td>${x.registros}</td></tr>`))}
+    <h4>Páginas que abrieron</h4>
+    ${tabla(["Página", "Visitas"], d.rutas.map(x => `<tr><td>${escapeHtml(x.ruta)}</td><td>${x.n}</td></tr>`))}
+    <div class="edit-modal-actions"><button type="button" data-rk-cerrar>Cerrar</button></div>`;
 }
 
 // ============================================================
