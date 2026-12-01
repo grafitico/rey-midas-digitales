@@ -6,15 +6,32 @@ import { sb } from "./_lib.js";
 
 export const PUNTOS = { visita: 1, registro: 10, compra: 50 };
 export const TOPE_VISITAS_DIA = 30;      // puntos por visitas que un embajador suma por día
-// Para ganar premio (01/12/2026): ganaba con 30 puntos sin ninguna venta, así
-// que desde diciembre hacen falta 100 puntos Y 3 compras de invitados en el
-// mes. Noviembre 2026 y antes se cierran con las reglas que estaban publicadas.
+// Requisitos de cada premio (01/12/2026): en noviembre se ganaba con 30
+// puntos sin ninguna venta, así que desde diciembre cada lugar pide puntos,
+// invitados registrados y ventas a invitados en el mes:
+//   1.º 100 pts + 3 ventas · 2.º 90 pts + 3 registros + 2 ventas · 3.º 50 pts + 3 registros + 1 venta
+// Noviembre 2026 y antes se cierran con las reglas que estaban publicadas (30 pts).
 const REGLAS_NUEVAS_DESDE = "2026-12";
 export function reglasDe(mes) {
-  return String(mes) >= REGLAS_NUEVAS_DESDE ? { minimo: 100, compras_minimas: 3 } : { minimo: 30, compras_minimas: 0 };
+  if (String(mes) >= REGLAS_NUEVAS_DESDE) return { lugares: [
+    { minimo: 100, registros: 0, compras: 3 },
+    { minimo: 90, registros: 3, compras: 2 },
+    { minimo: 50, registros: 3, compras: 1 },
+  ] };
+  return { lugares: [0, 1, 2].map(() => ({ minimo: 30, registros: 0, compras: 0 })) };
 }
-export const MINIMO_PARA_GANAR = reglasDe("9999-12").minimo; // reglas vigentes
-export const califica = (f, reglas) => f.puntos >= reglas.minimo && (f.compra || 0) >= reglas.compras_minimas;
+export const cumple = (f, req) => f.puntos >= req.minimo && (f.registro || 0) >= req.registros && (f.compra || 0) >= req.compras;
+// Premios del mes: cada lugar, en orden, es para el de más puntos (filas ya
+// ordenadas) que cumple sus requisitos y no ganó un lugar mejor. Un lugar sin
+// nadie que cumpla queda desierto. → [{ lugar: 1..3, fila }]
+export function ganadoresDe(filas, reglas) {
+  const usados = new Set(), out = [];
+  reglas.lugares.forEach((req, i) => {
+    const f = filas.find(x => !usados.has(x.id) && cumple(x, req));
+    if (f) { usados.add(f.id); out.push({ lugar: i + 1, fila: f }); }
+  });
+  return out;
+}
 export const NIVELES = [
   { nombre: "Rey Midas", desde: 300 },
   { nombre: "Oro", desde: 150 },
@@ -234,8 +251,11 @@ export function analizarEmbajador({ ref, eventos, usuarios, compras, mes }) {
     resumen: {
       puntos, anulados, visitas: visitas.length, visitas_puntos: visitas.filter(v => !v.anulado).length,
       registros: regs.length, compras: comps.length, conexiones: conexiones.size,
-      requisitos: { ...reglasDe(mes), compras_validas: comps.filter(c => !c.anulado).length,
-        califica: califica({ puntos, compra: comps.filter(c => !c.anulado).length }, reglasDe(mes)) },
+      requisitos: (() => {
+        const f = { puntos, registro: regs.filter(x => !x.anulado).length, compra: comps.filter(x => !x.anulado).length };
+        const lugares = reglasDe(mes).lugares;
+        return { lugares, registros_validos: f.registro, compras_validas: f.compra, mejor_lugar: lugares.findIndex(req => cumple(f, req)) + 1 || null };
+      })(),
       puntos_por: { visitas: vigentes.filter(e => e.tipo === "visita").reduce((s, e) => s + e.puntos, 0), registros: vigentes.filter(e => e.tipo === "registro").reduce((s, e) => s + e.puntos, 0), compras: vigentes.filter(e => e.tipo === "compra").reduce((s, e) => s + e.puntos, 0) },
     },
     alertas, invitados, por_dia: porDia, conexiones: conex, rutas,

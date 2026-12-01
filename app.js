@@ -7246,7 +7246,7 @@ function cardHTML(g) {
 }
 
 const PLANTILLAS_AVISO = [
-  { nombre: "🏆 Ranking", icono: "🏆", titulo: "¡Arrancó el ranking de embajadores!", cuerpo: "Compartí tu enlace e invitá a tus amigos: cada visita, registro y compra suma puntos. Los 3 primeros del mes ganan un bundle, un juego de Entrega inmediata y 1 mes de TV (hacen falta 100 puntos y 3 compras de tus invitados).", enlace: "/ranking", boton: "Ver el ranking" },
+  { nombre: "🏆 Ranking", icono: "🏆", titulo: "¡Arrancó el ranking de embajadores!", cuerpo: "Compartí tu enlace e invitá a tus amigos: cada visita, registro y compra suma puntos. Los 3 primeros del mes ganan un bundle, un juego de Entrega inmediata y 1 mes de TV (cada premio pide puntos y ventas a tus invitados: mirá los requisitos en el ranking).", enlace: "/ranking", boton: "Ver el ranking" },
   { nombre: "⚡ Entrega inmediata", icono: "⚡", titulo: "Juegos con entrega inmediata", cuerpo: "Tenemos cupos listos para entregarte hoy mismo. Mirá cuáles hay disponibles antes de que se acaben.", enlace: "/entrega-inmediata", boton: "Ver disponibles" },
   { nombre: "🔥 Ofertas", icono: "🔥", titulo: "Nuevas ofertas esta semana", cuerpo: "Bajaron de precio varios juegos de PS5 y PS4. Aprovechá mientras duran.", enlace: "/ofertas", boton: "Ver ofertas" },
   { nombre: "🪙 Cofre de Oro", icono: "🪙", titulo: "Tu Cofre de Oro", cuerpo: "Cada compra suma una moneda. Con 7 monedas canjeás un juego gratis del listado especial.", enlace: "/cofre", boton: "Ver el Cofre" },
@@ -11987,6 +11987,18 @@ function rankMonedas() {
     `<img src="/assets/coin.png" alt="" style="left:${(i * 8.3 + (i % 3) * 2) % 98}%;animation-delay:${(i * 0.73) % 6}s;animation-duration:${5 + (i % 4)}s">`).join("")}</div>`;
 }
 
+// Requisitos de cada premio desde diciembre 2026 (iguales a reglasDe en
+// api/_ranking.js; la página usa los que manda el servidor).
+const RK_LUGARES = [
+  { minimo: 100, registros: 0, compras: 3 },
+  { minimo: 90, registros: 3, compras: 2 },
+  { minimo: 50, registros: 3, compras: 1 },
+];
+function rkReqTexto(req) {
+  if (!req) return "";
+  return [`${req.minimo} pts`, req.registros ? `${req.registros} registros` : "", req.compras ? `${req.compras} ${req.compras === 1 ? "venta" : "ventas"}` : ""].filter(Boolean).join(" + ");
+}
+
 async function renderRanking() {
   setPageMeta("🏆 Ranking de embajadores | Rey Midas Digitales",
     "Invitá a tus amigos a Rey Midas Digitales, sumá puntos y ganá juegos cada mes. Ranking mensual de embajadores.");
@@ -12012,11 +12024,11 @@ async function renderRanking() {
           </div>
           <h2>Premios del mes</h2>
           <ol class="rk-prizes" id="rkPremios">
-            <li><span>🥇</span><p>Un bundle a elegir de la lista de <a href="/bundles/PS">Bundles</a></p></li>
-            <li><span>🥈</span><p>Un juego a elegir de <a href="/entrega-inmediata">Entrega inmediata</a></p></li>
-            <li><span>🥉</span><p>1 mes de TV por streaming</p></li>
+            <li><span>🥇</span><p>Un bundle a elegir de la lista de <a href="/bundles/PS">Bundles</a><small class="rk-req" data-rk-req="0">${rkReqTexto(RK_LUGARES[0])}</small></p></li>
+            <li><span>🥈</span><p>Un juego a elegir de <a href="/entrega-inmediata">Entrega inmediata</a><small class="rk-req" data-rk-req="1">${rkReqTexto(RK_LUGARES[1])}</small></p></li>
+            <li><span>🥉</span><p>1 mes de TV por streaming<small class="rk-req" data-rk-req="2">${rkReqTexto(RK_LUGARES[2])}</small></p></li>
           </ol>
-          <p class="rk-rules">Niveles del mes: Bronce (10 pts), Plata (50), Oro (150) y Rey Midas (300). Para ganar premio hay que tener al menos <b id="rkMinimo">100</b> puntos <b>y</b> <b id="rkCompras">3</b> compras de tus invitados en el mes.
+          <p class="rk-rules">Niveles del mes: Bronce (10 pts), Plata (50), Oro (150) y Rey Midas (300). Cada premio pide sus requisitos en el mes (puntos, invitados registrados y ventas a tus invitados) y es para el de más puntos que los cumpla.
             El ranking arranca de cero el día 1 de cada mes. No cuentan las visitas propias, repetidas ni de robots; los puntos sospechosos se anulan.
             Los ganadores se anuncian los primeros días del mes y el premio se entrega por WhatsApp.</p>
         </div>
@@ -12032,16 +12044,14 @@ async function renderRanking() {
     return;
   }
   document.getElementById("rkMes").textContent = mesLargo(data.mes);
-  if (data.reglas?.minimo) document.getElementById("rkMinimo").textContent = data.reglas.minimo;
-  if (data.reglas?.compras_minimas != null) document.getElementById("rkCompras").textContent = data.reglas.compras_minimas;
+  const lugares = data.reglas?.lugares || RK_LUGARES;
+  document.querySelectorAll("[data-rk-req]").forEach(el => { el.textContent = rkReqTexto(lugares[+el.dataset.rkReq]); });
   const top = data.top || [];
   // Al podio (y al premio) solo sube quien llega al mínimo del mes: con menos
   // puntos se ve en la tabla, pero no parece que va ganando.
-  // Desde diciembre 2026 también hacen falta compras de invitados (reglas.compras_minimas).
-  const minimo = Number(data.reglas?.minimo) || 100;
-  const comprasMin = Number(data.reglas?.compras_minimas) || 0;
-  const podio = top.filter(f => f.puntos >= minimo && (f.compras || 0) >= comprasMin);
-  const requisito = comprasMin ? `${minimo} puntos y ${comprasMin} compras de tus invitados` : `${minimo} puntos`;
+  // Cada lugar tiene sus requisitos (reglas.lugares); el servidor ya dice
+  // quién va ganando cada premio (podio, con su lugar).
+  const podio = [0, 1, 2].map(i => (data.podio || []).find(g => g.lugar === i + 1));
   const lugar = (f, i) => f ? `
     <div class="rk-step rk-step-${i + 1}">
       <div class="rk-crown">${["👑", "🥈", "🥉"][i]}</div>
@@ -12050,12 +12060,12 @@ async function renderRanking() {
       <div class="rk-block"><b>${i + 1}</b></div>
     </div>` : `
     <div class="rk-step rk-step-${i + 1} is-empty">
-      <div class="rk-crown">❔</div><div class="rk-name">¿Vos?</div><div class="rk-pts">MÍN. ${minimo} PTS${comprasMin ? ` + ${comprasMin} COMPRAS` : ""}</div>
+      <div class="rk-crown">❔</div><div class="rk-name">¿Vos?</div><div class="rk-pts">${escapeHtml(rkReqTexto(lugares[i]).toUpperCase())}</div>
       <div class="rk-block"><b>${i + 1}</b></div>
     </div>`;
   const lider = top[0]?.puntos || 0;
-  const nota = podio.length < 3 ? `<p class="rk-podio-nota">Para subir al podio y ganar premio hacen falta <b>${requisito}</b> en el mes.${
-    !podio.length && lider ? ` El que va primero tiene ${lider} ${lider === 1 ? "punto" : "puntos"}: ¡todavía nadie califica!` : ""}</p>` : "";
+  const nota = podio.some(g => !g) ? `<p class="rk-podio-nota">Cada lugar del podio pide sus requisitos en el mes (mirá "Premios del mes").${
+    !podio.some(Boolean) && lider ? ` El que va primero tiene ${lider} ${lider === 1 ? "punto" : "puntos"}: ¡todavía nadie califica!` : ""}</p>` : "";
   document.getElementById("rkPodio").innerHTML = lugar(podio[1], 1) + lugar(podio[0], 0) + lugar(podio[2], 2) + nota;
   document.getElementById("rkTabla").innerHTML = top.length ? `
     <div class="rk-row rk-head"><span>RANK</span><span>JUGADOR</span><span>NIVEL</span><span>PTS</span></div>
@@ -12070,7 +12080,7 @@ async function renderRanking() {
   const gan = data.ganadores_mes_anterior || [];
   if (gan.length) document.getElementById("rkGanadores").innerHTML = `
     <div class="rk-winners"><h2>Ganadores de ${escapeHtml(mesLargo(data.mes_anterior))}</h2>
-      <ol>${gan.map((g, i) => `<li><span>${["🥇", "🥈", "🥉"][i]}</span> ${escapeHtml(g.alias)} · ${g.puntos} pts</li>`).join("")}</ol></div>`;
+      <ol>${gan.map((g, i) => `<li><span>${["🥇", "🥈", "🥉"][(g.lugar || i + 1) - 1]}</span> ${escapeHtml(g.alias)} · ${g.puntos} pts</li>`).join("")}</ol></div>`;
   // Tu puntaje / tu enlace
   const yo = document.getElementById("rkYo");
   if (!currentUser) {
@@ -12097,8 +12107,12 @@ function rankMiTarjetaHTML(m) {
       <div class="rk-bar"><i style="width:${pct}%"></i></div>
       <p class="rk-me-next">${m.siguiente ? `Te faltan <b>${m.siguiente.faltan}</b> puntos para <b>${escapeHtml(m.siguiente.nombre)}</b>.` : "¡Llegaste al nivel máximo!"}
         · ${m.desglose.visitas} visitas · ${m.desglose.registros} registros · ${m.desglose.compras} compras</p>
-      ${m.reglas?.minimo ? `<p class="rk-me-next">Para ganar premio: <b>${Math.min(m.puntos, m.reglas.minimo)}/${m.reglas.minimo}</b> puntos${m.reglas.compras_minimas ? ` y <b>${Math.min(m.desglose.compras, m.reglas.compras_minimas)}/${m.reglas.compras_minimas}</b> compras de tus invitados` : ""}${
-        m.puntos >= m.reglas.minimo && m.desglose.compras >= (m.reglas.compras_minimas || 0) ? " ✅ ¡Ya calificás!" : "."}</p>` : ""}
+      ${m.reglas?.lugares ? `<div class="rk-me-req">${m.reglas.lugares.map((req, i) => {
+        const ok = m.puntos >= req.minimo && m.desglose.registros >= req.registros && m.desglose.compras >= req.compras;
+        return `<p>${["🥇", "🥈", "🥉"][i]} ${ok ? "✅" : ""} <b>${Math.min(m.puntos, req.minimo)}/${req.minimo}</b> pts${
+          req.registros ? ` · <b>${Math.min(m.desglose.registros, req.registros)}/${req.registros}</b> registros` : ""}${
+          req.compras ? ` · <b>${Math.min(m.desglose.compras, req.compras)}/${req.compras}</b> ${req.compras === 1 ? "venta" : "ventas"}` : ""}</p>`;
+      }).join("")}</div>` : ""}
       ${rankEnlaceHTML(m.codigo, true)}
     </div>`;
 }
@@ -12133,7 +12147,7 @@ async function loadAdminRanking() {
     const d = await apiPost("/api/ranking", { action: "admin", mes: sel.value });
     if (!d.filas.length) { box.innerHTML = `<p>Nadie sumó puntos en ${escapeHtml(mesLargo(d.mes))}.</p>`; return; }
     box.innerHTML = `
-      <p class="field-hint">Para premiar: ${d.minimo} puntos${d.compras_minimas ? ` y ${d.compras_minimas} compras de invitados` : ""} en el mes. Si un embajador tiene muchas visitas de pocas personas distintas, o compras raras, podés anular esos puntos.</p>
+      <p class="field-hint">Requisitos del mes: ${(d.lugares || []).map((req, i) => `${["🥇", "🥈", "🥉"][i]} ${escapeHtml(rkReqTexto(req))}`).join(" · ")}. Si un embajador tiene muchas visitas de pocas personas distintas, o compras raras, podés anular esos puntos.</p>
       <div class="rk-admin-wrap"><table class="cod-table rk-admin">
         <thead><tr><th>#</th><th>Cliente</th><th>Puntos</th><th>Visitas (personas)</th><th>Registros</th><th>Compras</th><th></th></tr></thead>
         <tbody>${d.filas.map(f => `
@@ -12185,7 +12199,8 @@ async function abrirRevisionRanking(refId, mes) {
     <p class="field-hint">${escapeHtml(e.email)}${e.telefono ? ` · ${escapeHtml(e.telefono)}` : ""} · cliente desde ${fecha(e.desde)} · ${escapeHtml(mesLargo(d.mes))}</p>
     <p><b>${r.puntos} puntos</b>: ${r.puntos_por.visitas} por visitas, ${r.puntos_por.registros} por registros y ${r.puntos_por.compras} por compras${r.anulados ? ` · ${r.anulados} anulados` : ""}.
       ${r.visitas} visitas desde ${r.conexiones} ${r.conexiones === 1 ? "conexión" : "conexiones"} distintas.</p>
-    ${r.requisitos ? `<p>${r.requisitos.califica ? "✅ Califica para premio" : "❌ No califica para premio"}: ${r.puntos}/${r.requisitos.minimo} puntos${r.requisitos.compras_minimas ? ` y ${r.requisitos.compras_validas}/${r.requisitos.compras_minimas} compras de invitados` : ""}.</p>` : ""}
+    ${r.requisitos ? `<p>${r.requisitos.mejor_lugar ? `✅ Cumple los requisitos del ${["🥇 1.º", "🥈 2.º", "🥉 3.º"][r.requisitos.mejor_lugar - 1]} lugar` : "❌ No cumple los requisitos de ningún premio"}:
+      ${r.puntos} pts · ${r.requisitos.registros_validos} registros · ${r.requisitos.compras_validas} ventas a invitados.</p>` : ""}
     <h4>Alertas</h4>
     <ul class="rk-alertas">${d.alertas.map(a => `<li>${icono[a.nivel] || "•"} ${escapeHtml(a.texto)}</li>`).join("")}</ul>
     <h4>Invitados (${d.invitados.length})</h4>
