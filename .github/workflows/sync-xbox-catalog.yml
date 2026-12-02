@@ -1,6 +1,6 @@
 name: Sync Xbox catalog from Microsoft APIs
 
-# Descarga el catálogo de Xbox (mercado Turquía) combinando:
+# Descarga el catálogo de Xbox (mercado EE. UU., precios en USD) combinando:
 #   1. SIGLs del catálogo Game Pass (IDs directos)
 #   2. Listas computadas de Microsoft Store (reco-public): top pagos/gratis,
 #      mejor valorados, nuevos, ofertas, próximos — catálogo comprable amplio.

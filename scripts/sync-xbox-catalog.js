@@ -1,9 +1,9 @@
-// Sincroniza el catálogo COMPLETO de Xbox (mercado Turquía) con múltiples
+// Sincroniza el catálogo COMPLETO de Xbox (mercado EE. UU., precios en USD) con múltiples
 // fuentes y guarda los resultados en xbox-catalog.json via GitHub API.
 // Corre desde GitHub Actions sin el timeout de 30s de Vercel.
 //
 // Fuentes (en orden de ejecución):
-//   1. SIGLs del catálogo de Game Pass / Xbox TR (IDs directos)
+//   1. SIGLs del catálogo de Game Pass / Xbox (IDs directos)
 //   2. Listas computadas de Microsoft Store (reco-public): top pagos/gratis,
 //      mejor valorados, nuevos, ofertas, próximos — catálogo comprable amplio.
 // La generación de consola (Xbox One / Series X|S) la deriva normalize() de los
@@ -15,13 +15,15 @@
 //   GITHUB_BRANCH  — rama donde commitear (ej: main)
 //   RECO_COUNT     — items a pedir por lista computada (default 1000)
 
-const MARKET = "TR";
-const LANGUAGE = "tr-TR";
-const TRY_USD_RATE = 0.028;
+// Desde el 02/12/2026 se usan los precios de la tienda de EE. UU. (el dueño
+// compra ahí, en dólares, y el panel calcula el costo con costoPorDolar).
+// Antes era Turquía con una tasa fija de lira→dólar que quedó vieja.
+const MARKET = "US";
+const LANGUAGE = "en-US";
 
 // SIGLs públicos del catálogo de Microsoft.
 const SIGL_IDS = [
-  "fdd9e2a7-0fee-49f6-ad69-4354098401ff", // Catálogo principal Xbox/Game Pass TR
+  "fdd9e2a7-0fee-49f6-ad69-4354098401ff", // Catálogo principal Xbox/Game Pass
 ];
 
 // Etiquetas de generación de consola. NO dependemos de la fuente para esto:
@@ -204,6 +206,13 @@ async function main() {
     count: games.length,
     games,
   };
+  // Prueba local: DRY_RUN=1 escribe el resultado en un archivo y no commitea.
+  if (process.env.DRY_RUN) {
+    const out = process.env.DRY_RUN_OUT || "xbox-catalog.dry.json";
+    (await import("node:fs")).writeFileSync(out, JSON.stringify(catalog, null, 2));
+    console.log(`[sync-xbox] DRY_RUN: ${games.length} juegos → ${out}`);
+    return;
+  }
   await commitCatalog(catalog);
   console.log(`[sync-xbox] ✓ Listo — ${games.length} juegos en ${OUTPUT_FILE}`);
 }
@@ -349,8 +358,10 @@ function normalize(p, platformTags) {
       if (!price) continue;
       const list = Number(price.ListPrice);
       if (!list || list <= 0) continue;
-      const isTRY = (price.CurrencyCode || "").toUpperCase() === "TRY";
-      const toUSD = amt => isTRY ? Math.round(amt * TRY_USD_RATE * 100) / 100 : amt;
+      // Solo precios en dólares: si Microsoft devolviera otra moneda, el
+      // precio se descarta en vez de mostrar un número equivocado.
+      if ((price.CurrencyCode || "USD").toUpperCase() !== "USD") continue;
+      const toUSD = amt => Math.round(amt * 100) / 100;
       candidates.push({ list: toUSD(list), msrp: toUSD(Number(price.MSRP) || list) });
     }
   }
