@@ -111,6 +111,10 @@ const PRICING = {
   // secundaria) → piso sobre la inversión real (precio PSN con impuestos).
   // Espejo de ps5Only en app.js.
   ps5Only: { taxFactor: 1.04, principalPct: 0.65, secundariaPct: 0.35 },
+  // Xbox: solo 2 ventas por licencia (Principal y Segundo plano) y precios de
+  // la tienda de EE. UU. → piso sobre la inversión real para que las 2 ventas
+  // la recuperen con ganancia (02/12/2026). Espejo en middleware.js y api/chat.js.
+  xbox: { taxFactor: 1.04, principalPct: 0.65, secundariaPct: 0.55 },
   // Principal PlayStation siempre por debajo del oficial de playstation.com.
   underOficial: { highCRC: 30000, highRebaja: 5000, midCRC: 12000, midRebaja: 3500, cheapPct: 0.25 },
 };
@@ -144,6 +148,10 @@ function withMinCRC(price, usd) {
   if (!usd || usd <= 0) return price;
   return Math.max(price, PRICING.minCRC);
 }
+function xboxFloorCRC(usd, platform, pct) {
+  if (!/Xbox/i.test(String(platform)) || !usd || usd <= 0) return 0;
+  return roundTo500(usd * PRICING.exchangeRate * PRICING.xbox.taxFactor * pct);
+}
 function officialCapCRC(usd, platform) {
   if (!/PS/i.test(platform) || !usd || usd <= 0) return Infinity;
   const cfg = PRICING.underOficial;
@@ -157,7 +165,8 @@ export function principalCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 0)
     : Math.round(usd * PRICING.exchangeRate * PRICING.principalMarkup);
-  const floor = ps5OnlyFloorCRC(usd, platform, PRICING.ps5Only.principalPct);
+  const floor = Math.max(ps5OnlyFloorCRC(usd, platform, PRICING.ps5Only.principalPct),
+    xboxFloorCRC(usd, platform, PRICING.xbox.principalPct));
   const cap = officialCapCRC(usd, platform);
   return withMinCRC(Math.min(Math.max(base, floor), cap), usd);
 }
@@ -165,7 +174,8 @@ export function secundariaCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 1)
     : Math.round(usd * PRICING.exchangeRate * PRICING.secundariaMarkup);
-  const floor = ps5OnlyFloorCRC(usd, platform, PRICING.ps5Only.secundariaPct);
+  const floor = Math.max(ps5OnlyFloorCRC(usd, platform, PRICING.ps5Only.secundariaPct),
+    xboxFloorCRC(usd, platform, PRICING.xbox.secundariaPct));
   return withMinCRC(Math.max(base, floor), usd);
 }
 // ===== Carga del catálogo (memoizado en warm start) =====

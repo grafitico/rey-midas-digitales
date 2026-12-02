@@ -69,6 +69,14 @@ const CONFIG = {
       principalPct: 0.65,
       secundariaPct: 0.35,
     },
+    // Xbox: solo 2 ventas por licencia (Principal y Segundo plano) y precios de
+    // la tienda de EE. UU. → piso sobre la inversión real para que las 2 ventas
+    // la recuperen con ganancia (02/12/2026). Espejo en middleware.js y api/chat.js.
+    xbox: {
+      taxFactor: 1.04,
+      principalPct: 0.65,
+      secundariaPct: 0.55,
+    },
 
     // La cuenta principal de PlayStation SIEMPRE se muestra por debajo del
     // precio oficial vigente en playstation.com (priceUSD × exchangeRate),
@@ -7374,6 +7382,10 @@ function ps5OnlyFloorCRC(usd, platform, pct) {
   const { taxFactor } = CONFIG.pricing.ps5Only;
   return roundTo500(usd * CONFIG.pricing.exchangeRate * taxFactor * pct);
 }
+function xboxFloorCRC(usd, platform, pct) {
+  if (!/Xbox/i.test(String(platform)) || !usd || usd <= 0) return 0;
+  return roundTo500(usd * CONFIG.pricing.exchangeRate * CONFIG.pricing.xbox.taxFactor * pct);
+}
 function officialCapCRC(usd, platform) {
   // Tope para la cuenta principal PlayStation: siempre por debajo del precio
   // oficial vigente en playstation.com. Xbox/Switch no aplican (otro costo base).
@@ -7389,7 +7401,8 @@ function principalCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 0)
     : Math.round(usd * CONFIG.pricing.exchangeRate * CONFIG.pricing.principalMarkup);
-  const floor = ps5OnlyFloorCRC(usd, platform, CONFIG.pricing.ps5Only.principalPct);
+  const floor = Math.max(ps5OnlyFloorCRC(usd, platform, CONFIG.pricing.ps5Only.principalPct),
+    xboxFloorCRC(usd, platform, CONFIG.pricing.xbox.principalPct));
   const cap = officialCapCRC(usd, platform);
   return withMinCRC(Math.min(Math.max(base, floor), cap), usd);
 }
@@ -7397,7 +7410,8 @@ function secundariaCRC(usd, platform = "") {
   const base = /PS|Xbox/i.test(platform)
     ? interpolateCRC(usd, 1)
     : Math.round(usd * CONFIG.pricing.exchangeRate * CONFIG.pricing.secundariaMarkup);
-  const floor = ps5OnlyFloorCRC(usd, platform, CONFIG.pricing.ps5Only.secundariaPct);
+  const floor = Math.max(ps5OnlyFloorCRC(usd, platform, CONFIG.pricing.ps5Only.secundariaPct),
+    xboxFloorCRC(usd, platform, CONFIG.pricing.xbox.secundariaPct));
   return withMinCRC(Math.max(base, floor), usd);
 }
 // Un solo formateador (creado la primera vez que se usa): crear un
