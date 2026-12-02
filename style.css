@@ -471,7 +471,28 @@ a.auth-trigger { text-decoration: none; color: inherit; }
 
 /* ===================== MI CUENTA ===================== */
 .account-page { padding: 2.5rem 1rem 4rem; }
-.account-header { margin-bottom: 2rem; text-align: center; }
+.account-header { margin-bottom: 1rem; text-align: center; }
+/* Código de cliente: lo más visible de Mi cuenta. */
+.acct-code { display: inline-flex; flex-direction: column; align-items: center; margin-top: .8rem; padding: .6rem 1.4rem; border: 1px solid rgba(212,175,55,.45); border-radius: 14px; background: rgba(212,175,55,.08); }
+.acct-code span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+.acct-code b { font-size: clamp(1.8rem, 7vw, 2.4rem); letter-spacing: .12em; color: var(--gold); line-height: 1.15; }
+/* Renglones desplegables (opciones, Tarjeta, Cofre, Embajador). */
+.acct-extras { margin-top: 1.6rem; display: grid; gap: .5rem; }
+.acct-fold { border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; background: var(--bg-card); }
+.acct-fold > summary { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .7rem 1rem; cursor: pointer; list-style: none; font-size: .95rem; }
+.acct-fold > summary::-webkit-details-marker { display: none; }
+.acct-fold > summary::after { content: "▾"; color: var(--text-dim); transition: transform .2s; }
+.acct-fold[open] > summary::after { transform: rotate(180deg); }
+.acct-fold-t { font-weight: 600; }
+.acct-fold-v { margin-left: auto; color: var(--gold); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.acct-fold-body { padding: 0 1rem 1rem; }
+.acct-fold-body .rk-acct, .acct-fold-body .cofre-chest { margin: 0; }
+.rk-acct-link { text-align: right; margin: 0 0 .4rem; font-size: .85rem; }
+.rk-acct-link a { color: #8be9fd; }
+.acct-fold--ajustes { max-width: 520px; margin: 0 auto 1.2rem; background: transparent; }
+.acct-fold--ajustes > summary { justify-content: center; font-size: .85rem; color: var(--text-dim); padding: .5rem 1rem; }
+.acct-fold--ajustes > summary::after { margin-left: .4rem; }
+.acct-fold--ajustes .account-actions { padding: 0 1rem .8rem; }
 .account-header h1 { color: var(--gold); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.3rem; }
 .account-header p { color: var(--text-dim); }
 .cta-secondary.small { padding: 0.4rem 0.9rem; font-size: 0.78rem; margin-top: 0.8rem; }

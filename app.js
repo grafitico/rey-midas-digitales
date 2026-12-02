@@ -4254,6 +4254,15 @@ function movimientosHTML(movs) {
       <b class="${m.monto < 0 ? "neg" : "pos"}">${m.monto < 0 ? "−" : "+"}${escapeHtml(formatCRC(Math.abs(m.monto)))}</b></li>`).join("")}</ul>`;
 }
 
+// Mi cuenta: Tarjeta, Cofre y Embajador van como renglones chicos que se abren
+// al tocarlos, para que lo primero que vea el cliente sea su código y sus compras.
+function acctFoldHTML(titulo, resumen, cuerpo, abierto = false) {
+  return `<details class="acct-fold"${abierto ? " open" : ""}>
+    <summary><span class="acct-fold-t">${titulo}</span><span class="acct-fold-v">${resumen}</span></summary>
+    <div class="acct-fold-body">${cuerpo}</div>
+  </details>`;
+}
+
 // Mi cuenta: la tarjeta con su saldo, canje y movimientos.
 async function renderMiTarjeta() {
   const box = document.getElementById("acctTarjeta");
@@ -4263,7 +4272,9 @@ async function renderMiTarjeta() {
   // Si la sección se vuelve a dibujar mientras el cliente escribe un código, no se lo borramos.
   const escrito = box.querySelector("#treyCodigo")?.value || "";
   const pend = (t.pedidos || []).filter(p => p.estado === "pendiente");
-  box.innerHTML = `
+  const abierta = !!box.querySelector("details.acct-fold")?.open;
+  const resumen = `${formatCRC(t.saldo || 0)}${pend.length ? ` · ⏳ ${pend.length}` : ""}`;
+  box.innerHTML = acctFoldHTML("👑 Tarjeta del Rey", resumen, `
     <div class="trey-acct">
       <div class="trey-acct-card">${tarjetaVisualHTML({ saldo: t.saldo, nombre: currentUser.full_name, rm: fmtClientId(currentUser.customer_number) })}</div>
       <div class="trey-acct-info">
@@ -4278,7 +4289,7 @@ async function renderMiTarjeta() {
         <details class="trey-det"><summary>Movimientos</summary>${movimientosHTML(t.movimientos)}</details>
         ${regalosCuentaHTML(t)}
       </div>
-    </div>`;
+    </div>`, abierta);
   if (escrito) box.querySelector("#treyCodigo").value = escrito;
   bindCanjeTarjeta(box, renderMiTarjeta);
   box.querySelectorAll("[data-envio-cancelar]").forEach(b => b.addEventListener("click", async () => {
@@ -8080,7 +8091,11 @@ async function renderMyAccount() {
     <section class="container account-page">
       <div class="account-header">
         <h1>Mi cuenta</h1>
-        <p>${escapeHtml(currentUser.full_name || currentUser.email)}${currentUser.customer_number ? ` · <span class="cp-id">${escapeHtml(fmtClientId(currentUser.customer_number))}</span>` : ""}</p>
+        <p>${escapeHtml(currentUser.full_name || currentUser.email)}</p>
+        ${currentUser.customer_number ? `<div class="acct-code"><span>Tu código de cliente</span><b>${escapeHtml(fmtClientId(currentUser.customer_number))}</b></div>` : ""}
+      </div>
+      <details class="acct-fold acct-fold--ajustes">
+        <summary><span class="acct-fold-t">⚙️ Opciones de la cuenta</span></summary>
         <div class="account-actions">
           <button class="cta-secondary small" id="changePwdBtn">Cambiar contraseña</button>
           <button class="cta-secondary small" id="logoutAllBtn" title="Si perdiste un celular o creés que alguien entró con tu cuenta">Cerrar sesión en todos los dispositivos</button>
@@ -8091,7 +8106,7 @@ async function renderMyAccount() {
             </button>
           </div>
         </div>
-      </div>
+      </details>
       <div id="pwdBox" hidden class="pwd-change">
         <h3>Cambiar contraseña</h3>
         <label>Nueva contraseña
@@ -8102,10 +8117,12 @@ async function renderMyAccount() {
           <button id="cancelPwdBtn" class="cta-secondary">Cancelar</button>
         </div>
       </div>
-      <div id="acctTarjeta"></div>
-      <div id="acctEmbajador"></div>
-      <div id="acctCofre"></div>
       <div id="purchasesList">Cargando compras...</div>
+      <div class="acct-extras">
+        <div id="acctTarjeta"></div>
+        <div id="acctCofre"></div>
+        <div id="acctEmbajador"></div>
+      </div>
     </section>
   `;
   setupDownloadAppButton("acctDownload", "acctDownloadBtn");
@@ -8146,7 +8163,11 @@ async function renderMyAccount() {
     const { purchases, ajustes } = await apiPost("/api/purchases", { action: "mine" });
     // Cofre de Oro: progreso de monedas arriba del historial.
     const cofreBox = document.getElementById("acctCofre");
-    if (cofreBox) cofreBox.innerHTML = cofreChestHTML(cofreCoins(purchases, ajustes));
+    if (cofreBox) {
+      const coins = cofreCoins(purchases, ajustes);
+      const n = Math.min(coins.disponibles, COFRE_META);
+      cofreBox.innerHTML = acctFoldHTML("🪙 Cofre de Oro", n >= COFRE_META ? "¡Lleno! 🎉" : `${n}/${COFRE_META} monedas`, cofreChestHTML(coins), n >= COFRE_META);
+    }
     if (!purchases?.length) {
       list.innerHTML = `
         <div class="empty-purchases">
@@ -12137,7 +12158,8 @@ async function renderMiEmbajador() {
   if (!box) return;
   try {
     const m = await apiPost("/api/ranking", { action: "mio" });
-    box.innerHTML = `<div class="rk-acct"><h2>🏆 Embajador Rey Midas <a href="/ranking" data-route="ranking">Ver ranking</a></h2>${rankMiTarjetaHTML(m)}</div>`;
+    box.innerHTML = acctFoldHTML("🏆 Embajador", `${m.puntos} pts · ${escapeHtml(m.nivel)}`,
+      `<div class="rk-acct"><p class="rk-acct-link"><a href="/ranking" data-route="ranking">Ver ranking</a></p>${rankMiTarjetaHTML(m)}</div>`);
     rankCopiarEnlaces(box);
   } catch { box.innerHTML = ""; }
 }
