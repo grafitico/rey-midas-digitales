@@ -109,6 +109,41 @@ async function listAll(req, res) {
 // Admin o asistente. El asistente identifica al cliente por su RM y no manda
 // contraseña cuando la cuenta ya existe: el servidor la toma de la cuenta
 // registrada o de la última venta de ese correo (así nunca la ve).
+// ===== ⭐ Cuenta VIP (03/12/2026) =====
+// Una cuenta comprada para un solo cliente: es suya y no se vende a nadie más.
+// La marca vive en las notas de la venta ("⭐ Cuenta VIP"), así no hace falta
+// migración: el inventario (Entrega inmediata, bundles, entrega automática,
+// combo) la saca entera y no se le puede cargar una venta a otro cliente.
+export const VIP_MARCA = "⭐ Cuenta VIP";
+export const VIP_RE = /⭐?\s*Cuenta\s+VIP\b/i;
+export function notasConVip(notas, vip) {
+  const limpio = String(notas || "").replace(new RegExp(VIP_RE.source + "\\s*[·\\-–]?\\s*", "gi"), "").trim();
+  return vip ? (limpio ? `${VIP_MARCA} · ${limpio}` : VIP_MARCA) : (limpio || null);
+}
+// Revisa la cuenta antes de guardar una venta del cliente `clienteId`.
+// Devuelve true si la cuenta ya es VIP de ese cliente (la venta nueva también
+// lleva la marca). `exceptoId`: la venta que se está editando.
+async function chequearVip(correo, platform, clienteId, quiereVip, exceptoId = null) {
+  const acc = String(correo || "").trim().toLowerCase();
+  if (!acc) return false;
+  const fam = famDe(platform);
+  // likeExact busca "*correo*": se filtra por el correo exacto (a@x.com ≠ ba@x.com).
+  const ventas = (await sb(`purchases?account_email=ilike.${likeExact(acc)}&select=id,user_id,account_email,platform,notes,app_users(customer_number)&limit=500`))
+    .filter(v => String(v.account_email || "").trim().toLowerCase() === acc && String(v.id) !== String(exceptoId) && famDe(v.platform) === fam);
+  const rm = v => v.app_users?.customer_number ? `RM-${String(v.app_users.customer_number).padStart(4, "0")}` : "otro cliente";
+  const vipAjena = ventas.find(v => VIP_RE.test(v.notes || "") && v.user_id !== clienteId);
+  if (vipAjena) {
+    const e = new Error(`⭐ Esta cuenta es VIP de ${rm(vipAjena)}: no se le puede vender a otro cliente.`); e.status = 409; throw e;
+  }
+  if (quiereVip) {
+    const ajena = ventas.find(v => v.user_id !== clienteId);
+    if (ajena) {
+      const e = new Error(`No se puede marcar como ⭐ Cuenta VIP: la cuenta ya tiene ventas de ${rm(ajena)}.`); e.status = 409; throw e;
+    }
+  }
+  return ventas.some(v => VIP_RE.test(v.notes || ""));
+}
+
 async function create(req, res, body) {
   const staff = await requireStaff(req);
   const clientEmail = String(body.client_email || "").trim().toLowerCase();
@@ -151,6 +186,9 @@ export async function crearVentaInterna(cliente, body) {
     body.account_password = pwd;
   }
   if (!body.purchase_date) body.purchase_date = new Date().toISOString().slice(0, 10);
+  // ⭐ Cuenta VIP: antes de tocar la bóveda o crear nada.
+  const yaVip = await chequearVip(body.account_email, body.platform, cliente.id, body.vip === true);
+  body.notes = notasConVip(body.notes, body.vip === true || yaVip);
   // Bóveda de códigos: los códigos que vengan en el formulario son los de la
   // CUENTA (un set nuevo de Sony o los de una cuenta nueva); la venta recibe
   // solo CODIGOS_POR_VENTA. Sin la migración, se guarda como antes.
@@ -285,6 +323,13 @@ async function update(req, res, body) {
   await requireAdmin(req);
   const id = String(body.id || "");
   if (!id) return res.status(400).json({ error: "ID requerido" });
+  if (typeof body.vip === "boolean") {
+    const venta = (await sb(`purchases?id=eq.${encodeURIComponent(id)}&select=user_id`))[0];
+    if (!venta) return res.status(404).json({ error: "Venta no encontrada" });
+    try { await chequearVip(body.account_email, body.platform, venta.user_id, body.vip, id); }
+    catch (err) { if (err.status) return res.status(err.status).json({ error: err.message }); throw err; }
+    body.notes = notasConVip(body.notes, body.vip);
+  }
   const patch = {
     purchase_date: body.purchase_date,
     platform: body.platform,
@@ -376,7 +421,7 @@ async function sales(req, res, body) {
 // libres. Sin contraseñas ni códigos del verificador: el reporte no los usa.
 async function accounts(req, res) {
   const staff = await requireStaff(req);
-  const cols = "id,purchase_date,platform,modality,amount,is_redemption,account_email,game_name,games,app_users(full_name,customer_number,email)";
+  const cols = "id,purchase_date,platform,modality,amount,is_redemption,account_email,game_name,games,notes,app_users(full_name,customer_number,email)";
   const q = `purchases?select=${cols}&order=purchase_date.asc&limit=20000`;
   let rows;
   try {
@@ -612,7 +657,7 @@ export async function datosInventario(fresco = false) {
   } catch (err) {
     if (!ajustesMissing(err)) throw err;
   }
-  const ventas = await sbAll(`purchases?select=platform,modality,account_email,game_name,games&limit=20000`);
+  const ventas = await sbAll(`purchases?select=platform,modality,account_email,game_name,games,notes&limit=20000`);
   const acc = new Map(); // correo → { fam, juego, tipo, usados }
   const key = e => String(e || "").trim().toLowerCase();
   for (const c of cuentas) {
@@ -631,6 +676,7 @@ export async function datosInventario(fresco = false) {
     if (v.games) a.lista = [...new Set([...(a.lista || []), ...String(v.games).split("\n").map(x => x.trim()).filter(Boolean)])].slice(0, 12);
     const mod = String(v.modality || "").toLowerCase();
     if (mod === "individual" || mod === "bundle") a.full = true;
+    if (VIP_RE.test(v.notes || "")) a.full = true; // ⭐ Cuenta VIP: no suma a nada (ni Entrega inmediata ni bundles)
     else if (mod.startsWith("secund")) a.sec++; // la secundaria no ocupa primarias
     else if (fam === "PlayStation") { if (/ps5/i.test(plat)) a.ps5++; else if (/ps4/i.test(plat)) a.ps4++; }
     else a.pri++;

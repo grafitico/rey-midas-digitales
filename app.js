@@ -8277,6 +8277,7 @@ function purchaseCardHTML(p, open = false) {
             <span class="cart-platform">${escapeHtml(p.platform)}</span>
             ${modLabel}
             ${p.is_redemption ? `<span class="cofre-badge">${COIN_IMG} Canje del Cofre</span>` : ""}
+            ${esVentaVip(p) ? `<span class="vip-badge">⭐ VIP</span>` : ""}
           </div>
           <time class="pc-date">Comprado el ${escapeHtml(date)}</time>
         </div>
@@ -8289,7 +8290,8 @@ function purchaseCardHTML(p, open = false) {
           ${codes.length ? codigosClienteHTML(p.id, codes) : ""}
         </div>
         ${otherGames.length ? `<div class="pc-games"><span class="pc-label">También incluye</span><ul>${otherGames.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul></div>` : ""}
-        ${p.notes ? `<p class="pc-notes">${escapeHtml(p.notes)}</p>` : ""}
+        ${esVentaVip(p) ? `<p class="pc-vip">⭐ <strong>Cuenta VIP</strong>: esta cuenta es solo tuya, no la compartimos con nadie.</p>` : ""}
+        ${notasSinVip(p.notes) ? `<p class="pc-notes">${escapeHtml(notasSinVip(p.notes))}</p>` : ""}
         ${guide.length ? `<div class="pc-guide"><span class="pc-label">Cómo jugar · ${escapeHtml(modalityLabel(p.platform, p.modality) || "Cuenta completa")}</span><ol>${guide.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ol></div>` : ""}
         <a class="pc-help" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">¿Problemas con esta cuenta? Escribinos por WhatsApp</a>
       </div>
@@ -8552,6 +8554,10 @@ async function renderAdmin() {
           <label class="checkbox-label">
             <input name="is_redemption" type="checkbox">
             ${COIN_IMG} Canje del Cofre de Oro (juego gratis — no suma moneda y descuenta 7 al cliente)
+          </label>
+          <label class="checkbox-label">
+            <input name="vip" type="checkbox">
+            ⭐ Cuenta VIP (la cuenta es solo de este cliente: no se vende a nadie más ni suma a Entrega inmediata)
           </label>
           <button type="submit">Guardar compra</button>
           <p id="purchaseFormStatus" class="form-status"></p>
@@ -10197,7 +10203,14 @@ function invFamily(platform) {
 }
 
 // Qué cupo ocupa una venta: "full" (la cuenta entera), "sec", "ps4", "ps5" o "pri".
+// ⭐ Cuenta VIP: la marca va en las notas de la venta (igual que VIP_RE en
+// api/purchases.js). La cuenta es de un solo cliente: no suma cupos a nada.
+const VIP_MARCA = "⭐ Cuenta VIP";
+const VIP_RE = /⭐?\s*Cuenta\s+VIP\b/i;
+const esVentaVip = p => VIP_RE.test(String(p?.notes || ""));
+const notasSinVip = n => String(n || "").replace(new RegExp(VIP_RE.source + "\\s*[·\\-–]?\\s*", "gi"), "").trim();
 function invSlotOf(p) {
+  if (esVentaVip(p)) return "full";
   const mod = String(p.modality || "").toLowerCase();
   if (mod === "individual" || mod === "bundle") return "full";
   if (invFamily(p.platform) === "Nintendo") return "full"; // Nintendo: siempre la cuenta entera
@@ -10487,6 +10500,8 @@ function invBuildAccounts() {
     const cap = acc.kind ? { ...INV_CUPOS[acc.kind] } : {};
     acc.ps5Only = acc.kind === "ps5only";
     acc.full = acc.used.full.length > 0;
+    const vipVenta = acc.sales.find(esVentaVip);
+    acc.vip = vipVenta ? (vipVenta.app_users?.customer_number ? fmtClientId(vipVenta.app_users.customer_number) : "un cliente") : "";
     acc.cap = cap;
     acc.free = {};
     let free = 0;
@@ -10797,7 +10812,7 @@ function invAccountCard(a, inRange) {
     }
   }
   for (const s of (a.family === "Nintendo" ? [] : a.used.full)) {
-    slots.push(`<div class="inv-slot is-used" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.key)}" title="Editar esta venta"><span class="inv-slot-name">Cuenta completa${s.modality ? ` · ${escapeHtml(String(s.modality))}` : ""}</span>${invSaleLine(s, inRange && !inRange(s))}</div>`);
+    slots.push(`<div class="inv-slot is-used" role="button" tabindex="0" data-inv-edit="${escapeAttr(s.id)}" data-inv-acc="${escapeAttr(a.key)}" title="Editar esta venta"><span class="inv-slot-name">${esVentaVip(s) ? `${VIP_MARCA}${s.game_name ? ` · ${escapeHtml(s.game_name)}` : ""}` : `Cuenta completa${s.modality ? ` · ${escapeHtml(String(s.modality))}` : ""}`}</span>${invSaleLine(s, inRange && !inRange(s))}</div>`);
   }
   return `
     <article class="inv-card${a.freeTotal ? "" : " is-full"}">
@@ -10816,6 +10831,7 @@ function invAccountCard(a, inRange) {
           ${a.region ? `<span class="inv-chip">${escapeHtml(a.region)}</span>` : ""}
           ${a.origen === "excel" ? `<span class="inv-chip" title="Cuenta de antes del sistema (importada del Excel)">Anterior (Excel)</span>` : ""}
           ${a.bundleId ? `<span class="inv-chip is-free" title="Se vende en la web como bundle">Bundle web ${escapeHtml(a.bundleId)}</span>` : ""}
+          ${a.vip ? `<span class="inv-chip is-vip" title="Cuenta de un solo cliente: no se vende a nadie más">⭐ VIP · ${escapeHtml(a.vip)}</span>` : ""}
           ${a.kind === "xbox" ? `<span class="inv-chip">2 cupos</span>` : ""}
           ${a.kind === "nintendo" ? `<span class="inv-chip">Venta única (bundle)</span>` : ""}
           <span class="inv-chip ${a.freeTotal ? "is-free" : "is-full"}">${a.freeTotal ? `${a.freeTotal} ${a.freeTotal === 1 ? "libre" : "libres"}` : "Llena"}</span>
@@ -11150,6 +11166,7 @@ function pfRenderSlots() {
 function pfSlotTaken(email, platform, modality) {
   const acc = pfAccount && pfAccount.email.toLowerCase() === String(email || "").trim().toLowerCase() ? pfAccount : invFindAccount(email, invFamKey(platform));
   if (!acc) return "";
+  if (acc.vip) return `⭐ Esa cuenta es VIP de ${acc.vip}: solo se le pueden sumar juegos a ese cliente.`;
   if (acc.full) return "Esa cuenta ya se vendió completa (Individual/Bundle).";
   let slot = invSlotOf({ platform, modality });
   if (acc.kind === "psplus" && (slot === "ps4" || slot === "ps5")) slot = "pri";
@@ -11791,11 +11808,15 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
       <span id="editMoreCodeMsg" class="field-hint">Sale de la bóveda de la cuenta y queda anotado a este cliente.</span>
     </div>
     <label>Notas
-      <textarea name="notes" rows="2">${escapeHtml(p.notes || "")}</textarea>
+      <textarea name="notes" rows="2">${escapeHtml(notasSinVip(p.notes))}</textarea>
     </label>
     <label class="checkbox-label">
       <input name="is_redemption" type="checkbox"${p.is_redemption ? " checked" : ""}>
       ${COIN_IMG} Canje del Cofre de Oro (juego gratis)
+    </label>
+    <label class="checkbox-label">
+      <input name="vip" type="checkbox"${esVentaVip(p) ? " checked" : ""}>
+      ⭐ Cuenta VIP (solo de este cliente)
     </label>
     <div class="edit-modal-actions">
       <button id="editSaveBtn" type="button">Guardar cambios</button>
@@ -11858,6 +11879,7 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
         verifier_codes: modal.querySelector('[name="verifier_codes"]').value || null,
         notes: modal.querySelector('[name="notes"]').value || null,
         is_redemption: modal.querySelector('[name="is_redemption"]').checked,
+        vip: modal.querySelector('[name="vip"]').checked,
       });
       status.textContent = "✓ Guardado";
       status.className = "form-status ok";
@@ -11906,6 +11928,7 @@ async function handleAdminSubmit(e) {
       game_name: fd.get("game_name") || null,
       notes: fd.get("notes") || null,
       is_redemption: fd.get("is_redemption") === "on",
+      vip: fd.get("vip") === "on",
     });
     const cod = creada?.codigos;
     status.textContent = cod

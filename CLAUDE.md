@@ -249,6 +249,14 @@
   en una cuenta de cada una no suma cupos. En /entrega-inmediata, entre
   ediciones con la misma clave ("Forza Horizon 5 Standard/Deluxe") gana la
   que tiene las mismas palabras de edición que la cuenta (`stockEdicion`).
+- **⭐ Cuenta VIP (03/12/2026):** cuenta comprada para un solo cliente (el
+  dueño la arma con tarjetas de regalo de Sony). Casilla "⭐ Cuenta VIP" en el
+  formulario y el editor de la venta; la marca vive en las notas de la venta
+  ("⭐ Cuenta VIP", `VIP_RE` en api/purchases.js y app.js, sin migración). Una
+  cuenta con una venta VIP no suma a nada (Entrega inmediata, bundles, combo,
+  entrega automática: `a.full` en `datosInventario`), y `chequearVip` rechaza
+  (409) una venta de otro cliente en ella, o marcar VIP una cuenta con ventas
+  de otros. Al mismo cliente sí se le suman juegos (la venta nueva hereda la ⭐).
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
