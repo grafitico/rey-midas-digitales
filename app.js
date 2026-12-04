@@ -11345,7 +11345,11 @@ async function siguienteBundleId(fam) {
   let max = 0;
   const ver = t => { for (const m of String(t || "").matchAll(re)) max = Math.max(max, Number(m[1])); };
   for (const b of adminBundlesCache[xb ? "xbox" : "ps"]) { ver(b.id); ver(b.title); }
-  if (invLoaded) for (const a of invAccounts()) ver(a.bundleId);
+  // Las cuentas también cuentan: un bundle oculto (BPS065) ya no está en el
+  // JSON pero su cuenta sigue con "Web: BPS065".
+  if (!invLoaded) await loadInventory();
+  if (!invLoaded) throw new Error("No se pudieron leer las cuentas para elegir el código.");
+  for (const a of invAccounts()) ver(a.bundleId);
   return pre + String(max + 1).padStart(3, "0");
 }
 const tituloBundle = id => `Bundle ${esBundleXbox(id) ? "Xbox" : "Play Station"} ⚔️ ${id}`;
