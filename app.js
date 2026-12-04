@@ -11310,6 +11310,23 @@ async function openCodigosModal(ref) {
   await cargar();
 }
 
+// Siguiente código libre de bundle de la web: BPS### (PlayStation) o BXB### (Xbox),
+// mirando los bundles publicados y las cuentas ya enlazadas ("Web: BPS006").
+async function siguienteBundleId(fam) {
+  const xb = fam === "Xbox";
+  if (!adminBundlesCache.ps.length && !adminBundlesCache.xbox.length) {
+    const d = await apiPost("/api/bundles", { action: "list" });
+    adminBundlesCache = { ps: d.ps || [], xbox: d.xbox || [] };
+  }
+  const pre = xb ? "BXB" : "BPS", re = new RegExp(`\\b${pre}(\\d{3,})\\b`, "gi");
+  let max = 0;
+  const ver = t => { for (const m of String(t || "").matchAll(re)) max = Math.max(max, Number(m[1])); };
+  for (const b of adminBundlesCache[xb ? "xbox" : "ps"]) { ver(b.id); ver(b.title); }
+  if (invLoaded) for (const a of invAccounts()) ver(a.bundleId);
+  return pre + String(max + 1).padStart(3, "0");
+}
+const tituloBundle = id => `Bundle ${esBundleXbox(id) ? "Xbox" : "Play Station"} ⚔️ ${id}`;
+
 async function openCuentaModal(acc) {
   let modal = document.getElementById("cuentaModal");
   if (!modal) {
@@ -11363,6 +11380,41 @@ async function openCuentaModal(acc) {
       </select>
       <small class="field-hint cuenta-tipo-hint"></small>
     </label>
+    ${!c ? `<label>Juegos extra de la cuenta (opcional)
+      <textarea name="extras" rows="3" autocomplete="off" placeholder="Si la cuenta trae más juegos, uno por línea:&#10;Need for Speed Payback&#10;Hogwarts Legacy | 80 GB"></textarea>
+      <small class="field-hint">Quedan anotados en la cuenta (“Juegos: …” en las notas). Opcional el peso después de “ | ”.</small>
+    </label>
+    <div class="cuenta-bundle" hidden>
+      <label class="checkbox-label">
+        <input name="pub_bundle" type="checkbox">
+        📦 Publicar de una vez en Bundles de la web
+      </label>
+      <div class="cuenta-bundle-campos" hidden>
+        <div class="row">
+          <label>Precio principal (₡)
+            <input name="b_precio" type="number" min="1" step="1" placeholder="8500">
+          </label>
+          <label>Precio secundaria (₡)
+            <input name="b_precio_sec" type="number" min="1" step="1" placeholder="Opcional: 6000">
+          </label>
+        </div>
+        <div class="row">
+          <label>Descuento (%)
+            <input name="b_desc" type="number" min="1" max="99" step="1" placeholder="Opcional: 40">
+          </label>
+          <label>Peso total
+            <input name="b_peso" type="text" placeholder="Opcional: 109 GB" autocomplete="off">
+          </label>
+        </div>
+        <label>Portada — subí una imagen
+          <input name="b_portada_file" type="file" accept="image/*">
+        </label>
+        <label>…o pegá un enlace de imagen
+          <input name="b_portada" type="text" placeholder="https://…/portada.jpg" autocomplete="off">
+        </label>
+        <small class="field-hint cuenta-bundle-hint"></small>
+      </div>
+    </div>` : ""}
     <label>Correo de la cuenta
       <span class="cuenta-correo-row">
         <input name="correo" type="text" required value="${escapeAttr(v.correo)}" autocomplete="off" placeholder="gta6ultimate3@reymidascr.com">
@@ -11499,6 +11551,44 @@ async function openCuentaModal(acc) {
   $("costo_usd").addEventListener("input", syncCosto);
   $("juego").addEventListener("change", syncCosto);
   syncCosto();
+  // Juegos extra y bundle de la web (solo cuentas nuevas, PlayStation o Xbox).
+  const bundleBox = modal.querySelector(".cuenta-bundle");
+  const bundleCampos = modal.querySelector(".cuenta-bundle-campos");
+  const bundleHint = modal.querySelector(".cuenta-bundle-hint");
+  let bundleIdNuevo = "";
+  const extrasDe = () => parseGamesText($("extras")?.value || "");
+  const syncBundle = async () => {
+    if (!bundleBox) return;
+    const fam = $("plataforma").value;
+    bundleBox.hidden = fam === "Nintendo" || !extrasDe().length;
+    if (bundleBox.hidden) $("pub_bundle").checked = false;
+    bundleCampos.hidden = !$("pub_bundle").checked;
+    if (bundleCampos.hidden) return;
+    bundleHint.textContent = "Buscando el siguiente código de bundle…";
+    try {
+      bundleIdNuevo = await siguienteBundleId(fam);
+      if ($("plataforma").value !== fam) return;
+      const juegos = [$("juego").value.trim(), ...extrasDe().map(g => g.name)].filter(Boolean);
+      bundleHint.textContent = `Se publica como “${tituloBundle(bundleIdNuevo)}” con ${juegos.length} juegos (${juegos.join(", ")}) y la cuenta queda enlazada (“Web: ${bundleIdNuevo}”). Aparece en la web en 2–3 minutos.`;
+    } catch (err) {
+      bundleIdNuevo = "";
+      bundleHint.textContent = `No se pudo leer la lista de bundles: ${err.message}`;
+    }
+  };
+  if (bundleBox) {
+    $("extras").addEventListener("input", () => { bundleBox.hidden = $("plataforma").value === "Nintendo" || !extrasDe().length; });
+    $("extras").addEventListener("change", syncBundle);
+    $("pub_bundle").addEventListener("change", syncBundle);
+    $("plataforma").addEventListener("change", syncBundle);
+    $("juego").addEventListener("change", () => { if ($("pub_bundle").checked) syncBundle(); });
+  }
+  // Notas que se guardan: las escritas + "Web: BPS006" + "Juegos: a | b | c"
+  // (al final: así lo leen el inventario y la Entrega inmediata).
+  const notasFinales = (webId) => {
+    const extras = extrasDe().map(g => g.name);
+    return [$("notas").value.trim(), webId ? `Web: ${webId}` : "",
+      extras.length ? `Juegos: ${[$("juego").value.trim(), ...extras].join(" | ")}` : ""].filter(Boolean).join(" · ");
+  };
   modal.showModal();
   modalFijo(modal);
   modal.querySelector("#cuentaCancelBtn").addEventListener("click", () => modal.close());
@@ -11523,6 +11613,58 @@ async function openCuentaModal(acc) {
       status.className = "form-status error";
       return;
     }
+    // Bundle: se valida todo ANTES de crear la cuenta.
+    let pub = null;
+    if ($("pub_bundle")?.checked && !bundleBox.hidden) {
+      const precio = Number($("b_precio").value);
+      if (!(precio > 0)) {
+        status.textContent = "Poné el precio principal del bundle (o desmarcá “Publicar en Bundles”).";
+        status.className = "form-status error";
+        return;
+      }
+      const file = $("b_portada_file").files[0];
+      if (file && file.size > 3 * 1024 * 1024) {
+        status.textContent = "La portada es muy pesada (máx ~3 MB).";
+        status.className = "form-status error";
+        return;
+      }
+      try {
+        if (!bundleIdNuevo) bundleIdNuevo = await siguienteBundleId($("plataforma").value);
+      } catch (err) {
+        status.textContent = `No se pudo leer la lista de bundles: ${err.message}`;
+        status.className = "form-status error";
+        return;
+      }
+      const platform = $("plataforma").value === "Xbox" ? "xbox" : "ps";
+      const payload = { action: "save", platform, bundle: {
+        id: bundleIdNuevo,
+        title: tituloBundle(bundleIdNuevo),
+        priceCRC: precio,
+        priceCRC_secundaria: $("b_precio_sec").value.trim(),
+        discountPct: $("b_desc").value.trim(),
+        totalSize: $("b_peso").value.trim(),
+        coverUrl: $("b_portada").value.trim(),
+        games: [{ name: $("juego").value.trim(), size: "" }, ...extrasDe()],
+      } };
+      if (file) payload.coverFile = { dataBase64: await readFileAsBase64(file), ext: (file.name.split(".").pop() || "jpg").toLowerCase() };
+      pub = { platform, payload };
+    }
+    const notas = notasFinales(pub ? bundleIdNuevo : "");
+    // Publica el bundle después de registrar la cuenta. Si falla, la cuenta
+    // ya quedó enlazada ("Web: …"): se carga a mano en Bundles con ese código.
+    const publicar = async () => {
+      if (!pub) return "";
+      status.textContent = `Publicando el bundle ${bundleIdNuevo}…`;
+      try {
+        const d = await apiPost("/api/bundles", pub.payload);
+        adminBundlesCache[pub.platform] = d.bundles || adminBundlesCache[pub.platform];
+        renderAdminBundles();
+        return ` · 📦 Bundle ${bundleIdNuevo} publicado (sale en la web en 2–3 min)`;
+      } catch (err) {
+        alert(`La cuenta quedó registrada y enlazada a ${bundleIdNuevo}, pero el bundle no se publicó: ${err.message}\n\nCargalo en Admin → Bundles con el código ${bundleIdNuevo}.`);
+        return "";
+      }
+    };
     status.textContent = "Guardando...";
     status.className = "form-status";
     if (crear?.checked) {
@@ -11535,11 +11677,11 @@ async function openCuentaModal(acc) {
           juego: $("juego").value,
           region: $("region").value,
           tipo: $("plataforma").value === "PlayStation" ? $("tipo").value : "auto",
-          notas: $("notas").value,
+          notas,
           costo_usd: $("costo_usd").value,
           fecha_compra: $("fecha_compra").value,
         });
-        const cods = await guardarCodigos(r.correo, $("plataforma").value);
+        const cods = await guardarCodigos(r.correo, $("plataforma").value) + await publicar();
         showToast((r.correo_por_comodin ? `Cuenta ${r.correo} lista ✓ (sus correos llegan a ${r.correo_por_comodin})` : `Correo ${r.correo} creado ✓`) + cods);
         modal.close();
         invMarkStale();
@@ -11563,11 +11705,11 @@ async function openCuentaModal(acc) {
         password: $("password").value,
         region: $("region").value,
         tipo: $("plataforma").value === "PlayStation" ? $("tipo").value : "auto",
-        notas: $("notas").value,
+        notas: c ? $("notas").value : notas,
         costo_usd: $("costo_usd").value,
         fecha_compra: $("fecha_compra").value,
       });
-      const cods = c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value);
+      const cods = c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value) + await publicar();
       showToast((c ? "Cuenta actualizada ✓" : "Cuenta registrada ✓") + cods);
       modal.close();
       invMarkStale();

@@ -257,6 +257,15 @@
   entrega automática: `a.full` en `datosInventario`), y `chequearVip` rechaza
   (409) una venta de otro cliente en ella, o marcar VIP una cuenta con ventas
   de otros. Al mismo cliente sí se le suman juegos (la venta nueva hereda la ⭐).
+- **Nueva cuenta con bundle (04/12/2026):** el formulario de cuenta nueva
+  tiene "Juegos extra" (van a las notas como "Juegos: a | b | c", al final) y
+  "📦 Publicar de una vez en Bundles": toma el siguiente código libre
+  (`siguienteBundleId`: BPS###/BXB### de los bundles y de las notas "Web:"),
+  registra la cuenta con "Web: BPS006" y después publica el bundle por
+  `/api/bundles` (si eso falla, la cuenta queda enlazada y el bundle se carga a
+  mano en Bundles con ese código). Los formularios del panel (cuenta, venta,
+  códigos) ya no se cierran tocando afuera (`modalFijo`): solo Cancelar/Guardar,
+  y Esc pregunta si hay algo escrito.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
