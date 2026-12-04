@@ -35,6 +35,9 @@ const CONFIG = {
     principalMarkup: 0.75,    // fallback para Switch/otras plataformas
     secundariaMarkup: 0.35,   // fallback para Switch/otras plataformas
     minCRC: 1000,             // piso de servicio: nunca cobrar menos de esto por un juego con precio
+    // 🔥 Remate (04/12/2026): cuentas a las que solo les queda la secundaria.
+    // Secundaria normal − este %. La misma cuenta en api/_entrega.js (REMATE_PCT).
+    rematePct: 0.10,
     // Lo que realmente cuesta cada dólar al comprar una licencia en la
     // PlayStation Store con tarjeta (tipo de cambio del banco + impuestos +
     // comisión). Lo usa el panel para calcular costo, ganancia y recuperación
@@ -641,6 +644,7 @@ function parseRoute() {
     return { name: "bundles-list", platform: decodeURIComponent(partes[1]) };
   }
   if (partes[0] === "entrega-inmediata") return { name: "entrega-inmediata" };
+  if (partes[0] === "remate") return { name: "remate" };
   if (partes[0] === "ranking") return { name: "ranking" };
   if (partes[0] === "avisos") return { name: "avisos" };
   if (partes[0] === "tarjeta") return { name: "tarjeta" };
@@ -1319,6 +1323,7 @@ function render() {
   if (route.name === "cofre") return renderCofre();
   if (route.name === "combo") return renderCombo(route.precio);
   if (route.name === "entrega-inmediata") return renderEntregaInmediata();
+  if (route.name === "remate") return renderRemate();
   if (route.name === "ranking") return renderRanking();
   if (route.name === "avisos") return renderAvisos();
   if (route.name === "tarjeta") return renderTarjeta();
@@ -3318,6 +3323,7 @@ function renderOfertas(page = 1) {
         <h2>Ofertas y promos</h2>
         <p>${list.length} ${list.length === 1 ? "juego en oferta" : "juegos en oferta"}.</p>
       </div>
+      ${remateFranjaHTML()}
       ${toolbarHTML()}
       <div id="grid" class="grid"></div>
       <div id="pagination" class="pagination"></div>
@@ -5465,6 +5471,7 @@ async function renderEntregaInmediata() {
         <h2>⚡ Entrega inmediata</h2>
         <p>Juegos listos para entregarte ya mismo, en cuenta principal o secundaria. Elegí el tuyo y escribinos por WhatsApp.</p>
       </div>
+      ${remateFranjaHTML()}
       <div class="filters" id="stockChips">
         ${["Todas", "PS5", "PS4", "Xbox"].map(p => `<button type="button" class="filter${p === stockFilter ? " active" : ""}" data-stock="${p}">${p}</button>`).join("")}
       </div>
@@ -5518,6 +5525,118 @@ async function renderEntregaInmediata() {
     if (!b) return;
     stockFilter = b.dataset.stock;
     document.querySelectorAll("#stockChips .filter").forEach(x => x.classList.toggle("active", x === b));
+    paint();
+  });
+}
+
+// ===== 🔥 Remate de secundarias =====
+// Juegos del inventario a los que solo les queda la secundaria (las
+// principales ya se vendieron): se venden a la secundaria normal −10 %.
+// PlayStation: sin principal libre en ninguna consola del juego; Xbox: sin
+// Principal libre. Lo mismo revisa el servidor antes de entregar solo
+// (remate en api/_entrega.js).
+function remateItems() {
+  const out = [];
+  for (const [mk, inv] of comboInventory || []) {
+    const key = mk.slice(0, mk.lastIndexOf("|"));
+    const g = stockCatalogGame(key, inv);
+    if (!g || g._manualPrices || !(g.priceUSD > 0) || g.comingSoon) continue;
+    const pl = String(g.platform || "");
+    let sec, principales;
+    if (inv.plataforma === "Xbox") { sec = inv.sec || 0; principales = inv.xbox || 0; }
+    else {
+      sec = stockSec(inv, g, "PS4") || stockSec(inv, g, "PS5");
+      principales = (pl.includes("PS4") ? inv.ps4 || 0 : 0) + (inv.ps5 || 0);
+    }
+    if (!sec || principales) continue;
+    const normal = secundariaCRC(g.priceUSD, g.platform), precio = remateCRC(g.priceUSD, g.platform);
+    if (!(precio > 0)) continue;
+    out.push({ inv, g, normal, precio });
+  }
+  return out.sort((a, b) => (b.normal - b.precio) - (a.normal - a.precio) || a.g.title.localeCompare(b.g.title, "es"));
+}
+function remateFranjaHTML() {
+  return `<a class="remate-franja" href="/remate">🔥 <strong>Remate de secundarias</strong>: últimos cupos con un 10 % menos que la secundaria normal. <span>Ver remate →</span></a>`;
+}
+let remateFilter = "Todas", remateRefresh = null;
+async function renderRemate() {
+  if (remateRefresh && document.querySelector(".remate-page")) return remateRefresh();
+  remateRefresh = null;
+  setPageMeta("🔥 Remate de secundarias | Rey Midas Digitales",
+    "Últimos cupos de cuenta secundaria de PS5, PS4 y Xbox con un 10 % menos. Entrega inmediata. Rey Midas Digitales, Costa Rica.");
+  app.innerHTML = `
+    <section class="container catalog-section remate-page">
+      <div class="section-title">
+        <h2>🔥 Remate de secundarias</h2>
+        <p>Últimos cupos: de estas cuentas ya se vendieron las principales y solo queda la <strong>secundaria</strong>, con un <strong>10 % menos</strong> que su precio normal y ⚡ entrega inmediata.</p>
+      </div>
+      <p class="remate-nota">ℹ️ La secundaria se juega con internet, desde el usuario de la cuenta que te damos (no desde el tuyo). <a href="/como-comprar">¿Cómo funciona?</a></p>
+      <div class="filters" id="remateChips">
+        ${["Todas", "PS5", "PS4", "Xbox"].map(p => `<button type="button" class="filter${p === remateFilter ? " active" : ""}" data-remate="${p}">${p}</button>`).join("")}
+      </div>
+      <div id="remateGrid" class="grid"><div class="status">Cargando el remate...</div></div>
+    </section>`;
+  if (!fullCatalogLoaded) ensureFullCatalog();
+  await ensureComboInventory();
+  const paint = () => {
+    const grid = document.getElementById("remateGrid");
+    if (!grid) return;
+    const items = remateItems().filter(({ inv, g }) => {
+      const pl = String(g.platform || "");
+      if (remateFilter === "Todas") return true;
+      if (remateFilter === "Xbox") return inv.plataforma === "Xbox";
+      if (inv.plataforma === "Xbox") return false;
+      return remateFilter === "PS5" ? stockSec(inv, g, "PS5") > 0 : stockSec(inv, g, "PS4") > 0 && pl.includes("PS4");
+    });
+    if (!items.length) {
+      grid.innerHTML = fullCatalogLoaded || comboInventory
+        ? `<p class="empty-state-small">Por ahora no hay secundarias en remate${remateFilter === "Todas" ? "" : ` para ${remateFilter}`}. Mirá <a href="/entrega-inmediata">⚡ Entrega inmediata</a>.</p>`
+        : `<div class="status">Cargando el remate...</div>`;
+      return;
+    }
+    const enCarrito = new Set(loadCart().filter(i => i.modality === "secundaria").map(i => i.id));
+    grid.innerHTML = items.map(({ inv, g, normal, precio }) => {
+      const img = g.imageUrl ? `<img src="${escapeAttr(g.imageUrl)}" alt="${escapeAttr(g.title)}" loading="lazy" decoding="async">` : placeholderHTML();
+      const consola = inv.plataforma === "Xbox" ? "Xbox · Segundo plano"
+        : stockSec(inv, g, "PS4") && stockSec(inv, g, "PS5") ? "Secundaria (PS4 o PS5)"
+        : stockSec(inv, g, "PS5") ? "Secundaria (PS5)" : "Secundaria (PS4)";
+      const ya = enCarrito.has(g.id);
+      return `<div class="card remate-card">
+        <a class="card-image" href="/producto/${encodeURIComponent(g.id)}">${img}
+          <span class="badge-sale">🔥 Remate</span>
+          <span class="badge-platform">${escapeHtml(g.platform)}</span>
+        </a>
+        <div class="card-body">
+          <div class="stock-slots"><span class="stock-chip">${escapeHtml(consola)}</span></div>
+          <a class="card-title" href="/producto/${encodeURIComponent(g.id)}">${escapeHtml(g.title)}</a>
+          <div class="remate-precio">${precio < normal ? `<s>${formatCRC(normal)}</s> ` : ""}<strong>${formatCRC(precio)}</strong></div>
+          <button type="button" class="remate-add${ya ? " is-done" : ""}" data-remate-add="${escapeAttr(g.id)}"${ya ? " disabled" : ""}>${ya ? "✓ En el carrito" : "🛒 Agregar al carrito"}</button>
+        </div>
+      </div>`;
+    }).join("");
+  };
+  remateRefresh = paint;
+  paint();
+  document.getElementById("remateChips")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-remate]");
+    if (!b) return;
+    remateFilter = b.dataset.remate;
+    document.querySelectorAll("#remateChips .filter").forEach(x => x.classList.toggle("active", x === b));
+    paint();
+  });
+  document.getElementById("remateGrid")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-remate-add]");
+    if (!b) return;
+    const it = remateItems().find(x => x.g.id === b.dataset.remateAdd);
+    if (!it) { showToast("Ese cupo ya se vendió"); paint(); return; }
+    const items = loadCart();
+    // Si ya estaba como secundaria normal, queda con el precio de remate.
+    const previo = items.find(i => i.id === it.g.id && i.modality === "secundaria");
+    if (previo) previo.priceCRC = it.precio;
+    else items.push({ id: it.g.id, title: it.g.title, platform: it.g.platform, imageUrl: it.g.imageUrl, modality: "secundaria", priceCRC: it.precio, remate: true });
+    saveCart(items);
+    updateCartBadge(true);
+    showToast("🔥 Agregado al carrito con precio de remate");
     paint();
   });
 }
@@ -7424,6 +7543,12 @@ function secundariaCRC(usd, platform = "") {
   const floor = Math.max(ps5OnlyFloorCRC(usd, platform, CONFIG.pricing.ps5Only.secundariaPct),
     xboxFloorCRC(usd, platform, CONFIG.pricing.xbox.secundariaPct));
   return withMinCRC(Math.max(base, floor), usd);
+}
+// 🔥 Remate: secundaria −10 %, redondeada hacia abajo a ₡100 (nunca menos de ₡1 000).
+function remateCRC(usd, platform = "") {
+  const sec = secundariaCRC(usd, platform);
+  if (!(sec > 0)) return 0;
+  return Math.max(Math.floor(sec * (1 - CONFIG.pricing.rematePct) / 100) * 100, Math.min(sec, 1000));
 }
 // Un solo formateador (creado la primera vez que se usa): crear un
 // Intl.NumberFormat por cada precio era de lo más caro al pintar la grilla.

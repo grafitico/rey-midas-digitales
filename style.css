@@ -6259,3 +6259,18 @@ html { scroll-behavior: smooth; }
 
 /* Compartir en la página de un bundle: abajo a la derecha (arriba va el −40%). */
 .product-image .bundle-share-btn { top: auto; bottom: 1rem; right: 1rem; }
+
+/* 🔥 Remate de secundarias */
+.remate-franja { display: block; margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 12px; border: 1px solid #ff6a2b; background: linear-gradient(90deg, rgba(255,106,43,.18), rgba(255,106,43,.05)); color: var(--text, #fff); text-decoration: none; font-size: .95rem; }
+.remate-franja span { color: #ff8a50; font-weight: 700; white-space: nowrap; }
+.remate-franja:hover { border-color: #ff8a50; }
+.remate-nota { font-size: .9rem; opacity: .85; margin: 0 0 .8rem; }
+.remate-card .card-title { display: block; color: inherit; text-decoration: none; }
+.remate-card .badge-sale { background: #ff6a2b; }
+.remate-precio { margin: .4rem 0 .6rem; font-size: 1.05rem; }
+.remate-precio s { opacity: .55; font-size: .9rem; margin-right: .3rem; }
+.remate-precio strong { color: #ff8a50; }
+.remate-add { width: 100%; padding: .55rem .6rem; border-radius: 10px; border: 0; background: #ff6a2b; color: #fff; font-weight: 700; cursor: pointer; }
+.remate-add:hover { background: #ff7d45; }
+.remate-add.is-done { background: transparent; border: 1px solid #ff6a2b; color: #ff8a50; cursor: default; }
+.remate-nota a { color: var(--gold-bright, #f5c542); }

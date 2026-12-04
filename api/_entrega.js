@@ -71,6 +71,22 @@ function cuentaDelJuego(cuenta, item) {
   return (cuenta.juegos || [cuenta.juego]).some(j => invTitleKey(j) === key && anioDe(j) === anio);
 }
 
+// 🔥 Remate (04/12/2026): a una cuenta a la que solo le queda la secundaria,
+// la tienda se la vende a la secundaria normal − REMATE_PCT (misma cuenta que
+// remateCRC en app.js). Se acepta ese precio solo si la cuenta elegida ya no
+// tiene ninguna principal libre.
+export const REMATE_PCT = 0.10;
+export function remateDe(secNormal) {
+  if (!(secNormal > 0)) return 0;
+  return Math.max(Math.floor(secNormal * (1 - REMATE_PCT) / 100) * 100, Math.min(secNormal, 1000));
+}
+export function cuentaEnRemate(cuenta, item) {
+  const l = cuenta.libres || {};
+  if (/xbox/i.test(item.platform || "")) return !(l.xbox > 0);
+  const pl = String(item.platform || "");
+  return !((pl.includes("PS4") ? l.ps4 || 0 : 0) + (l.ps5 || 0));
+}
+
 const anioDe = t => (String(t || "").match(/\((19|20)\d{2}\)/) || [""])[0];
 
 // Cupo a usar según la consola del cliente: { platform, modality } o null.
@@ -125,17 +141,22 @@ export async function entregarAuto(cliente, items, codigoPedido) {
     if (item.entrega === "sin-secundaria") continue;
     try {
       const esperado = precioEsperado(item);
-      if (esperado == null || item.priceCRC < esperado) { item.auto = { ok: false, motivo: "precio" }; continue; }
+      // Precio de remate: vale solo para una secundaria y en una cuenta sin principales libres.
+      const remate = esperado != null && item.priceCRC < esperado && item.modality === "secundaria" &&
+        !esBundle(item) && item.priceCRC >= remateDe(esperado);
+      if (esperado == null || (item.priceCRC < esperado && !remate)) { item.auto = { ok: false, motivo: "precio" }; continue; }
       const cuentas = await cuentasConCupo();
       let elegido = null;
       for (const cu of cuentas) {
         if (!cuentaDelJuego(cu, item)) continue;
+        if (remate && !cuentaEnRemate(cu, item)) continue;
         const cupo = cupoPara(cu, item, cliente.console);
         if (cupo) { elegido = { cuenta: cu, cupo }; break; }
       }
       if (!elegido) {
         const hayCuenta = cuentas.some(cu => cuentaDelJuego(cu, item));
-        item.auto = { ok: false, motivo: !hayCuenta ? "sin-cupo" : !cliente.console ? "sin-consola" : "consola" };
+        const hayRemate = !remate || cuentas.some(cu => cuentaDelJuego(cu, item) && cuentaEnRemate(cu, item));
+        item.auto = { ok: false, motivo: !hayCuenta ? "sin-cupo" : !hayRemate ? "precio" : !cliente.console ? "sin-consola" : "consola" };
         continue;
       }
       const { cuenta, cupo } = elegido;

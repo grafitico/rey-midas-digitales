@@ -272,6 +272,16 @@
   (`data-auto`), lo escrito a mano no. Los formularios del panel (cuenta, venta,
   códigos) ya no se cierran tocando afuera (`modalFijo`): solo Cancelar/Guardar,
   y Esc pregunta si hay algo escrito.
+- **🔥 Remate de secundarias (04/12/2026):** página /remate (franja en
+  /entrega-inmediata y /ofertas, enlace en el pie). Entran los juegos del
+  inventario público a los que solo les queda la secundaria (PlayStation: sin
+  principal libre en ninguna consola del juego; Xbox: sin Principal libre),
+  a la secundaria normal de la tienda −10 % redondeada hacia abajo a ₡100
+  (`remateItems`/`remateCRC` y `CONFIG.pricing.rematePct` en app.js). El
+  carrito guarda ese precio; la entrega automática lo acepta solo para una
+  secundaria y en una cuenta sin principales libres (`remateDe`,
+  `cuentaEnRemate`, `REMATE_PCT` en api/_entrega.js: las dos cuentas tienen
+  que coincidir); si no, el pedido queda pendiente con motivo "precio".
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
   sesión) y página /avisos; el dueño publica en Admin → 🔔 Avisos (plantillas de
   ranking, entrega inmediata, ofertas, Cofre), para todos o para un RM, con
