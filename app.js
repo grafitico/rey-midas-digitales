@@ -11212,6 +11212,18 @@ function invCodigosChip(a) {
 }
 
 const COD_ESTADOS = { libre: "Libre", entregado: "Entregado", usado: "Usado", expuesto: "Expuesto", anulado: "Anulado" };
+// Formularios del panel: NO se cierran tocando afuera (se perdía lo escrito).
+// Solo con Cancelar/Guardar; con Esc pregunta si ya se escribió algo.
+function modalFijo(modal) {
+  modal.dataset.sucio = "";
+  if (modal.dataset.fijo) return;
+  modal.dataset.fijo = "1";
+  modal.addEventListener("input", () => { modal.dataset.sucio = "1"; });
+  modal.addEventListener("cancel", e => {
+    if (modal.dataset.sucio && !confirm("¿Cerrar sin guardar? Se pierde lo que escribiste.")) e.preventDefault();
+  });
+}
+
 async function openCodigosModal(ref) {
   const accC = invFindAccount(ref);
   const email = accC?.email || invRef(ref).email;
@@ -11222,8 +11234,8 @@ async function openCodigosModal(ref) {
     modal.id = "codigosModal";
     modal.className = "edit-modal admin-form";
     document.body.appendChild(modal);
-    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
   }
+  modalFijo(modal);
   const pintar = (d, msg = "") => {
     const r = d.resumen || {};
     const filas = (d.codigos || []).map(x => `
@@ -11488,8 +11500,8 @@ async function openCuentaModal(acc) {
   $("juego").addEventListener("change", syncCosto);
   syncCosto();
   modal.showModal();
+  modalFijo(modal);
   modal.querySelector("#cuentaCancelBtn").addEventListener("click", () => modal.close());
-  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
   const status = modal.querySelector("#cuentaStatus");
   // Cuenta nueva: los códigos pegados van a la bóveda apenas existe la cuenta.
   // Si fallan, la cuenta ya quedó registrada: se avisa y se cargan desde 🔑.
@@ -11859,7 +11871,7 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
       status.className = "form-status error";
     }
   });
-  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+  modalFijo(modal);
   modal.querySelector("#editSaveBtn").addEventListener("click", async () => {
     const status = modal.querySelector("#editModalStatus");
     status.textContent = "Guardando...";
