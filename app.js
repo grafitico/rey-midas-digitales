@@ -10904,9 +10904,14 @@ function invBundleName(acc) {
   return b?.title || `Bundle ${xb ? "Xbox" : "Play Station"} ⚔️ ${acc.bundleId}`;
 }
 function invBundleGames(acc) {
-  const m = String(acc?.cuenta?.notas || "").match(/Juegos:\s*(.+)$/i);
-  return m ? m[1].split("|").map(x => x.trim()).filter(Boolean).join("\n") : "";
+  return juegosDeNotas(acc?.cuenta?.notas).join("\n");
 }
+// Juegos anotados en una cuenta: "… · Juegos: a | b | c" (siempre al final de las notas).
+function juegosDeNotas(notas) {
+  const m = String(notas || "").match(/Juegos:\s*(.+)$/i);
+  return m ? m[1].split("|").map(x => x.trim()).filter(Boolean) : [];
+}
+const notasSinJuegos = notas => String(notas || "").replace(/\s*(?:·\s*)?Juegos:\s*.+$/i, "").trim();
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pf-sec-excepcion]");
@@ -11024,14 +11029,32 @@ async function pfApplyAccount(email, preferSlot) {
     const { purchases: sales, cuenta } = await invFetchAccount(acc.key);
     if (req !== pfAccountReq || pfAccount !== acc) return;
     const last = sales[sales.length - 1];
+    // Llena el campo si está vacío o si lo llenó otra cuenta antes (no pisa
+    // lo que el dueño escribió a mano).
     const fill = (name, value) => {
       const el = form.querySelector(`[name="${name}"]`);
-      if (el && !el.value.trim() && value) el.value = value;
+      if (!el || value == null || value === "") return;
+      const actual = el.value.trim();
+      if (actual && actual !== (el.dataset.auto || "")) return;
+      el.value = String(value);
+      el.dataset.auto = el.value.trim();
     };
-    // La cuenta registrada manda (contraseña y juego al día); si no, la última venta.
+    // La cuenta registrada manda (contraseña, juego y juegos al día); si no, la última venta.
     fill("account_password", cuenta?.password || last?.account_password);
     fill("game_name", invBundleName(acc) || cuenta?.juego || last?.game_name || acc.game);
-    fill("games", (acc.bundleId && invBundleGames(acc)) || last?.games);
+    fill("games", juegosDeNotas(cuenta?.notas || acc.cuenta?.notas).join("\n") || last?.games);
+    // Bundle de la web: el monto sale del precio publicado (principal o secundaria).
+    if (acc.bundleId) {
+      const xb = esBundleXbox(acc.bundleId);
+      const b = (adminBundlesCache[xb ? "xbox" : "ps"] || []).find(x => String(x.id).toUpperCase() === acc.bundleId.toUpperCase());
+      const sec = pick?.slot === "sec";
+      const precio = b && (sec ? b.priceCRC_secundaria : (b.priceCRC_principal || b.priceCRC));
+      if (precio) fill("amount", precio);
+    } else {
+      // Monto que había puesto otra cuenta (bundle): se borra si nadie lo tocó.
+      const am = form.querySelector('[name="amount"]');
+      if (am && am.dataset.auto && am.value.trim() === am.dataset.auto) { am.value = ""; am.dataset.auto = ""; }
+    }
     // Códigos: NO se copian (antes el cliente veía todos). La venta recibe 2
     // de la bóveda de la cuenta al guardar.
     const note = document.getElementById("pfAccNote");
@@ -11350,12 +11373,16 @@ async function openCuentaModal(acc) {
     correo: c?.correo || acc?.email || "",
     region: c?.region || "",
     tipo: c?.tipo || "auto",
-    notas: c?.notas || "",
+    notas: notasSinJuegos(c?.notas),
     costo_usd: c?.costo_usd != null ? String(c.costo_usd) : "",
     fecha_compra: String(c?.fecha_compra || "").slice(0, 10),
   };
   const regions = [...new Set(["USA", "Turkey", ...invAccounts().map(a => a.region).filter(Boolean)])];
   const sales = acc?.sales?.length || 0;
+  // Juegos extra guardados en las notas ("Juegos: principal | a | b").
+  const extrasGuardados = juegosDeNotas(c?.notas).filter(j => invTitleKey(j) !== invTitleKey(v.juego));
+  // Cuenta que ya está enlazada a un bundle ("Web: BPS005"): no se publica otro.
+  const yaWeb = /\bWeb:\s*B(?:PS|XB)\d/i.test(v.notas);
   modal.innerHTML = `
     <h3>${c ? "Editar cuenta" : acc ? "Registrar cuenta" : "Nueva cuenta"}</h3>
     <div class="row">
@@ -11380,11 +11407,11 @@ async function openCuentaModal(acc) {
       </select>
       <small class="field-hint cuenta-tipo-hint"></small>
     </label>
-    ${!c ? `<label>Juegos extra de la cuenta (opcional)
-      <textarea name="extras" rows="3" autocomplete="off" placeholder="Si la cuenta trae más juegos, uno por línea:&#10;Need for Speed Payback&#10;Hogwarts Legacy | 80 GB"></textarea>
+    <label>Juegos extra de la cuenta (opcional)
+      <textarea name="extras" rows="3" autocomplete="off" placeholder="Si la cuenta trae más juegos, uno por línea:&#10;Need for Speed Payback&#10;Hogwarts Legacy | 80 GB">${escapeHtml(extrasGuardados.join("\n"))}</textarea>
       <small class="field-hint">Quedan anotados en la cuenta (“Juegos: …” en las notas). Opcional el peso después de “ | ”.</small>
     </label>
-    <div class="cuenta-bundle" hidden>
+    ${!yaWeb ? `<div class="cuenta-bundle" hidden>
       <label class="checkbox-label">
         <input name="pub_bundle" type="checkbox">
         📦 Publicar de una vez en Bundles de la web
@@ -11705,7 +11732,7 @@ async function openCuentaModal(acc) {
         password: $("password").value,
         region: $("region").value,
         tipo: $("plataforma").value === "PlayStation" ? $("tipo").value : "auto",
-        notas: c ? $("notas").value : notas,
+        notas,
         costo_usd: $("costo_usd").value,
         fecha_compra: $("fecha_compra").value,
       });

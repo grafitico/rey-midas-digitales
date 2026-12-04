@@ -263,7 +263,13 @@
   (`siguienteBundleId`: BPS###/BXB### de los bundles y de las notas "Web:"),
   registra la cuenta con "Web: BPS006" y después publica el bundle por
   `/api/bundles` (si eso falla, la cuenta queda enlazada y el bundle se carga a
-  mano en Bundles con ese código). Los formularios del panel (cuenta, venta,
+  mano en Bundles con ese código). "Juegos extra" también sale al editar o
+  registrar una cuenta (se leen y se reescriben en "Juegos:" con
+  `juegosDeNotas`/`notasSinJuegos`). En Compras, al elegir la cuenta
+  (`pfApplyAccount`) "Juegos incluidos" sale de esas notas en TODA cuenta (no
+  solo bundles) y en una de bundle el monto toma el precio publicado
+  (principal o secundaria); lo autollenado se reemplaza al cambiar de cuenta
+  (`data-auto`), lo escrito a mano no. Los formularios del panel (cuenta, venta,
   códigos) ya no se cierran tocando afuera (`modalFijo`): solo Cancelar/Guardar,
   y Esc pregunta si hay algo escrito.
 - **Buzón de avisos (29/11/2026):** campanita 🔔 en el menú (clientes con
