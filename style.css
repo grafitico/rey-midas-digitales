@@ -6274,3 +6274,10 @@ html { scroll-behavior: smooth; }
 .remate-add:hover { background: #ff7d45; }
 .remate-add.is-done { background: transparent; border: 1px solid #ff6a2b; color: #ff8a50; cursor: default; }
 .remate-nota a { color: var(--gold-bright, #f5c542); }
+
+/* Ventas pagadas marcadas como canje del Cofre */
+.canjes-revisar { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid #f5c451; border-radius: 12px; background: rgba(245,196,81,.08); }
+.canjes-revisar p { margin: .35rem 0 .6rem; font-size: .92rem; }
+.canjes-lista { display: grid; gap: .35rem; margin-top: .6rem; max-height: 420px; overflow: auto; }
+.canjes-lista .checkbox-label { font-size: .88rem; text-transform: none; letter-spacing: 0; }
+.canjes-lista button { margin-top: .5rem; justify-self: start; }

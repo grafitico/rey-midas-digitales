@@ -39,6 +39,8 @@ export default async function handler(req, res) {
     if (body.action === "create") return await trasCambio(create(req, res, body));
     if (body.action === "delete") return await trasCambio(del(req, res, body));
     if (body.action === "update") return await trasCambio(update(req, res, body));
+    if (body.action === "canjes-con-monto") return await canjesConMonto(req, res);
+    if (body.action === "canjes-quitar") return await trasCambio(canjesQuitar(req, res, body));
     if (body.action === "by-client") return await byClient(req, res, body);
     if (body.action === "filter") return await filter(req, res, body);
     if (body.action === "sales") return await sales(req, res, body);
@@ -348,6 +350,26 @@ async function update(req, res, body) {
   if (touchesAmount) patch.amount = parseAmount(body.amount);
   await sbWithAmount(`purchases?id=eq.${id}`, { method: "PATCH", body: JSON.stringify(patch) }, touchesAmount);
   res.status(200).json({ ok: true });
+}
+
+// ===== Canjes del Cofre mal marcados (06/12/2026) =====
+// Un canje es un juego GRATIS: no suma moneda y descuenta 7. Se encontraron 41
+// ventas pagadas (con monto) marcadas como canje: a esos clientes no les sumó
+// la moneda. El panel las lista y el admin les quita la marca.
+async function canjesConMonto(req, res) {
+  await requireAdmin(req);
+  const ventas = await sb(`purchases?is_redemption=eq.true&amount=gt.0&select=id,purchase_date,game_name,amount,platform,modality,app_users(full_name,customer_number)&order=purchase_date.desc&limit=500`);
+  res.status(200).json({ ventas });
+}
+async function canjesQuitar(req, res, body) {
+  await requireAdmin(req);
+  const ids = Array.isArray(body.ids) ? body.ids.map(String).filter(x => /^[0-9a-f-]{36}$/i.test(x)) : [];
+  if (!ids.length || ids.length > 500) return res.status(400).json({ error: "Elegí las ventas a corregir." });
+  // Solo ventas con monto: un canje de verdad (sin monto) no se toca por acá.
+  const hechas = await sb(`purchases?id=in.(${ids.join(",")})&is_redemption=eq.true&amount=gt.0`, {
+    method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ is_redemption: false }),
+  });
+  res.status(200).json({ ok: true, corregidas: Array.isArray(hechas) ? hechas.length : 0 });
 }
 
 async function byClient(req, res, body) {

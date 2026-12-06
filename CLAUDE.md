@@ -307,5 +307,12 @@
 - La CSP (`script-src 'self'`) bloquea `onerror=`/`onclick=` escritos en el
   HTML: usar `data-fallback` (manejador único al principio de `app.js`) o
   `addEventListener`.
+- **Cofre y canjes (06/12/2026):** un canje es una venta con `is_redemption`
+  y NO suma moneda (tampoco puntos de ranking). Se encontraron 41 ventas PAGADAS
+  marcadas a mano como canje: esos clientes perdieron su moneda y el cofre se les
+  vaciaba. Ahora un canje descuenta 7 (las que sobran siguen, `cofreCoins`),
+  guardar un canje con monto pide confirmación (`confirmarCanjeConMonto`) y
+  Admin → Compras muestra un aviso con las ventas pagadas marcadas como canje
+  para quitarles la marca (acciones `canjes-con-monto` y `canjes-quitar`).
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
