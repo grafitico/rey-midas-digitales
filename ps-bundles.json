@@ -1364,9 +1364,7 @@
     },
     {
       "id": "BPS046",
-      "priceCRC": 22500,
-      "priceCRC_principal": 22500,
-      "priceCRC_secundaria": 12000,
+      "priceCRC": 10000,
       "coverUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA03522_00/t7SHaSjuUXFZ3VHl6U4FuSFrDMtkOIyP.png",
       "totalSize": "160 GB",
       "games": [
@@ -1383,9 +1381,11 @@
           "size": "30 GB"
         }
       ],
-      "date": "2026-11-22T05:18:24.212Z",
+      "date": "2026-12-06T00:36:21.522Z",
       "title": "Bundle Play Station ⚔️ BPS046",
-      "discountPct": 40
+      "discountPct": 40,
+      "priceCRC_principal": 10000,
+      "priceCRC_secundaria": 5500
     },
     {
       "id": "BPS047",
