@@ -156,6 +156,17 @@ async function writeBundlesFile(file, mutate, message) {
   throw new Error("No se pudo guardar (conflicto de versiones tras varios intentos).");
 }
 
+// Precio en colones sin los ceros ("40" por ₡40 000): mensaje para el panel, o "".
+export function precioBundleSospechoso(principal, secundaria) {
+  const p = Number(principal);
+  if (Number.isFinite(p) && p > 0 && p < 1000) return `El precio principal quedó en ₡${p}. ¿Quisiste decir ₡${(p * 1000).toLocaleString("es-CR")}? Escribilo completo, sin puntos.`;
+  if (secundaria !== "" && secundaria != null) {
+    const s = Number(secundaria);
+    if (Number.isFinite(s) && s > 0 && s < 1000) return `El precio de secundaria quedó en ₡${s}. ¿Quisiste decir ₡${(s * 1000).toLocaleString("es-CR")}? Escribilo completo, sin puntos.`;
+  }
+  return "";
+}
+
 // ===== Acciones =====
 async function list(req, res) {
   await requireAdmin(req);
@@ -176,6 +187,9 @@ async function save(req, res, body) {
   if (!Number.isFinite(priceCRC) || priceCRC <= 0) {
     return res.status(400).json({ error: "El precio debe ser un número mayor a 0." });
   }
+  // 05/12/2026: BPS068 se guardó a ₡40 y ₡26 (faltaban los ceros). Ningún bundle vale menos de ₡1 000.
+  const malPrecio = precioBundleSospechoso(priceCRC, input.priceCRC_secundaria);
+  if (malPrecio) return res.status(400).json({ error: malPrecio });
 
   const games = Array.isArray(input.games)
     ? input.games
