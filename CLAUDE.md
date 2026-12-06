@@ -296,7 +296,10 @@
 - **Compartir con ficha (29/11/2026):** el botón Compartir abre una ventanita
   que arma en un `<canvas>` una imagen como la tarjeta (portada, consola,
   descuento, Principal y Secundaria) y la comparte como FOTO con el texto y el
-  enlace (`shareGame` en `app.js`). Si Sony/Microsoft no dejan leer la portada,
+  enlace (`shareGame` en `app.js`). En un bundle (06/12/2026) la imagen lleva
+  además "INCLUYE N JUEGOS" con la lista (`armarFichaCompartir`, sale de
+  `data-share-juegos`): portada más baja según cuántos juegos, una columna
+  mientras quepa, dos columnas y "y N más" si no. Si Sony/Microsoft no dejan leer la portada,
   la trae `/api/cover?img=` (solo hosts de tiendas, 4 MB, 12 s). La vista previa
   de los enlaces (`og:image`, `absImg` en `middleware.js`) también pide las
   portadas de las tiendas por ahí, desde reymidascr.com. La vista previa
