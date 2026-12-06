@@ -7635,7 +7635,12 @@ function rectRedondo(ctx, x, y, w, h, r) {
 }
 
 async function armarFichaCompartir(d) {
-  const W = 1080, H = 1350, IMG = 1000;
+  // Bundle: portada más baja y, debajo del nombre, la lista de juegos que trae.
+  const juegos = String(d.juegos || "").split("|").map(x => x.replace(/\s*\/\s*\d+\s*gb\s*$/i, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  // Con pocos juegos la portada queda más grande; con muchos, baja hasta 560.
+  const W = 1080, H = 1350, IMG = juegos.length
+    ? Math.max(560, Math.min(860, H - 64 - 124 - 26 - (50 + Math.min(juegos.length, 8) * 52) - 110))
+    : 1000;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
@@ -7698,9 +7703,35 @@ async function armarFichaCompartir(d) {
     if (palabras.length) ctx.fillText(textoAjustado(ctx, palabras.join(" "), W - 80), 40, IMG + 112);
     top = IMG + 140;
   }
+  // Lista de juegos del bundle: una columna hasta 7, dos columnas hasta 16
+  // (letra más chica), y "y N más" si no caben.
+  const alto = 124, gap = 24;
+  if (juegos.length) {
+    const precioTop = H - 64 - alto;
+    const libre = precioTop - 26 - (top + 4);
+    ctx.fillStyle = "#f5c451"; ctx.font = `800 30px ${fuente}`;
+    ctx.fillText(`INCLUYE ${juegos.length} ${juegos.length === 1 ? "JUEGO" : "JUEGOS"}`, 40, top + 30);
+    const cols = juegos.length <= Math.floor((libre - 50) / 52) ? 1 : 2;
+    const lineH = cols === 1 ? 52 : 44;
+    const porCol = Math.max(1, Math.floor((libre - 50) / lineH));
+    const cupo = porCol * cols;
+    const lista = juegos.length > cupo ? [...juegos.slice(0, cupo - 1), `y ${juegos.length - cupo + 1} más…`] : juegos;
+    const colW = (W - 80 - (cols - 1) * 30) / cols;
+    ctx.font = `700 ${cols === 1 ? 38 : 32}px ${fuente}`;
+    lista.forEach((j, i) => {
+      const col = Math.floor(i / porCol), fila = i % porCol;
+      const x = 40 + col * (colW + 30), y = top + 50 + (fila + 1) * lineH - 12;
+      const mas = /^y \d+ más/.test(j);
+      ctx.fillStyle = mas ? "#8b8b95" : "#00e5ff";
+      if (!mas) ctx.fillText("▸", x, y);
+      ctx.fillStyle = mas ? "#8b8b95" : "#f0f0f2";
+      ctx.fillText(textoAjustado(ctx, j, colW - (mas ? 0 : 40)), x + (mas ? 0 : 40), y);
+    });
+    top = precioTop;
+  }
   // Precios: Principal (dorado) y Secundaria (celeste), como en la tarjeta.
   const filas = [["PRINCIPAL", d.price, "#f5c451", "rgba(245,196,81,0.12)"], [String(d.secLabel || "Secundaria").toUpperCase(), d.sec, "#00e5ff", "rgba(0,229,255,0.10)"]].filter(f => f[1]);
-  const alto = 124, gap = 24, ancho = (W - 80 - gap * (filas.length - 1)) / Math.max(filas.length, 1);
+  const ancho = (W - 80 - gap * (filas.length - 1)) / Math.max(filas.length, 1);
   filas.forEach(([etq, precio, color, fondo], i) => {
     const x = 40 + i * (ancho + gap);
     ctx.fillStyle = fondo; rectRedondo(ctx, x, top, ancho, alto, 20); ctx.fill();
