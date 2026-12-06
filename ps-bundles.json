@@ -1505,9 +1505,7 @@
     },
     {
       "id": "BPS051",
-      "priceCRC": 20000,
-      "priceCRC_principal": 20000,
-      "priceCRC_secundaria": 12500,
+      "priceCRC": 11000,
       "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202009/0123/bF1qmEL5RM6aMfL0oLcxRe8B.png",
       "totalSize": "230 GB",
       "games": [
@@ -1524,9 +1522,11 @@
           "size": "80 GB"
         }
       ],
-      "date": "2026-11-22T05:18:24.212Z",
+      "date": "2026-12-06T00:35:54.280Z",
       "title": "Bundle Play Station ⚔️ BPS051",
-      "discountPct": 39
+      "discountPct": 39,
+      "priceCRC_principal": 11000,
+      "priceCRC_secundaria": 7000
     },
     {
       "id": "BPS052",
