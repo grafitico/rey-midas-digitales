@@ -34,6 +34,7 @@ export default async function handler(req, res) {
     const body = await readJson(req);
     if (body.action === "inventario-combo") return await inventarioCombo(req, res);
     if (body.action === "importar-excel") return await importarExcel(req, res, body);
+    if (body.action === "excel-asignar") return await trasCambio(excelAsignar(req, res, body));
     if (body.action === "mine") return await mine(req, res);
     if (body.action === "list-all") return await listAll(req, res);
     if (body.action === "create") return await trasCambio(create(req, res, body));
@@ -350,6 +351,31 @@ async function update(req, res, body) {
   if (touchesAmount) patch.amount = parseAmount(body.amount);
   await sbWithAmount(`purchases?id=eq.${id}`, { method: "PATCH", body: JSON.stringify(patch) }, touchesAmount);
   res.status(200).json({ ok: true });
+}
+
+// ===== Pasar ventas del Excel a su cliente (06/12/2026) =====
+// Las ventas importadas del Excel quedaron en el cliente genérico "Ventas
+// anteriores (Excel)". Cuando el cliente se registra, el admin (o el asistente,
+// con su "dale") se las pasa a su RM: solo cambia el dueño. Fecha (2025-12-31),
+// monto (vacío) y notas quedan igual: no suma monedas del Cofre (son de antes
+// de COFRE_START_DATE) ni puntos de ranking ni dinero.
+async function excelAsignar(req, res, body) {
+  const staff = await requireStaff(req);
+  const ids = Array.isArray(body.ids) ? [...new Set(body.ids.map(String))].filter(x => /^[0-9a-f-]{36}$/i.test(x)) : [];
+  if (!ids.length || ids.length > 100) return res.status(400).json({ error: "Elegí de 1 a 100 ventas del Excel." });
+  const n = parseInt(String(body.customer_number || "").replace(/\D/g, ""), 10);
+  if (!(n > 0)) return res.status(400).json({ error: "Código RM inválido" });
+  const cliente = (await sb(`app_users?customer_number=eq.${n}&select=id,full_name,customer_number`))[0];
+  if (!cliente) return res.status(404).json({ error: `No hay cliente con el código RM-${String(n).padStart(4, "0")}.` });
+  const excel = (await sb(`app_users?email=eq.${encodeURIComponent(EXCEL_CLIENTE_EMAIL)}&select=id`))[0];
+  if (!excel) return res.status(404).json({ error: "No hay ventas del Excel." });
+  if (excel.id === cliente.id) return res.status(400).json({ error: "Ese RM es el de las ventas del Excel." });
+  // Solo ventas que siguen en el cliente del Excel: una venta real no se mueve por acá.
+  const hechas = await sb(`purchases?id=in.(${ids.join(",")})&user_id=eq.${excel.id}`, {
+    method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ user_id: cliente.id }),
+  });
+  console.log(`[excel-asignar] ${hechas.length} ventas → RM${n} (${staff.assistant ? "asistente " + staff.tid : "admin"})`);
+  res.status(200).json({ ok: true, pasadas: hechas.length, pedidas: ids.length, cliente: { customer_number: cliente.customer_number, full_name: cliente.full_name || "" } });
 }
 
 // ===== Canjes del Cofre mal marcados (06/12/2026) =====

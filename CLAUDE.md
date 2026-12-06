@@ -93,7 +93,10 @@
   venta), `cuenta-save`, `cuenta-nueva`, `correo-leer`, `correo-estado`, `importar-excel`
   (carga única de cuentas anteriores: notas "Origen: Excel", ventas del
   cliente "Ventas anteriores (Excel)" fechadas 2025-12-31; el panel las separa
-  con el filtro Origen y no las cuenta en inversión/ganancia). Todo
+  con el filtro Origen y no las cuenta en inversión/ganancia), `excel-asignar`
+  (06/12/2026: pasa ventas que siguen en "Ventas anteriores (Excel)" al RM del
+  cliente; solo cambia el dueño, sin monto ni fecha nueva, así que no suma
+  monedas, ranking ni dinero; resumen y "dale" antes). Todo
   lo demás es solo de admin y `requireAuth` rechaza tokens con scope.
 - Antes de cargar una venta o crear una cuenta para el dueño, mostrale el
   resumen y esperá su "dale".
