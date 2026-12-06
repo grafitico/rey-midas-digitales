@@ -9092,10 +9092,10 @@ async function renderAdmin() {
               </select>
             </label>
             <label>Precio principal (₡)
-              <input name="priceCRC" id="bundlePrice" type="number" min="1" step="1" required placeholder="25000">
+              <input name="priceCRC" id="bundlePrice" type="number" min="1000" step="1" required placeholder="25000">
             </label>
             <label>Precio secundaria (₡) — opcional
-              <input name="priceCRC_secundaria" id="bundlePriceSec" type="number" min="1" step="1" placeholder="13000">
+              <input name="priceCRC_secundaria" id="bundlePriceSec" type="number" min="1000" step="1" placeholder="13000">
             </label>
           </div>
           <div class="row">
@@ -11585,10 +11585,10 @@ async function openCuentaModal(acc) {
       <div class="cuenta-bundle-campos" hidden>
         <div class="row">
           <label>Precio principal (₡)
-            <input name="b_precio" type="number" min="1" step="1" placeholder="8500">
+            <input name="b_precio" type="number" min="1000" step="1" placeholder="8500">
           </label>
           <label>Precio secundaria (₡)
-            <input name="b_precio_sec" type="number" min="1" step="1" placeholder="Opcional: 6000">
+            <input name="b_precio_sec" type="number" min="1000" step="1" placeholder="Opcional: 6000">
           </label>
         </div>
         <div class="row">
@@ -11815,6 +11815,12 @@ async function openCuentaModal(acc) {
     let pub = null;
     if ($("pub_bundle")?.checked && !bundleBox.hidden) {
       const precio = Number($("b_precio").value);
+      const secB = Number($("b_precio_sec").value);
+      if ((precio > 0 && precio < 1000) || (secB > 0 && secB < 1000)) {
+        status.textContent = "El precio del bundle va completo en colones (ej. 40000, no 40).";
+        status.className = "form-status error";
+        return;
+      }
       if (!(precio > 0)) {
         status.textContent = "Poné el precio principal del bundle (o desmarcá “Publicar en Bundles”).";
         status.className = "form-status error";
