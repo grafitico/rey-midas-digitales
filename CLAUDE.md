@@ -100,7 +100,9 @@
 - El mismo token sirve en `/api/searcade` (tienda SEARCADE) para listar, subir
   y editar artes (ver `searcade/README.md`); antes de publicar artes, también
   resumen y "dale".
-- `cuenta-nueva` registra la cuenta con una contraseña generada y DESPUÉS
+- `cuenta-nueva` registra la cuenta con la contraseña que puso el dueño (el
+  campo se ve siempre desde el 06/12/2026; 8+ caracteres con letras y números,
+  `contrasenaValida`) o, si la dejó vacía, una generada, y DESPUÉS
   crea el buzón <usuario>@reymidascr.com por la API web de cPanel (UAPI por
   HTTPS al 2083, autenticación básica con las variables CPANEL_USER,
   CPANEL_PASS y CPANEL_HOST=single-4760.banahosting.com de la app Node.js:

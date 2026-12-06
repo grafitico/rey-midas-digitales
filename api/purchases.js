@@ -1121,6 +1121,11 @@ async function clientLookup(req, res, body) {
 // (la misma para el correo y para PlayStation) y registra la cuenta en el
 // cuadro. La contraseña NO vuelve en la respuesta: se ve en el panel
 // (✎ Editar cuenta) o la completa el servidor al cargar ventas.
+export function contrasenaValida(p) {
+  const t = String(p || "");
+  return t.length >= 8 && t.length <= 64 && /[a-z]/i.test(t) && /\d/.test(t) && !/\s/.test(t);
+}
+
 async function cuentaNueva(req, res, body) {
   const staff = await requireStaff(req);
   const local = cleanLocal(body.correo);
@@ -1149,7 +1154,13 @@ async function cuentaNueva(req, res, body) {
   // correo: si algo corta el pedido a la mitad, nunca queda un buzón cuya
   // contraseña no esté guardada. Si cPanel falla, se borra la cuenta recién
   // creada para no dejar un registro sin correo.
-  const password = makePassword();
+  // Contraseña: la que puso el dueño (la misma que usa en PlayStation/Xbox) o
+  // una generada si la dejó vacía. Sony pide 8+ con letras y números.
+  const propia = cleanText(body.password, 200);
+  if (propia && !contrasenaValida(propia)) {
+    return res.status(400).json({ error: "La contraseña tiene que tener al menos 8 caracteres, con letras y números (sin espacios). O dejala vacía y se genera sola." });
+  }
+  const password = propia || makePassword();
   let creada;
   try {
     creada = await sb(`cuentas`, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({

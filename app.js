@@ -11586,7 +11586,7 @@ async function openCuentaModal(acc) {
     </label>
     ${!c && !acc ? `<label class="checkbox-label cuenta-crear-correo">
       <input name="crear_correo" type="checkbox" checked>
-      Crear el correo en Banahosting y generar la contraseña (la misma para PlayStation)
+      Crear el correo en Banahosting (con la contraseña de abajo, o una generada si la dejás vacía)
     </label>` : ""}
     ${c && /@reymidascr\.com$/i.test(v.correo) ? `<div class="cuenta-mail">
       <button type="button" class="pc-btn" id="cuentaMailBtn">📩 Correos de PlayStation</button>
@@ -11595,6 +11595,7 @@ async function openCuentaModal(acc) {
     ${sales && c ? `<p class="field-hint">Si cambiás el correo, sus ${sales} ${sales === 1 ? "venta pasa" : "ventas pasan"} al correo nuevo.</p>` : ""}
     <label>Contraseña de la cuenta
       <input name="password" type="text" value="${escapeAttr(password)}" autocomplete="off">
+      <small class="field-hint cuenta-pwd-hint"></small>
     </label>
     <div class="row">
       <label>Costo de la licencia (USD)
@@ -11632,18 +11633,21 @@ async function openCuentaModal(acc) {
   };
   ["plataforma", "tipo"].forEach(n => $(n).addEventListener("change", syncTipo));
   const crear = $("crear_correo");
-  const pwdLabel = $("password").closest("label");
   // Solo se pueden crear correos @reymidascr.com: con otro dominio la casilla
   // se apaga sola (es una cuenta que ya existe en otro lado).
   const syncCrear = () => {
     if (!crear) return;
     const mail = $("correo").value.trim().toLowerCase();
     const otroDominio = mail.includes("@") && !/@reymidascr\.com$/.test(mail);
-    if (crear.dataset.off === "1") { crear.checked = false; crear.disabled = true; pwdLabel.style.display = ""; return; }
+    if (crear.dataset.off === "1") { crear.checked = false; crear.disabled = true; $("password").placeholder = ""; modal.querySelector(".cuenta-pwd-hint").textContent = ""; return; }
     if (otroDominio) crear.checked = false;
     crear.disabled = otroDominio;
     crear.closest("label").title = otroDominio ? "Solo se crean correos @reymidascr.com" : "";
-    pwdLabel.style.display = crear.checked ? "none" : "";
+    // El campo de contraseña se ve siempre: con "Crear el correo" es opcional.
+    const pwd = $("password");
+    pwd.placeholder = crear.checked ? "Vacía = se genera sola" : "";
+    modal.querySelector(".cuenta-pwd-hint").textContent = crear.checked
+      ? "Opcional: poné la que vas a usar en PlayStation/Xbox (8+ caracteres, letras y números) o dejala vacía y se genera una." : "";
   };
   crear?.addEventListener("change", syncCrear);
   $("correo").addEventListener("input", () => { correoTocado = true; syncCrear(); });
@@ -11831,11 +11835,18 @@ async function openCuentaModal(acc) {
     status.textContent = "Guardando...";
     status.className = "form-status";
     if (crear?.checked) {
+      const pw = $("password").value.trim();
+      if (pw && !(pw.length >= 8 && /[a-z]/i.test(pw) && /\d/.test(pw) && !/\s/.test(pw))) {
+        status.textContent = "La contraseña tiene que tener al menos 8 caracteres, con letras y números (sin espacios). O dejala vacía y se genera sola.";
+        status.className = "form-status error";
+        return;
+      }
       status.textContent = "Creando el correo en Banahosting…";
       try {
         const r = await apiPost("/api/purchases", {
           action: "cuenta-nueva",
           correo: $("correo").value.trim(),
+          password: $("password").value.trim(),
           plataforma: $("plataforma").value,
           juego: $("juego").value,
           region: $("region").value,
