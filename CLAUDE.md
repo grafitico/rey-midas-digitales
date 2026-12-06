@@ -269,7 +269,11 @@
   (`pfApplyAccount`) "Juegos incluidos" sale de esas notas en TODA cuenta (no
   solo bundles) y en una de bundle el monto toma el precio publicado
   (principal o secundaria); lo autollenado se reemplaza al cambiar de cuenta
-  (`data-auto`), lo escrito a mano no. Los formularios del panel (cuenta, venta,
+  (`data-auto`), lo escrito a mano no. Al EDITAR una cuenta también se publica
+  el bundle (06/12/2026: antes solo con cuentas nuevas y BPS067 quedó en las
+  notas sin publicarse); si las notas tienen "Web: BPS0xx" pero ese bundle no
+  está en la lista, el formulario ofrece publicarlo con ese mismo código
+  (`webPendiente`). Los formularios del panel (cuenta, venta,
   códigos) ya no se cierran tocando afuera (`modalFijo`): solo Cancelar/Guardar,
   y Esc pregunta si hay algo escrito.
 - **🔥 Remate de secundarias (04/12/2026):** página /remate (franja en

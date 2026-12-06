@@ -11511,7 +11511,13 @@ async function openCuentaModal(acc) {
   // Juegos extra guardados en las notas ("Juegos: principal | a | b").
   const extrasGuardados = juegosDeNotas(c?.notas).filter(j => invTitleKey(j) !== invTitleKey(v.juego));
   // Cuenta que ya está enlazada a un bundle ("Web: BPS005"): no se publica otro.
-  const yaWeb = /\bWeb:\s*B(?:PS|XB)\d/i.test(v.notas);
+  // Si el código está en las notas pero el bundle no está publicado (falló al
+  // publicar), se ofrece publicarlo con ESE código.
+  const webId = ((v.notas.match(/\bWeb:\s*(B(?:PS|XB)\d{3,})/i) || [])[1] || "").toUpperCase();
+  const bundlesLeidos = adminBundlesCache.ps.length + adminBundlesCache.xbox.length > 0;
+  const webPendiente = webId && bundlesLeidos && ![...adminBundlesCache.ps, ...adminBundlesCache.xbox].some(b => String(b.id).toUpperCase() === webId) ? webId : "";
+  if (webPendiente) v.notas = v.notas.replace(/\s*(?:·\s*)?Web:\s*B(?:PS|XB)\d{3,}\s*(?:·\s*)?/i, " ").replace(/^\s*·\s*|\s*·\s*$/g, "").trim();
+  const yaWeb = !!webId && !webPendiente;
   modal.innerHTML = `
     <h3>${c ? "Editar cuenta" : acc ? "Registrar cuenta" : "Nueva cuenta"}</h3>
     <div class="row">
@@ -11722,7 +11728,7 @@ async function openCuentaModal(acc) {
     if (bundleCampos.hidden) return;
     bundleHint.textContent = "Buscando el siguiente código de bundle…";
     try {
-      bundleIdNuevo = await siguienteBundleId(fam);
+      bundleIdNuevo = webPendiente || await siguienteBundleId(fam);
       if ($("plataforma").value !== fam) return;
       const juegos = [$("juego").value.trim(), ...extrasDe().map(g => g.name)].filter(Boolean);
       bundleHint.textContent = `Se publica como “${tituloBundle(bundleIdNuevo)}” con ${juegos.length} juegos (${juegos.join(", ")}) y la cuenta queda enlazada (“Web: ${bundleIdNuevo}”). Aparece en la web en 2–3 minutos.`;
@@ -11737,6 +11743,7 @@ async function openCuentaModal(acc) {
     $("pub_bundle").addEventListener("change", syncBundle);
     $("plataforma").addEventListener("change", syncBundle);
     $("juego").addEventListener("change", () => { if ($("pub_bundle").checked) syncBundle(); });
+    syncBundle(); // al editar una cuenta con juegos extra, la casilla aparece de una vez
   }
   // Notas que se guardan: las escritas + "Web: BPS006" + "Juegos: a | b | c"
   // (al final: así lo leen el inventario y la Entrega inmediata).
@@ -11785,7 +11792,7 @@ async function openCuentaModal(acc) {
         return;
       }
       try {
-        if (!bundleIdNuevo) bundleIdNuevo = await siguienteBundleId($("plataforma").value);
+        if (!bundleIdNuevo) bundleIdNuevo = webPendiente || await siguienteBundleId($("plataforma").value);
       } catch (err) {
         status.textContent = `No se pudo leer la lista de bundles: ${err.message}`;
         status.className = "form-status error";
@@ -11805,7 +11812,7 @@ async function openCuentaModal(acc) {
       if (file) payload.coverFile = { dataBase64: await readFileAsBase64(file), ext: (file.name.split(".").pop() || "jpg").toLowerCase() };
       pub = { platform, payload };
     }
-    const notas = notasFinales(pub ? bundleIdNuevo : "");
+    const notas = notasFinales(pub ? bundleIdNuevo : webPendiente);
     // Publica el bundle después de registrar la cuenta. Si falla, la cuenta
     // ya quedó enlazada ("Web: …"): se carga a mano en Bundles con ese código.
     const publicar = async () => {
@@ -11865,7 +11872,8 @@ async function openCuentaModal(acc) {
         costo_usd: $("costo_usd").value,
         fecha_compra: $("fecha_compra").value,
       });
-      const cods = c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value) + await publicar();
+      // El bundle se publica también al editar una cuenta (antes solo con las nuevas).
+      const cods = (c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value)) + await publicar();
       showToast((c ? "Cuenta actualizada ✓" : "Cuenta registrada ✓") + cods);
       modal.close();
       invMarkStale();
