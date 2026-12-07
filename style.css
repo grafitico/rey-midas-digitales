@@ -6286,3 +6286,8 @@ html { scroll-behavior: smooth; }
 .canjes-lista { display: grid; gap: .35rem; margin-top: .6rem; max-height: 420px; overflow: auto; }
 .canjes-lista .checkbox-label { font-size: .88rem; text-transform: none; letter-spacing: 0; }
 .canjes-lista button { margin-top: .5rem; justify-self: start; }
+
+.cofre-mas { color: #f5c451; }
+.cofre-menos { color: #ff7a7a; }
+.pf-moneda-hint { margin: .2rem 0 .1rem; }
+.pf-moneda-hint .ico-coin, .admin-purchase .ico-coin { width: 1.05em; height: 1.05em; vertical-align: -0.15em; }

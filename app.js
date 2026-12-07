@@ -8714,9 +8714,10 @@ async function renderAdmin() {
           <label>Notas (opcional)
             <textarea name="notes" rows="2"></textarea>
           </label>
+          <p class="field-hint pf-moneda-hint">${COIN_IMG} Toda venta le suma <b>1 moneda</b> al cliente sola: no hay que marcar nada.</p>
           <label class="checkbox-label">
             <input name="is_redemption" type="checkbox">
-            ${COIN_IMG} Canje del Cofre de Oro (juego gratis — no suma moneda y descuenta 7 al cliente)
+            🎁 Es un CANJE: el cliente cambia sus 7 monedas por este juego gratis (le QUITA 7, no suma)
           </label>
           <label class="checkbox-label">
             <input name="vip" type="checkbox">
@@ -9944,7 +9945,7 @@ function renderPurchaseCards(purchases, box, onDelete) {
     <div class="admin-purchase">
       <header>
         <strong>${p.app_users?.customer_number ? escapeHtml(fmtClientId(p.app_users.customer_number)) + " · " : ""}${escapeHtml(p.app_users?.email || "?")}</strong>
-        <span>${escapeHtml(p.platform)}${p.modality ? " · " + escapeHtml(modalityLabel(p.platform, p.modality)) : ""}${p.is_redemption ? ` · ${COIN_IMG} canje` : ""}${p.amount != null ? ` · <strong class="admin-amount">${escapeHtml(formatCRC(p.amount))}</strong>` : ""}</span>
+        <span>${escapeHtml(p.platform)}${p.modality ? " · " + escapeHtml(modalityLabel(p.platform, p.modality)) : ""}${p.is_redemption ? ` · 🎁 canje <b class="cofre-menos">−7</b>` : String(p.purchase_date || "") >= COFRE_START_DATE ? ` · ${COIN_IMG} <b class="cofre-mas">+1</b>` : ""}${p.amount != null ? ` · <strong class="admin-amount">${escapeHtml(formatCRC(p.amount))}</strong>` : ""}</span>
         <time>${escapeHtml(p.purchase_date)}</time>
         <button data-edit-id="${escapeAttr(p.id)}" class="admin-edit" aria-label="Editar" title="Editar">✎</button>
         <button data-del="${escapeAttr(p.id)}" class="admin-del" aria-label="Eliminar" title="Eliminar">×</button>
@@ -9980,7 +9981,7 @@ function refrescarVentasAdmin() {
 }
 
 function confirmarCanjeConMonto(monto) {
-  return confirm(`Marcaste "Canje del Cofre de Oro", pero la venta tiene monto (${formatCRC(Number(monto))}).\n\nUn canje es un juego GRATIS: NO le suma moneda al cliente y le descuenta 7.\n\n¿Es de verdad un canje? (Cancelar para revisar)`);
+  return confirm(`OJO: marcaste "Es un CANJE" en una venta pagada (${formatCRC(Number(monto))}).\n\nCanje = el cliente cambia sus 7 monedas por un juego gratis: esta venta le QUITA 7 monedas y no le suma ninguna.\n\nSi solo querés que le sume su moneda, tocá Cancelar y desmarcá "Es un CANJE": toda venta suma 1 moneda sola.\n\n¿Es de verdad un canje de 7 monedas?`);
 }
 
 // 🔑 Cuentas que se quedaron sin códigos de verificación (07/12/2026): sin
@@ -10025,12 +10026,12 @@ async function revisarCanjesConMonto() {
   if (!ventas?.length) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = `
-    <strong>⚠️ ${ventas.length} ${ventas.length === 1 ? "venta pagada está marcada" : "ventas pagadas están marcadas"} como “Canje del Cofre”</strong>
-    <p>Un canje es un juego gratis y no suma moneda. Si el cliente <b>pagó</b> la venta, marcala y tocá el botón: queda como venta normal y le suma su moneda. Si de verdad fue canje, editala y dejala sin monto.</p>
+    <strong>⚠️ ${ventas.length} ${ventas.length === 1 ? "venta pagada tiene" : "ventas pagadas tienen"} la casilla “Es un CANJE”: al cliente se le QUITARON 7 monedas</strong>
+    <p>Si querías <b>darle su moneda</b>, marcala y tocá el botón: queda como venta normal y en la lista de abajo dice ${COIN_IMG} <b>+1</b>. Si de verdad cambió sus 7 monedas por el juego, editala y dejala sin monto.</p>
     <div class="canjes-lista">
       ${ventas.map(v => `<label class="checkbox-label"><input type="checkbox" data-canje-id="${escapeAttr(v.id)}">
         ${escapeHtml(v.purchase_date)} · ${escapeHtml(fmtClientId(v.app_users?.customer_number))} ${escapeHtml(v.app_users?.full_name || "")} · ${escapeHtml(v.game_name || "")} · <b>${escapeHtml(formatCRC(v.amount))}</b></label>`).join("")}
-      <button type="button" class="pc-btn" id="canjesQuitar">✅ Fue pagada: acreditar moneda a las marcadas</button>
+      <button type="button" class="pc-btn" id="canjesQuitar">✅ Darle su moneda (+1) a las marcadas</button>
       <p class="form-status" id="canjesStatus"></p>
     </div>`;
   box.querySelector("#canjesQuitar").addEventListener("click", async (ev) => {
@@ -12259,7 +12260,7 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
     </label>
     <label class="checkbox-label">
       <input name="is_redemption" type="checkbox"${p.is_redemption ? " checked" : ""}>
-      ${COIN_IMG} Canje del Cofre de Oro (juego gratis)
+      🎁 Es un CANJE: cambió 7 monedas por este juego gratis (le QUITA 7, no suma). Para darle su moneda, dejala sin marcar.
     </label>
     <label class="checkbox-label">
       <input name="vip" type="checkbox"${esVentaVip(p) ? " checked" : ""}>
