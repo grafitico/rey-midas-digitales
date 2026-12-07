@@ -9990,29 +9990,27 @@ async function revisarCanjesConMonto() {
   box.hidden = false;
   box.innerHTML = `
     <strong>⚠️ ${ventas.length} ${ventas.length === 1 ? "venta pagada está marcada" : "ventas pagadas están marcadas"} como “Canje del Cofre”</strong>
-    <p>Un canje es un juego gratis: por eso a estos clientes <b>no les sumó la moneda</b> (y les vació el cofre). Desmarcá las que sí fueron canjes de verdad y tocá corregir.</p>
-    <button type="button" class="pc-btn" id="canjesVer">Ver la lista</button>
-    <div class="canjes-lista" hidden>
-      ${ventas.map(v => `<label class="checkbox-label"><input type="checkbox" data-canje-id="${escapeAttr(v.id)}" checked>
+    <p>Un canje es un juego gratis y no suma moneda. Si el cliente <b>pagó</b> la venta, marcala y tocá el botón: queda como venta normal y le suma su moneda. Si de verdad fue canje, editala y dejala sin monto.</p>
+    <div class="canjes-lista">
+      ${ventas.map(v => `<label class="checkbox-label"><input type="checkbox" data-canje-id="${escapeAttr(v.id)}">
         ${escapeHtml(v.purchase_date)} · ${escapeHtml(fmtClientId(v.app_users?.customer_number))} ${escapeHtml(v.app_users?.full_name || "")} · ${escapeHtml(v.game_name || "")} · <b>${escapeHtml(formatCRC(v.amount))}</b></label>`).join("")}
-      <button type="button" id="canjesQuitar">✅ Quitar la marca de canje a las elegidas (suman su moneda)</button>
+      <button type="button" class="pc-btn" id="canjesQuitar">✅ Fue pagada: acreditar moneda a las marcadas</button>
       <p class="form-status" id="canjesStatus"></p>
     </div>`;
-  box.querySelector("#canjesVer").addEventListener("click", () => { box.querySelector(".canjes-lista").hidden = false; box.querySelector("#canjesVer").hidden = true; });
   box.querySelector("#canjesQuitar").addEventListener("click", async (ev) => {
     const ids = [...box.querySelectorAll("[data-canje-id]:checked")].map(x => x.dataset.canjeId);
     const st = box.querySelector("#canjesStatus");
-    if (!ids.length) { st.textContent = "No elegiste ninguna."; return; }
-    if (!confirm(`¿Quitar la marca de canje a ${ids.length} ${ids.length === 1 ? "venta" : "ventas"}? Cada una le suma su moneda al cliente.`)) return;
-    ev.currentTarget.disabled = true;
-    st.textContent = "Corrigiendo…";
+    if (!ids.length) { st.textContent = "Marcá primero las ventas que fueron pagadas."; st.className = "form-status error"; return; }
+    const btn = ev.currentTarget;
+    btn.disabled = true;
+    st.textContent = "Acreditando…"; st.className = "form-status";
     try {
       const r = await apiPost("/api/purchases", { action: "canjes-quitar", ids });
       showToast(`✓ ${r.corregidas} ${r.corregidas === 1 ? "venta corregida" : "ventas corregidas"}: ya suman su moneda`);
       loadAdminPurchases();
     } catch (err) {
       st.textContent = `Error: ${err.message}`; st.className = "form-status error";
-      ev.currentTarget.disabled = false;
+      btn.disabled = false;
     }
   });
 }
