@@ -9,11 +9,12 @@
 // vercel.json tiene un rewrite de /api/auth-google -> /api/auth para que la
 // URL de redirect que se registra en Google Cloud Console no cambie.
 
+import { nuevoSecreto, verificarTotp, uriTotp, totpMissing } from "./_2fa.js";
 import crypto from "crypto";
 import {
   sb, hashPassword, verifyPassword, makeSessionToken,
-  requireAuth, handleError, readJson, checkConfig,
-  setSessionCookie, clearSessionCookie, signPayload, verifyToken,
+  requireAuth, requireAdmin, handleError, readJson, checkConfig,
+  setSessionCookie, clearSessionCookie, signPayload, verifyToken, encryptSecret, decryptSecret,
   validateClientData, missingClientData, parseCookies, clientIp, createRateLimiter, cortarSesiones,
 } from "./_lib.js";
 import { registrarInvitado } from "./_ranking.js";
@@ -36,6 +37,11 @@ export default async function handler(req, res) {
     if (action === "logout") return logout(req, res);
     if (action === "logout-all") return await logoutAll(req, res);
     if (action === "has-users") return await hasUsers(req, res);
+    if (action === "login-2fa") return await login2fa(req, res, body);
+    if (action === "2fa-estado") return await dosPasosEstado(req, res);
+    if (action === "2fa-iniciar") return await dosPasosIniciar(req, res);
+    if (action === "2fa-activar") return await dosPasosActivar(req, res, body);
+    if (action === "2fa-desactivar") return await dosPasosDesactivar(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
   } catch (err) {
     handleError(res, err);
@@ -85,10 +91,19 @@ async function login(req, res, body) {
     return res.status(401).json({ error: "Email o contraseña incorrectos" });
   }
 
+  // Admin con verificación en dos pasos: la contraseña sola no abre sesión.
+  // Se devuelve un pase de 5 minutos que solo sirve para login-2fa.
+  if (user.is_admin && user.totp_secret) {
+    return res.status(200).json({ needs_2fa: true, ticket: ticketDosPasos(user.id) });
+  }
+
   if (user.failed_attempts || user.locked_until) {
     await patchAttemptsBestEffort(user.id, { failed_attempts: 0, locked_until: null });
   }
+  enviarSesion(res, user);
+}
 
+function enviarSesion(res, user) {
   const token = makeSessionToken(user.id);
   setSessionCookie(res, token); // sesión en cookie HttpOnly, no en localStorage
   res.status(200).json({
@@ -277,7 +292,7 @@ async function googleFlow(req, res) {
       return redirect(res, "/login?google_error=" + encodeURIComponent("Cancelaste el acceso con Google."));
     }
     if (!code) return startGoogleFlow(res);
-    return await finishGoogleFlow(res, String(code), state);
+    return await finishGoogleFlow(req, res, String(code), state);
   } catch (err) {
     console.error("[auth-google]", err);
     return redirect(res, "/login?google_error=" + encodeURIComponent("No pudimos conectar con Google. Probá de nuevo."));
@@ -299,7 +314,7 @@ function startGoogleFlow(res) {
   redirect(res, `https://accounts.google.com/o/oauth2/v2/auth?${params}`);
 }
 
-async function finishGoogleFlow(res, code, state) {
+async function finishGoogleFlow(req, res, code, state) {
   if (!verifyToken(state)) {
     return redirect(res, "/login?google_error=" + encodeURIComponent("El enlace de Google venció, probá de nuevo."));
   }
@@ -332,8 +347,12 @@ async function finishGoogleFlow(res, code, state) {
   }
 
   const email = String(profile.email).trim().toLowerCase();
-  const existing = await sb(`app_users?email=eq.${encodeURIComponent(email)}&select=id,is_admin`);
+  const existing = await sb(`app_users?email=eq.${encodeURIComponent(email)}&select=*`);
   let user = existing[0];
+  // Admin con verificación en dos pasos: Google tampoco alcanza solo.
+  if (user?.is_admin && user.totp_secret) {
+    return redirect(res, `/login?dosfa=${encodeURIComponent(ticketDosPasos(user.id))}`);
+  }
   let isNew = false;
   if (!user) {
     isNew = true;
@@ -356,4 +375,91 @@ async function finishGoogleFlow(res, code, state) {
   setSessionCookie(res, token);
   const dest = user.is_admin ? "/admin" : "/mi-cuenta";
   redirect(res, `${dest}?google=${isNew ? "nuevo" : "ok"}`);
+}
+
+// ===== Verificación en dos pasos de los admin (api/_2fa.js, 07/12/2026) =====
+// Pase entre la contraseña (o Google) y el código: firmado, 5 minutos, con
+// scope "2fa" (requireAuth rechaza todo token con scope: no abre sesión).
+const TICKET_2FA = "2fa";
+function ticketDosPasos(userId) {
+  const ahora = Math.floor(Date.now() / 1000);
+  return signPayload({ scope: TICKET_2FA, sub: userId, exp: ahora + 300 });
+}
+
+async function login2fa(req, res, body) {
+  const p = verifyToken(String(body.ticket || ""));
+  if (!p || p.scope !== TICKET_2FA || !/^[0-9a-f-]{36}$/i.test(String(p.sub || ""))) {
+    return res.status(401).json({ error: "El ingreso venció. Volvé a poner tu contraseña." });
+  }
+  const user = (await sb(`app_users?id=eq.${p.sub}&select=*`))[0];
+  if (!user?.is_admin || !user.totp_secret) return res.status(401).json({ error: "El ingreso venció. Volvé a poner tu contraseña." });
+  if (user.locked_until && new Date(user.locked_until) > new Date()) {
+    return res.status(429).json({ error: "Demasiados intentos fallidos. Probá de nuevo en unos minutos." });
+  }
+  if (!verificarTotp(decryptSecret(user.totp_secret), body.codigo, user.id)) {
+    const attempts = (user.failed_attempts || 0) + 1;
+    const patch = { failed_attempts: attempts };
+    if (attempts >= MAX_ATTEMPTS) patch.locked_until = new Date(Date.now() + LOCK_MINUTES * 60 * 1000).toISOString();
+    await patchAttemptsBestEffort(user.id, patch);
+    return res.status(401).json({ error: "Código incorrecto o vencido. Mirá el código nuevo en la app." });
+  }
+  if (user.failed_attempts || user.locked_until) await patchAttemptsBestEffort(user.id, { failed_attempts: 0, locked_until: null });
+  enviarSesion(res, user);
+}
+
+async function secretoDe(userId) {
+  try {
+    const u = (await sb(`app_users?id=eq.${userId}&select=totp_secret`))[0];
+    return { ok: true, secreto: u?.totp_secret ? decryptSecret(u.totp_secret) : "" };
+  } catch (err) {
+    if (totpMissing(err)) return { ok: false };
+    throw err;
+  }
+}
+const faltaMigracion2fa = res => res.status(409).json({ error: "Falta activar esta función: corré migrations/add_admin_2fa.sql en Supabase (SQL Editor → New query → Run)." });
+
+async function dosPasosEstado(req, res) {
+  const user = await requireAdmin(req);
+  const s = await secretoDe(user.id);
+  res.status(200).json({ activo: !!s.secreto, falta_migracion: !s.ok });
+}
+
+// Paso 1: un secreto nuevo para cargar en la app. No se guarda todavía: viaja
+// en un pase firmado de 10 minutos hasta que el admin confirme un código.
+async function dosPasosIniciar(req, res) {
+  const user = await requireAdmin(req);
+  const s = await secretoDe(user.id);
+  if (!s.ok) return faltaMigracion2fa(res);
+  if (s.secreto) return res.status(409).json({ error: "La verificación en dos pasos ya está activa." });
+  const secreto = nuevoSecreto();
+  const ahora = Math.floor(Date.now() / 1000);
+  const pase = signPayload({ scope: "2fa-setup", sub: user.id, s: secreto, exp: ahora + 600 });
+  res.status(200).json({ secreto, uri: uriTotp(secreto, user.email), pase });
+}
+
+// Paso 2: el código de la app confirma que quedó bien cargada; recién ahí se
+// guarda (cifrado) y se cierran las demás sesiones del admin.
+async function dosPasosActivar(req, res, body) {
+  const user = await requireAdmin(req);
+  const p = verifyToken(String(body.pase || ""));
+  if (!p || p.scope !== "2fa-setup" || p.sub !== user.id || !p.s) return res.status(400).json({ error: "Pasaron más de 10 minutos. Empezá de nuevo." });
+  if (!verificarTotp(p.s, body.codigo, user.id)) return res.status(400).json({ error: "Ese código no coincide. Revisá que la hora del celular esté bien y probá con el código nuevo." });
+  try {
+    await sb(`app_users?id=eq.${user.id}`, { method: "PATCH", body: JSON.stringify({ totp_secret: encryptSecret(p.s) }) });
+  } catch (err) {
+    if (totpMissing(err)) return faltaMigracion2fa(res);
+    throw err;
+  }
+  if (await cortarSesiones(user.id)) setSessionCookie(res, makeSessionToken(user.id));
+  res.status(200).json({ ok: true });
+}
+
+async function dosPasosDesactivar(req, res, body) {
+  const user = await requireAdmin(req);
+  const s = await secretoDe(user.id);
+  if (!s.ok) return faltaMigracion2fa(res);
+  if (!s.secreto) return res.status(200).json({ ok: true });
+  if (!verificarTotp(s.secreto, body.codigo, user.id)) return res.status(400).json({ error: "Código incorrecto. Para apagarla hace falta un código de la app." });
+  await sb(`app_users?id=eq.${user.id}`, { method: "PATCH", body: JSON.stringify({ totp_secret: null }) });
+  res.status(200).json({ ok: true });
 }

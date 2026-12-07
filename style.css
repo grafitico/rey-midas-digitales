@@ -6291,3 +6291,8 @@ html { scroll-behavior: smooth; }
 .cofre-menos { color: #ff7a7a; }
 .pf-moneda-hint { margin: .2rem 0 .1rem; }
 .pf-moneda-hint .ico-coin, .admin-purchase .ico-coin { width: 1.05em; height: 1.05em; vertical-align: -0.15em; }
+
+.dosfa-on { color: #5fd38d; }
+.dosfa-pasos { padding-left: 1.2rem; display: grid; gap: .5rem; margin: .5rem 0 .8rem; }
+.dosfa-clave { letter-spacing: .08em; word-break: break-all; }
+.dosfa-pasos a, #dosPasosForm ~ .auth-note a { color: #f5c451; text-decoration: underline; }

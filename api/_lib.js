@@ -171,7 +171,9 @@ export function verifyToken(token) {
   const [head, sig] = token.split(".");
   if (!head || !sig) return null;
   const expected = b64url(crypto.createHmac("sha256", AUTH_SECRET).update(head).digest());
-  if (sig !== expected) return null;
+  // Comparación en tiempo constante: no deja adivinar la firma midiendo tiempos.
+  const a = Buffer.from(String(sig)), b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
     const payload = JSON.parse(b64urlDecode(head).toString("utf8"));
     if (payload.exp && Math.floor(Date.now() / 1000) > payload.exp) return null;

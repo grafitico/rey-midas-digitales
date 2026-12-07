@@ -246,7 +246,10 @@ async function initAuth() {
 
 async function loginWithPassword(email, password) {
   try {
-    const { user } = await apiPost("/api/auth", { action: "login", email, password });
+    const r = await apiPost("/api/auth", { action: "login", email, password });
+    // Admin con verificación en dos pasos: falta el código de la app.
+    if (r.needs_2fa) return { dosPasos: r.ticket };
+    const { user } = r;
     setSessionHint();
     currentUser = user;
     usersExist = true;
@@ -8044,6 +8047,7 @@ function renderLogin() {
     btn.disabled = true;
     btn.textContent = "Entrando...";
     const error = await loginWithPassword(email, password);
+    if (error?.dosPasos) { pedirCodigoDosPasos(error.dosPasos); return; }
     if (error) {
       btn.disabled = false;
       btn.textContent = "Entrar";
@@ -8051,6 +8055,98 @@ function renderLogin() {
       return;
     }
     navigate(currentUser.is_admin ? "/admin" : "/mi-cuenta");
+  });
+  // Vuelta de Google de un admin con verificación en dos pasos.
+  const dosfa = new URLSearchParams(location.search).get("dosfa");
+  if (dosfa) { history.replaceState(null, "", location.pathname); pedirCodigoDosPasos(dosfa); }
+}
+
+// 🔐 Segundo paso del login de un admin (api/auth.js login-2fa): el código de
+// 6 dígitos de la app de autenticación. El pase dura 5 minutos.
+function pedirCodigoDosPasos(ticket) {
+  const card = document.querySelector(".auth-page .auth-card");
+  if (!card) return;
+  card.innerHTML = `
+    <h1>🔐 Verificación en dos pasos</h1>
+    <p>Abrí tu app de autenticación (Google Authenticator u otra) y escribí el código de 6 dígitos de <b>Rey Midas</b>.</p>
+    <form id="dosPasosForm" class="login-form">
+      <label>Código
+        <input id="dosPasosCodigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*" required placeholder="123456">
+      </label>
+      <button type="submit" class="login-submit-btn">Verificar</button>
+    </form>
+    <p class="auth-note"><a href="/login" data-route="login">Volver a empezar</a></p>`;
+  const input = document.getElementById("dosPasosCodigo");
+  input.focus();
+  document.getElementById("dosPasosForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button[type='submit']");
+    btn.disabled = true; btn.textContent = "Verificando...";
+    try {
+      const { user } = await apiPost("/api/auth", { action: "login-2fa", ticket, codigo: input.value });
+      setSessionHint();
+      currentUser = user;
+      usersExist = true;
+      renderAuthSlot();
+      navigate(user.is_admin ? "/admin" : "/mi-cuenta");
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Verificar";
+      input.value = ""; input.focus();
+      showToast(err.message || "Código incorrecto.");
+      if (/venció|Volvé a poner/i.test(err.message || "")) setTimeout(() => navigate("/login"), 1500);
+    }
+  });
+}
+
+// 🔐 Activar / apagar la verificación en dos pasos (solo admin, en Mi cuenta).
+async function abrirDosPasos(box) {
+  box.hidden = false;
+  box.innerHTML = `<p>Cargando…</p>`;
+  let st;
+  try { st = await apiPost("/api/auth", { action: "2fa-estado" }); }
+  catch (err) { box.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p>`; return; }
+  if (st.falta_migracion) {
+    box.innerHTML = `<h3>🔐 Verificación en dos pasos</h3><p class="form-status error">Falta activar esta función: corré <code>migrations/add_admin_2fa.sql</code> en Supabase (SQL Editor → New query → Run).</p>`;
+    return;
+  }
+  if (st.activo) {
+    box.innerHTML = `
+      <h3>🔐 Verificación en dos pasos: <span class="dosfa-on">ACTIVA ✓</span></h3>
+      <p>Para entrar como admin hace falta tu contraseña (o Google) <b>y</b> el código de la app. Para apagarla, escribí un código de la app.</p>
+      <label>Código de la app <input id="dosfaOff" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code"></label>
+      <div class="pwd-actions"><button type="button" class="cta-secondary" id="dosfaOffBtn">Apagar</button></div>
+      <p class="form-status" id="dosfaSt"></p>`;
+    box.querySelector("#dosfaOffBtn").addEventListener("click", async () => {
+      if (!confirm("Sin la verificación en dos pasos, con tu contraseña sola se entra al panel. ¿Apagarla igual?")) return;
+      try { await apiPost("/api/auth", { action: "2fa-desactivar", codigo: box.querySelector("#dosfaOff").value }); showToast("Verificación en dos pasos apagada"); abrirDosPasos(box); }
+      catch (err) { const st2 = box.querySelector("#dosfaSt"); st2.textContent = err.message; st2.className = "form-status error"; }
+    });
+    return;
+  }
+  let ini;
+  try { ini = await apiPost("/api/auth", { action: "2fa-iniciar" }); }
+  catch (err) { box.innerHTML = `<p class="form-status error">${escapeHtml(err.message)}</p>`; return; }
+  const clave = ini.secreto.match(/.{1,4}/g).join(" ");
+  box.innerHTML = `
+    <h3>🔐 Activar verificación en dos pasos</h3>
+    <ol class="dosfa-pasos">
+      <li>Instalá <b>Google Authenticator</b> (o Microsoft Authenticator) en tu celular.</li>
+      <li>En el celular: <a href="${escapeAttr(ini.uri)}">tocá aquí para agregar Rey Midas</a>. Si no abre, en la app tocá <b>＋ → Ingresar clave de configuración</b>, nombre <b>Rey Midas</b> y esta clave (basada en tiempo):
+        <div class="pc-value-row"><code class="pc-value dosfa-clave">${escapeHtml(clave)}</code><button type="button" class="pc-btn pc-copy" data-copy-value="${escapeAttr(ini.secreto)}">${COPY_ICON}<span>Copiar</span></button></div></li>
+      <li>Escribí el código de 6 dígitos que muestra la app:</li>
+    </ol>
+    <label>Código <input id="dosfaOn" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="123456"></label>
+    <div class="pwd-actions"><button type="button" class="login-submit-btn" id="dosfaOnBtn">Activar</button></div>
+    <p class="field-hint">Al activarla se cierra tu sesión en los demás dispositivos. Guardá la clave en un lugar seguro: si perdés el celular, con ella cargás Rey Midas en otro.</p>
+    <p class="form-status" id="dosfaSt"></p>`;
+  box.querySelector("#dosfaOnBtn").addEventListener("click", async (ev) => {
+    const st2 = box.querySelector("#dosfaSt");
+    ev.currentTarget.disabled = true;
+    try {
+      await apiPost("/api/auth", { action: "2fa-activar", pase: ini.pase, codigo: box.querySelector("#dosfaOn").value });
+      showToast("🔐 Verificación en dos pasos activada ✓");
+      abrirDosPasos(box);
+    } catch (err) { st2.textContent = err.message; st2.className = "form-status error"; ev.currentTarget.disabled = false; }
   });
 }
 
@@ -8256,6 +8352,7 @@ async function renderMyAccount() {
         <div class="account-actions">
           <button class="cta-secondary small" id="changePwdBtn">Cambiar contraseña</button>
           <button class="cta-secondary small" id="logoutAllBtn" title="Si perdiste un celular o creés que alguien entró con tu cuenta">Cerrar sesión en todos los dispositivos</button>
+          ${currentUser.is_admin ? `<button class="cta-secondary small" id="dosPasosBtn">🔐 Verificación en dos pasos</button>` : ""}
           <div id="acctDownload" class="account-download">
             <button type="button" id="acctDownloadBtn" class="account-download-btn">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -8264,6 +8361,7 @@ async function renderMyAccount() {
           </div>
         </div>
       </details>
+      <div id="dosPasosBox" hidden class="pwd-change"></div>
       <div id="pwdBox" hidden class="pwd-change">
         <h3>Cambiar contraseña</h3>
         <label>Nueva contraseña
@@ -8286,6 +8384,11 @@ async function renderMyAccount() {
   renderMiEmbajador();
   renderMiTarjeta();
 
+  document.getElementById("dosPasosBtn")?.addEventListener("click", () => abrirDosPasos(document.getElementById("dosPasosBox")));
+  if (currentUser.is_admin && new URLSearchParams(location.search).get("seguridad")) {
+    history.replaceState(null, "", location.pathname);
+    abrirDosPasos(document.getElementById("dosPasosBox"));
+  }
   document.getElementById("changePwdBtn").addEventListener("click", () => {
     const box = document.getElementById("pwdBox");
     box.hidden = !box.hidden;
@@ -8628,6 +8731,7 @@ async function renderAdmin() {
       </div>
 
       <div class="admin-panel" data-panel="compras" role="tabpanel" hidden>
+      <div id="dosPasosAviso" class="canjes-revisar" hidden></div>
       <div id="codigosAgotados" class="canjes-revisar" hidden></div>
       <div id="canjesRevisar" class="canjes-revisar" hidden></div>
       <div class="admin-grid">
@@ -10046,7 +10150,24 @@ async function revisarCanjesConMonto() {
   loadAdminPurchases();
 }
 
+// Aviso arriba de Compras mientras el admin no active la verificación en dos pasos.
+let dosPasosRevisado = false;
+async function revisarDosPasos() {
+  const box = document.getElementById("dosPasosAviso");
+  if (!box || dosPasosRevisado) return;
+  dosPasosRevisado = true;
+  try {
+    const st = await apiPost("/api/auth", { action: "2fa-estado" });
+    if (st.activo) return;
+    box.hidden = false;
+    box.innerHTML = `<strong>🔐 Protegé el panel con verificación en dos pasos</strong>
+      <p>Hoy con tu contraseña sola se ven todas las cuentas, contraseñas y códigos. Con la verificación en dos pasos también hace falta un código de tu celular.</p>
+      <a class="pc-btn" href="/mi-cuenta?seguridad=1" data-route="mi-cuenta">Activarla ahora</a>`;
+  } catch { /* nada */ }
+}
+
 async function loadAdminPurchases() {
+  revisarDosPasos();
   if (loadAdminPurchases.sinCanjes) loadAdminPurchases.sinCanjes = false;
   else revisarCanjesConMonto();
   revisarCodigosAgotados();
