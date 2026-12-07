@@ -9980,9 +9980,18 @@ function refrescarVentasAdmin() {
   invLoaded = false;
 }
 
-function confirmarCanjeConMonto(monto) {
-  return confirm(`OJO: marcaste "Es un CANJE" en una venta pagada (${formatCRC(Number(monto))}).\n\nCanje = el cliente cambia sus 7 monedas por un juego gratis: esta venta le QUITA 7 monedas y no le suma ninguna.\n\nSi solo querés que le sume su moneda, tocá Cancelar y desmarcá "Es un CANJE": toda venta suma 1 moneda sola.\n\n¿Es de verdad un canje de 7 monedas?`);
+// Una venta pagada nunca es canje (07/12/2026): con monto, la casilla
+// "Es un CANJE" se desmarca y se apaga (el servidor lo vuelve a aplicar).
+function syncCanjeMonto(form) {
+  const monto = form.querySelector('[name="amount"]'), canje = form.querySelector('[name="is_redemption"]');
+  if (!monto || !canje) return;
+  const pagada = Number(monto.value) > 0;
+  if (pagada) canje.checked = false;
+  canje.disabled = pagada;
+  const lab = canje.closest("label");
+  if (lab) lab.title = pagada ? "Una venta pagada siempre suma su moneda: un canje va sin monto." : "";
 }
+document.addEventListener("input", e => { if (e.target.name === "amount") { const f = e.target.closest("form, dialog"); if (f) syncCanjeMonto(f); } });
 
 // 🔑 Cuentas que se quedaron sin códigos de verificación (07/12/2026): sin
 // libres, o con clientes que usaron los suyos y esperan reposición. Al pegar
@@ -10015,45 +10024,31 @@ async function revisarCodigosAgotados() {
   }));
 }
 
-// Ventas pagadas marcadas como canje: no sumaron moneda. Aviso arriba de
-// Compras con la lista y un botón para quitarles la marca.
+// Ventas pagadas marcadas como canje: el servidor las corrige solo al abrir
+// Compras (una venta pagada siempre suma su moneda) y acá se avisa cuáles.
 async function revisarCanjesConMonto() {
   const box = document.getElementById("canjesRevisar");
   if (!box) return;
-  let ventas;
-  try { ({ ventas } = await apiPost("/api/purchases", { action: "canjes-con-monto" })); }
+  let d;
+  try { d = await apiPost("/api/purchases", { action: "canjes-con-monto" }); }
   catch { box.hidden = true; return; }
-  if (!ventas?.length) { box.hidden = true; box.innerHTML = ""; return; }
+  const ventas = d?.ventas || [];
+  if (!ventas.length) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = `
-    <strong>⚠️ ${ventas.length} ${ventas.length === 1 ? "venta pagada tiene" : "ventas pagadas tienen"} la casilla “Es un CANJE”: al cliente se le QUITARON 7 monedas</strong>
-    <p>Si querías <b>darle su moneda</b>, marcala y tocá el botón: queda como venta normal y en la lista de abajo dice ${COIN_IMG} <b>+1</b>. Si de verdad cambió sus 7 monedas por el juego, editala y dejala sin monto.</p>
-    <div class="canjes-lista">
-      ${ventas.map(v => `<label class="checkbox-label"><input type="checkbox" data-canje-id="${escapeAttr(v.id)}">
-        ${escapeHtml(v.purchase_date)} · ${escapeHtml(fmtClientId(v.app_users?.customer_number))} ${escapeHtml(v.app_users?.full_name || "")} · ${escapeHtml(v.game_name || "")} · <b>${escapeHtml(formatCRC(v.amount))}</b></label>`).join("")}
-      <button type="button" class="pc-btn" id="canjesQuitar">✅ Darle su moneda (+1) a las marcadas</button>
-      <p class="form-status" id="canjesStatus"></p>
-    </div>`;
-  box.querySelector("#canjesQuitar").addEventListener("click", async (ev) => {
-    const ids = [...box.querySelectorAll("[data-canje-id]:checked")].map(x => x.dataset.canjeId);
-    const st = box.querySelector("#canjesStatus");
-    if (!ids.length) { st.textContent = "Marcá primero las ventas que fueron pagadas."; st.className = "form-status error"; return; }
-    const btn = ev.currentTarget;
-    btn.disabled = true;
-    st.textContent = "Acreditando…"; st.className = "form-status";
-    try {
-      const r = await apiPost("/api/purchases", { action: "canjes-quitar", ids });
-      showToast(`✓ ${r.corregidas} ${r.corregidas === 1 ? "venta corregida" : "ventas corregidas"}: ya suman su moneda`);
-      loadAdminPurchases();
-    } catch (err) {
-      st.textContent = `Error: ${err.message}`; st.className = "form-status error";
-      btn.disabled = false;
-    }
-  });
+    <strong>✅ ${ventas.length} ${ventas.length === 1 ? "venta pagada estaba marcada" : "ventas pagadas estaban marcadas"} como canje: ya ${ventas.length === 1 ? "quedó corregida" : "quedaron corregidas"}</strong>
+    <p>Una venta pagada siempre le suma su moneda al cliente (${COIN_IMG} +1). Se les devolvieron las monedas:</p>
+    ${ventas.map(v => `<div>${escapeHtml(v.purchase_date)} · ${escapeHtml(fmtClientId(v.app_users?.customer_number))} ${escapeHtml(v.app_users?.full_name || "")} · ${escapeHtml(v.game_name || "")} · <b>${escapeHtml(formatCRC(v.amount))}</b></div>`).join("")}
+    <button type="button" class="pc-btn" id="canjesOk">Entendido</button>`;
+  box.querySelector("#canjesOk").addEventListener("click", () => { box.hidden = true; });
+  // La lista de abajo se pidió antes de corregir: se vuelve a pedir.
+  loadAdminPurchases.sinCanjes = true;
+  loadAdminPurchases();
 }
 
 async function loadAdminPurchases() {
-  revisarCanjesConMonto();
+  if (loadAdminPurchases.sinCanjes) loadAdminPurchases.sinCanjes = false;
+  else revisarCanjesConMonto();
   revisarCodigosAgotados();
   const box = document.getElementById("adminPurchases");
   if (!box) return;
@@ -12308,11 +12303,11 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
     }
   });
   modalFijo(modal);
+  syncCanjeMonto(modal);
   modal.querySelector("#editSaveBtn").addEventListener("click", async () => {
     const status = modal.querySelector("#editModalStatus");
+    syncCanjeMonto(modal); // con monto nunca es canje
     const canjeEdit = modal.querySelector('[name="is_redemption"]').checked;
-    const montoEdit = Number(modal.querySelector('[name="amount"]').value);
-    if (canjeEdit && montoEdit > 0 && !confirmarCanjeConMonto(montoEdit)) return;
     status.textContent = "Guardando...";
     status.className = "form-status";
     try {
@@ -12363,6 +12358,7 @@ async function handleAdminSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const status = document.getElementById("purchaseFormStatus");
+  syncCanjeMonto(form); // con monto nunca es canje
   const fd = new FormData(form);
 
   const clientEmail = String(fd.get("client_email") || "").trim().toLowerCase();
@@ -12372,9 +12368,7 @@ async function handleAdminSubmit(e) {
     return;
   }
 
-  // Canje con monto: casi siempre es la casilla marcada por error (06/12/2026:
-  // 41 ventas pagadas quedaron como canje y no sumaron moneda).
-  if (fd.get("is_redemption") === "on" && Number(fd.get("amount")) > 0 && !confirmarCanjeConMonto(fd.get("amount"))) return;
+
 
   // Si la cuenta ya existe y ese cupo está lleno, preguntamos antes de guardar.
   const taken = pfSlotTaken(fd.get("account_email"), fd.get("platform"), fd.get("modality"));
@@ -12409,6 +12403,7 @@ async function handleAdminSubmit(e) {
     if (creada?.cuenta?.bundle) adminBundlesCache = { ps: [], xbox: [] }; // se relee con el bundle nuevo
     status.className = "form-status ok";
     form.reset();
+    syncCanjeMonto(form);
     fillModalitySelect(form.querySelector('[name="modality"]'), form.querySelector('[name="platform"]').value, "");
     form.querySelector('input[name="purchase_date"]').value = new Date().toISOString().slice(0,10);
     clearPurchaseClientSelection();

@@ -195,6 +195,8 @@ export async function crearVentaInterna(cliente, body) {
     body.account_password = pwd;
   }
   if (!body.purchase_date) body.purchase_date = new Date().toISOString().slice(0, 10);
+  // Una venta pagada nunca es canje: siempre suma su moneda (07/12/2026).
+  if (parseAmount(body.amount) > 0) body.is_redemption = false;
   // ⭐ Cuenta VIP: antes de tocar la bóveda o crear nada.
   const yaVip = await chequearVip(body.account_email, body.platform, cliente.id, body.vip === true);
   body.notes = notasConVip(body.notes, body.vip === true || yaVip);
@@ -456,6 +458,8 @@ async function update(req, res, body) {
   };
   // Ver nota en create(): la columna solo viaja cuando el admin marcó el canje.
   if (typeof body.is_redemption === "boolean") patch.is_redemption = body.is_redemption;
+  // Una venta pagada nunca es canje (07/12/2026): con monto, siempre suma su moneda.
+  if (body.amount !== undefined && parseAmount(body.amount) > 0) patch.is_redemption = false;
   // amount solo viaja cuando el campo vino en el request (undefined = no tocar).
   const touchesAmount = body.amount !== undefined;
   if (touchesAmount) patch.amount = parseAmount(body.amount);
@@ -492,10 +496,19 @@ async function excelAsignar(req, res, body) {
 // Un canje es un juego GRATIS: no suma moneda y descuenta 7. Se encontraron 41
 // ventas pagadas (con monto) marcadas como canje: a esos clientes no les sumó
 // la moneda. El panel las lista y el admin les quita la marca.
+// Una venta pagada nunca es canje (07/12/2026): el dueño marcaba la casilla
+// creyendo que así le daba la moneda. Al abrir Compras, las que hayan quedado
+// así se corrigen solas (suman su moneda) y el panel avisa cuáles fueron.
 async function canjesConMonto(req, res) {
   await requireAdmin(req);
   const ventas = await sb(`purchases?is_redemption=eq.true&amount=gt.0&select=id,purchase_date,game_name,amount,platform,modality,app_users(full_name,customer_number)&order=purchase_date.desc&limit=500`);
-  res.status(200).json({ ventas });
+  if (ventas.length) {
+    await sb(`purchases?id=in.(${ventas.map(v => v.id).join(",")})&is_redemption=eq.true&amount=gt.0`, {
+      method: "PATCH", body: JSON.stringify({ is_redemption: false }),
+    });
+    console.log(`[cofre] ${ventas.length} ventas pagadas marcadas como canje: corregidas`);
+  }
+  res.status(200).json({ ventas, corregidas: ventas.length });
 }
 async function canjesQuitar(req, res, body) {
   await requireAdmin(req);

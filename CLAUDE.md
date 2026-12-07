@@ -337,5 +337,10 @@
   su moneda". Ahora dice "🎁 Es un CANJE … (le QUITA 7, no suma)", arriba hay
   "Toda venta le suma 1 moneda sola" y cada venta en Compras muestra 🪙 +1 (o
   🎁 canje −7). No volver a poner la moneda en la casilla de canje.
+  Una venta PAGADA nunca es canje (07/12/2026): `create`/`update` fuerzan
+  `is_redemption=false` con monto > 0, la casilla se apaga sola con monto
+  (`syncCanjeMonto`, sin pregunta) y `canjes-con-monto` ya no pide nada:
+  corrige solo las que encuentre al abrir Compras y el panel avisa cuáles.
+  Un canje de verdad va sin monto.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
