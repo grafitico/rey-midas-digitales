@@ -8628,6 +8628,7 @@ async function renderAdmin() {
       </div>
 
       <div class="admin-panel" data-panel="compras" role="tabpanel" hidden>
+      <div id="codigosAgotados" class="canjes-revisar" hidden></div>
       <div id="canjesRevisar" class="canjes-revisar" hidden></div>
       <div class="admin-grid">
         <form id="purchaseForm" class="admin-form">
@@ -9982,6 +9983,37 @@ function confirmarCanjeConMonto(monto) {
   return confirm(`Marcaste "Canje del Cofre de Oro", pero la venta tiene monto (${formatCRC(Number(monto))}).\n\nUn canje es un juego GRATIS: NO le suma moneda al cliente y le descuenta 7.\n\n¿Es de verdad un canje? (Cancelar para revisar)`);
 }
 
+// 🔑 Cuentas que se quedaron sin códigos de verificación (07/12/2026): sin
+// libres, o con clientes que usaron los suyos y esperan reposición. Al pegar
+// un set nuevo en 🔑, los que esperan reciben los suyos solos.
+async function revisarCodigosAgotados() {
+  const box = document.getElementById("codigosAgotados");
+  if (!box) return;
+  let d;
+  try { d = await apiPost("/api/purchases", { action: "codigos-agotados" }); }
+  catch { box.hidden = true; return; }
+  const agotadas = d?.agotadas || [], pocas = d?.pocas || [];
+  if (!agotadas.length) { box.hidden = true; box.innerHTML = ""; return; }
+  const esperan = agotadas.reduce((n, a) => n + a.esperando.length, 0);
+  const fila = a => `<div class="cod-agotada">
+      <span><b>${escapeHtml(a.correo)}</b> · ${escapeHtml(a.plataforma)} · ${escapeHtml(a.juego || "")}
+        · ${a.libres === 0 ? `<b class="cod-cero">0 libres</b>` : `${a.libres} libre`}
+        ${a.esperando.length ? `<br><small>⏳ Esperan: ${a.esperando.map(w => `${escapeHtml(fmtClientId(w.rm))}${w.nombre ? " " + escapeHtml(w.nombre) : ""} (le${w.faltan === 1 ? " falta 1" : `s faltan ${w.faltan}`})`).join(" · ")}</small>` : ""}</span>
+      <button type="button" class="pc-btn" data-cod-reponer="${escapeAttr(a.correo + "|" + a.plataforma)}">🔑 Cargar códigos nuevos</button>
+    </div>`;
+  box.hidden = false;
+  box.innerHTML = `
+    <strong>🔑 ${agotadas.length} ${agotadas.length === 1 ? "cuenta se quedó" : "cuentas se quedaron"} sin códigos${esperan ? ` · ${esperan} ${esperan === 1 ? "cliente espera" : "clientes esperan"} reposición` : ""}</strong>
+    <p>Generá un set nuevo en Sony y pegalo en la cuenta: los clientes que esperan reciben sus códigos solos.</p>
+    ${agotadas.map(fila).join("")}
+    ${pocas.length ? `<details class="cod-pocas"><summary>Además, ${pocas.length} ${pocas.length === 1 ? "cuenta tiene" : "cuentas tienen"} 1 solo código libre (la próxima venta recibe uno)</summary>${pocas.map(fila).join("")}</details>` : ""}`;
+  box.querySelectorAll("[data-cod-reponer]").forEach(b => b.addEventListener("click", async () => {
+    await openCodigosModal(b.dataset.codReponer);
+    const m = document.getElementById("codigosModal");
+    m?.addEventListener("close", () => revisarCodigosAgotados(), { once: true });
+  }));
+}
+
 // Ventas pagadas marcadas como canje: no sumaron moneda. Aviso arriba de
 // Compras con la lista y un botón para quitarles la marca.
 async function revisarCanjesConMonto() {
@@ -10021,6 +10053,7 @@ async function revisarCanjesConMonto() {
 
 async function loadAdminPurchases() {
   revisarCanjesConMonto();
+  revisarCodigosAgotados();
   const box = document.getElementById("adminPurchases");
   if (!box) return;
   try {
