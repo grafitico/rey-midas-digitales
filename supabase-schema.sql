@@ -71,5 +71,5 @@ CREATE INDEX idx_purchases_date ON public.purchases(purchase_date DESC);
 -- service_role key. La API valida el token de sesión y el flag
 -- is_admin antes de dejar pasar cualquier consulta.
 -- =============================================================
-ALTER TABLE public.app_users DISABLE ROW LEVEL SECURITY;
-ALTER TABLE public.purchases DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.app_users ENABLE ROW LEVEL SECURITY;  -- 07/12/2026: ver migrations/enable_rls_todas.sql
+ALTER TABLE public.purchases ENABLE ROW LEVEL SECURITY;

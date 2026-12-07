@@ -43,6 +43,17 @@
   `app_users.sesiones_desde`; `requireAuth` rechaza las cookies emitidas antes.
   Necesita migrations/add_sesiones_desde.sql (sin ella todo sigue igual y
   `logout-all` avisa que falta).
+- **Seguridad (07/12/2026):** revisión completa. Verificación en dos pasos
+  de los admin (TOTP, `api/_2fa.js`, migrations/add_admin_2fa.sql, columna
+  `app_users.totp_secret` cifrada): con ella, `login` (y Google) devuelve un
+  pase de 5 min con scope "2fa" (requireAuth lo rechaza) y la sesión sale
+  recién en `login-2fa` con el código; se activa en Mi cuenta → 🔐 (aviso en
+  Admin → Compras mientras no esté). Si el dueño pierde el celular:
+  `UPDATE app_users SET totp_secret = NULL WHERE email = '…'` en Supabase.
+  RLS prendido en todas las tablas con migrations/enable_rls_todas.sql (la
+  web solo usa service_role; antes app_users y purchases tenían RLS apagado).
+  `verifyToken` compara la firma en tiempo constante. Todo `makeSessionToken`
+  de un admin nuevo tiene que pasar por la verificación en dos pasos.
 - DNS: el dominio usa los servidores de **Cloudflare** (no los de Banahosting);
   los registros se cambian en dash.cloudflare.com, no en el editor de zonas de
   cPanel.
