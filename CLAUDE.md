@@ -281,6 +281,16 @@
   (`webPendiente`). Los formularios del panel (cuenta, venta,
   códigos) ya no se cierran tocando afuera (`modalFijo`): solo Cancelar/Guardar,
   y Esc pregunta si hay algo escrito.
+- **La venta completa su cuenta (07/12/2026):** al cargar una venta (`create`),
+  `completarCuentaDeVenta` en api/purchases.js deja la cuenta en Cuentas con lo
+  de la venta: la registra si no estaba, le pone la contraseña si no tenía y
+  anota "Juegos: titular | a | b" si la venta trae 2+ juegos y la cuenta no
+  tenía. Si es la PRIMERA venta de la cuenta, trae 2+ juegos, es principal
+  (o bundle) con monto ≥ ₡1 000, no es canje ni VIP y la casilla
+  "📦 … publicarla sola en Bundles" está marcada (solo admin), publica el bundle
+  con `publicarBundleNuevo` (api/bundles.js: siguiente BPS/BXB dentro del mismo
+  commit, precio = monto, portada del titular con `findCover`) y enlaza
+  "Web: BPS0xx". Si algo de esto falla, la venta queda igual y el panel avisa.
 - **🔥 Remate de secundarias (04/12/2026):** página /remate (franja en
   /entrega-inmediata y /ofertas, enlace en el pie). Entran los juegos del
   inventario público a los que solo les queda la secundaria (PlayStation: sin

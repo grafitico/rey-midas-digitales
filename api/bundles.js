@@ -156,6 +156,35 @@ async function writeBundlesFile(file, mutate, message) {
   throw new Error("No se pudo guardar (conflicto de versiones tras varios intentos).");
 }
 
+// Bundle nuevo para una cuenta recién vendida (api/purchases.js, 07/12/2026).
+// El código es el siguiente BPS###/BXB### mirando los bundles publicados y
+// `usados` (los "Web: BPS0xx" de las cuentas); se elige dentro del mismo
+// commit, así dos ventas a la vez no toman el mismo.
+export function siguienteIdBundle(pre, textos) {
+  const re = new RegExp(`\\b${pre}(\\d{3,})\\b`, "gi");
+  let max = 0;
+  for (const t of textos) for (const m of String(t || "").matchAll(re)) max = Math.max(max, Number(m[1]));
+  return pre + String(max + 1).padStart(3, "0");
+}
+export async function publicarBundleNuevo(platform, { games, priceCRC, coverUrl = "", usados = [] }) {
+  const file = FILES[platform];
+  if (!file) throw new Error("Plataforma inválida (ps o xbox).");
+  if (precioBundleSospechoso(priceCRC)) throw new Error(precioBundleSospechoso(priceCRC));
+  const pre = platform === "xbox" ? "BXB" : "BPS";
+  let bundle = null;
+  await writeBundlesFile(file, (data) => {
+    const id = siguienteIdBundle(pre, [...data.bundles.flatMap(b => [b.id, b.title]), ...usados]);
+    bundle = {
+      id, priceCRC: Math.round(priceCRC), coverUrl, totalSize: "", games,
+      date: new Date().toISOString(),
+      title: `Bundle ${platform === "xbox" ? "Xbox" : "Play Station"} ⚔️ ${id}`,
+    };
+    data.bundles = data.bundles.filter(b => String(b.id) !== id);
+    data.bundles.unshift(bundle);
+  }, `chore(bundles): ${platform} nuevo al cargar una venta`);
+  return bundle;
+}
+
 // Precio en colones sin los ceros ("40" por ₡40 000): mensaje para el panel, o "".
 export function precioBundleSospechoso(principal, secundaria) {
   const p = Number(principal);

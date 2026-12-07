@@ -6,6 +6,7 @@ import crypto from "crypto";
 import { registrarCompra } from "./_ranking.js";
 import { selectClients } from "./clients.js";
 import { findCover } from "./og.js";
+import { publicarBundleNuevo } from "./bundles.js";
 import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, famDe, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO } from "./_codigos.js";
 import { MAIL_DOMAIN, cleanLocal, makePassword, mailboxExists, createMailbox, mailStatus, readSonyMail, canCreateMail, testCpanel, catchAllActivo, CATCHALL_LOCAL } from "./_correo.js";
 
@@ -163,7 +164,11 @@ async function create(req, res, body) {
   }
   const r = await crearVentaInterna(users[0], body);
   if (staff.assistant) console.log(`[asistente] venta cargada (acceso ${staff.tid}): ${body.platform} ${body.modality || ""} → cliente ${users[0].id}`);
-  res.status(200).json({ ok: true, id: r.id, codigos: r.codigos });
+  // La venta ya quedó: completar la cuenta (y publicar el bundle) no la deshace si falla.
+  let cuenta = null;
+  try { cuenta = await completarCuentaDeVenta(body, { ventaId: r.id, publicar: staff.admin && body.publicar_bundle !== false }); }
+  catch (err) { console.error("[cuenta-venta]", err?.message || err); cuenta = { error: err?.message || String(err) }; }
+  res.status(200).json({ ok: true, id: r.id, codigos: r.codigos, cuenta });
 }
 
 // Carga una venta para un cliente ({ id, customer_number }): contraseña de la
@@ -244,6 +249,110 @@ export async function crearVentaInterna(cliente, body) {
   await registrarCompra({ purchaseId: ventaId, userId: cliente.id, esCanje: !!row.is_redemption });
   invComboCache = { t: 0, data: null, cuentas: null }; // el inventario cambió
   return { id: ventaId, codigos };
+}
+
+// ===== La venta completa su cuenta (07/12/2026) =====
+// Al cargar una venta, la cuenta queda registrada en Cuentas con lo de la
+// venta: contraseña (si no tenía), juego titular y "Juegos: a | b | c" en las
+// notas. Si es la PRIMERA venta de la cuenta y trae 2 o más juegos, se publica
+// sola como bundle (BPS###/BXB###, precio = monto de la venta principal,
+// portada del juego titular) y la cuenta queda enlazada con "Web: BPS0xx".
+
+const SIZE_RE = /^\d+(?:[.,]\d+)?\s*(?:GB|MB|TB)$/i;
+const claveJuego = t => String(t || "").toLowerCase().replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+// "Juegos incluidos" de la venta → [{ name, size }] sin repetidos. Una línea
+// puede ser "Juego | 45 GB" (peso) o "Juego A | Juego B" (varios juegos).
+export function juegosDeVenta(texto) {
+  const out = [], vistos = new Set();
+  for (const linea of String(texto || "").split(/\r?\n/)) {
+    const partes = linea.split("|").map(x => x.trim()).filter(Boolean);
+    for (let i = 0; i < partes.length; i++) {
+      const name = partes[i].slice(0, 200);
+      if (SIZE_RE.test(name)) continue;
+      const size = SIZE_RE.test(partes[i + 1] || "") ? partes[i + 1] : "";
+      const k = claveJuego(name);
+      if (!k || vistos.has(k)) continue;
+      vistos.add(k);
+      out.push({ name, size });
+    }
+  }
+  return out;
+}
+
+// Notas con "Web: BPS0xx" y/o "Juegos: …" (Juegos siempre al final: así lo
+// leen el inventario y la Entrega inmediata, ver juegosDeNotas en app.js).
+export function notasConJuegos(notas, { web = "", juegos = null } = {}) {
+  const m = String(notas || "").match(/Juegos:\s*(.+)$/i);
+  let base = String(notas || "").replace(/\s*(?:·\s*)?Juegos:\s*.+$/i, "").trim();
+  if (web && !/\bWeb:\s*B(?:PS|XB)\d{3,}/i.test(base)) base = [base, `Web: ${web}`].filter(Boolean).join(" · ");
+  const lista = juegos ? juegos.join(" | ") : (m ? m[1].trim() : "");
+  return [base, lista ? `Juegos: ${lista}` : ""].filter(Boolean).join(" · ") || null;
+}
+
+export async function completarCuentaDeVenta(body, { ventaId, publicar }) {
+  const correo = String(body.account_email || "").trim();
+  const acc = correo.toLowerCase();
+  const fam = famDe(body.platform);
+  let cuenta = await cuentaByEmail(acc, fam);
+  const titular = cleanText(body.game_name, 200);
+  const deVenta = juegosDeVenta(body.games);
+  const info = { correo, registrada: false, actualizada: false, bundle: null, bundle_motivo: "" };
+  if (!cuenta) {
+    const creada = await sb(`cuentas`, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({
+      plataforma: fam, juego: titular || deVenta[0]?.name || "(sin juego)", correo, tipo: "auto",
+    }) });
+    cuenta = Array.isArray(creada) ? creada[0] : null;
+    if (!cuenta) return info;
+    info.registrada = true;
+  }
+  const patch = {};
+  if (!cuenta.password && body.account_password) patch.password = encryptSecret(String(body.account_password));
+  let juego = cuenta.juego;
+  if ((!juego || juego === "(sin juego)") && (titular || deVenta[0])) juego = patch.juego = titular || deVenta[0].name;
+  // Juegos de la cuenta: los que ya tenía anotados, o los de la venta (titular primero).
+  const yaAnotados = (String(cuenta.notas || "").match(/Juegos:\s*(.+)$/i) || [])[1];
+  let juegos;
+  if (yaAnotados) juegos = juegosDeVenta(yaAnotados.replace(/\s*\|\s*/g, "\n"));
+  else {
+    const principal = { name: juego, size: "" };
+    juegos = [principal, ...deVenta.filter(g => claveJuego(g.name) !== claveJuego(juego))];
+    if (juegos.length >= 2) patch.notas = notasConJuegos(cuenta.notas, { juegos: juegos.map(g => g.name) });
+  }
+  if (Object.keys(patch).length) {
+    patch.updated_at = new Date().toISOString();
+    await sb(`cuentas?id=eq.${cuenta.id}`, { method: "PATCH", body: JSON.stringify(patch) });
+    if (patch.notas !== undefined) cuenta.notas = patch.notas;
+    info.actualizada = !info.registrada;
+  }
+
+  // ¿Bundle?
+  const motivo = (() => {
+    if (!publicar) return "apagado";
+    if (fam === "Nintendo") return "nintendo";
+    if (juegos.length < 2) return "un-juego";
+    if (/\bWeb:\s*B(?:PS|XB)\d{3,}/i.test(cuenta.notas || "")) return "ya-publicada";
+    if (VIP_RE.test(body.notes || "")) return "vip";
+    if (body.is_redemption) return "canje";
+    if (!["principal", "bundle", ""].includes(String(body.modality || ""))) return "secundaria";
+    if (!(parseAmount(body.amount) >= 1000)) return "sin-precio";
+    return "";
+  })();
+  if (motivo) { info.bundle_motivo = motivo; return info; }
+  // Solo cuentas nuevas: las que ya se venían vendiendo no se publican solas.
+  const ventas = await ventasDeCuenta(acc, fam);
+  if (ventas.some(v => v.id !== ventaId)) { info.bundle_motivo = "no-es-nueva"; return info; }
+  const usados = (await sb(`cuentas?notas=ilike.${encodeURIComponent("*Web:*")}&select=notas&limit=2000`)).map(c => c.notas);
+  const bundle = await publicarBundleNuevo(fam === "Xbox" ? "xbox" : "ps", {
+    games: juegos, priceCRC: parseAmount(body.amount), usados,
+    coverUrl: findCover(juego, body.platform, 720) || "",
+  });
+  await sb(`cuentas?id=eq.${cuenta.id}`, { method: "PATCH", body: JSON.stringify({
+    notas: notasConJuegos(cuenta.notas, { web: bundle.id }), updated_at: new Date().toISOString(),
+  }) });
+  invComboCache = { t: 0, data: null, cuentas: null };
+  info.bundle = { id: bundle.id, title: bundle.title, juegos: juegos.length, precio: bundle.priceCRC };
+  return info;
 }
 
 // Deshace una venta automática: la borra, devuelve sus códigos a "libre" en la
