@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T14:16:51.537Z",
-  "count": 2020,
+  "updatedAt": "2026-12-07T16:46:54.110Z",
+  "count": 2011,
   "games": [
     {
       "id": "xbox-9PKF2LDFPXTN",
@@ -14,6 +14,22 @@
       "discount": 90,
       "consoles": [
         "Xbox Series X|S"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9N26VC8F7MZT",
+      "title": "Afterimage",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21610.13962024083839300.d3feb091-535f-4855-9cb5-0ecbfdb2c3de.c9e8eca7-fd7a-419e-b0de-b3ab16520e09",
+      "url": "https://www.xbox.com/games/store/_/9N26VC8F7MZT",
+      "priceUSD": 2.49,
+      "originalPriceUSD": 24.99,
+      "onSale": true,
+      "discount": 90,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
       ],
       "isBundle": false
     },
@@ -146,22 +162,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-BTDHX5Z7GL0W",
-      "title": "MXGP3",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.64910.70844923013716068.d173ceea-646d-4e80-be80-a4eb8e589d00.d44c7f23-5c80-4056-b5b0-a1104b63a8aa",
-      "url": "https://www.xbox.com/games/store/_/BTDHX5Z7GL0W",
-      "priceUSD": 1.99,
-      "originalPriceUSD": 19.99,
-      "onSale": true,
-      "discount": 90,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9N4RBWQ471VX",
       "title": "Outward: Definitive Edition",
       "platform": "Xbox",
@@ -184,6 +184,22 @@
       "url": "https://www.xbox.com/games/store/_/9MVQTDV4DMJJ",
       "priceUSD": 2.99,
       "originalPriceUSD": 29.99,
+      "onSale": true,
+      "discount": 90,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-BWHP7PWRRLVN",
+      "title": "Tyler: Model 005",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.48908.71506103734699111.5cc3bd3e-d6ba-445e-975d-89510da09ea6.3bbda622-a828-4183-bd4f-c78d987fcbc0",
+      "url": "https://www.xbox.com/games/store/_/BWHP7PWRRLVN",
+      "priceUSD": 0.99,
+      "originalPriceUSD": 9.99,
       "onSale": true,
       "discount": 90,
       "consoles": [
@@ -636,6 +652,21 @@
       "url": "https://www.xbox.com/games/store/_/9NRDG9Q1V2XM",
       "priceUSD": 9.99,
       "originalPriceUSD": 49.99,
+      "onSale": true,
+      "discount": 80,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9P1FZ4X1QC5C",
+      "title": "Welcome to ParadiZe",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.24489.14512189356301514.3a261b91-6395-4198-a293-d383a6cedc77.05782802-1b52-4237-9c63-4eeb3b215aa2",
+      "url": "https://www.xbox.com/games/store/_/9P1FZ4X1QC5C",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 39.99,
       "onSale": true,
       "discount": 80,
       "consoles": [
@@ -1201,6 +1232,22 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9PH2TSF7M48X",
+      "title": "We Were Here Forever",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58241.14244019846724659.d0a1cb6a-1e38-44cd-aa67-22afcd9ad6b6.f067edf1-d9aa-42ce-8ce5-b8c720f7f355",
+      "url": "https://www.xbox.com/games/store/_/9PH2TSF7M48X",
+      "priceUSD": 7.2,
+      "originalPriceUSD": 17.99,
+      "onSale": true,
+      "discount": 60,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NFZ0829QCJX",
       "title": "WWE 2K26 Attitude Era Edition",
       "platform": "Xbox",
@@ -1553,6 +1600,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NW3VT00M7KC",
+      "title": "FPV Simulator",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.41171.14452671749628330.5dd3451b-6920-40b0-9c98-0a25548d06e5.bbad44b5-9491-4a49-89e5-9db637426c8b",
+      "url": "https://www.xbox.com/games/store/_/9NW3VT00M7KC",
+      "priceUSD": 6.79,
+      "originalPriceUSD": 12.49,
+      "onSale": true,
+      "discount": 46,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9N66JJQFX3RX",
       "title": "Descenders Next (Game Preview)",
       "platform": "Xbox",
@@ -1569,6 +1629,21 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9P6DWL7R6NTL",
+      "title": "7 Days to Die - Console Edition (Game Preview)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21727.14625844531663575.3e9c3e1a-4cb9-4312-941d-02836382abc5.2795b512-a0da-41ac-be71-7ce72b190eff",
+      "url": "https://www.xbox.com/games/store/_/9P6DWL7R6NTL",
+      "priceUSD": 24.74,
+      "originalPriceUSD": 44.99,
+      "onSale": true,
+      "discount": 45,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9NGQNWM1NPL2",
       "title": "Borderlands 3: Season Pass 2",
       "platform": "Xbox",
@@ -1582,19 +1657,6 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NH5N7SVZCQB",
-      "title": "CT Wars Tower Defense",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60138.13636567081890853.c24fff7c-fd62-42a2-a473-17c3620d6464.f3c648ee-1dba-4ac2-94e9-b182ec9add94",
-      "url": "https://www.xbox.com/games/store/_/9NH5N7SVZCQB",
-      "priceUSD": 6.89,
-      "originalPriceUSD": 11.49,
-      "onSale": true,
-      "discount": 40,
-      "consoles": [],
       "isBundle": false
     },
     {
@@ -1668,6 +1730,19 @@
         "Xbox Series X|S"
       ],
       "isBundle": true
+    },
+    {
+      "id": "xbox-9N12BP9ZZ5MX",
+      "title": "US NAVY SEA CONFLICT",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.12511.13914065727404053.075f584c-2948-4684-a984-8ca1f4154bab.7589074a-f0ad-4e6a-9e9e-887cbe226d8e",
+      "url": "https://www.xbox.com/games/store/_/9N12BP9ZZ5MX",
+      "priceUSD": 3.79,
+      "originalPriceUSD": 5.99,
+      "onSale": true,
+      "discount": 37,
+      "consoles": [],
+      "isBundle": false
     },
     {
       "id": "xbox-9PL89B9HCZ9W",
@@ -2516,6 +2591,19 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9P0617LN3SF9",
+      "title": "7 Days to Die (Game Preview)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21727.14625844531663575.3e9c3e1a-4cb9-4312-941d-02836382abc5.2795b512-a0da-41ac-be71-7ce72b190eff",
+      "url": "https://www.xbox.com/games/store/_/9P0617LN3SF9",
+      "priceUSD": 35.59,
+      "originalPriceUSD": 44.49,
+      "onSale": true,
+      "discount": 20,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NMBDPRKK1XF",
       "title": "Hela: of Mice & Magic",
       "platform": "Xbox",
@@ -2987,19 +3075,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-BQ15J00GKZWK",
-      "title": "PvZ GW2: 1,500,000 Mega Coins Pack",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60686.68270128969778016.b62699c5-dabd-422d-8389-21e8b0f4fd7b.0a67648a-4c56-4f80-8107-fe2a8297753c",
-      "url": "https://www.xbox.com/games/store/_/BQ15J00GKZWK",
-      "priceUSD": 40.49,
-      "originalPriceUSD": 44.99,
-      "onSale": true,
-      "discount": 10,
-      "consoles": [],
-      "isBundle": true
-    },
-    {
       "id": "xbox-BQ4B6PF0MNJF",
       "title": "PvZ GW2: 2,500,000 Humongous Coins Pack",
       "platform": "Xbox",
@@ -3007,6 +3082,19 @@
       "url": "https://www.xbox.com/games/store/_/BQ4B6PF0MNJF",
       "priceUSD": 58.49,
       "originalPriceUSD": 64.99,
+      "onSale": true,
+      "discount": 10,
+      "consoles": [],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-BQ15J00GKZWK",
+      "title": "PvZ GW2: 1,500,000 Mega Coins Pack",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60686.68270128969778016.b62699c5-dabd-422d-8389-21e8b0f4fd7b.0a67648a-4c56-4f80-8107-fe2a8297753c",
+      "url": "https://www.xbox.com/games/store/_/BQ15J00GKZWK",
+      "priceUSD": 40.49,
+      "originalPriceUSD": 44.99,
       "onSale": true,
       "discount": 10,
       "consoles": [],
@@ -9410,11 +9498,11 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NBF5BSR9JR5",
-      "title": "AAA Dynamic Scenes - When Worlds Collide Dynamic Scene",
+      "id": "xbox-9P7NPDQJ17DS",
+      "title": "AAA Dynamic Scenes - Lightning Night Sky Dynamic Scene",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.44156.13519020581822200.28420b7b-954b-40a5-aa27-437457316c36.da211d90-d990-427c-89b1-5548c6563b87",
-      "url": "https://www.xbox.com/games/store/_/9NBF5BSR9JR5",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.64821.14108192899831091.1c74c641-2a5f-4449-abb0-0c5928832903.c0b8064a-c9f9-46a3-b749-71bd1e6bb8b7",
+      "url": "https://www.xbox.com/games/store/_/9P7NPDQJ17DS",
       "priceUSD": 1.99,
       "originalPriceUSD": 1.99,
       "onSale": false,
@@ -9453,22 +9541,6 @@
         "Xbox One"
       ],
       "isBundle": false
-    },
-    {
-      "id": "xbox-9N70GVVLXRMH",
-      "title": "Absolute Deduction bundle",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.50516.14004136016108226.5e2e20ef-03f4-43c9-aea4-892c5d9cef0c.1d374db8-fc14-47ca-85cc-66027587c1dd",
-      "url": "https://www.xbox.com/games/store/_/9N70GVVLXRMH",
-      "priceUSD": 119.99,
-      "originalPriceUSD": 119.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": true
     },
     {
       "id": "xbox-9N30NRTCRCGH",
@@ -9818,22 +9890,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N26VC8F7MZT",
-      "title": "Afterimage",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21610.13962024083839300.d3feb091-535f-4855-9cb5-0ecbfdb2c3de.c9e8eca7-fd7a-419e-b0de-b3ab16520e09",
-      "url": "https://www.xbox.com/games/store/_/9N26VC8F7MZT",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9PFB28TVCTPC",
       "title": "AFL 26",
       "platform": "Xbox",
@@ -9954,22 +10010,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N49J6B8CNZ6",
-      "title": "Ah, Love! Season 4 (Xbox One)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.23390.13986643206836931.1a6b8b38-d237-42d0-9e33-4284677db860.5bcabdd2-d9ef-473f-8b8d-1de763358654",
-      "url": "https://www.xbox.com/games/store/_/9N49J6B8CNZ6",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NDKCZ6WHT9S",
       "title": "Ah, Love!",
       "platform": "Xbox",
@@ -9982,19 +10022,6 @@
       "consoles": [
         "Xbox Series X|S"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P11R29FHJJM",
-      "title": "Ah, Love! (Windows)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.46534.14520263314616460.446f3074-929a-40b0-9bb4-9c8d6a0c9d4c.71fd60df-efbb-44d0-8f5f-8fac3ee7de36",
-      "url": "https://www.xbox.com/games/store/_/9P11R29FHJJM",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
       "isBundle": false
     },
     {
@@ -10011,6 +10038,35 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9N49J6B8CNZ6",
+      "title": "Ah, Love! Season 4 (Xbox One)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.23390.13986643206836931.1a6b8b38-d237-42d0-9e33-4284677db860.5bcabdd2-d9ef-473f-8b8d-1de763358654",
+      "url": "https://www.xbox.com/games/store/_/9N49J6B8CNZ6",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9P11R29FHJJM",
+      "title": "Ah, Love! (Windows)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.46534.14520263314616460.446f3074-929a-40b0-9bb4-9c8d6a0c9d4c.71fd60df-efbb-44d0-8f5f-8fac3ee7de36",
+      "url": "https://www.xbox.com/games/store/_/9P11R29FHJJM",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
       "isBundle": false
     },
     {
@@ -10169,21 +10225,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NP42RG7LBGL",
-      "title": "Alan Wake 2 Deluxe Edition",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.26828.13730682538867161.8f537728-6189-4c1e-9f31-1a3e98e55783.591c554c-c42e-453f-b63e-b1754c92f269",
-      "url": "https://www.xbox.com/games/store/_/9NP42RG7LBGL",
-      "priceUSD": 79.99,
-      "originalPriceUSD": 79.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9NKB1B50PZLZ",
       "title": "Alan Wake Remastered",
       "platform": "Xbox",
@@ -10228,20 +10269,19 @@
       "isBundle": false
     },
     {
-      "id": "xbox-BW08NW03FX4R",
-      "title": "Alan Wake's American Nightmare ®",
+      "id": "xbox-9NP42RG7LBGL",
+      "title": "Alan Wake 2 Deluxe Edition",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.1865.71809554577530464.cb2c0ad9-fe6e-458d-8dc5-24fd7199c312.662daaf1-db78-407c-8782-2a270069ba78",
-      "url": "https://www.xbox.com/games/store/_/BW08NW03FX4R",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 9.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.26828.13730682538867161.8f537728-6189-4c1e-9f31-1a3e98e55783.591c554c-c42e-453f-b63e-b1754c92f269",
+      "url": "https://www.xbox.com/games/store/_/9NP42RG7LBGL",
+      "priceUSD": 79.99,
+      "originalPriceUSD": 79.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
+        "Xbox Series X|S"
       ],
-      "isBundle": false
+      "isBundle": true
     },
     {
       "id": "xbox-C493V31WXV80",
@@ -10251,6 +10291,22 @@
       "url": "https://www.xbox.com/games/store/_/C493V31WXV80",
       "priceUSD": 19.99,
       "originalPriceUSD": 19.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-BW08NW03FX4R",
+      "title": "Alan Wake's American Nightmare ®",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.1865.71809554577530464.cb2c0ad9-fe6e-458d-8dc5-24fd7199c312.662daaf1-db78-407c-8782-2a270069ba78",
+      "url": "https://www.xbox.com/games/store/_/BW08NW03FX4R",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 9.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -10922,22 +10978,6 @@
         "Xbox Series X|S"
       ],
       "isBundle": false
-    },
-    {
-      "id": "xbox-9NF0L9TVBJ7D",
-      "title": "Aven Colony - Deluxe Edition",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.16611.13604317241561833.b8d31f8e-cbc8-4338-a8a2-a7d16f07377d.8047bb9a-831a-4053-a46f-e26c45f53f1e",
-      "url": "https://www.xbox.com/games/store/_/9NF0L9TVBJ7D",
-      "priceUSD": 31.99,
-      "originalPriceUSD": 31.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": true
     },
     {
       "id": "xbox-9PHVX0MD6ZNZ",
@@ -12723,6 +12763,19 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9NH5N7SVZCQB",
+      "title": "CT Wars Tower Defense",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60138.13636567081890853.c24fff7c-fd62-42a2-a473-17c3620d6464.f3c648ee-1dba-4ac2-94e9-b182ec9add94",
+      "url": "https://www.xbox.com/games/store/_/9NH5N7SVZCQB",
+      "priceUSD": 11.49,
+      "originalPriceUSD": 11.49,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NW8QGBQH7JM",
       "title": "Ctrl Alt Ego",
       "platform": "Xbox",
@@ -12818,13 +12871,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9PNLPMP1GGH5",
-      "title": "Cult of the Lamb",
+      "id": "xbox-9NB0115C9WNM",
+      "title": "Cuphead & The Delicious Last Course",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.15028.14346269945886296.6f97d7ca-56af-436f-ba7f-82aed0a77d47.8ec73e74-2841-466d-bc9c-ed218c885826",
-      "url": "https://www.xbox.com/games/store/_/9PNLPMP1GGH5",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.36678.13527301958862136.ffa8c20b-226b-443c-8d6c-cce51dca9945.7170663c-a4e2-46db-a81b-aa22c30d6d44",
+      "url": "https://www.xbox.com/games/store/_/9NB0115C9WNM",
+      "priceUSD": 26.99,
+      "originalPriceUSD": 26.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -12834,13 +12887,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NB0115C9WNM",
-      "title": "Cuphead & The Delicious Last Course",
+      "id": "xbox-9PNLPMP1GGH5",
+      "title": "Cult of the Lamb",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.36678.13527301958862136.ffa8c20b-226b-443c-8d6c-cce51dca9945.7170663c-a4e2-46db-a81b-aa22c30d6d44",
-      "url": "https://www.xbox.com/games/store/_/9NB0115C9WNM",
-      "priceUSD": 26.99,
-      "originalPriceUSD": 26.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.15028.14346269945886296.6f97d7ca-56af-436f-ba7f-82aed0a77d47.8ec73e74-2841-466d-bc9c-ed218c885826",
+      "url": "https://www.xbox.com/games/store/_/9PNLPMP1GGH5",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -13891,22 +13944,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9N06V8XJ5G7L",
-      "title": "Dying Light: Definitive Edition",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.8417.13931022979538067.c8f06c6d-1af8-42f5-b55b-b7ebb42b58a8.a3b9196c-3bab-474b-aa5e-ca969deb3842",
-      "url": "https://www.xbox.com/games/store/_/9N06V8XJ5G7L",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9P7ZG9MQKKLN",
       "title": "Dying Light: The Beast",
       "platform": "Xbox",
@@ -13933,6 +13970,22 @@
       "discount": 0,
       "consoles": [
         "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-9N06V8XJ5G7L",
+      "title": "Dying Light: Definitive Edition",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.8417.13931022979538067.c8f06c6d-1af8-42f5-b55b-b7ebb42b58a8.a3b9196c-3bab-474b-aa5e-ca969deb3842",
+      "url": "https://www.xbox.com/games/store/_/9N06V8XJ5G7L",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
       ],
       "isBundle": true
     },
@@ -14555,22 +14608,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9PFFS71HNMGG",
-      "title": "ENDER MAGNOLIA: Bloom in the Mist",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.48093.14201401976915977.715c6707-1f89-4016-b71d-16c15b739911.c349a8d9-da49-4fdc-a250-9d013d81992c",
-      "url": "https://www.xbox.com/games/store/_/9PFFS71HNMGG",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9P4RLMMWFMLZ",
       "title": "eopiville",
       "platform": "Xbox",
@@ -14967,13 +15004,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9MWDMLK2G1KL",
-      "title": "Everreach: Project Eden",
+      "id": "xbox-9NPC5398SCQ6",
+      "title": "Evil Genius 2: World Domination",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.7646.13841146862338627.655d4b26-4cd4-4dac-92db-d26ba821c072.7603741d-8487-444d-9d39-8b74b3d876b6",
-      "url": "https://www.xbox.com/games/store/_/9MWDMLK2G1KL",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.44183.13725970033936449.25aa6307-fa1b-4241-9ec3-abc63be55bac.23ff70cf-10a3-491a-b885-c37bc4e1fc53",
+      "url": "https://www.xbox.com/games/store/_/9NPC5398SCQ6",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -15739,19 +15776,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9NW3VT00M7KC",
-      "title": "FPV Simulator",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.41171.14452671749628330.5dd3451b-6920-40b0-9c98-0a25548d06e5.bbad44b5-9491-4a49-89e5-9db637426c8b",
-      "url": "https://www.xbox.com/games/store/_/9NW3VT00M7KC",
-      "priceUSD": 12.49,
-      "originalPriceUSD": 12.49,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NHVV2XHCV5D",
       "title": "FPS Commando Shooter Games",
       "platform": "Xbox",
@@ -15939,13 +15963,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N9K74N5H1FW",
-      "title": "FZ: Formation Z – Additional Unit: \"R-9Aix Extra Arrow\" DLC",
+      "id": "xbox-9MVXN0B46HSJ",
+      "title": "FZ: Formation Z",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.11422.13536075356996634.f9cb8a19-620a-4a11-803e-c4dc118d5319.1c950997-8b88-400e-8925-fd9ff451027f",
-      "url": "https://www.xbox.com/games/store/_/9N9K74N5H1FW",
-      "priceUSD": 3.99,
-      "originalPriceUSD": 3.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.11422.13850116480733195.28ed87db-64de-4ae7-a9f2-9409e0eacbe5.88d2da64-1b8e-4ca8-bca2-cf823718738c",
+      "url": "https://www.xbox.com/games/store/_/9MVXN0B46HSJ",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -15954,13 +15978,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9MVXN0B46HSJ",
-      "title": "FZ: Formation Z",
+      "id": "xbox-9N9K74N5H1FW",
+      "title": "FZ: Formation Z – Additional Unit: \"R-9Aix Extra Arrow\" DLC",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.11422.13850116480733195.28ed87db-64de-4ae7-a9f2-9409e0eacbe5.88d2da64-1b8e-4ca8-bca2-cf823718738c",
-      "url": "https://www.xbox.com/games/store/_/9MVXN0B46HSJ",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.11422.13536075356996634.f9cb8a19-620a-4a11-803e-c4dc118d5319.1c950997-8b88-400e-8925-fd9ff451027f",
+      "url": "https://www.xbox.com/games/store/_/9N9K74N5H1FW",
+      "priceUSD": 3.99,
+      "originalPriceUSD": 3.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -16103,6 +16127,19 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9NBNL5ZWSLHH",
+      "title": "GGST Season Pass 5",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.16978.13513872301598158.738bd310-0250-46a6-b7c6-90c008c7a301.02162a09-8697-4abb-b38b-c442e71cde22",
+      "url": "https://www.xbox.com/games/store/_/9NBNL5ZWSLHH",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9MVJM0LTSS98",
       "title": "GGST Additional Character: #11 Elphelt Valentine",
       "platform": "Xbox",
@@ -16199,19 +16236,6 @@
       "platform": "Xbox",
       "imageUrl": "https://store-images.s-microsoft.com/image/apps.53156.13633826440464308.4a723491-217a-4166-b7d6-2344920e3e4d.e7758c4d-dde8-40f0-ba6c-0ec099b2ba87",
       "url": "https://www.xbox.com/games/store/_/9NH9W35B55G3",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NBNL5ZWSLHH",
-      "title": "GGST Season Pass 5",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.16978.13513872301598158.738bd310-0250-46a6-b7c6-90c008c7a301.02162a09-8697-4abb-b38b-c442e71cde22",
-      "url": "https://www.xbox.com/games/store/_/9NBNL5ZWSLHH",
       "priceUSD": 24.99,
       "originalPriceUSD": 24.99,
       "onSale": false,
@@ -16346,6 +16370,21 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NG4FWPHTVVM",
+      "title": "Gnardo back Home: Xbox Series Edition",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.38394.14550003130230237.16bf538e-24f1-4fbd-a780-91ce1b4bb367.36fd05be-bce9-4636-8110-8871fc98ecc9",
+      "url": "https://www.xbox.com/games/store/_/9NG4FWPHTVVM",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9P0SG1DPS2DW",
       "title": "Gnomes and Knights",
       "platform": "Xbox",
@@ -16360,21 +16399,6 @@
         "Xbox One"
       ],
       "isBundle": false
-    },
-    {
-      "id": "xbox-9NG4FWPHTVVM",
-      "title": "Gnardo back Home: Xbox Series Edition",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.38394.14550003130230237.16bf538e-24f1-4fbd-a780-91ce1b4bb367.36fd05be-bce9-4636-8110-8871fc98ecc9",
-      "url": "https://www.xbox.com/games/store/_/9NG4FWPHTVVM",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
     },
     {
       "id": "xbox-9P2WBPLX985D",
@@ -16497,21 +16521,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N2TPDG85R65",
-      "title": "GSS Exclusive Bundle 5 in 1 (Xbox Series)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.29752.13949769729215562.700f0ad1-1c84-4f57-a7cb-987f94cb5b86.b53524b4-6141-4f3d-b3e0-152a96b2e75b",
-      "url": "https://www.xbox.com/games/store/_/9N2TPDG85R65",
-      "priceUSD": 36.99,
-      "originalPriceUSD": 36.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9NN1QQJDG54K",
       "title": "GSS Exclusive Bundle 5 in 1",
       "platform": "Xbox",
@@ -16524,6 +16533,21 @@
       "consoles": [
         "Xbox Series X|S",
         "Xbox One"
+      ],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-9N2TPDG85R65",
+      "title": "GSS Exclusive Bundle 5 in 1 (Xbox Series)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.29752.13949769729215562.700f0ad1-1c84-4f57-a7cb-987f94cb5b86.b53524b4-6141-4f3d-b3e0-152a96b2e75b",
+      "url": "https://www.xbox.com/games/store/_/9N2TPDG85R65",
+      "priceUSD": 36.99,
+      "originalPriceUSD": 36.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
       ],
       "isBundle": true
     },
@@ -16602,22 +16626,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NVK1W7L093S",
-      "title": "Guacamelee! 2",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.5283.14397779034221809.944fbd29-b3cc-4468-ac15-d7349271a6fe.028341d3-5b54-41cf-9351-be2e481b171d",
-      "url": "https://www.xbox.com/games/store/_/9NVK1W7L093S",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-BTX10NSL9P28",
       "title": "Guacamelee! Super Turbo Championship Edition",
       "platform": "Xbox",
@@ -16662,13 +16670,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N3NBRGQWP1S",
-      "title": "GYLT",
+      "id": "xbox-9N0D613CT97J",
+      "title": "Gym Manager",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.57412.13999468418533749.7fe4a0b7-4805-4782-bfad-556e7547226a.52b1a663-2cf2-47b4-a092-cab5d2d6ef70",
-      "url": "https://www.xbox.com/games/store/_/9N3NBRGQWP1S",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.13845.13927255554874793.98647ddf-f0fb-49cf-a782-2a010bcf9334.8045b32c-396d-42bb-abd3-51cbf2fee113",
+      "url": "https://www.xbox.com/games/store/_/9N0D613CT97J",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -16678,13 +16686,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N0D613CT97J",
-      "title": "Gym Manager",
+      "id": "xbox-9N3NBRGQWP1S",
+      "title": "GYLT",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.13845.13927255554874793.98647ddf-f0fb-49cf-a782-2a010bcf9334.8045b32c-396d-42bb-abd3-51cbf2fee113",
-      "url": "https://www.xbox.com/games/store/_/9N0D613CT97J",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.57412.13999468418533749.7fe4a0b7-4805-4782-bfad-556e7547226a.52b1a663-2cf2-47b4-a092-cab5d2d6ef70",
+      "url": "https://www.xbox.com/games/store/_/9N3NBRGQWP1S",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -17177,22 +17185,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9PPMRSZ3CS7P",
-      "title": "HYPERCHARGE COMPLETE EDITION",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62519.14321417669063192.e2b775d6-52b6-43d4-94a3-1ee6618cb356.1adb9d97-d68a-4ec0-aad6-ad386ccc862c",
-      "url": "https://www.xbox.com/games/store/_/9PPMRSZ3CS7P",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9N4DGLBHMPN5",
       "title": "Hypercar Racing",
       "platform": "Xbox",
@@ -17207,6 +17199,22 @@
         "Xbox One"
       ],
       "isBundle": false
+    },
+    {
+      "id": "xbox-9PPMRSZ3CS7P",
+      "title": "HYPERCHARGE COMPLETE EDITION",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62519.14321417669063192.e2b775d6-52b6-43d4-94a3-1ee6618cb356.1adb9d97-d68a-4ec0-aad6-ad386ccc862c",
+      "url": "https://www.xbox.com/games/store/_/9PPMRSZ3CS7P",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": true
     },
     {
       "id": "xbox-9NBLGGH52PD2",
@@ -17920,22 +17928,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N8WQPJCMZL1",
-      "title": "Ion Thruster",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.11949.14041162276365966.239fe90b-9388-434f-bbc7-995f5f62ba12.cc344a10-fb0f-42dc-8f35-b97212d17d33",
-      "url": "https://www.xbox.com/games/store/_/9N8WQPJCMZL1",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 9.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NBLGGH3M5MR",
       "title": "IQ Mission 2",
       "platform": "Xbox",
@@ -18100,22 +18092,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9P1Q29V9SPW4",
-      "title": "Islets",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.63378.14507180589093813.4a82faa9-b7e6-4975-9b4c-cbe078ce67d0.dca61193-ec7d-4033-adc7-14eb6ebd9cc7",
-      "url": "https://www.xbox.com/games/store/_/9P1Q29V9SPW4",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9P1SWZ55KK3X",
       "title": "Isonzo: Deluxe Edition",
       "platform": "Xbox",
@@ -18255,22 +18231,6 @@
       "discount": 0,
       "consoles": [
         "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P4811KBD5R9",
-      "title": "JoJo's Bizarre Adventure: All-Star Battle R",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58329.14593718710691656.80a2a131-a8cc-43cc-b6da-b0d5958123e1.1ff0b563-a05b-4352-b4ba-db98c7c95cd2",
-      "url": "https://www.xbox.com/games/store/_/9P4811KBD5R9",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
       ],
       "isBundle": false
     },
@@ -18541,6 +18501,22 @@
       "url": "https://www.xbox.com/games/store/_/9MXC9WH1SVJ2",
       "priceUSD": 26.99,
       "originalPriceUSD": 26.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9P4811KBD5R9",
+      "title": "JoJo's Bizarre Adventure: All-Star Battle R",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58329.14593718710691656.80a2a131-a8cc-43cc-b6da-b0d5958123e1.1ff0b563-a05b-4352-b4ba-db98c7c95cd2",
+      "url": "https://www.xbox.com/games/store/_/9P4811KBD5R9",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -18828,13 +18804,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9MXFGTP6P29D",
-      "title": "Keeper's Toll",
+      "id": "xbox-9MVKZJ414SZX",
+      "title": "KeyWe",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.7449.13891073462674333.5b3e7078-6455-43e0-9fe0-07f1e4514997.2be188c5-1b03-4817-aef7-43317a7bf0e7",
-      "url": "https://www.xbox.com/games/store/_/9MXFGTP6P29D",
-      "priceUSD": 6.99,
-      "originalPriceUSD": 6.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.23899.13861799223982773.7090fbb0-1020-489d-b852-1f9024bcc456.e620056f-d99a-4a88-9ffe-b1b45b543fc4",
+      "url": "https://www.xbox.com/games/store/_/9MVKZJ414SZX",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -18921,13 +18897,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9N8PKFXKJVLJ",
-      "title": "Kholat",
+      "id": "xbox-9MW9WTTQXZWK",
+      "title": "Khalid Fruit Scoop",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.36590.14045214923094787.186f3fdf-f4bf-4278-8416-b3fe5069ac16.6f9d95a5-9c24-4f4b-b41c-f89676c27902",
-      "url": "https://www.xbox.com/games/store/_/9N8PKFXKJVLJ",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.2747.13842660056500008.6e960e5d-fdb4-448f-b6f0-24ed31856405.e514b9d7-afa2-40cd-9697-f610d23034f9",
+      "url": "https://www.xbox.com/games/store/_/9MW9WTTQXZWK",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 9.99,
       "onSale": false,
       "discount": 0,
       "consoles": [],
@@ -18982,13 +18958,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NJWJVTSP4LT",
-      "title": "Knowledge, or know Lady",
+      "id": "xbox-9MTRF5L1L1QR",
+      "title": "Knight with Tactics",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.61547.13672925660493210.60a54d6e-7f02-4095-992c-7a7bad6290d8.56d47a08-62fe-4d3a-815a-e876a8da80e4",
-      "url": "https://www.xbox.com/games/store/_/9NJWJVTSP4LT",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.25882.13802792998418248.a6ef6f3c-6e79-48e1-af75-ddc04ac9838d.ff325c79-5e38-4a97-8632-91e96d52ccf6",
+      "url": "https://www.xbox.com/games/store/_/9MTRF5L1L1QR",
+      "priceUSD": 1.99,
+      "originalPriceUSD": 1.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -19182,6 +19158,21 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9PFT2MJKJHWX",
+      "title": "Kulebra and the Souls of Limbo: Closure Edition",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.61194.14193966455764021.5cbb60de-ac42-4bd6-b38c-e4511088f672.4e46ebd1-0a1e-44cd-a2d6-63a3f7061dcc",
+      "url": "https://www.xbox.com/games/store/_/9PFT2MJKJHWX",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9PCWXX0MS15S",
       "title": "Kunitsu-Gami: Path of the Goddess",
       "platform": "Xbox",
@@ -19196,21 +19187,6 @@
         "Xbox One"
       ],
       "isBundle": false
-    },
-    {
-      "id": "xbox-9PFT2MJKJHWX",
-      "title": "Kulebra and the Souls of Limbo: Closure Edition",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.61194.14193966455764021.5cbb60de-ac42-4bd6-b38c-e4511088f672.4e46ebd1-0a1e-44cd-a2d6-63a3f7061dcc",
-      "url": "https://www.xbox.com/games/store/_/9PFT2MJKJHWX",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
     },
     {
       "id": "xbox-9PN265MPJWXD",
@@ -20279,11 +20255,11 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NZXZMVC943W",
-      "title": "Ms. Holmes: The Monster of the Baskervilles",
+      "id": "xbox-9ND89CMKGFQD",
+      "title": "Ms. Holmes: Five Orange Pips",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62239.14467278828510218.f8794e51-d195-4fdc-9b33-5b25ceaef3cf.f763d607-0dee-4820-a95a-091c53c93b8e",
-      "url": "https://www.xbox.com/games/store/_/9NZXZMVC943W",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62678.13552976281511603.f84ead44-4479-493e-bc3f-2832a2cd6443.4b49ed1d-9a5c-4e39-93da-b3788d3c0c9b",
+      "url": "https://www.xbox.com/games/store/_/9ND89CMKGFQD",
       "priceUSD": 9.99,
       "originalPriceUSD": 9.99,
       "onSale": false,
@@ -20292,11 +20268,11 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9ND89CMKGFQD",
-      "title": "Ms. Holmes: Five Orange Pips",
+      "id": "xbox-9NZXZMVC943W",
+      "title": "Ms. Holmes: The Monster of the Baskervilles",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62678.13552976281511603.f84ead44-4479-493e-bc3f-2832a2cd6443.4b49ed1d-9a5c-4e39-93da-b3788d3c0c9b",
-      "url": "https://www.xbox.com/games/store/_/9ND89CMKGFQD",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62239.14467278828510218.f8794e51-d195-4fdc-9b33-5b25ceaef3cf.f763d607-0dee-4820-a95a-091c53c93b8e",
+      "url": "https://www.xbox.com/games/store/_/9NZXZMVC943W",
       "priceUSD": 9.99,
       "originalPriceUSD": 9.99,
       "onSale": false,
@@ -20472,6 +20448,22 @@
         "Xbox One"
       ],
       "isBundle": false
+    },
+    {
+      "id": "xbox-9PB1RDZF94MJ",
+      "title": "MX vs ATV Legends - 2025 Monster Energy Supercross Edition",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.22146.14127880195111973.7fb4c721-a88e-4967-90ab-3fde553b991d.fea0e4a9-7be2-4edc-a721-37b78b86a7f4",
+      "url": "https://www.xbox.com/games/store/_/9PB1RDZF94MJ",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": true
     },
     {
       "id": "xbox-BSF4MQFNW44N",
@@ -21056,6 +21048,19 @@
       "platform": "Xbox",
       "imageUrl": "https://store-images.s-microsoft.com/image/apps.13353.14522777534571563.58e2dfdc-bff0-4229-856c-1a4ef3df7fd4.c7916b47-6901-4bd4-b1e0-15458aea8f86",
       "url": "https://www.xbox.com/games/store/_/9P0PJGVDTN28",
+      "priceUSD": 1.99,
+      "originalPriceUSD": 1.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9PBHF274Q9N4",
+      "title": "NSG Word Construction",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.15893.14118679738418647.c5a8c982-f7c2-4bfd-ab0c-643600d778ca.33bd54ae-0b35-4d29-bb68-e9ab42dd57b3",
+      "url": "https://www.xbox.com/games/store/_/9PBHF274Q9N4",
       "priceUSD": 1.99,
       "originalPriceUSD": 1.99,
       "onSale": false,
@@ -21796,6 +21801,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NRV6L4R2KRD",
+      "title": "Oil Tanker Drive",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58407.14380484938819205.a880f6f3-d757-4676-baa3-5e5835468897.070993b0-0de7-446c-94f2-9148a4103970",
+      "url": "https://www.xbox.com/games/store/_/9NRV6L4R2KRD",
+      "priceUSD": 3.99,
+      "originalPriceUSD": 3.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NF744DF5FQ3",
       "title": "Oirbo",
       "platform": "Xbox",
@@ -21809,19 +21827,6 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NRV6L4R2KRD",
-      "title": "Oil Tanker Drive",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58407.14380484938819205.a880f6f3-d757-4676-baa3-5e5835468897.070993b0-0de7-446c-94f2-9148a4103970",
-      "url": "https://www.xbox.com/games/store/_/9NRV6L4R2KRD",
-      "priceUSD": 3.99,
-      "originalPriceUSD": 3.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
       "isBundle": false
     },
     {
@@ -22052,6 +22057,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9P17DC4SFPKZ",
+      "title": "Omri Final Fighter",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60435.14516802591776928.1a48cc49-ad7f-4af0-8f57-1e65e9d8bd2f.4275f6c8-4775-4e14-b083-d12d119b566d",
+      "url": "https://www.xbox.com/games/store/_/9P17DC4SFPKZ",
+      "priceUSD": 3.99,
+      "originalPriceUSD": 3.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NVNVLH2KR2W",
       "title": "Omensight",
       "platform": "Xbox",
@@ -22065,19 +22083,6 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P17DC4SFPKZ",
-      "title": "Omri Final Fighter",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60435.14516802591776928.1a48cc49-ad7f-4af0-8f57-1e65e9d8bd2f.4275f6c8-4775-4e14-b083-d12d119b566d",
-      "url": "https://www.xbox.com/games/store/_/9P17DC4SFPKZ",
-      "priceUSD": 3.99,
-      "originalPriceUSD": 3.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
       "isBundle": false
     },
     {
@@ -22898,6 +22903,21 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NNCHQNZKVHM",
+      "title": "PBA Pro Bowling 2027: Legend Edition",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60960.13741021141215202.26ec1feb-a0b3-4fba-87c4-6b96ddd5fff0.4dfe00df-26ab-417c-9b55-b03c0015ba13",
+      "url": "https://www.xbox.com/games/store/_/9NNCHQNZKVHM",
+      "priceUSD": 59.99,
+      "originalPriceUSD": 59.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9N0B8CD66MG0",
       "title": "PBA Pro Bowling 2021",
       "platform": "Xbox",
@@ -22914,19 +22934,19 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NNCHQNZKVHM",
-      "title": "PBA Pro Bowling 2027: Legend Edition",
+      "id": "xbox-9NRZPFDW49MW",
+      "title": "PBA Pro Bowling 2027",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60960.13741021141215202.26ec1feb-a0b3-4fba-87c4-6b96ddd5fff0.4dfe00df-26ab-417c-9b55-b03c0015ba13",
-      "url": "https://www.xbox.com/games/store/_/9NNCHQNZKVHM",
-      "priceUSD": 59.99,
-      "originalPriceUSD": 59.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.3779.14373451588335278.ff622461-67bf-4365-aa36-317f01937be4.6353769f-a968-42d5-9248-9a1e1acabaa0",
+      "url": "https://www.xbox.com/games/store/_/9NRZPFDW49MW",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
         "Xbox Series X|S"
       ],
-      "isBundle": true
+      "isBundle": false
     },
     {
       "id": "xbox-9MXCK9GT5DB5",
@@ -22943,21 +22963,6 @@
         "Xbox One"
       ],
       "isBundle": true
-    },
-    {
-      "id": "xbox-9NRZPFDW49MW",
-      "title": "PBA Pro Bowling 2027",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.3779.14373451588335278.ff622461-67bf-4365-aa36-317f01937be4.6353769f-a968-42d5-9248-9a1e1acabaa0",
-      "url": "https://www.xbox.com/games/store/_/9NRZPFDW49MW",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": false
     },
     {
       "id": "xbox-9PGTZH51B3S8",
@@ -23367,6 +23372,22 @@
       "isBundle": false
     },
     {
+      "id": "xbox-BR1D9CR82ZM8",
+      "title": "Plants vs. Zombies",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.7703.68871528329885281.e03a829d-faa0-4a31-a5d8-785bb8b52288.748acac8-0b82-4e85-a963-0f0736c33cc4",
+      "url": "https://www.xbox.com/games/store/_/BR1D9CR82ZM8",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9PGSDFM3JD85",
       "title": "Plants vs. Zombies™: Replanted",
       "platform": "Xbox",
@@ -23598,22 +23619,6 @@
       "url": "https://www.xbox.com/games/store/_/9NQGGN01771Z",
       "priceUSD": 4.99,
       "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P3Q4X3NDTVS",
-      "title": "Poppy Playtime Toybox 1",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.49258.14537815926409711.1a409f0e-faa0-4225-8ff6-6957558646d1.0dd03f33-6206-40e4-9afb-ecc5ab58571b",
-      "url": "https://www.xbox.com/games/store/_/9P3Q4X3NDTVS",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -24831,22 +24836,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9PHZXCT3Q9Q7",
-      "title": "SD GUNDAM BATTLE ALLIANCE MS Development - Super Pack Lv1",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.51235.14226490296279096.0e5fa053-8068-48a5-9b8b-1e3d50920f49.0e2bea34-8618-4ecd-be99-3a61cde1e350",
-      "url": "https://www.xbox.com/games/store/_/9PHZXCT3Q9Q7",
-      "priceUSD": 0.99,
-      "originalPriceUSD": 0.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9NWVBB96M1SZ",
       "title": "SD GUNDAM BATTLE ALLIANCE Season Pass",
       "platform": "Xbox",
@@ -24886,6 +24875,22 @@
       "url": "https://www.xbox.com/games/store/_/9PP0JBCHTNVR",
       "priceUSD": 1.99,
       "originalPriceUSD": 1.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-9PHZXCT3Q9Q7",
+      "title": "SD GUNDAM BATTLE ALLIANCE MS Development - Super Pack Lv1",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.51235.14226490296279096.0e5fa053-8068-48a5-9b8b-1e3d50920f49.0e2bea34-8618-4ecd-be99-3a61cde1e350",
+      "url": "https://www.xbox.com/games/store/_/9PHZXCT3Q9Q7",
+      "priceUSD": 0.99,
+      "originalPriceUSD": 0.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -25287,13 +25292,13 @@
       "isBundle": true
     },
     {
-      "id": "xbox-BXH46NQT9W4Q",
-      "title": "Sonic Mania",
+      "id": "xbox-9NJZSFP2ZNVK",
+      "title": "Sonic Racing: CrossWorlds",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.26272.63115756613719781.d2d76a5d-bdd8-43f1-b57a-94ed7313dd94.f08cc767-ae3a-49c7-ac20-680a2780f5c2",
-      "url": "https://www.xbox.com/games/store/_/BXH46NQT9W4Q",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62971.13671516808303266.318dde91-cd39-4eda-8165-ab8a3f574ec0.cd9fae11-f354-4757-b491-f367ee83d491",
+      "url": "https://www.xbox.com/games/store/_/9NJZSFP2ZNVK",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -25303,13 +25308,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NJZSFP2ZNVK",
-      "title": "Sonic Racing: CrossWorlds",
+      "id": "xbox-BXH46NQT9W4Q",
+      "title": "Sonic Mania",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.62971.13671516808303266.318dde91-cd39-4eda-8165-ab8a3f574ec0.cd9fae11-f354-4757-b491-f367ee83d491",
-      "url": "https://www.xbox.com/games/store/_/9NJZSFP2ZNVK",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.26272.63115756613719781.d2d76a5d-bdd8-43f1-b57a-94ed7313dd94.f08cc767-ae3a-49c7-ac20-680a2780f5c2",
+      "url": "https://www.xbox.com/games/store/_/BXH46NQT9W4Q",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -25460,13 +25465,13 @@
       "isBundle": false
     },
     {
-      "id": "xbox-BZC1WGTK33NH",
-      "title": "SSX Mt. Eddie & Classic Characters Pack",
+      "id": "xbox-BPPV6Q6KV58X",
+      "title": "SSC Challenge Map Pack",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.813.64153624319102764.7d21a2d1-dc6a-4686-8831-9def2e7a7eef.c9b6998b-2888-4228-8235-550448082b01",
-      "url": "https://www.xbox.com/games/store/_/BZC1WGTK33NH",
-      "priceUSD": 7.99,
-      "originalPriceUSD": 7.99,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27589.68664524038234823.5394d418-1325-42b5-acd8-9c630619bca4.fc269b01-0f19-43d4-ab6a-a42abf0f0319",
+      "url": "https://www.xbox.com/games/store/_/BPPV6Q6KV58X",
+      "priceUSD": 7.49,
+      "originalPriceUSD": 7.49,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -25476,13 +25481,13 @@
       "isBundle": true
     },
     {
-      "id": "xbox-BPPV6Q6KV58X",
-      "title": "SSC Challenge Map Pack",
+      "id": "xbox-BZC1WGTK33NH",
+      "title": "SSX Mt. Eddie & Classic Characters Pack",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27589.68664524038234823.5394d418-1325-42b5-acd8-9c630619bca4.fc269b01-0f19-43d4-ab6a-a42abf0f0319",
-      "url": "https://www.xbox.com/games/store/_/BPPV6Q6KV58X",
-      "priceUSD": 7.49,
-      "originalPriceUSD": 7.49,
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.813.64153624319102764.7d21a2d1-dc6a-4686-8831-9def2e7a7eef.c9b6998b-2888-4228-8235-550448082b01",
+      "url": "https://www.xbox.com/games/store/_/BZC1WGTK33NH",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 7.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -25615,22 +25620,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-BVXM5831ZRG6",
-      "title": "SWORD ART ONLINE Alicization Lycoris",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.53787.71208762097261609.e504c1e5-2f35-4070-8d02-61a11ba1647d.4dc559c8-58ca-494b-a4e1-6f0a862db7be",
-      "url": "https://www.xbox.com/games/store/_/BVXM5831ZRG6",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9PB8RQ6LP1RL",
       "title": "SWORD ART ONLINE Fractured Daydream",
       "platform": "Xbox",
@@ -25662,21 +25651,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9P7NXKCS6XBR",
-      "title": "Syberia - Remastered",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.8782.14108345818304388.d7637841-a514-450c-8f88-1f9a4266c493.b7822f4c-abe4-4653-94cd-de8c09159e13",
-      "url": "https://www.xbox.com/games/store/_/9P7NXKCS6XBR",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9MZTBJGGT5T8",
       "title": "Syberia - The World Before",
       "platform": "Xbox",
@@ -25705,6 +25679,21 @@
       "consoles": [
         "Xbox Series X|S",
         "Xbox One"
+      ],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-9P7NXKCS6XBR",
+      "title": "Syberia - Remastered",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.8782.14108345818304388.d7637841-a514-450c-8f88-1f9a4266c493.b7822f4c-abe4-4653-94cd-de8c09159e13",
+      "url": "https://www.xbox.com/games/store/_/9P7NXKCS6XBR",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
       ],
       "isBundle": true
     },
@@ -25782,22 +25771,6 @@
       "discount": 0,
       "consoles": [
         "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NDV7GQBB9D1",
-      "title": "Tails of Iron",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.22986.13611473640711930.2e333e1f-cbc5-43a5-bde1-eee008a8c075.1769278c-d00f-4e78-9219-3063a4eda54d",
-      "url": "https://www.xbox.com/games/store/_/9NDV7GQBB9D1",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
       ],
       "isBundle": false
     },
@@ -26582,22 +26555,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-BWHP7PWRRLVN",
-      "title": "Tyler: Model 005",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.48908.71506103734699111.5cc3bd3e-d6ba-445e-975d-89510da09ea6.3bbda622-a828-4183-bd4f-c78d987fcbc0",
-      "url": "https://www.xbox.com/games/store/_/BWHP7PWRRLVN",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 9.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NF83MKM7Z6T",
       "title": "TY the Tasmanian Tiger® HD Bundle",
       "platform": "Xbox",
@@ -26637,6 +26594,22 @@
       "url": "https://www.xbox.com/games/store/_/BPBV3PCB0X44",
       "priceUSD": 59.99,
       "originalPriceUSD": 59.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9PJGGX9XJXPB",
+      "title": "Undertale",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.6448.14216942822196343.dfa45b94-960e-4595-b2be-f54c2f268b7a.6ad58563-3523-4690-8e1b-199e66021326",
+      "url": "https://www.xbox.com/games/store/_/9PJGGX9XJXPB",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -26736,19 +26709,6 @@
         "Xbox One"
       ],
       "isBundle": true
-    },
-    {
-      "id": "xbox-9NH6JG7N7XT9",
-      "title": "Uboat Attack: Cloverfield DLC",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.7319.13631630211607784.1411ffdf-1df4-409a-a94e-a46c66d682c5.6398a492-2061-4d54-aca7-6920f131f69f",
-      "url": "https://www.xbox.com/games/store/_/9NH6JG7N7XT9",
-      "priceUSD": 1.99,
-      "originalPriceUSD": 1.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
     },
     {
       "id": "xbox-9PLZ1016GZDN",
@@ -27019,22 +26979,6 @@
       "onSale": false,
       "discount": 0,
       "consoles": [
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9PJGGX9XJXPB",
-      "title": "Undertale",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.6448.14216942822196343.dfa45b94-960e-4595-b2be-f54c2f268b7a.6ad58563-3523-4690-8e1b-199e66021326",
-      "url": "https://www.xbox.com/games/store/_/9PJGGX9XJXPB",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
         "Xbox One"
       ],
       "isBundle": false
@@ -27780,36 +27724,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9NCV2H01LHT4",
-      "title": "We Were Here Tomorrow",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.59475.13556498983821705.03f02384-6c7b-463c-892f-be35d14e9e01.e8cc7522-5728-46a0-8077-87297db3f8ec",
-      "url": "https://www.xbox.com/games/store/_/9NCV2H01LHT4",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NS7ZN5RGPML",
-      "title": "Weed Supermarket Simulator",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.46383.14372694786244711.e8cf0d0f-78ea-4b31-933b-698284d66c39.23a3f33c-eb07-41f1-a3d8-46a51b4eb0cf",
-      "url": "https://www.xbox.com/games/store/_/9NS7ZN5RGPML",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NG3C8RL2SLN",
       "title": "Who's Your Daddy?!",
       "platform": "Xbox",
@@ -28189,22 +28103,6 @@
       "discount": 0,
       "consoles": [],
       "isBundle": true
-    },
-    {
-      "id": "xbox-BRBPW76HGKHB",
-      "title": "Wuppo",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.28805.69603085770258167.3c3e23c0-81b2-4b3d-844d-8a8c88803f8c.6542f08c-83f7-47d1-bed9-17d1a730a750",
-      "url": "https://www.xbox.com/games/store/_/BRBPW76HGKHB",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
     },
     {
       "id": "xbox-9PGRV33VMSL1",
@@ -29130,21 +29028,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NRF0CNVLVHC",
-      "title": "Yellowcreek Stories - The Cabin Watcher",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.7440.14388875288837602.9bb742b8-9823-42d4-82eb-7ccc3edc6eea.88678ed6-d87a-435f-bb69-b2a59116cb7c",
-      "url": "https://www.xbox.com/games/store/_/9NRF0CNVLVHC",
-      "priceUSD": 10.49,
-      "originalPriceUSD": 10.49,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9PG0MD738K6X",
       "title": "YGO Life Points",
       "platform": "Xbox",
@@ -29417,6 +29300,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9P4J4TT0MZJJ",
+      "title": "Zenless Zone Zero — 300 Monochromes",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.46258.14592475410515851.804e2da3-66e0-4336-a960-0a856fe2b58e.f909f53a-9ec8-43c5-a97e-3005cad4d4e4",
+      "url": "https://www.xbox.com/games/store/_/9P4J4TT0MZJJ",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9N8B54THVS36",
       "title": "Zenless Zone Zero — 3280 Monochromes",
       "platform": "Xbox",
@@ -29466,22 +29362,6 @@
       "onSale": false,
       "discount": 0,
       "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P47H1RVDWWW",
-      "title": "Zero Escape: The Nonary Games",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.24485.14594067352473910.0b999f06-79de-4e28-92ef-eabddfb67749.296f7f78-032d-4690-8c50-547a517e9489",
-      "url": "https://www.xbox.com/games/store/_/9P47H1RVDWWW",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
       "isBundle": false
     },
     {
@@ -30163,34 +30043,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9P6DWL7R6NTL",
-      "title": "7 Days to Die - Console Edition (Game Preview)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21727.14625844531663575.3e9c3e1a-4cb9-4312-941d-02836382abc5.2795b512-a0da-41ac-be71-7ce72b190eff",
-      "url": "https://www.xbox.com/games/store/_/9P6DWL7R6NTL",
-      "priceUSD": 44.99,
-      "originalPriceUSD": 44.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
-      "id": "xbox-9P0617LN3SF9",
-      "title": "7 Days to Die (Game Preview)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.21727.14625844531663575.3e9c3e1a-4cb9-4312-941d-02836382abc5.2795b512-a0da-41ac-be71-7ce72b190eff",
-      "url": "https://www.xbox.com/games/store/_/9P0617LN3SF9",
-      "priceUSD": 44.49,
-      "originalPriceUSD": 44.49,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9N6ZHN25GP1R",
       "title": "7,500 Stubs™ Special Offer for MLB® The Show™ 26",
       "platform": "Xbox",
@@ -30381,6 +30233,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NVJQ50C89RQ",
+      "title": "95 FragPunk Coins",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.35372.14397990991102075.a6d66b17-06a4-46a6-a97e-dc5117a487a0.c523fb50-1644-4bc0-9419-f8e06cbc8c87",
+      "url": "https://www.xbox.com/games/store/_/9NVJQ50C89RQ",
+      "priceUSD": 0.99,
+      "originalPriceUSD": 0.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9N3L5QF8VRFD",
       "title": "9th Dawn III",
       "platform": "Xbox",
@@ -30394,19 +30259,6 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NVJQ50C89RQ",
-      "title": "95 FragPunk Coins",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.35372.14397990991102075.a6d66b17-06a4-46a6-a97e-dc5117a487a0.c523fb50-1644-4bc0-9419-f8e06cbc8c87",
-      "url": "https://www.xbox.com/games/store/_/9NVJQ50C89RQ",
-      "priceUSD": 0.99,
-      "originalPriceUSD": 0.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
       "isBundle": false
     }
   ]
