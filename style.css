@@ -6278,6 +6278,11 @@ html { scroll-behavior: smooth; }
 /* Ventas pagadas marcadas como canje del Cofre */
 .canjes-revisar { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid #f5c451; border-radius: 12px; background: rgba(245,196,81,.08); }
 .canjes-revisar p { margin: .35rem 0 .6rem; font-size: .92rem; }
+.cod-agotada { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .45rem 0; border-top: 1px solid rgba(245,196,81,.2); font-size: .9rem; flex-wrap: wrap; }
+.cod-agotada small { color: #e8d9a8; }
+.cod-cero { color: #ff7a7a; }
+.cod-pocas { margin-top: .6rem; font-size: .9rem; }
+.cod-pocas summary { cursor: pointer; color: #f5c451; }
 .canjes-lista { display: grid; gap: .35rem; margin-top: .6rem; max-height: 420px; overflow: auto; }
 .canjes-lista .checkbox-label { font-size: .88rem; text-transform: none; letter-spacing: 0; }
 .canjes-lista button { margin-top: .5rem; justify-self: start; }

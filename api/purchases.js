@@ -7,7 +7,7 @@ import { registrarCompra } from "./_ranking.js";
 import { selectClients } from "./clients.js";
 import { findCover } from "./og.js";
 import { publicarBundleNuevo } from "./bundles.js";
-import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, famDe, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO } from "./_codigos.js";
+import { CODIGOS_POR_VENTA, TOPE_POR_VENTA, codigosMissing, codigosMissingError, parseCodigos, parseCodigosDetalle, leerBoveda, resumenBoveda, guardarBoveda, asignar, cargarSet, ventasDeCuenta, famDe, sembrarDesdeVentas, codigosDeVenta, reponerUsado, desmarcarUsado, BOVEDA_CONFLICTO, esperandoDe, ventasVivas } from "./_codigos.js";
 import { MAIL_DOMAIN, cleanLocal, makePassword, mailboxExists, createMailbox, mailStatus, readSonyMail, canCreateMail, testCpanel, catchAllActivo, CATCHALL_LOCAL } from "./_correo.js";
 
 // account_password y verifier_codes son las credenciales reales de la cuenta
@@ -61,6 +61,7 @@ export default async function handler(req, res) {
     if (body.action === "codigos-guardar") return await codigosGuardar(req, res, body);
     if (body.action === "codigos-entregar") return await codigosEntregar(req, res, body);
     if (body.action === "codigos-migrar") return await codigosMigrar(req, res, body);
+    if (body.action === "codigos-agotados") return await codigosAgotados(req, res);
     if (body.action === "codigo-usado") return await codigoUsado(req, res, body);
     if (body.action === "codigos-marcar") return await codigosMarcar(req, res, body);
     return res.status(400).json({ error: "Acción desconocida" });
@@ -1120,7 +1121,8 @@ async function codigosGuardar(req, res, body) {
   return conBoveda(async () => {
     const b = await bovedaDe(email, fam);
     if (!b) return res.status(404).json({ error: "Esa cuenta no está registrada: registrala primero en Cuentas." });
-    const { agregados, repetidos, reasignadas } = cargarSet(b.lista, nuevos, body.modo === "agregar" ? "agregar" : "reemplazar");
+    const vivas = ventasVivas(await ventasDeCuenta(email, b.cuenta.plataforma));
+    const { agregados, repetidos, reasignadas } = cargarSet(b.lista, nuevos, body.modo === "agregar" ? "agregar" : "reemplazar", vivas);
     await guardarBoveda(b.cuenta.id, b.lista, b.cuenta.updated_at);
     await aplicarRecortes(b.recortes);
     await sincronizarVentas(reasignadas, b.lista);
@@ -1128,6 +1130,7 @@ async function codigosGuardar(req, res, body) {
       ok: true, agregados, repetidos, ignorados: ignorados.slice(0, 20), resumen: resumenBoveda(b.lista),
       clientes_actualizados: reasignadas.filter(r => r.dados).length,
       clientes_sin_codigos: reasignadas.filter(r => r.faltan).length,
+      clientes_repuestos: reasignadas.filter(r => r.repuesta && r.dados).length,
     });
   });
 }
@@ -1184,6 +1187,41 @@ async function codigoUsado(req, res, body) {
     console.log(`[codigos] venta ${id}: usado 1, repuestos ${r.repuestos}${r.motivo ? ` (${r.motivo})` : ""}`);
     res.status(200).json({ ok: true, codigos: cods, repuestos: r.repuestos, motivo: r.motivo, tope: TOPE_POR_VENTA });
   });
+}
+
+// Admin (07/12/2026): cuentas que se quedaron sin códigos libres. "agotadas":
+// sin libres o con clientes esperando reposición (usaron los suyos y no había
+// libres); "pocas": 1 libre (la próxima venta recibe uno solo). Al pegar un
+// set nuevo en 🔑, los que esperan se completan solos (cargarSet con vivas).
+async function codigosAgotados(req, res) {
+  await requireAdmin(req);
+  let cuentas;
+  try { cuentas = await sbAll(`cuentas?codigos=not.is.null&select=id,correo,plataforma,juego,codigos`); }
+  catch (err) { if (codigosMissing(err) || ajustesMissing(err)) return res.status(200).json({ agotadas: [], pocas: [] }); throw err; }
+  const ventas = await sbAll(`purchases?select=id,account_email,platform,app_users(email,customer_number,full_name)`);
+  const vivas = ventasVivas(ventas);
+  const porId = new Map(ventas.map(v => [v.id, v]));
+  const agotadas = [], pocas = [];
+  for (const c of cuentas) {
+    const lista = leerBoveda(c);
+    if (!lista) continue;
+    const r = resumenBoveda(lista);
+    const correo = String(c.correo || "").trim().toLowerCase();
+    // Solo ventas de esta cuenta (correo + familia).
+    const suyas = new Set([...vivas].filter(id => {
+      const v = porId.get(id);
+      return String(v.account_email || "").trim().toLowerCase() === correo && famDe(v.platform) === c.plataforma;
+    }));
+    const esperando = esperandoDe(lista, suyas).map(w => {
+      const u = porId.get(w.venta)?.app_users || {};
+      return { venta: w.venta, rm: u.customer_number ?? w.rm, nombre: u.full_name || "", faltan: w.faltan };
+    });
+    const fila = { correo: c.correo, plataforma: c.plataforma, juego: c.juego, libres: r.libres, total: r.total, esperando };
+    if (esperando.length || r.libres === 0) agotadas.push(fila);
+    else if (r.libres === 1) pocas.push(fila);
+  }
+  agotadas.sort((a, b) => b.esperando.length - a.esperando.length || a.libres - b.libres);
+  res.status(200).json({ agotadas, pocas });
 }
 
 // Admin: marcar un código como usado (y reponer) o deshacerlo (vuelve a la

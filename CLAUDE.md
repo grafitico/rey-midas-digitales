@@ -138,6 +138,12 @@
   Hasta el 25/11/2026 `parseCodigos` descartaba en silencio los códigos sin
   números (ABCDEF): muchas cuentas del Excel quedaron con 1–3 códigos; hay que
   volver a pegar los vigentes desde Sony.
+  Cuentas agotadas (07/12/2026): Admin → Compras muestra arriba "🔑 N cuentas
+  se quedaron sin códigos" (acción `codigos-agotados`): cuentas con 0 libres o
+  con clientes esperando (`esperandoDe`: usaron los suyos sin reposición, menos
+  de 2 vigentes y bajo el tope), y aparte las de 1 libre. Al pegar códigos en 🔑
+  (agregar o set nuevo), `cargarSet(…, vivas)` completa solos a los que esperan
+  (solo ventas que existen, sin "Ventas anteriores (Excel)").
 - Excepción a "secundaria después de las principales": en el inventario la
   secundaria en espera dice "vender igual" y en el formulario hay "Vender la
   secundaria igual" (con confirmación, solo para esa sesión del panel).

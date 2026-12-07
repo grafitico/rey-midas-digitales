@@ -134,7 +134,10 @@ export function asignar(lista, n, { venta, rm }) {
 // nuevos entran como libres. A cada venta que se quedó sin sus códigos se le
 // entregan otros tantos del set nuevo (reasignadas: hay que actualizar esas
 // ventas con codigosDeVenta). Con modo "agregar" solo suma los nuevos.
-export function cargarSet(lista, codigos, modo = "reemplazar") {
+// `vivas` (opcional): ids de las ventas que existen y son de clientes reales.
+// Con él, las ventas que quedaron con menos de CODIGOS_POR_VENTA porque la
+// cuenta se había quedado sin libres (esperandoDe) se completan con los nuevos.
+export function cargarSet(lista, codigos, modo = "reemplazar", vivas = null) {
   const ya = new Set(lista.map(x => x.c));
   const nuevos = codigos.filter(c => !ya.has(c));
   const enSet = new Set(codigos);
@@ -158,6 +161,15 @@ export function cargarSet(lista, codigos, modo = "reemplazar") {
     const dados = asignar(lista, n, { venta, rm });
     reasignadas.push({ venta, dados: dados.length, faltan: n - dados.length });
   }
+  if (vivas && nuevos.length) {
+    for (const w of esperandoDe(lista, vivas)) {
+      const dados = asignar(lista, w.faltan, { venta: w.venta, rm: w.rm });
+      if (!dados.length) break; // no quedan libres
+      const ya = reasignadas.find(r => r.venta === w.venta);
+      if (ya) ya.dados += dados.length;
+      else reasignadas.push({ venta: w.venta, dados: dados.length, faltan: w.faltan - dados.length, repuesta: true });
+    }
+  }
   return { agregados: nuevos.length, repetidos: codigos.length - nuevos.length, reasignadas };
 }
 
@@ -165,6 +177,25 @@ export function cargarSet(lista, codigos, modo = "reemplazar") {
 export const vigentesDe = (lista, venta) => lista.filter(x => x.e === "entregado" && x.venta === venta).map(x => x.c);
 // Cuántos recibió en total (vigentes + usados), para el tope.
 export const recibidosDe = (lista, venta) => lista.filter(x => (x.e === "entregado" || x.e === "usado") && x.venta === venta).length;
+
+// Ventas que esperan códigos (07/12/2026): usaron los suyos y la cuenta no
+// tenía libres para reponer. Tienen menos de CODIGOS_POR_VENTA vigentes y no
+// llegaron al TOPE_POR_VENTA. Solo las de `vivas` (Set de ids que existen).
+export function esperandoDe(lista, vivas) {
+  const porVenta = new Map();
+  for (const x of lista) {
+    if (!x.venta || (x.e !== "entregado" && x.e !== "usado") || !vivas.has(x.venta)) continue;
+    const v = porVenta.get(x.venta) || { venta: x.venta, rm: x.rm || null, vigentes: 0, recibidos: 0 };
+    v.recibidos++;
+    if (x.e === "entregado") v.vigentes++;
+    porVenta.set(x.venta, v);
+  }
+  return [...porVenta.values()]
+    .map(v => ({ ...v, faltan: Math.min(CODIGOS_POR_VENTA - v.vigentes, TOPE_POR_VENTA - v.recibidos) }))
+    .filter(v => v.faltan > 0);
+}
+// Ids de las ventas de clientes reales (sin "Ventas anteriores (Excel)").
+export const ventasVivas = ventas => new Set(ventas.filter(v => String(v.app_users?.email || "").toLowerCase() !== CLIENTE_EXCEL_EMAIL).map(v => v.id));
 
 // Lo que la venta debe mostrar: sus vigentes de la bóveda, más los que tenga
 // de antes que la bóveda no conoce (cuentas sin bóveda completa).
