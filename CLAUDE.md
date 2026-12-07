@@ -333,5 +333,9 @@
   guardar un canje con monto pide confirmación (`confirmarCanjeConMonto`) y
   Admin → Compras muestra un aviso con las ventas pagadas marcadas como canje
   para quitarles la marca (acciones `canjes-con-monto` y `canjes-quitar`).
+  Causa (07/12/2026): el dueño leía la casilla "🪙 Canje del Cofre" como "darle
+  su moneda". Ahora dice "🎁 Es un CANJE … (le QUITA 7, no suma)", arriba hay
+  "Toda venta le suma 1 moneda sola" y cada venta en Compras muestra 🪙 +1 (o
+  🎁 canje −7). No volver a poner la moneda en la casilla de canje.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
