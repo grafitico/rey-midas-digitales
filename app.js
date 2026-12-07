@@ -8694,6 +8694,10 @@ async function renderAdmin() {
           <label>Juegos incluidos en la cuenta
             <textarea name="games" rows="4" placeholder="Uno por línea"></textarea>
           </label>
+          <label class="checkbox-label">
+            <input name="publicar_bundle" type="checkbox" checked>
+            📦 Si es una cuenta nueva con 2 o más juegos, publicarla sola en Bundles (precio = monto de esta venta)
+          </label>
           <label>Códigos de verificación de la CUENTA (2FA)
             <textarea name="verifier_codes" rows="3" placeholder="Solo si es una cuenta nueva o generaste un set nuevo en Sony. Uno por línea."></textarea>
             <span class="field-hint">Van a la bóveda de la cuenta (solo vos los ves). Al cliente se le entregan los de abajo.</span>
@@ -12305,6 +12309,22 @@ function openEditModal(p, onSaved = loadAdminPurchases) {
   });
 }
 
+// Lo que la venta hizo con su cuenta (completarCuentaDeVenta en api/purchases.js).
+const MOTIVO_SIN_BUNDLE = {
+  "secundaria": "es una venta de secundaria (el bundle se publica con el precio de una principal)",
+  "sin-precio": "la venta no tiene monto de ₡1 000 o más para ponerle precio",
+  "canje": "es un canje del Cofre",
+  "vip": "es una cuenta VIP",
+};
+function resumenCuentaDeVenta(c) {
+  if (!c) return "";
+  if (c.error) return ` · ⚠ La cuenta no se pudo completar: ${c.error}`;
+  let t = c.registrada ? ` · 🗂 Cuenta ${c.correo} registrada en Cuentas` : c.actualizada ? ` · 🗂 Cuenta ${c.correo} actualizada` : "";
+  if (c.bundle) t += ` · 📦 Publicada como ${c.bundle.id} (${c.bundle.juegos} juegos, ${formatCRC(c.bundle.precio)}): sale en la web en 2–3 min. Portada y peso se ajustan en Bundles.`;
+  else if (MOTIVO_SIN_BUNDLE[c.bundle_motivo]) t += ` · No se publicó en Bundles: ${MOTIVO_SIN_BUNDLE[c.bundle_motivo]}.`;
+  return t;
+}
+
 async function handleAdminSubmit(e) {
   e.preventDefault();
   const form = e.target;
@@ -12346,11 +12366,13 @@ async function handleAdminSubmit(e) {
       notes: fd.get("notes") || null,
       is_redemption: fd.get("is_redemption") === "on",
       vip: fd.get("vip") === "on",
+      publicar_bundle: fd.get("publicar_bundle") === "on",
     });
     const cod = creada?.codigos;
-    status.textContent = cod
+    status.textContent = (cod
       ? `✓ Compra cargada · ${cod.entregados} ${cod.entregados === 1 ? "código entregado" : "códigos entregados"} · quedan ${cod.libres} libres en la cuenta${cod.libres <= 2 ? " ⚠ generá códigos nuevos en Sony" : ""}`
-      : "✓ Compra cargada";
+      : "✓ Compra cargada") + resumenCuentaDeVenta(creada?.cuenta);
+    if (creada?.cuenta?.bundle) adminBundlesCache = { ps: [], xbox: [] }; // se relee con el bundle nuevo
     status.className = "form-status ok";
     form.reset();
     fillModalitySelect(form.querySelector('[name="modality"]'), form.querySelector('[name="platform"]').value, "");
