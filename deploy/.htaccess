@@ -18,6 +18,17 @@ AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 AddType video/mp4 .mp4
 
+# Quién se conectó de verdad al hosting (Cloudflare, o alguien que le pega
+# directo saltándoselo). La API (clientIp en api/_lib.js) solo cree la IP que
+# manda Cloudflare en cf-connecting-ip si esta conexión es de Cloudflare.
+# "set" pisa cualquier X-RM-Peer que mande el cliente. (08/12/2026)
+<IfModule mod_setenvif.c>
+  SetEnvIf Remote_Addr "^(.+)$" RM_PEER=$1
+</IfModule>
+<IfModule mod_headers.c>
+  RequestHeader set X-RM-Peer "%{RM_PEER}e" env=RM_PEER
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 

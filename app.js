@@ -10116,11 +10116,16 @@ async function revisarCodigosAgotados() {
       <button type="button" class="pc-btn" data-cod-reponer="${escapeAttr(a.correo + "|" + a.plataforma)}">🔑 Cargar códigos nuevos</button>
     </div>`;
   box.hidden = false;
-  box.innerHTML = `
-    <strong>🔑 ${agotadas.length} ${agotadas.length === 1 ? "cuenta se quedó" : "cuentas se quedaron"} sin códigos${esperan ? ` · ${esperan} ${esperan === 1 ? "cliente espera" : "clientes esperan"} reposición` : ""}</strong>
+  // Plegado (08/12/2026): la lista era larga y obligaba a bajar para llegar a
+  // las ventas. Se abre tocando el título; queda como lo dejó el admin.
+  const abierto = box.querySelector("details.aviso-plegable")?.open || false;
+  box.innerHTML = `<details class="aviso-plegable"${abierto ? " open" : ""}>
+    <summary><strong>🔑 ${agotadas.length} ${agotadas.length === 1 ? "cuenta se quedó" : "cuentas se quedaron"} sin códigos${esperan ? ` · ${esperan} ${esperan === 1 ? "cliente espera" : "clientes esperan"} reposición` : ""}</strong></summary>
+    <div class="aviso-lista">
     <p>Generá un set nuevo en Sony y pegalo en la cuenta: los clientes que esperan reciben sus códigos solos.</p>
     ${agotadas.map(fila).join("")}
-    ${pocas.length ? `<details class="cod-pocas"><summary>Además, ${pocas.length} ${pocas.length === 1 ? "cuenta tiene" : "cuentas tienen"} 1 solo código libre (la próxima venta recibe uno)</summary>${pocas.map(fila).join("")}</details>` : ""}`;
+    ${pocas.length ? `<details class="cod-pocas"><summary>Además, ${pocas.length} ${pocas.length === 1 ? "cuenta tiene" : "cuentas tienen"} 1 solo código libre (la próxima venta recibe uno)</summary>${pocas.map(fila).join("")}</details>` : ""}
+    </div></details>`;
   box.querySelectorAll("[data-cod-reponer]").forEach(b => b.addEventListener("click", async () => {
     await openCodigosModal(b.dataset.codReponer);
     const m = document.getElementById("codigosModal");
@@ -10139,10 +10144,12 @@ async function revisarCanjesConMonto() {
   const ventas = d?.ventas || [];
   if (!ventas.length) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
-  box.innerHTML = `
-    <strong>✅ ${ventas.length} ${ventas.length === 1 ? "venta pagada estaba marcada" : "ventas pagadas estaban marcadas"} como canje: ya ${ventas.length === 1 ? "quedó corregida" : "quedaron corregidas"}</strong>
+  box.innerHTML = `<details class="aviso-plegable">
+    <summary><strong>✅ ${ventas.length} ${ventas.length === 1 ? "venta pagada estaba marcada" : "ventas pagadas estaban marcadas"} como canje: ya ${ventas.length === 1 ? "quedó corregida" : "quedaron corregidas"}</strong></summary>
+    <div class="aviso-lista">
     <p>Una venta pagada siempre le suma su moneda al cliente (${COIN_IMG} +1). Se les devolvieron las monedas:</p>
     ${ventas.map(v => `<div>${escapeHtml(v.purchase_date)} · ${escapeHtml(fmtClientId(v.app_users?.customer_number))} ${escapeHtml(v.app_users?.full_name || "")} · ${escapeHtml(v.game_name || "")} · <b>${escapeHtml(formatCRC(v.amount))}</b></div>`).join("")}
+    </div></details>
     <button type="button" class="pc-btn" id="canjesOk">Entendido</button>`;
   box.querySelector("#canjesOk").addEventListener("click", () => { box.hidden = true; });
   // La lista de abajo se pidió antes de corregir: se vuelve a pedir.

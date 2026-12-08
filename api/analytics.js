@@ -2,7 +2,7 @@
 // POST /api/analytics  — registra una visita (page_path + session ID)
 // GET  /api/analytics  — devuelve estadísticas: total, hoy, en línea ahora
 
-import { sb, sbCount, readJson, checkConfig, clientIp, createRateLimiter } from "./_lib.js";
+import { sb, sbCount, readJson, checkConfig, clientIp, esDeCloudflare, createRateLimiter } from "./_lib.js";
 
 // Cualquiera podía mandar visitas falsas sin límite: inflar el contador o
 // llenar la tabla page_views. Una persona navegando normal no pasa de unas
@@ -14,6 +14,14 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") return res.status(200).end();
+
+  // GET ?ip — diagnóstico: qué IP ve la API para quien pregunta (la suya) y si
+  // Apache anotó la conexión real (X-RM-Peer, deploy/.htaccess).
+  if (req.method === "GET" && /[?&]ip\b/.test(String(req.url || ""))) {
+    res.setHeader("Cache-Control", "no-store");
+    const peer = String(req.headers?.["x-rm-peer"] || "");
+    return res.status(200).json({ ip: clientIp(req), apache_anota: !!peer, conexion_cloudflare: esDeCloudflare(peer) });
+  }
 
   // GET — estadísticas
   if (req.method === "GET") {
