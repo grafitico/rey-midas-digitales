@@ -3111,7 +3111,13 @@ async function renderSwitch() {
   renderNintendoBundleGrid();
 }
 
-function renderBundlesList(platform) {
+async function renderBundlesList(platform) {
+  if (!comboInventory) {
+    app.innerHTML = `<section class="container empty-state"><p>Cargando bundles...</p></section>`;
+    await inventarioListo();
+    const r = parseRoute();
+    if (!(r.name === "bundles-list" && r.platform === platform)) return;
+  }
   const cfg = {
     PS: { source: psBundles, title: "Bundles PlayStation", subtitle: "Bundles de PS5/PS4 con varios juegos por un solo precio.", type: "ps" },
     Xbox: { source: xboxBundles, title: "Bundles Xbox", subtitle: "Bundles de Xbox con varios juegos por un solo precio.", type: "xbox" },
@@ -3122,7 +3128,7 @@ function renderBundlesList(platform) {
     app.innerHTML = `<section class="container empty-state"><h2>Plataforma no encontrada</h2><a class="cta" href="/">Inicio</a></section>`;
     return;
   }
-  const bundles = cfg.source.bundles || [];
+  const bundles = (cfg.source.bundles || []).filter(b => !bundleLleno(b));
   app.innerHTML = `
     ${heroSlimHTML(cfg.title)}
     <section class="container catalog-section">
@@ -3687,7 +3693,13 @@ async function renderBundle(id, type = "nintendo") {
     xbox: { list: xboxBundles.bundles || [], platform: "Xbox", backHref: "/bundles/Xbox", telegram: xboxBundles.telegramChannel },
   };
   const src = sources[type] || sources.nintendo;
-  const b = src.list.find(x => String(x.id) === String(id));
+  if (type !== "nintendo" && !comboInventory) {
+    app.innerHTML = `<section class="container empty-state"><p>Cargando bundle...</p></section>`;
+    await inventarioListo();
+    const r = parseRoute();
+    if (!(r.name === "bundle" && String(r.id) === String(id))) return;
+  }
+  const b = src.list.find(x => String(x.id) === String(id) && (type === "nintendo" || !bundleLleno(x)));
   if (!b) {
     app.innerHTML = `
       <section class="container empty-state">
@@ -5040,7 +5052,19 @@ function saveComboState(state) {
 // inmediata": venderlos no requiere comprar otra licencia.
 let comboInventory = null; // Map: "clave del título|Xbox" o "…|PlayStation" → { ps4, ps5, xbox, sec… }
 let comboBundles = {}; // BPS005 → principales libres { ps4, ps5 }; BXB001 → { xbox } (cuentas con "Web: BPS005"/"Web: BXB001")
+let comboBundlesEnlazados = new Set(); // bundles con cuenta enlazada ("Web: BPS005"), con o sin cupo
 let comboInventoryPromise = null;
+// Bundle lleno (08/12/2026): su cuenta enlazada ya no tiene principales
+// libres. No se muestra en la lista ni en su página. Un bundle sin cuenta
+// enlazada no se puede saber: sigue visible.
+function bundleLleno(b) {
+  const id = String(b?.id || "").toUpperCase();
+  return comboBundlesEnlazados.has(id) && !comboBundles[id];
+}
+// Espera el inventario como mucho `ms` (si tarda, la página sale igual).
+function inventarioListo(ms = 3000) {
+  return Promise.race([ensureComboInventory().catch(() => null), new Promise(ok => setTimeout(ok, ms))]);
+}
 function ensureComboInventory() {
   if (!comboInventoryPromise) {
     // Un reintento si falla (p. ej. la API reiniciándose tras publicar): si no,
@@ -5067,6 +5091,7 @@ function ensureComboInventory() {
       }
       comboInventory = m;
       comboBundles = d.bundles || {};
+      comboBundlesEnlazados = new Set(d.enlazados || []);
       return m;
     });
   }

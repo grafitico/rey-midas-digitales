@@ -854,6 +854,14 @@ export async function datosInventario(fresco = false) {
   }
   const juegos = new Map();
   const bundles = {}; // BPS005 → principales libres { ps4, ps5 }; BXB001 → { xbox } (sin correos: es público)
+  // Todos los bundles que tienen una cuenta enlazada, con o sin cupo: la
+  // tienda oculta los enlazados que ya no están en `bundles` (08/12/2026).
+  const enlazados = new Set();
+  for (const a of acc.values()) {
+    if (!a.bundle) continue;
+    const id = (String(a.notas || "").match(/\bWeb:\s*(B(?:PS|XB)\d{3,})/i) || [])[1]?.toUpperCase();
+    if (id && (a.fam === "Xbox") === id.startsWith("BXB")) enlazados.add(id);
+  }
   for (const a of acc.values()) {
     if (a.full || a.fam === "Nintendo") continue;
     if (!a.juego && !a.bundle) continue;
@@ -898,7 +906,7 @@ export async function datosInventario(fresco = false) {
       juegos.set(k, j);
     }
   }
-  const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()], bundles };
+  const data = { actualizado: new Date().toISOString(), juegos: [...juegos.values()], bundles, enlazados: [...enlazados].sort() };
   invComboCache = { t: Date.now(), data, cuentas: porCuenta };
   return data;
 }

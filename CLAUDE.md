@@ -262,6 +262,10 @@
   inventario público: solo números, sin correos) y la entrega automática usa
   esa cuenta con el precio de ps-bundles.json (`bundlePorId` en api/og.js).
   Una cuenta de bundle nunca se vende como juego suelto.
+  Bundle lleno (08/12/2026): `inventario-combo` manda `enlazados` (todo
+  bundle con cuenta "Web: B…", con o sin cupo); la tienda oculta de la lista
+  y de su página los enlazados que no están en `bundles` (`bundleLleno` en
+  app.js). Los que no tienen cuenta enlazada siguen visibles siempre.
   Bundle sin portada (08/12/2026, BPS069): `/api/bundles` (save y
   `publicarBundleNuevo`) pone sola la portada del primer juego conocido
   (`portadaDeJuegos`, con `findCover`) y no repite un juego dos veces.
