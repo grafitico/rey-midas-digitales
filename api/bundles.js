@@ -24,6 +24,16 @@
 import fs from "fs";
 import path from "path";
 import { requireAdmin, handleError, readJson } from "./_lib.js";
+import { findCover } from "./og.js";
+
+// Bundle sin portada (08/12/2026: BPS069 se publicó desde el formulario de
+// cuenta sin imagen): se toma la del primer juego que tenga una conocida.
+export function portadaDeJuegos(games, platform) {
+  for (const g of games || []) {
+    try { const c = findCover(g?.name, platform === "xbox" ? "Xbox" : "PS5/PS4", 720); if (c) return c; } catch {}
+  }
+  return "";
+}
 
 const DEFAULT_REPO = "grafitico/rey-midas-digitales";
 // Carpeta de la tienda publicada (~/reymidascr.com); en local, la raíz del repo.
@@ -175,7 +185,7 @@ export async function publicarBundleNuevo(platform, { games, priceCRC, coverUrl 
   await writeBundlesFile(file, (data) => {
     const id = siguienteIdBundle(pre, [...data.bundles.flatMap(b => [b.id, b.title]), ...usados]);
     bundle = {
-      id, priceCRC: Math.round(priceCRC), coverUrl, totalSize: "", games,
+      id, priceCRC: Math.round(priceCRC), coverUrl: coverUrl || portadaDeJuegos(games, platform), totalSize: "", games,
       date: new Date().toISOString(),
       title: `Bundle ${platform === "xbox" ? "Xbox" : "Play Station"} ⚔️ ${id}`,
     };
@@ -224,6 +234,8 @@ async function save(req, res, body) {
     ? input.games
         .map(g => ({ name: String(g.name || "").trim(), size: String(g.size || "").trim() }))
         .filter(g => g.name)
+        // El mismo juego dos veces (titular + extras) se deja una sola vez.
+        .filter((g, i, a) => a.findIndex(x => x.name.toLowerCase() === g.name.toLowerCase()) === i)
     : [];
   if (!games.length) return res.status(400).json({ error: "Agregá al menos un juego." });
 
@@ -277,8 +289,10 @@ async function save(req, res, body) {
       if (idx >= 0) {
         // Preservamos coverUrl previo si ahora no mandan uno nuevo.
         if (!bundle.coverUrl) bundle.coverUrl = data.bundles[idx].coverUrl || "";
+        if (!bundle.coverUrl) bundle.coverUrl = portadaDeJuegos(games, platform);
         data.bundles[idx] = bundle;
       } else {
+        if (!bundle.coverUrl) bundle.coverUrl = portadaDeJuegos(games, platform);
         data.bundles.unshift(bundle);
       }
     },
