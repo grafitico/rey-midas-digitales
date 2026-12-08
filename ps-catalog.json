@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T18:43:41.738Z",
-  "count": 17472,
+  "updatedAt": "2026-12-08T17:52:31.318Z",
+  "count": 17459,
   "games": [
     {
       "id": "UP5025-CUSA18574_00-TSCSH789BUNDLE00",
@@ -4229,11 +4229,11 @@
       ]
     },
     {
-      "id": "UP0481-PPSA03801_00-9482550928209070",
+      "id": "UP0481-CUSA32164_00-6762033643870926",
       "title": "Soundfall",
-      "platform": "PS5",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202204/2215/IwTzgb8GrRfVC5O5CK5ImUeY.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0481-PPSA03801_00-9482550928209070",
+      "url": "https://store.playstation.com/es-cr/product/UP0481-CUSA32164_00-6762033643870926",
       "priceUSD": 2.99,
       "originalPriceUSD": 29.99,
       "onSale": true,
@@ -4248,11 +4248,11 @@
       ]
     },
     {
-      "id": "UP0481-CUSA32164_00-6762033643870926",
+      "id": "UP0481-PPSA03801_00-9482550928209070",
       "title": "Soundfall",
-      "platform": "PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202204/2215/IwTzgb8GrRfVC5O5CK5ImUeY.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0481-CUSA32164_00-6762033643870926",
+      "url": "https://store.playstation.com/es-cr/product/UP0481-PPSA03801_00-9482550928209070",
       "priceUSD": 2.99,
       "originalPriceUSD": 29.99,
       "onSale": true,
@@ -4602,25 +4602,6 @@
       ]
     },
     {
-      "id": "UP0891-PPSA02929_00-RAGDREAMINGSARAH",
-      "title": "Dreaming Sarah PS4 & PS5",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202102/1219/BnDApAZzOQdcDSokCbYqr1sY.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0891-PPSA02929_00-RAGDREAMINGSARAH",
-      "priceUSD": 0.49,
-      "originalPriceUSD": 4.99,
-      "onSale": true,
-      "discount": 90,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "aventura"
-      ]
-    },
-    {
       "id": "UP1018-PPSA01617_00-MK11ULTIMATEKOLL",
       "title": "Mortal Kombat 11 Ultimate PS4 & PS5",
       "platform": "PS5/PS4",
@@ -4637,6 +4618,25 @@
       "isBundle": true,
       "genres": [
         "lucha",
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP4363-CUSA08335_00-STRANGEBRIGDEPO0",
+      "title": "Strange Brigade Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP4363/CUSA08335_00/cl9V6LTEfQvbXwTbSg2buqxsmvlFhp43.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4363-CUSA08335_00-STRANGEBRIGDEPO0",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 79.99,
+      "onSale": true,
+      "discount": 90,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
         "edicion"
       ]
     },
@@ -4658,23 +4658,6 @@
       "genres": [
         "edicion"
       ]
-    },
-    {
-      "id": "UP1981-CUSA10074_00-RIDE3GOLDEDITION",
-      "title": "RIDE 3 - Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1981/CUSA10074_00/XvVcYIXuUPwREFXA0Qfn9Iea8ScjhSiD.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1981-CUSA10074_00-RIDE3GOLDEDITION",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 59.99,
-      "onSale": true,
-      "discount": 90,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP1440-CUSA17671_00-EDNABUNDLEPS4NA0",
@@ -6351,6 +6334,25 @@
       ]
     },
     {
+      "id": "UP0001-CUSA05218_00-FHULTIM000000000",
+      "title": "FOR HONOR – Ultimate Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1221/8f6fe6a22c290f53198afc45e4215147b7ec23e3f1dc5368.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05218_00-FHULTIM000000000",
+      "priceUSD": 13.49,
+      "originalPriceUSD": 89.99,
+      "onSale": true,
+      "discount": 85,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP0001-CUSA05855_00-EDITIONDLXACE000",
       "title": "Assassin's Creed Origins: Deluxe Edition",
       "platform": "PS4",
@@ -6358,6 +6360,25 @@
       "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05855_00-EDITIONDLXACE000",
       "priceUSD": 10.49,
       "originalPriceUSD": 69.99,
+      "onSale": true,
+      "discount": 85,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP3050-CUSA09194_00-DIGITALDELUXEEDI",
+      "title": "Pure Farming 2018: Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP3050/CUSA09194_00/ffXKa6TbfcdFTNmPHN9kL3oRGmySyv2W.png",
+      "url": "https://store.playstation.com/es-cr/product/UP3050-CUSA09194_00-DIGITALDELUXEEDI",
+      "priceUSD": 5.99,
+      "originalPriceUSD": 39.99,
       "onSale": true,
       "discount": 85,
       "type": "bundle",
@@ -6385,44 +6406,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP0001-CUSA05218_00-FHULTIM000000000",
-      "title": "FOR HONOR – Ultimate Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1221/8f6fe6a22c290f53198afc45e4215147b7ec23e3f1dc5368.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05218_00-FHULTIM000000000",
-      "priceUSD": 13.49,
-      "originalPriceUSD": 89.99,
-      "onSale": true,
-      "discount": 85,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP3050-CUSA09194_00-DIGITALDELUXEEDI",
-      "title": "Pure Farming 2018: Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP3050/CUSA09194_00/ffXKa6TbfcdFTNmPHN9kL3oRGmySyv2W.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3050-CUSA09194_00-DIGITALDELUXEEDI",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 39.99,
-      "onSale": true,
-      "discount": 85,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP0082-CUSA01799_00-DXMDPREORDDEL001",
@@ -11699,25 +11682,6 @@
       "genres": []
     },
     {
-      "id": "UP0006-CUSA08724_00-BFVDEFINIEDITION",
-      "title": "Battlefield™ V Definitive Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202010/0813/TGIIghw30d2pJUuZDdKkni6O.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-CUSA08724_00-BFVDEFINIEDITION",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 49.99,
-      "onSale": true,
-      "discount": 80,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP0001-CUSA18522_00-ACVACODACOBUNDLE",
       "title": "Assassin's Creed Mythology pack",
       "platform": "PS5/PS4",
@@ -11735,46 +11699,6 @@
       "genres": [
         "rpg",
         "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-PPSA01491_00-ACVWDLNCSABUNDLE",
-      "title": "Lote de Assassin's Creed Valhalla + Watch Dogs: Legion",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202011/1020/uaH93fN2T35j05yhSqJrTRSt.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-PPSA01491_00-ACVWDLNCSABUNDLE",
-      "priceUSD": 21.99,
-      "originalPriceUSD": 109.99,
-      "onSale": true,
-      "discount": 80,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "rpg",
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-PPSA01507_00-GAME000000000000",
-      "title": "Immortals Fenyx Rising™ PS4 & PS5",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1916/oI446dT6VOJLqbDDDL0iQxDb.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-PPSA01507_00-GAME000000000000",
-      "priceUSD": 11.99,
-      "originalPriceUSD": 59.99,
-      "onSale": true,
-      "discount": 80,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "aventura",
-        "rpg"
       ]
     },
     {
@@ -11810,6 +11734,26 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
+    },
+    {
+      "id": "UP0001-PPSA01491_00-ACVWDLNCSABUNDLE",
+      "title": "Lote de Assassin's Creed Valhalla + Watch Dogs: Legion",
+      "platform": "PS5/PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202011/1020/uaH93fN2T35j05yhSqJrTRSt.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-PPSA01491_00-ACVWDLNCSABUNDLE",
+      "priceUSD": 21.99,
+      "originalPriceUSD": 109.99,
+      "onSale": true,
+      "discount": 80,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "rpg",
+        "edicion"
+      ]
     },
     {
       "id": "UP1018-CUSA03372_00-LSWDELUXEEDITION",
@@ -11865,21 +11809,23 @@
       ]
     },
     {
-      "id": "UP0006-CUSA02429_00-BATTLEFIELD01REV",
-      "title": "Battlefield™ 1 Revolution",
+      "id": "UP0006-CUSA08724_00-BFVDEFINIEDITION",
+      "title": "Battlefield™ V Definitive Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0006/CUSA02429_00/j3LhPOWeXJ2s16TmQ8kBoRRMPRtrbofn.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-CUSA02429_00-BATTLEFIELD01REV",
-      "priceUSD": 7.99,
-      "originalPriceUSD": 39.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202010/0813/TGIIghw30d2pJUuZDdKkni6O.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0006-CUSA08724_00-BFVDEFINIEDITION",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 49.99,
       "onSale": true,
       "discount": 80,
-      "type": "full-game",
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
-      "isBundle": false,
-      "genres": []
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
     },
     {
       "id": "UP4001-PPSA01552_00-DIRT5YEARONEEDIT",
@@ -11919,6 +11865,25 @@
       "genres": []
     },
     {
+      "id": "UP0781-CUSA10975_00-ARKPARK000000002",
+      "title": "ARK Park - Edición de lujo",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0781/CUSA10975_00/FTYFADBCd7B9KnrphawOSYFfIMJqqFY7.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0781-CUSA10975_00-ARKPARK000000002",
+      "priceUSD": 11.59,
+      "originalPriceUSD": 57.99,
+      "onSale": true,
+      "discount": 80,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP0704-CUSA05907_00-FLPS4IVITABUNDLE",
       "title": "Fallen Legion Bundle",
       "platform": "PS4",
@@ -11951,25 +11916,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP0781-CUSA10975_00-ARKPARK000000002",
-      "title": "ARK Park - Edición de lujo",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0781/CUSA10975_00/FTYFADBCd7B9KnrphawOSYFfIMJqqFY7.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0781-CUSA10975_00-ARKPARK000000002",
-      "priceUSD": 11.59,
-      "originalPriceUSD": 57.99,
-      "onSale": true,
-      "discount": 80,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP2329-CUSA08141_00-BRADELUXEBNDL0NA",
@@ -18603,6 +18549,40 @@
       ]
     },
     {
+      "id": "UP0002-CUSA12433_00-CODBO4OPEREDN004",
+      "title": "Call of Duty®: Black Ops 4",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307CjjUZ9rA_whmJUghJsG9Hl1-rmnOUTk3-nccj01ZpYMCHrJ8k8kzBrVyp-p-iCPej73TEJAs88ZBeiZ1uirtj0fsa16.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA12433_00-CODBO4OPEREDN004",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 59.99,
+      "onSale": true,
+      "discount": 75,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP0002-CUSA08602_00-CODWWIIGOLDED001",
+      "title": "Call of Duty®: WWII - Gold Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA08602_00/zu7qYQztIwUYzw2H8iArIzKhwsfdnDs9.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA08602_00-CODWWIIGOLDED001",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 59.99,
+      "onSale": true,
+      "discount": 75,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP0001-CUSA03352_00-PRIMALAND4BUNDLE",
       "title": "PAQUETE FAR CRY 4 + FAR CRY PRIMAL",
       "platform": "PS4",
@@ -18638,40 +18618,6 @@
         "rpg",
         "edicion"
       ]
-    },
-    {
-      "id": "UP0002-CUSA08602_00-CODWWIIGOLDED001",
-      "title": "Call of Duty®: WWII - Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA08602_00/zu7qYQztIwUYzw2H8iArIzKhwsfdnDs9.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA08602_00-CODWWIIGOLDED001",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 59.99,
-      "onSale": true,
-      "discount": 75,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP0002-CUSA12433_00-CODBO4OPEREDN004",
-      "title": "Call of Duty®: Black Ops 4",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307CjjUZ9rA_whmJUghJsG9Hl1-rmnOUTk3-nccj01ZpYMCHrJ8k8kzBrVyp-p-iCPej73TEJAs88ZBeiZ1uirtj0fsa16.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA12433_00-CODBO4OPEREDN004",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 59.99,
-      "onSale": true,
-      "discount": 75,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP0102-PPSA01442_00-DMC5SE0000000001",
@@ -22496,11 +22442,11 @@
       "genres": []
     },
     {
-      "id": "UP7939-PPSA26765_00-0311045621724580",
+      "id": "UP7939-CUSA51360_00-0709651905748877",
       "title": "Volley Pals",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202410/2116/24f51dd4486b21df5de2192b01804741c7ae46f8032b4a94.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7939-PPSA26765_00-0311045621724580",
+      "url": "https://store.playstation.com/es-cr/product/UP7939-CUSA51360_00-0709651905748877",
       "priceUSD": 1.94,
       "originalPriceUSD": 6.49,
       "onSale": true,
@@ -22515,11 +22461,11 @@
       ]
     },
     {
-      "id": "UP7939-CUSA51360_00-0709651905748877",
+      "id": "UP7939-PPSA26765_00-0311045621724580",
       "title": "Volley Pals",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202410/2116/24f51dd4486b21df5de2192b01804741c7ae46f8032b4a94.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7939-CUSA51360_00-0709651905748877",
+      "url": "https://store.playstation.com/es-cr/product/UP7939-PPSA26765_00-0311045621724580",
       "priceUSD": 1.94,
       "originalPriceUSD": 6.49,
       "onSale": true,
@@ -24391,11 +24337,11 @@
       "genres": []
     },
     {
-      "id": "UP0891-CUSA35228_00-RAGROAROFREVENGE",
+      "id": "UP0891-PPSA08990_00-RAGROAROFREVENGE",
       "title": "Roar of Revenge",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/0218/MAz8Z2aaAHUtPpAf0HeHbBi2.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0891-CUSA35228_00-RAGROAROFREVENGE",
+      "url": "https://store.playstation.com/es-cr/product/UP0891-PPSA08990_00-RAGROAROFREVENGE",
       "priceUSD": 1.49,
       "originalPriceUSD": 4.99,
       "onSale": true,
@@ -24410,11 +24356,11 @@
       ]
     },
     {
-      "id": "UP0891-PPSA08990_00-RAGROAROFREVENGE",
+      "id": "UP0891-CUSA35228_00-RAGROAROFREVENGE",
       "title": "Roar of Revenge",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/0218/MAz8Z2aaAHUtPpAf0HeHbBi2.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0891-PPSA08990_00-RAGROAROFREVENGE",
+      "url": "https://store.playstation.com/es-cr/product/UP0891-CUSA35228_00-RAGROAROFREVENGE",
       "priceUSD": 1.49,
       "originalPriceUSD": 4.99,
       "onSale": true,
@@ -25273,6 +25219,23 @@
       ]
     },
     {
+      "id": "UP0082-CUSA01633_00-FFXVROYALEDITION",
+      "title": "FINAL FANTASY XV ROYAL EDITION",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0082/CUSA01633_00/kzdAiZGWkY7vPpmkRetq7MhOOvtrkGgW.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0082-CUSA01633_00-FFXVROYALEDITION",
+      "priceUSD": 10.49,
+      "originalPriceUSD": 34.99,
+      "onSale": true,
+      "discount": 70,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP0006-CUSA01925_00-B000000000001705",
       "title": "Need for Speed™ Edición Deluxe",
       "platform": "PS4",
@@ -25813,11 +25776,11 @@
       ]
     },
     {
-      "id": "UP8006-PPSA04246_00-8686193781203235",
+      "id": "UP8006-CUSA28813_00-1492912303091422",
       "title": "Heavenly Bodies",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202112/0209/eTNAclmYfZEjX0OGqdl0CL0k.png",
-      "url": "https://store.playstation.com/es-cr/product/UP8006-PPSA04246_00-8686193781203235",
+      "url": "https://store.playstation.com/es-cr/product/UP8006-CUSA28813_00-1492912303091422",
       "priceUSD": 6.79,
       "originalPriceUSD": 19.99,
       "onSale": true,
@@ -25832,11 +25795,11 @@
       ]
     },
     {
-      "id": "UP8006-CUSA28813_00-1492912303091422",
+      "id": "UP8006-PPSA04246_00-8686193781203235",
       "title": "Heavenly Bodies",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202112/0209/eTNAclmYfZEjX0OGqdl0CL0k.png",
-      "url": "https://store.playstation.com/es-cr/product/UP8006-CUSA28813_00-1492912303091422",
+      "url": "https://store.playstation.com/es-cr/product/UP8006-PPSA04246_00-8686193781203235",
       "priceUSD": 6.79,
       "originalPriceUSD": 19.99,
       "onSale": true,
@@ -30885,7 +30848,7 @@
       "id": "UP4291-PPSA16358_00-0708166676236847",
       "title": "Hunt: Showdown 1896",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202610/0715/8d589eb7d8efc65df7430505f95c270040659e6d75fcb13c.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0713/3362a63b6076e62f87fd0911e006754ecc78141c831dbc0f.png",
       "url": "https://store.playstation.com/es-cr/product/UP4291-PPSA16358_00-0708166676236847",
       "priceUSD": 11.99,
       "originalPriceUSD": 29.99,
@@ -35440,6 +35403,23 @@
       "genres": []
     },
     {
+      "id": "UP0002-CUSA05368_00-CODIWLEGACY00001",
+      "title": "Call of Duty®: Infinite Warfare - Legacy Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA05368_00/KF0sobcGPTMVci8pkfFVMSML63M9UkXK.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA05368_00-CODIWLEGACY00001",
+      "priceUSD": 31.99,
+      "originalPriceUSD": 79.99,
+      "onSale": true,
+      "discount": 60,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP0001-CUSA34563_00-ACCCSIEAFULLGAME",
       "title": "Assassin’s Creed® Chronicles: China",
       "platform": "PS4",
@@ -35474,42 +35454,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP0002-CUSA05368_00-CODIWLEGACY00001",
-      "title": "Call of Duty®: Infinite Warfare - Legacy Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA05368_00/KF0sobcGPTMVci8pkfFVMSML63M9UkXK.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA05368_00-CODIWLEGACY00001",
-      "priceUSD": 31.99,
-      "originalPriceUSD": 79.99,
-      "onSale": true,
-      "discount": 60,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP2833-CUSA45865_00-0094062286036021",
-      "title": "Paper io 2: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202504/1010/bee10f154ed4df043bade88cef3c81725f89135c9c54bdef.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA45865_00-0094062286036021",
-      "priceUSD": 2.39,
-      "originalPriceUSD": 5.99,
-      "onSale": true,
-      "discount": 60,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP5259-CUSA12260_00-GENZEROULTIMATEB",
@@ -36663,7 +36607,7 @@
       "id": "JP0747-PPSA19053_00-FLCAPP0000000000",
       "title": "LET IT DIE: INFERNO",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/0207/67b084dc5472bc5de1f77d7c41380967142ea634b7dff959.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3006/1f5d1e3ecd9a5220644c1a0dd6c6bf6144259c333fd0c9be.png",
       "url": "https://store.playstation.com/es-cr/product/JP0747-PPSA19053_00-FLCAPP0000000000",
       "priceUSD": 11.99,
       "originalPriceUSD": 24.99,
@@ -51872,11 +51816,11 @@
       ]
     },
     {
-      "id": "UP0006-PPSA32904_00-MADDN27MVPBUNDLE",
+      "id": "UP0006-PPSA32814_00-CFB27MVPBUNDLE00",
       "title": "Paquete MVP de EA SPORTS™ (College Football 27 Edición Deluxe y Madden NFL 27 Edición Deluxe)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2815/8de85331de0463fc500dc7550aa40eebeb01ca364fa1790c.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32904_00-MADDN27MVPBUNDLE",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2810/5b63481ad2de42eb16baad732f9fa60106e2cd142995b5bf.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32814_00-CFB27MVPBUNDLE00",
       "priceUSD": 89.99,
       "originalPriceUSD": 149.99,
       "onSale": true,
@@ -51892,11 +51836,11 @@
       ]
     },
     {
-      "id": "UP0006-PPSA32814_00-CFB27MVPBUNDLE00",
+      "id": "UP0006-PPSA32904_00-MADDN27MVPBUNDLE",
       "title": "Paquete MVP de EA SPORTS™ (College Football 27 Edición Deluxe y Madden NFL 27 Edición Deluxe)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2810/5b63481ad2de42eb16baad732f9fa60106e2cd142995b5bf.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32814_00-CFB27MVPBUNDLE00",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2815/8de85331de0463fc500dc7550aa40eebeb01ca364fa1790c.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32904_00-MADDN27MVPBUNDLE",
       "priceUSD": 89.99,
       "originalPriceUSD": 149.99,
       "onSale": true,
@@ -64546,6 +64490,25 @@
       "originalPriceUSD": 9.99,
       "onSale": true,
       "discount": 10,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "aventura"
+      ]
+    },
+    {
+      "id": "UP4591-CUSA60030_00-0696437297819087",
+      "title": "Raider Kid and the Ruby Chest",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1905/76b2eb18968473cacdc34598f7408f87f78062f8a0af20f6.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4591-CUSA60030_00-0696437297819087",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 7.99,
+      "onSale": false,
+      "discount": 0,
       "type": "full-game",
       "releaseDate": "",
       "comingSoon": false,
@@ -179168,6 +179131,28 @@
       ]
     },
     {
+      "id": "HP7588-PPSA18051_00-0779737801174498",
+      "title": "ANANTA (F2P): paquete de reserva para PlayStation®",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1914/f5d13aca8338fc27139fd12cf47b86c7e36609134afc8a79.png",
+      "url": "https://store.playstation.com/es-cr/product/HP7588-PPSA18051_00-0779737801174498",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 9.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "accion",
+        "aventura",
+        "rpg",
+        "edicion"
+      ]
+    },
+    {
       "id": "JP0106-PPSA25406_00-APP052554D424C45",
       "title": "Attack on Titan 3",
       "platform": "PS5",
@@ -179223,6 +179208,104 @@
       ]
     },
     {
+      "id": "UB1599-PPSA35895_00-ANCESTORSSIEA000",
+      "title": "Ancestors: The Humankind Odyssey",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307gW1cnjhgdFAszm2rs0YLHovramkpQrzL_9uYnAmArPQYsV4k43fydfT_LS8Hv30eGcmvToPhFUfQ0XGmnGKghIQEPV0.png",
+      "url": "https://store.playstation.com/es-cr/product/UB1599-PPSA35895_00-ANCESTORSSIEA000",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "accion",
+        "aventura"
+      ]
+    },
+    {
+      "id": "UP3643-PPSA31872_00-0111698754701780",
+      "title": "BALL x PIT - The Rise and Fall of Ballbylon",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2922/cedccfc99b46d86cbb5c32eb7df310d9711d1fa734e3590c.png",
+      "url": "https://store.playstation.com/es-cr/product/UP3643-PPSA31872_00-0111698754701780",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "accion",
+        "edicion"
+      ]
+    },
+    {
+      "id": "EP0900-PPSA31825_00-ELEMENTSDESTINY1",
+      "title": "Elements Destiny",
+      "platform": "PS5/PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202607/1407/0e4450d1109d43ddb0589244ee5aa428dba581636a66fb34.png",
+      "url": "https://store.playstation.com/es-cr/product/EP0900-PPSA31825_00-ELEMENTSDESTINY1",
+      "priceUSD": 23.99,
+      "originalPriceUSD": 23.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "UP4591-PPSA39585_00-0833820223990859",
+      "title": "Raider Kid and the Ruby Chest",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1905/76b2eb18968473cacdc34598f7408f87f78062f8a0af20f6.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4591-PPSA39585_00-0833820223990859",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 7.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "aventura"
+      ]
+    },
+    {
+      "id": "HB2894-PPSA40815_00-0870750519525791",
+      "title": "Ghost Keeper",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2518/b51727180e119a042bcbb1b93c4f142d62c6c73522b387da.png",
+      "url": "https://store.playstation.com/es-cr/product/HB2894-PPSA40815_00-0870750519525791",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "aventura",
+        "estrategia"
+      ]
+    },
+    {
       "id": "UB0874-PPSA31608_00-0159496427397455",
       "title": "Guns of Eschaton",
       "platform": "PS5",
@@ -179239,6 +179322,61 @@
       "isBundle": false,
       "genres": [
         "shooter"
+      ]
+    },
+    {
+      "id": "UP8448-PPSA39917_00-0489301916363512",
+      "title": "Pizza Slice",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/2813/2fe4765fed16aa6f6ad79980da7c28fbf498f26df44cd2c8.png",
+      "url": "https://store.playstation.com/es-cr/product/UP8448-PPSA39917_00-0489301916363512",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "HP7096-PPSA41084_00-0807149701320589",
+      "title": "REDLAB",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1313/9a809a2d58b66e9511532f797c16484e900bd20a88b7e729.png",
+      "url": "https://store.playstation.com/es-cr/product/HP7096-PPSA41084_00-0807149701320589",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 7.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "shooter"
+      ]
+    },
+    {
+      "id": "EP1549-PPSA39672_00-0059081007696110",
+      "title": "Used Cars Simulator & Weed Supermarket Simulator",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2512/a007f7e69f2ea14af1713db52d529ba9776a557a21df5733.png",
+      "url": "https://store.playstation.com/es-cr/product/EP1549-PPSA39672_00-0059081007696110",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
       ]
     },
     {
@@ -180121,25 +180259,6 @@
       "genres": []
     },
     {
-      "id": "UP2492-PPSA40522_00-0122441236468921",
-      "title": "Project ZETA OBT",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2605/7afd06f58c5f73ab2de90618c71f99963b168f85b8a22ea4.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2492-PPSA40522_00-0122441236468921",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion"
-      ]
-    },
-    {
       "id": "EP1439-PPSA36395_00-0081988138842333",
       "title": "FreeStyle Football 2",
       "platform": "PS5",
@@ -180656,7 +180775,7 @@
       "id": "UP7543-PPSA38791_00-0840103844772579",
       "title": "Ghost Receipt",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1919/f86d497ad85fe06726315f1e293f6cbbeee8636a2986594e.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0813/3e058f280ae3dbb5fc3b2a20fb982c076c79d92ad71b07e5.png",
       "url": "https://store.playstation.com/es-cr/product/UP7543-PPSA38791_00-0840103844772579",
       "priceUSD": 14.99,
       "originalPriceUSD": 14.99,
@@ -188398,6 +188517,26 @@
       "genres": []
     },
     {
+      "id": "EP4137-PPSA32539_00-0013250200429445",
+      "title": "Enshrouded",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1006/d5287767e165b0ff363bb2c883f3d5750273c1d093d08242.png",
+      "url": "https://store.playstation.com/es-cr/product/EP4137-PPSA32539_00-0013250200429445",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "accion",
+        "aventura"
+      ]
+    },
+    {
       "id": "EP4137-PPSA32539_00-0441013565276703",
       "title": "Enshrouded",
       "platform": "PS5",
@@ -188416,26 +188555,6 @@
         "accion",
         "aventura",
         "edicion"
-      ]
-    },
-    {
-      "id": "EP4137-PPSA32539_00-0013250200429445",
-      "title": "Enshrouded",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1006/d5287767e165b0ff363bb2c883f3d5750273c1d093d08242.png",
-      "url": "https://store.playstation.com/es-cr/product/EP4137-PPSA32539_00-0013250200429445",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion",
-        "aventura"
       ]
     },
     {
@@ -192993,7 +193112,7 @@
       "id": "EP5300-PPSA34114_00-0779566544583078",
       "title": "RuneScape: Dragonwilds",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1117/252b7056c5ed89c910b3182d8ca3bc60e21ffa136fb8d96f.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2619/1510ac6af21227366b3818f4cc426ba153d37ab0f7501993.png",
       "url": "https://store.playstation.com/es-cr/product/EP5300-PPSA34114_00-0779566544583078",
       "priceUSD": 29.99,
       "originalPriceUSD": 29.99,
@@ -195678,6 +195797,23 @@
       "genres": []
     },
     {
+      "id": "EP0782-CUSA56097_00-0207772830284440",
+      "title": "A Tower Full of Cats",
+      "platform": "PS5/PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/0420/5ca50c4c1a9ae82da71adcdd7653ec120881858e5c39343e.png",
+      "url": "https://store.playstation.com/es-cr/product/EP0782-CUSA56097_00-0207772830284440",
+      "priceUSD": 5.99,
+      "originalPriceUSD": 5.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "JP0571-PPSA36901_00-HAMPRDC000000001",
       "title": "Console Archives BUBBLE BOBBLE",
       "platform": "PS5",
@@ -196725,9 +196861,9 @@
     },
     {
       "id": "UP0006-PPSA32814_00-C27KICKOFFBUNDLE",
-      "title": "Paquete Kickoff de EA SPORTS™ (Madden NFL 27 y College Football 27)",
+      "title": "Paquete de playoffs de EA SPORTS™ (Madden NFL 27 y College Football 27)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/1020/57554df348c9d1f9c6b4919c797c4ed3ac5e942d6006a18c.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0412/327b0449d018ef377de7c572daeb18f179d32e4d792c815b.png",
       "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32814_00-C27KICKOFFBUNDLE",
       "priceUSD": 99.99,
       "originalPriceUSD": 99.99,
@@ -196745,9 +196881,9 @@
     },
     {
       "id": "UP0006-PPSA32904_00-M27KICKOFFBUNDLE",
-      "title": "Paquete Kickoff de EA SPORTS™ (Madden NFL 27 y College Football 27)",
+      "title": "Paquete de playoffs de EA SPORTS™ (Madden NFL 27 y College Football 27)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/1020/d3664d89d00fae80a23c50435e66ce62818bae2c2c0cd6a3.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0413/aee3475e17085f5fbd114acfaa9eb4f04ec8bac4035d8a59.png",
       "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32904_00-M27KICKOFFBUNDLE",
       "priceUSD": 99.99,
       "originalPriceUSD": 99.99,
@@ -197468,7 +197604,7 @@
       "id": "UP0006-PPSA32904_00-MADDENNFL27GAME0",
       "title": "EA SPORTS™ Madden NFL 27",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202606/0319/ade29beabeee19397b478452ce70b913aeb69cec536366b3.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0413/2c4b3ce67a7b36622175af492fab42b24da0ffe65da6f489.png",
       "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32904_00-MADDENNFL27GAME0",
       "priceUSD": 69.99,
       "originalPriceUSD": 69.99,
@@ -200219,7 +200355,7 @@
       "id": "UP0006-PPSA32814_00-COLLEGEFOOTBAL27",
       "title": "EA SPORTS™ College Football 27",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/2809/bb3cc6e294f02a77f9d573af497a07876ad9ef418b54c054.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0412/71fa6fd7fb4fcfd5f51170377ad4f9ab524f23305df3cb04.png",
       "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA32814_00-COLLEGEFOOTBAL27",
       "priceUSD": 69.99,
       "originalPriceUSD": 69.99,
@@ -207139,6 +207275,25 @@
       ]
     },
     {
+      "id": "EP7520-PPSA34310_00-THESPELLBRIGADE1",
+      "title": "The Spell Brigade",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202603/2713/c69725b7afddf27853f2f4f048ffda2d30729f00c492a5bf.png",
+      "url": "https://store.playstation.com/es-cr/product/EP7520-PPSA34310_00-THESPELLBRIGADE1",
+      "priceUSD": 12.99,
+      "originalPriceUSD": 12.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "accion"
+      ]
+    },
+    {
       "id": "EP7520-PPSA34310_00-0884917568038289",
       "title": "The Spell Brigade",
       "platform": "PS5",
@@ -207156,25 +207311,6 @@
       "genres": [
         "accion",
         "edicion"
-      ]
-    },
-    {
-      "id": "EP7520-PPSA34310_00-THESPELLBRIGADE1",
-      "title": "The Spell Brigade",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202603/2713/c69725b7afddf27853f2f4f048ffda2d30729f00c492a5bf.png",
-      "url": "https://store.playstation.com/es-cr/product/EP7520-PPSA34310_00-THESPELLBRIGADE1",
-      "priceUSD": 12.99,
-      "originalPriceUSD": 12.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion"
       ]
     },
     {
@@ -213254,11 +213390,11 @@
       ]
     },
     {
-      "id": "UP6927-PPSA06827_00-0488404561740642",
+      "id": "UP6927-CUSA36084_00-0877143144314995",
       "title": "Up Bundle",
-      "platform": "PS5",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/2312/9b2afc17b29a72806b9a1dc48053920df63e0262ed0355ee.png",
-      "url": "https://store.playstation.com/es-cr/product/UP6927-PPSA06827_00-0488404561740642",
+      "url": "https://store.playstation.com/es-cr/product/UP6927-CUSA36084_00-0877143144314995",
       "priceUSD": 14.99,
       "originalPriceUSD": 14.99,
       "onSale": false,
@@ -213274,11 +213410,11 @@
       ]
     },
     {
-      "id": "UP6927-CUSA36084_00-0877143144314995",
+      "id": "UP6927-PPSA06827_00-0488404561740642",
       "title": "Up Bundle",
-      "platform": "PS5/PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/2312/9b2afc17b29a72806b9a1dc48053920df63e0262ed0355ee.png",
-      "url": "https://store.playstation.com/es-cr/product/UP6927-CUSA36084_00-0877143144314995",
+      "url": "https://store.playstation.com/es-cr/product/UP6927-PPSA06827_00-0488404561740642",
       "priceUSD": 14.99,
       "originalPriceUSD": 14.99,
       "onSale": false,
@@ -220736,7 +220872,7 @@
       "id": "JP0747-PPSA19053_00-0155802578228805",
       "title": "LET IT DIE: INFERNO - Edición Deluxe",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/0207/57fb12a1ac0f11ef72121bc595d1f3ffe93094566ff37f3f.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3007/d29598c8415b90a5df8c1eeffa49d1cb9e80a8094c6eb06b.png",
       "url": "https://store.playstation.com/es-cr/product/JP0747-PPSA19053_00-0155802578228805",
       "priceUSD": 36.99,
       "originalPriceUSD": 36.99,
@@ -220756,7 +220892,7 @@
       "id": "JP0747-PPSA19053_00-0384862173779549",
       "title": "LET IT DIE: INFERNO - Edición Ultimate",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/0207/40d24715a6068f06e80731ae931735b64c8e6f8e31a1f13a.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3007/f462023cdfdcd117b66e92271eb366e2cfdb5595a400d85f.png",
       "url": "https://store.playstation.com/es-cr/product/JP0747-PPSA19053_00-0384862173779549",
       "priceUSD": 50.99,
       "originalPriceUSD": 50.99,
@@ -225047,7 +225183,7 @@
       "id": "EP6848-PPSA04998_00-4085881659726287",
       "title": "ARC Raiders",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2409/80d4b4fbf3df7c24266e4f8b662bf573acefc59865fbee44.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0709/8131fe6869c058f0fbeb96554801aa5b86b1600844769b5e.png",
       "url": "https://store.playstation.com/es-cr/product/EP6848-PPSA04998_00-4085881659726287",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
@@ -233275,11 +233411,11 @@
       ]
     },
     {
-      "id": "UP4947-PPSA32224_00-PICABLOCKFULL123",
+      "id": "UP4947-CUSA56142_00-PICABLOCKFULL123",
       "title": "Pic-A-Block",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202508/1417/61c13c8497fe78f621b9f46c02611a2f364c52db166a0d13.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4947-PPSA32224_00-PICABLOCKFULL123",
+      "url": "https://store.playstation.com/es-cr/product/UP4947-CUSA56142_00-PICABLOCKFULL123",
       "priceUSD": 3.99,
       "originalPriceUSD": 3.99,
       "onSale": false,
@@ -233292,11 +233428,11 @@
       "genres": []
     },
     {
-      "id": "UP4947-CUSA56142_00-PICABLOCKFULL123",
+      "id": "UP4947-PPSA32224_00-PICABLOCKFULL123",
       "title": "Pic-A-Block",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202508/1417/61c13c8497fe78f621b9f46c02611a2f364c52db166a0d13.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4947-CUSA56142_00-PICABLOCKFULL123",
+      "url": "https://store.playstation.com/es-cr/product/UP4947-PPSA32224_00-PICABLOCKFULL123",
       "priceUSD": 3.99,
       "originalPriceUSD": 3.99,
       "onSale": false,
@@ -234168,11 +234304,11 @@
       ]
     },
     {
-      "id": "UP0006-PPSA25859_00-C26KICKOFFBUNDLE",
+      "id": "UP0006-PPSA26127_00-M26KICKOFFBUNDLE",
       "title": "Paquete Playoff de EA SPORTS™ (Madden NFL 26 Edición Estándar y College Football 26 Edición Estándar)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/0417/88aeb12af7ec9ba26edc58d1cb86638761b83efbb2c98020.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA25859_00-C26KICKOFFBUNDLE",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/0322/7e0b7bb2599136c7322031d48860096fba7fd8420b67b0bc.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA26127_00-M26KICKOFFBUNDLE",
       "priceUSD": 99.99,
       "originalPriceUSD": 99.99,
       "onSale": false,
@@ -234188,11 +234324,11 @@
       ]
     },
     {
-      "id": "UP0006-PPSA26127_00-M26KICKOFFBUNDLE",
+      "id": "UP0006-PPSA25859_00-C26KICKOFFBUNDLE",
       "title": "Paquete Playoff de EA SPORTS™ (Madden NFL 26 Edición Estándar y College Football 26 Edición Estándar)",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/0322/7e0b7bb2599136c7322031d48860096fba7fd8420b67b0bc.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA26127_00-M26KICKOFFBUNDLE",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/0417/88aeb12af7ec9ba26edc58d1cb86638761b83efbb2c98020.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0006-PPSA25859_00-C26KICKOFFBUNDLE",
       "priceUSD": 99.99,
       "originalPriceUSD": 99.99,
       "onSale": false,
@@ -251255,11 +251391,11 @@
       ]
     },
     {
-      "id": "UP4912-CUSA49390_00-0165378258488467",
+      "id": "UP4912-PPSA23805_00-0813411028609439",
       "title": "MACROSS -Shooting Insight-",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202501/0615/d84f5c375d1b759da8fe20710944e1cae82b389ebde98075.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4912-CUSA49390_00-0165378258488467",
+      "url": "https://store.playstation.com/es-cr/product/UP4912-PPSA23805_00-0813411028609439",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -251275,11 +251411,11 @@
       ]
     },
     {
-      "id": "UP4912-PPSA23805_00-0813411028609439",
+      "id": "UP4912-CUSA49390_00-0165378258488467",
       "title": "MACROSS -Shooting Insight-",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202501/0615/d84f5c375d1b759da8fe20710944e1cae82b389ebde98075.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4912-PPSA23805_00-0813411028609439",
+      "url": "https://store.playstation.com/es-cr/product/UP4912-CUSA49390_00-0165378258488467",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -254710,11 +254846,11 @@
       ]
     },
     {
-      "id": "UP7818-CUSA45165_00-0153621143952723",
+      "id": "UP7818-PPSA18528_00-0444976593126924",
       "title": "Mighty Morphin Power Rangers: Rita's Rewind",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202410/2821/51d6eb5a4a96c0a546c0f7e475a6477a6c4a29196c95820b.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7818-CUSA45165_00-0153621143952723",
+      "url": "https://store.playstation.com/es-cr/product/UP7818-PPSA18528_00-0444976593126924",
       "priceUSD": 34.99,
       "originalPriceUSD": 34.99,
       "onSale": false,
@@ -254729,11 +254865,11 @@
       ]
     },
     {
-      "id": "UP7818-PPSA18528_00-0444976593126924",
+      "id": "UP7818-CUSA45165_00-0153621143952723",
       "title": "Mighty Morphin Power Rangers: Rita's Rewind",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202410/2821/51d6eb5a4a96c0a546c0f7e475a6477a6c4a29196c95820b.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7818-PPSA18528_00-0444976593126924",
+      "url": "https://store.playstation.com/es-cr/product/UP7818-CUSA45165_00-0153621143952723",
       "priceUSD": 34.99,
       "originalPriceUSD": 34.99,
       "onSale": false,
@@ -258250,8 +258386,8 @@
       "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0410/04e28ffc6bc7278811ccacd54c30bc001a9a0e795348e3cf.png",
       "url": "https://store.playstation.com/es-cr/product/UP0814-PPSA14955_00-0192604961482671",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -267823,13 +267959,13 @@
       ]
     },
     {
-      "id": "UP1681-CUSA49565_00-AGENT2024PS4SIEA",
+      "id": "UP1681-PPSA24001_00-AGENT2024PS5SIEA",
       "title": "Agent Walker: Secret Journey",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202406/1907/ed7228827a85de03cbbf3a6f4f4986f72d0b0785c587e35f.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA49565_00-AGENT2024PS4SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA24001_00-AGENT2024PS5SIEA",
+      "priceUSD": 17.99,
+      "originalPriceUSD": 17.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -267842,13 +267978,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA24001_00-AGENT2024PS5SIEA",
+      "id": "UP1681-CUSA49565_00-AGENT2024PS4SIEA",
       "title": "Agent Walker: Secret Journey",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202406/1907/ed7228827a85de03cbbf3a6f4f4986f72d0b0785c587e35f.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA24001_00-AGENT2024PS5SIEA",
-      "priceUSD": 17.99,
-      "originalPriceUSD": 17.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA49565_00-AGENT2024PS4SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -270329,13 +270465,13 @@
       ]
     },
     {
-      "id": "UP1681-CUSA49183_00-THEATPS42024SIEA",
+      "id": "UP1681-PPSA23491_00-THEATPS52024SIEA",
       "title": "Faces of Illusion: The Twin Phantoms",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202406/1009/6a2deb3afd2abe473c3422fac57d617b8f60a72e46519bd7.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA49183_00-THEATPS42024SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA23491_00-THEATPS52024SIEA",
+      "priceUSD": 17.99,
+      "originalPriceUSD": 17.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -270348,13 +270484,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA23491_00-THEATPS52024SIEA",
+      "id": "UP1681-CUSA49183_00-THEATPS42024SIEA",
       "title": "Faces of Illusion: The Twin Phantoms",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202406/1009/6a2deb3afd2abe473c3422fac57d617b8f60a72e46519bd7.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA23491_00-THEATPS52024SIEA",
-      "priceUSD": 17.99,
-      "originalPriceUSD": 17.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA49183_00-THEATPS42024SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -276156,11 +276292,11 @@
       ]
     },
     {
-      "id": "UP2680-CUSA36357_00-2521127706880894",
+      "id": "UP2680-PPSA09887_00-4772599059785254",
       "title": "Moonglow Bay",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202401/1114/545304509a34f0dc90bbec4a6a9f6f24556b6ce8d650ceee.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2680-CUSA36357_00-2521127706880894",
+      "url": "https://store.playstation.com/es-cr/product/UP2680-PPSA09887_00-4772599059785254",
       "priceUSD": 24.99,
       "originalPriceUSD": 24.99,
       "onSale": false,
@@ -276176,11 +276312,11 @@
       ]
     },
     {
-      "id": "UP2680-PPSA09887_00-4772599059785254",
+      "id": "UP2680-CUSA36357_00-2521127706880894",
       "title": "Moonglow Bay",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202401/1114/545304509a34f0dc90bbec4a6a9f6f24556b6ce8d650ceee.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2680-PPSA09887_00-4772599059785254",
+      "url": "https://store.playstation.com/es-cr/product/UP2680-CUSA36357_00-2521127706880894",
       "priceUSD": 24.99,
       "originalPriceUSD": 24.99,
       "onSale": false,
@@ -277492,13 +277628,13 @@
       "genres": []
     },
     {
-      "id": "UP1681-CUSA47632_00-TTALE2024PS4SIEA",
+      "id": "UP1681-PPSA21570_00-TTALE2024PS5SIEA",
       "title": "Tiny Tales: Heart of the Forest",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202402/1510/9adad73d2967d18d0dd0081b1d7de4afa7e317db4079c45d.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA47632_00-TTALE2024PS4SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA21570_00-TTALE2024PS5SIEA",
+      "priceUSD": 17.99,
+      "originalPriceUSD": 17.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -277511,13 +277647,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA21570_00-TTALE2024PS5SIEA",
+      "id": "UP1681-CUSA47632_00-TTALE2024PS4SIEA",
       "title": "Tiny Tales: Heart of the Forest",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202402/1510/9adad73d2967d18d0dd0081b1d7de4afa7e317db4079c45d.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA21570_00-TTALE2024PS5SIEA",
-      "priceUSD": 17.99,
-      "originalPriceUSD": 17.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA47632_00-TTALE2024PS4SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -278304,7 +278440,7 @@
       "id": "UP2113-PPSA05003_00-2441492154131447",
       "title": "The Outlast Trials",
       "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0718/a0a4a14610353651cdae455a3da3f27dd2476b8d59c46abd.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2718/cf3197034609c0325757473e32558247147f94e1139c564d.png",
       "url": "https://store.playstation.com/es-cr/product/UP2113-PPSA05003_00-2441492154131447",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
@@ -280215,7 +280351,7 @@
       "id": "UP9000-PPSA01413_00-HELLDIVERS200000",
       "title": "HELLDIVERS™ 2",
       "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/0517/8267eefa8a4b0ed5c397efd5d556ab50ee6115cb369cd4ad.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0721/fb461cc0b45a30b81eb1d557cfdc0cfa55804f90dcd33de8.png",
       "url": "https://store.playstation.com/es-cr/product/UP9000-PPSA01413_00-HELLDIVERS200000",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
@@ -280846,13 +280982,13 @@
       ]
     },
     {
-      "id": "UP0177-CUSA32136_00-LIKEADRAGON80000",
+      "id": "UP0177-PPSA06435_00-LIKEADRAGON80000",
       "title": "Like a Dragon: Infinite Wealth PS4 & PS5",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202308/2906/6f49857e453aaebe72a7b32f07d2ae999be69fac5bbda1ea.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0177-CUSA32136_00-LIKEADRAGON80000",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP0177-PPSA06435_00-LIKEADRAGON80000",
+      "priceUSD": 69.99,
+      "originalPriceUSD": 69.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -280865,13 +281001,13 @@
       ]
     },
     {
-      "id": "UP0177-PPSA06435_00-LIKEADRAGON80000",
+      "id": "UP0177-CUSA32136_00-LIKEADRAGON80000",
       "title": "Like a Dragon: Infinite Wealth PS4 & PS5",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202308/2906/6f49857e453aaebe72a7b32f07d2ae999be69fac5bbda1ea.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0177-PPSA06435_00-LIKEADRAGON80000",
-      "priceUSD": 69.99,
-      "originalPriceUSD": 69.99,
+      "url": "https://store.playstation.com/es-cr/product/UP0177-CUSA32136_00-LIKEADRAGON80000",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -296357,11 +296493,11 @@
       ]
     },
     {
-      "id": "UP0751-CUSA14150_00-HUMANITYGAME0000",
+      "id": "UP0751-PPSA03771_00-HUMANITYGAME0001",
       "title": "HUMANITY",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202212/1423/ceiwbi2grLMGYXWlZCduDvuI.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0751-CUSA14150_00-HUMANITYGAME0000",
+      "url": "https://store.playstation.com/es-cr/product/UP0751-PPSA03771_00-HUMANITYGAME0001",
       "priceUSD": 28.99,
       "originalPriceUSD": 28.99,
       "onSale": false,
@@ -296376,11 +296512,11 @@
       ]
     },
     {
-      "id": "UP0751-PPSA03771_00-HUMANITYGAME0001",
+      "id": "UP0751-CUSA14150_00-HUMANITYGAME0000",
       "title": "HUMANITY",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202212/1423/ceiwbi2grLMGYXWlZCduDvuI.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0751-PPSA03771_00-HUMANITYGAME0001",
+      "url": "https://store.playstation.com/es-cr/product/UP0751-CUSA14150_00-HUMANITYGAME0000",
       "priceUSD": 28.99,
       "originalPriceUSD": 28.99,
       "onSale": false,
@@ -297303,13 +297439,13 @@
       ]
     },
     {
-      "id": "UP4496-PPSA14269_00-THEPUNCHUIN00000",
+      "id": "UP4496-CUSA41219_00-THEPUNCHUIN00000",
       "title": "The Punchuin",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202302/1511/14b1fbcb3ff4b175c3f1487d60276f6302a76389d52699e6.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4496-PPSA14269_00-THEPUNCHUIN00000",
-      "priceUSD": 7.49,
-      "originalPriceUSD": 7.49,
+      "url": "https://store.playstation.com/es-cr/product/UP4496-CUSA41219_00-THEPUNCHUIN00000",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -297323,13 +297459,13 @@
       ]
     },
     {
-      "id": "UP4496-CUSA41219_00-THEPUNCHUIN00000",
+      "id": "UP4496-PPSA14269_00-THEPUNCHUIN00000",
       "title": "The Punchuin",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202302/1511/14b1fbcb3ff4b175c3f1487d60276f6302a76389d52699e6.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4496-CUSA41219_00-THEPUNCHUIN00000",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP4496-PPSA14269_00-THEPUNCHUIN00000",
+      "priceUSD": 7.49,
+      "originalPriceUSD": 7.49,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -300642,11 +300778,11 @@
       ]
     },
     {
-      "id": "UP7680-CUSA38348_00-6181509390087618",
+      "id": "UP7680-PPSA11502_00-7262139651354993",
       "title": "Planet Cube: Edge",
-      "platform": "PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202301/1016/LwRYa4SDDOXJjPm0quPvqqc8.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7680-CUSA38348_00-6181509390087618",
+      "url": "https://store.playstation.com/es-cr/product/UP7680-PPSA11502_00-7262139651354993",
       "priceUSD": 14.99,
       "originalPriceUSD": 14.99,
       "onSale": false,
@@ -300661,11 +300797,11 @@
       ]
     },
     {
-      "id": "UP7680-PPSA11502_00-7262139651354993",
+      "id": "UP7680-CUSA38348_00-6181509390087618",
       "title": "Planet Cube: Edge",
-      "platform": "PS5",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202301/1016/LwRYa4SDDOXJjPm0quPvqqc8.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7680-PPSA11502_00-7262139651354993",
+      "url": "https://store.playstation.com/es-cr/product/UP7680-CUSA38348_00-6181509390087618",
       "priceUSD": 14.99,
       "originalPriceUSD": 14.99,
       "onSale": false,
@@ -303160,13 +303296,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA09379_00-9CLWARD22PS5SIEA",
+      "id": "UP1681-CUSA35687_00-9CLWARD22PS4SIEA",
       "title": "9 Clues 2: The Ward",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/0706/Mnv6g6uvlp7Ui6r89kGSEZtV.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA09379_00-9CLWARD22PS5SIEA",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA35687_00-9CLWARD22PS4SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -303179,13 +303315,13 @@
       ]
     },
     {
-      "id": "UP1681-CUSA35687_00-9CLWARD22PS4SIEA",
+      "id": "UP1681-PPSA09379_00-9CLWARD22PS5SIEA",
       "title": "9 Clues 2: The Ward",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/0706/Mnv6g6uvlp7Ui6r89kGSEZtV.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA35687_00-9CLWARD22PS4SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA09379_00-9CLWARD22PS5SIEA",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -306966,13 +307102,13 @@
       ]
     },
     {
-      "id": "UP0283-CUSA28989_00-9531875200490970",
+      "id": "UP0283-PPSA04338_00-7674531383087408",
       "title": "Nickelodeon Kart Racers 3: Slime Speedway",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/1211/P28tDZFwfjFtdw8qNtcweIzx.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0283-CUSA28989_00-9531875200490970",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP0283-PPSA04338_00-7674531383087408",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -306986,13 +307122,13 @@
       ]
     },
     {
-      "id": "UP0283-PPSA04338_00-7674531383087408",
+      "id": "UP0283-CUSA28989_00-9531875200490970",
       "title": "Nickelodeon Kart Racers 3: Slime Speedway",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202209/1211/P28tDZFwfjFtdw8qNtcweIzx.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0283-PPSA04338_00-7674531383087408",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
+      "url": "https://store.playstation.com/es-cr/product/UP0283-CUSA28989_00-9531875200490970",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -307454,11 +307590,11 @@
       ]
     },
     {
-      "id": "UP2538-CUSA34116_00-CUTIESHACKEDUS01",
+      "id": "UP2538-PPSA08037_00-CUTIESHACKEDUS51",
       "title": "Cuties Hacked: Oh no someone stole my photos!",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202208/0312/mHm6vgC5KYMZiyzsF5YwV7Si.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2538-CUSA34116_00-CUTIESHACKEDUS01",
+      "url": "https://store.playstation.com/es-cr/product/UP2538-PPSA08037_00-CUTIESHACKEDUS51",
       "priceUSD": 0,
       "originalPriceUSD": 0,
       "onSale": false,
@@ -307471,11 +307607,11 @@
       "genres": []
     },
     {
-      "id": "UP2538-PPSA08037_00-CUTIESHACKEDUS51",
+      "id": "UP2538-CUSA34116_00-CUTIESHACKEDUS01",
       "title": "Cuties Hacked: Oh no someone stole my photos!",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202208/0312/mHm6vgC5KYMZiyzsF5YwV7Si.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2538-PPSA08037_00-CUTIESHACKEDUS51",
+      "url": "https://store.playstation.com/es-cr/product/UP2538-CUSA34116_00-CUTIESHACKEDUS01",
       "priceUSD": 0,
       "originalPriceUSD": 0,
       "onSale": false,
@@ -310218,11 +310354,11 @@
       ]
     },
     {
-      "id": "UP2187-PPSA05105_00-3417830142526050",
+      "id": "UP2187-CUSA30138_00-4452710206976282",
       "title": "Severed Steel",
-      "platform": "PS5",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202207/0204/gDFn1uo3XSvydl8hOkTUiRhS.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2187-PPSA05105_00-3417830142526050",
+      "url": "https://store.playstation.com/es-cr/product/UP2187-CUSA30138_00-4452710206976282",
       "priceUSD": 24.99,
       "originalPriceUSD": 24.99,
       "onSale": false,
@@ -310237,11 +310373,11 @@
       ]
     },
     {
-      "id": "UP2187-CUSA30138_00-4452710206976282",
+      "id": "UP2187-PPSA05105_00-3417830142526050",
       "title": "Severed Steel",
-      "platform": "PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202207/0204/gDFn1uo3XSvydl8hOkTUiRhS.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2187-CUSA30138_00-4452710206976282",
+      "url": "https://store.playstation.com/es-cr/product/UP2187-PPSA05105_00-3417830142526050",
       "priceUSD": 24.99,
       "originalPriceUSD": 24.99,
       "onSale": false,
@@ -313744,13 +313880,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA06923_00-9CLUE2022PS5SIEA",
+      "id": "UP1681-CUSA32775_00-9CLUE2022PS4SIEA",
       "title": "9 Clues: The Secret of Serpent Creek",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202202/2419/SW4GOJAU5cWkNx55hD9zXid2.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA06923_00-9CLUE2022PS5SIEA",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA32775_00-9CLUE2022PS4SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -313763,13 +313899,13 @@
       ]
     },
     {
-      "id": "UP1681-CUSA32775_00-9CLUE2022PS4SIEA",
+      "id": "UP1681-PPSA06923_00-9CLUE2022PS5SIEA",
       "title": "9 Clues: The Secret of Serpent Creek",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202202/2419/SW4GOJAU5cWkNx55hD9zXid2.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA32775_00-9CLUE2022PS4SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA06923_00-9CLUE2022PS5SIEA",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -314678,11 +314814,11 @@
       ]
     },
     {
-      "id": "UP3824-CUSA27884_00-RYANSWORLDGAME01",
+      "id": "UP3824-PPSA05851_00-RYANSWORLDGAME01",
       "title": "El escuadrón de rescate de Ryan",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202111/1615/VSSIqXb1dbxFcrtpORq8N2uK.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3824-CUSA27884_00-RYANSWORLDGAME01",
+      "url": "https://store.playstation.com/es-cr/product/UP3824-PPSA05851_00-RYANSWORLDGAME01",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -314698,11 +314834,11 @@
       ]
     },
     {
-      "id": "UP3824-PPSA05851_00-RYANSWORLDGAME01",
+      "id": "UP3824-CUSA27884_00-RYANSWORLDGAME01",
       "title": "El escuadrón de rescate de Ryan",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202111/1615/VSSIqXb1dbxFcrtpORq8N2uK.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3824-PPSA05851_00-RYANSWORLDGAME01",
+      "url": "https://store.playstation.com/es-cr/product/UP3824-CUSA27884_00-RYANSWORLDGAME01",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -315278,13 +315414,13 @@
       ]
     },
     {
-      "id": "UP9000-PPSA04072_00-FORBIDDENWESTPS5",
+      "id": "UP9000-CUSA28561_00-FORBIDDENWESTPS4",
       "title": "Horizon Forbidden West™",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202107/3100/1dy5w3SNiJnXjP8YvmydCL9X.png",
-      "url": "https://store.playstation.com/es-cr/product/UP9000-PPSA04072_00-FORBIDDENWESTPS5",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
+      "url": "https://store.playstation.com/es-cr/product/UP9000-CUSA28561_00-FORBIDDENWESTPS4",
+      "priceUSD": 37.89,
+      "originalPriceUSD": 37.89,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -315297,13 +315433,13 @@
       ]
     },
     {
-      "id": "UP9000-CUSA28561_00-FORBIDDENWESTPS4",
+      "id": "UP9000-PPSA04072_00-FORBIDDENWESTPS5",
       "title": "Horizon Forbidden West™",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202107/3100/1dy5w3SNiJnXjP8YvmydCL9X.png",
-      "url": "https://store.playstation.com/es-cr/product/UP9000-CUSA28561_00-FORBIDDENWESTPS4",
-      "priceUSD": 37.89,
-      "originalPriceUSD": 37.89,
+      "url": "https://store.playstation.com/es-cr/product/UP9000-PPSA04072_00-FORBIDDENWESTPS5",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -316362,11 +316498,11 @@
       ]
     },
     {
-      "id": "UP2500-PPSA05902_00-US0RPGOLFL000PS5",
+      "id": "UP2500-CUSA26070_00-US0RPGOLFL000PS4",
       "title": "RPGolf Legends",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202112/0604/QxUUxqFkkjcQ6EbY38pbr64q.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2500-PPSA05902_00-US0RPGOLFL000PS5",
+      "url": "https://store.playstation.com/es-cr/product/UP2500-CUSA26070_00-US0RPGOLFL000PS4",
       "priceUSD": 29.99,
       "originalPriceUSD": 29.99,
       "onSale": false,
@@ -316381,11 +316517,11 @@
       ]
     },
     {
-      "id": "UP2500-CUSA26070_00-US0RPGOLFL000PS4",
+      "id": "UP2500-PPSA05902_00-US0RPGOLFL000PS5",
       "title": "RPGolf Legends",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202112/0604/QxUUxqFkkjcQ6EbY38pbr64q.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2500-CUSA26070_00-US0RPGOLFL000PS4",
+      "url": "https://store.playstation.com/es-cr/product/UP2500-PPSA05902_00-US0RPGOLFL000PS5",
       "priceUSD": 29.99,
       "originalPriceUSD": 29.99,
       "onSale": false,
@@ -319211,13 +319347,13 @@
       ]
     },
     {
-      "id": "UP7111-CUSA28187_00-BONFIREPEAKSP4NA",
+      "id": "UP7111-PPSA03827_00-BONFIREPEAKSP5NA",
       "title": "Bonfire Peaks",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202109/0102/3T8QbqO5NwILpBWvcnfpwmcB.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7111-CUSA28187_00-BONFIREPEAKSP4NA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP7111-PPSA03827_00-BONFIREPEAKSP5NA",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -319228,13 +319364,13 @@
       "genres": []
     },
     {
-      "id": "UP7111-PPSA03827_00-BONFIREPEAKSP5NA",
+      "id": "UP7111-CUSA28187_00-BONFIREPEAKSP4NA",
       "title": "Bonfire Peaks",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202109/0102/3T8QbqO5NwILpBWvcnfpwmcB.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7111-PPSA03827_00-BONFIREPEAKSP5NA",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
+      "url": "https://store.playstation.com/es-cr/product/UP7111-CUSA28187_00-BONFIREPEAKSP4NA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -319651,6 +319787,26 @@
       ]
     },
     {
+      "id": "UP0283-PPSA02275_00-3483070832267869",
+      "title": "Street Outlaws 2: Winner Takes All",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202107/1513/2B9Tdt9FUJWVZITdh2FCfw6s.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0283-PPSA02275_00-3483070832267869",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": [
+        "deportes",
+        "carreras"
+      ]
+    },
+    {
       "id": "UP0283-PPSA02275_00-4464249992239206",
       "title": "Street Outlaws 2: Winner Takes All",
       "platform": "PS5",
@@ -319669,26 +319825,6 @@
         "deportes",
         "carreras",
         "edicion"
-      ]
-    },
-    {
-      "id": "UP0283-PPSA02275_00-3483070832267869",
-      "title": "Street Outlaws 2: Winner Takes All",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202107/1513/2B9Tdt9FUJWVZITdh2FCfw6s.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0283-PPSA02275_00-3483070832267869",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "deportes",
-        "carreras"
       ]
     },
     {
@@ -320075,13 +320211,13 @@
       ]
     },
     {
-      "id": "UP1681-CUSA29379_00-EFSHADOW0PS4SIEA",
+      "id": "UP1681-PPSA04572_00-EFSHADOW0PS5SIEA",
       "title": "Endless Fables: Shadow Within",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202108/2314/e83OeKGfQdStl7mRLVvFRmLE.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA29379_00-EFSHADOW0PS4SIEA",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA04572_00-EFSHADOW0PS5SIEA",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -320094,13 +320230,13 @@
       ]
     },
     {
-      "id": "UP1681-PPSA04572_00-EFSHADOW0PS5SIEA",
+      "id": "UP1681-CUSA29379_00-EFSHADOW0PS4SIEA",
       "title": "Endless Fables: Shadow Within",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202108/2314/e83OeKGfQdStl7mRLVvFRmLE.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-PPSA04572_00-EFSHADOW0PS5SIEA",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA29379_00-EFSHADOW0PS4SIEA",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -320436,7 +320572,7 @@
       "id": "UP4735-PPSA02828_00-SUPERANIMALROYAL",
       "title": "SUPER ANIMAL ROYALE",
       "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202606/3019/9d0eb419942c12b963769e8a3f70ce11e4308eecfd58681e.png",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0810/e0751cef478f3d32acaa2c557b1f55829d3765f90da8929f.png",
       "url": "https://store.playstation.com/es-cr/product/UP4735-PPSA02828_00-SUPERANIMALROYAL",
       "priceUSD": 0,
       "originalPriceUSD": 0,
@@ -320976,45 +321112,6 @@
       "url": "https://store.playstation.com/es-cr/product/UP6472-PPSA04508_00-DATINGLIFEMILEYX",
       "priceUSD": 9.99,
       "originalPriceUSD": 9.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "aventura"
-      ]
-    },
-    {
-      "id": "UP4382-CUSA26400_00-THEFALCONEERDIGI",
-      "title": "The Falconeer: Warrior Edition",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202107/0615/nmrJxja23OpuNtSUYGAEDZFl.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4382-CUSA26400_00-THEFALCONEERDIGI",
-      "priceUSD": 34.99,
-      "originalPriceUSD": 34.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "aventura",
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP4382-PPSA02773_00-THEFALCONEER0000",
-      "title": "The Falconeer: Warrior Edition",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202104/2914/pIDUhIwbXn559dQGfkR0HLHI.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4382-PPSA02773_00-THEFALCONEER0000",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -323091,13 +323188,13 @@
       ]
     },
     {
-      "id": "UP3385-CUSA26051_00-DARKSIDE2NAPS400",
+      "id": "UP3385-PPSA02564_00-DARKSIDE2NAPS500",
       "title": "The Darkside Detective: A Fumble in the Dark",
-      "platform": "PS4",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202103/2906/xTUoUtDEtsaks06kMecYLWOX.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3385-CUSA26051_00-DARKSIDE2NAPS400",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "url": "https://store.playstation.com/es-cr/product/UP3385-PPSA02564_00-DARKSIDE2NAPS500",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -323110,13 +323207,13 @@
       ]
     },
     {
-      "id": "UP3385-PPSA02564_00-DARKSIDE2NAPS500",
+      "id": "UP3385-CUSA26051_00-DARKSIDE2NAPS400",
       "title": "The Darkside Detective: A Fumble in the Dark",
-      "platform": "PS5/PS4",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202103/2906/xTUoUtDEtsaks06kMecYLWOX.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3385-PPSA02564_00-DARKSIDE2NAPS500",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "url": "https://store.playstation.com/es-cr/product/UP3385-CUSA26051_00-DARKSIDE2NAPS400",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -323245,11 +323342,11 @@
       ]
     },
     {
-      "id": "UP4134-CUSA08126_00-OWSOULSTORM00001",
+      "id": "UP4134-PPSA01590_00-8013847526978797",
       "title": "Oddworld: Soulstorm Enhanced Edition",
-      "platform": "PS5/PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202111/1114/x11L6rvYTz3IvbuvlDnryUJO.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4134-CUSA08126_00-OWSOULSTORM00001",
+      "url": "https://store.playstation.com/es-cr/product/UP4134-PPSA01590_00-8013847526978797",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -323264,11 +323361,11 @@
       ]
     },
     {
-      "id": "UP4134-PPSA01590_00-8013847526978797",
+      "id": "UP4134-CUSA08126_00-OWSOULSTORM00001",
       "title": "Oddworld: Soulstorm Enhanced Edition",
-      "platform": "PS5",
+      "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202111/1114/x11L6rvYTz3IvbuvlDnryUJO.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4134-PPSA01590_00-8013847526978797",
+      "url": "https://store.playstation.com/es-cr/product/UP4134-CUSA08126_00-OWSOULSTORM00001",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -323730,101 +323827,6 @@
       ]
     },
     {
-      "id": "UP1981-PPSA01607_00-SUPERCROSS4FGAME",
-      "title": "Monster Energy Supercross - The Official Videogame 4",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202012/1516/RzuJ6nGty8bvTNqcR8VWXE3w.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1981-PPSA01607_00-SUPERCROSS4FGAME",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "carreras"
-      ]
-    },
-    {
-      "id": "UP1981-PPSA01607_00-SX4SPECEDITION00",
-      "title": "Monster Energy Supercross 4 - Special Edition",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202012/3018/CwTQDGfhzwW7vfpdCL1ouVjU.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1981-PPSA01607_00-SX4SPECEDITION00",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "carreras",
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP3639-PPSA02868_00-6737177636262712",
-      "title": "Mortal Shell: Enhanced Edition",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202103/0410/GKT3pw7UrRCWNOujHj38aIjv.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3639-PPSA02868_00-6737177636262712",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion",
-        "rpg"
-      ]
-    },
-    {
-      "id": "UP1675-PPSA02898_00-SYPS5GRAVIFIRE00",
-      "title": "GraviFire",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202101/2023/2Il7Xn5jKF44WegoiEmFLtOK.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1675-PPSA02898_00-SYPS5GRAVIFIRE00",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP6879-PPSA03120_00-SYPS5SIRLOVELOT0",
-      "title": "Sir Lovelot",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202102/0221/hWScfssWNsrR2x47VppftVDk.png",
-      "url": "https://store.playstation.com/es-cr/product/UP6879-PPSA03120_00-SYPS5SIRLOVELOT0",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 9.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion"
-      ]
-    },
-    {
       "id": "UP0002-CUSA03004_00-CODBO3ZOMBIESDLX",
       "title": "Call of Duty®: Black Ops III - Zombies Chronicles Deluxe",
       "platform": "PS4",
@@ -323832,23 +323834,6 @@
       "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA03004_00-CODBO3ZOMBIESDLX",
       "priceUSD": 99.99,
       "originalPriceUSD": 99.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP0002-CUSA05368_00-CODIWGAMETRIAL01",
-      "title": "Call of Duty®: Infinite Warfare - Prueba gratuita",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA05368_00/iqRBaWayQHtcxADojOGYCACGTnVfu8kF.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA05368_00-CODIWGAMETRIAL01",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -323929,25 +323914,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP7234-CUSA37970_00-0192031687991514",
-      "title": "Reckless Auto Racing Avatar Full Game Bundle",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202212/2813/mHfgnCz7lnUPllsfzGOdGeZ3.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7234-CUSA37970_00-0192031687991514",
-      "priceUSD": 6.99,
-      "originalPriceUSD": 6.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP0006-CUSA02429_00-BF1TF2ULTIMATE00",
@@ -324147,30 +324113,11 @@
       ]
     },
     {
-      "id": "UP0001-CUSA05904_00-FC5GOLDEDITION00",
-      "title": "Far Cry® 5 Gold Edition",
+      "id": "UP0001-CUSA03352_00-FARCRYPRIMALAPEX",
+      "title": "Far Cry® Primal - Digital Apex Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/0522/edba9e88965db5f91fc220b0f41f938761eed3ab609b78a7.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05904_00-FC5GOLDEDITION00",
-      "priceUSD": 89.99,
-      "originalPriceUSD": 89.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-CUSA00496_00-B000000000000684",
-      "title": "Far Cry® 4 Gold Edition  ",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA00496_00/VdFrCH6OxuFZxXYmsBjEjxSgZIJ8MbvJ.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA00496_00-B000000000000684",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA03352_00/6lGmH43tCtkH7fUfn9Akd25WdH3AvPBT.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA03352_00-FARCRYPRIMALAPEX",
       "priceUSD": 34.99,
       "originalPriceUSD": 34.99,
       "onSale": false,
@@ -324183,11 +324130,11 @@
       "genres": []
     },
     {
-      "id": "UP0001-CUSA03352_00-FARCRYPRIMALAPEX",
-      "title": "Far Cry® Primal - Digital Apex Edition",
+      "id": "UP0001-CUSA00496_00-B000000000000684",
+      "title": "Far Cry® 4 Gold Edition  ",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA03352_00/6lGmH43tCtkH7fUfn9Akd25WdH3AvPBT.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA03352_00-FARCRYPRIMALAPEX",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA00496_00/VdFrCH6OxuFZxXYmsBjEjxSgZIJ8MbvJ.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA00496_00-B000000000000684",
       "priceUSD": 34.99,
       "originalPriceUSD": 34.99,
       "onSale": false,
@@ -324255,23 +324202,6 @@
       ]
     },
     {
-      "id": "UP4312-PPSA30909_00-0368753057549758",
-      "title": "Gemz Burst",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202506/1617/feb6ded87a07abcaebaabce1bea7c25ec53af5d39ef14a16.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA30909_00-0368753057549758",
-      "priceUSD": 4.99,
-      "originalPriceUSD": 4.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
       "id": "UP4312-CUSA55162_00-0729869445720513",
       "title": "Gemz Burst Avatar Bundle",
       "platform": "PS4",
@@ -324289,6 +324219,42 @@
       "genres": [
         "edicion"
       ]
+    },
+    {
+      "id": "UP4312-PPSA30909_00-0535633274794412",
+      "title": "Gemz Burst Avatar Bundle",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202507/2122/aa261008a1b9f1dffccb73c6b91988723a522941cc624bd8.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA30909_00-0535633274794412",
+      "priceUSD": 6.99,
+      "originalPriceUSD": 6.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP4312-PPSA30909_00-0368753057549758",
+      "title": "Gemz Burst",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202506/1617/feb6ded87a07abcaebaabce1bea7c25ec53af5d39ef14a16.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA30909_00-0368753057549758",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 4.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
     },
     {
       "id": "UP9000-CUSA00341_00-UNCHARTED0000000",
@@ -324382,6 +324348,27 @@
       ]
     },
     {
+      "id": "UP0001-PPSA01507_00-EDITIONGOLD00000",
+      "title": "IMMORTALS FENYX RISING - GOLD EDITION PS4 & PS5",
+      "platform": "PS5/PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1708/gHqfdbC3nqbuUbi27L9yCCFs.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-PPSA01507_00-EDITIONGOLD00000",
+      "priceUSD": 59.99,
+      "originalPriceUSD": 59.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "aventura",
+        "rpg",
+        "edicion"
+      ]
+    },
+    {
       "id": "UP9000-CUSA07820_00-THELASTOFUSP2DLX",
       "title": "The Last of Us Part II Digital Deluxe Edition",
       "platform": "PS4",
@@ -324456,23 +324443,6 @@
       "genres": [
         "edicion"
       ]
-    },
-    {
-      "id": "UP1063-CUSA04646_00-DEMO000000000000",
-      "title": "Grand Kingdom Demo",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1063/CUSA04646_00/xw8Bm8HBOFQAfaJPh64LNrK3V14YUyXB.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1063-CUSA04646_00-DEMO000000000000",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP0102-CUSA03856_00-RE456BUND00000US",
@@ -324583,23 +324553,6 @@
       ]
     },
     {
-      "id": "UP0082-CUSA09512_00-DISSIDIAFFDELUXE",
-      "title": "DISSIDIA® FINAL FANTASY® NT Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0082/CUSA09512_00/2vTEE5KtSVBAQofhZO2HYPjLZ7yKXU59.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0082-CUSA09512_00-DISSIDIAFFDELUXE",
-      "priceUSD": 44.99,
-      "originalPriceUSD": 44.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
       "id": "UP0082-CUSA07211_00-DIGIDELUBUNDLE01",
       "title": "FINAL FANTASY VII REMAKE Digital Deluxe Edition",
       "platform": "PS4",
@@ -324617,6 +324570,23 @@
       "genres": [
         "edicion"
       ]
+    },
+    {
+      "id": "UP0082-CUSA09512_00-DISSIDIAFFDELUXE",
+      "title": "DISSIDIA® FINAL FANTASY® NT Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0082/CUSA09512_00/2vTEE5KtSVBAQofhZO2HYPjLZ7yKXU59.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0082-CUSA09512_00-DISSIDIAFFDELUXE",
+      "priceUSD": 44.99,
+      "originalPriceUSD": 44.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
     },
     {
       "id": "UP1018-PPSA01617_00-00MORTALKOMBAT11",
@@ -324711,23 +324681,6 @@
         "accion",
         "aventura"
       ]
-    },
-    {
-      "id": "UP0001-CUSA04459_00-WD2GOLDEDITION00",
-      "title": "Watch Dogs 2 - Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA04459_00/y8TeaM5QNY5bdsi9nNY2WPUAeJ9FeY6I.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA04459_00-WD2GOLDEDITION00",
-      "priceUSD": 79.99,
-      "originalPriceUSD": 79.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP0001-PPSA01487_00-WDLGOLD000000000",
@@ -325038,6 +324991,23 @@
       ]
     },
     {
+      "id": "UP0002-CUSA05368_00-CODIWGAMETRIAL01",
+      "title": "Call of Duty®: Infinite Warfare - Prueba gratuita",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0002/CUSA05368_00/iqRBaWayQHtcxADojOGYCACGTnVfu8kF.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0002-CUSA05368_00-CODIWGAMETRIAL01",
+      "priceUSD": 0,
+      "originalPriceUSD": 0,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP0002-CUSA03004_00-CODBO3ZOMBIESEDN",
       "title": "Call of Duty®: Black Ops III - Zombies Chronicles Edition",
       "platform": "PS4",
@@ -325167,44 +325137,6 @@
       ]
     },
     {
-      "id": "UP1023-CUSA17290_00-YSCELCETADELUXE0",
-      "title": "Ys: Memories of Celceta — Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307cVeVqpxXNSvSdsN0IbRGihrQHMvBADD-DoAHJIXId1AMmHiURuXOPpZX_PEle0DFs65XvOZQUG-dgBl1Kh5CeYgq84S.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1023-CUSA17290_00-YSCELCETADELUXE0",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2533-CUSA33728_00-TWDPAYBAKEDITION",
-      "title": "The Walking Dead: Saints & Sinners – Chapter 2: Retribution - Payback Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202301/1902/nFpJq40Tuw8y9wnTeDTZ1aMB.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2533-CUSA33728_00-TWDPAYBAKEDITION",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 9.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP2047-CUSA00623_00-M33REDUXTRIALLL1",
       "title": "METRO 2033 Redux Demo",
       "platform": "PS4",
@@ -325239,6 +325171,23 @@
       "genres": []
     },
     {
+      "id": "UP4001-CUSA12819_00-DIRTRALLY2SDELUX",
+      "title": "DiRT Rally 2.0 - Game of the Year Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307-acaB7trFNo3X8O5WTJjkes8PBrbfMsjD8mNX2IDB7kFg45B2aikLliRj7A1cppZL1xa7ovFVf-XIWmN1CPty4vA1k0.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4001-CUSA12819_00-DIRTRALLY2SDELUX",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP1981-CUSA25502_00-HWUGAMEOFTHEYEAR",
       "title": "HOT WHEELS UNLEASHED™ - Game of the Year Edition",
       "platform": "PS4",
@@ -325256,23 +325205,6 @@
       "genres": [
         "edicion"
       ]
-    },
-    {
-      "id": "UP4001-CUSA12819_00-DIRTRALLY2SDELUX",
-      "title": "DiRT Rally 2.0 - Game of the Year Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307-acaB7trFNo3X8O5WTJjkes8PBrbfMsjD8mNX2IDB7kFg45B2aikLliRj7A1cppZL1xa7ovFVf-XIWmN1CPty4vA1k0.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4001-CUSA12819_00-DIRTRALLY2SDELUX",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP0006-CUSA00220_00-DA3GAMEOFTHEYEAR",
@@ -325326,6 +325258,26 @@
       "ageRating": "",
       "isBundle": true,
       "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP1981-PPSA01607_00-SX4SPECEDITION00",
+      "title": "Monster Energy Supercross 4 - Special Edition",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202012/3018/CwTQDGfhzwW7vfpdCL1ouVjU.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1981-PPSA01607_00-SX4SPECEDITION00",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "carreras",
         "edicion"
       ]
     },
@@ -325394,25 +325346,6 @@
       "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA42184_00-0575726905744313",
       "priceUSD": 6.99,
       "originalPriceUSD": 6.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP7234-CUSA29373_00-0316346144185168",
-      "title": "Rally Racing Premium Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202403/2817/6a3708a56d70db31b25a9d0f013fc332dce47e5c7185e2e7.png",
-      "url": "https://store.playstation.com/es-cr/product/UP7234-CUSA29373_00-0316346144185168",
-      "priceUSD": 7.49,
-      "originalPriceUSD": 7.49,
       "onSale": false,
       "discount": 0,
       "type": "edition",
@@ -325499,16 +325432,50 @@
       ]
     },
     {
-      "id": "UP4139-CUSA17744_00-EOSPREMIUMEDINA1",
-      "title": "Empire of Sin - Premium Edition",
+      "id": "UP4139-CUSA06548_00-CSPREMIUM2019US0",
+      "title": "Cities: Skylines - Premium Edition 2",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202010/0816/fQmd5OLjhOj2ogitsvnosqR9.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4139-CUSA17744_00-EOSPREMIUMEDINA1",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP4139/CUSA06548_00/dMHT9bxaA6OCQ1e9lu0xP2uIU9dxZSFt.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4139-CUSA06548_00-CSPREMIUM2019US0",
       "priceUSD": 69.99,
       "originalPriceUSD": 69.99,
       "onSale": false,
       "discount": 0,
-      "type": "edition",
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP4133-CUSA11598_00-FS19PREMIEDITION",
+      "title": "Farming Simulator 19 - Premium Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202007/2010/VggOpQHqnX0Zy2ZLLXYp6Z84.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA11598_00-FS19PREMIEDITION",
+      "priceUSD": 44.99,
+      "originalPriceUSD": 44.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "EP2696-CUSA58743_00-0870414800946825",
+      "title": "Diamond Painting ASMR: Premium Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/1213/129c181435df25047a9d5ec581e13283d12901bbf4b2a407.png",
+      "url": "https://store.playstation.com/es-cr/product/EP2696-CUSA58743_00-0870414800946825",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -325544,59 +325511,6 @@
       "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA04640_00-FS17PREORDERPRMI",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "EP2696-CUSA58743_00-0870414800946825",
-      "title": "Diamond Painting ASMR: Premium Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202605/1213/129c181435df25047a9d5ec581e13283d12901bbf4b2a407.png",
-      "url": "https://store.playstation.com/es-cr/product/EP2696-CUSA58743_00-0870414800946825",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP4139-CUSA06548_00-CSPREMIUM2019US0",
-      "title": "Cities: Skylines - Premium Edition 2",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP4139/CUSA06548_00/dMHT9bxaA6OCQ1e9lu0xP2uIU9dxZSFt.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4139-CUSA06548_00-CSPREMIUM2019US0",
-      "priceUSD": 69.99,
-      "originalPriceUSD": 69.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP4133-CUSA11598_00-FS19PREMIEDITION",
-      "title": "Farming Simulator 19 - Premium Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202007/2010/VggOpQHqnX0Zy2ZLLXYp6Z84.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA11598_00-FS19PREMIEDITION",
-      "priceUSD": 44.99,
-      "originalPriceUSD": 44.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -325679,21 +325593,23 @@
       ]
     },
     {
-      "id": "UP0006-CUSA04027_00-TITANFALL2TRIAL0",
-      "title": "Titanfall™ 2 Standard Edition",
+      "id": "UP0001-CUSA05904_00-FC5GOLDEDITION00",
+      "title": "Far Cry® 5 Gold Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0006/CUSA04027_00/aXeiAjNxWELptZ2lgHiyW89wVAO0Fxxn.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0006-CUSA04027_00-TITANFALL2TRIAL0",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202608/0522/edba9e88965db5f91fc220b0f41f938761eed3ab609b78a7.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05904_00-FC5GOLDEDITION00",
+      "priceUSD": 89.99,
+      "originalPriceUSD": 89.99,
       "onSale": false,
       "discount": 0,
-      "type": "full-game",
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
-      "isBundle": false,
-      "genres": []
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
     },
     {
       "id": "UP0102-CUSA09407_00-DMCHDC4SEBUNDLE0",
@@ -325732,6 +325648,74 @@
       ]
     },
     {
+      "id": "UP1470-CUSA08127_00-REALFARMUSDE0000",
+      "title": "Real Farm - Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP1470/CUSA08127_00/qUFJ37kKdtuy0xxTwTAiJZg5AAvuPtV6.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1470-CUSA08127_00-REALFARMUSDE0000",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP4133-CUSA01541_00-FS15COMPLETEEDIT",
+      "title": "Farming Simulator 15: Complete Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2010/e0e9495c6664b45381c094caa232cad295be2bb13d98b836.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA01541_00-FS15COMPLETEEDIT",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP4133-CUSA11598_00-FS19PLATINUMEDIT",
+      "title": "Farming Simulator 19 - Platinum Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307a4wNwTDVZc_vqlcnNvsND0DF8ltUqBdIDXbMdNgT7AQbK7NvFZDvZIpC0ONv3793FSJMjYSCU7bbDLv8O3lxZs8LvPK.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA11598_00-FS19PLATINUMEDIT",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP4133-CUSA04640_00-FS17EDITPLATDIGI",
+      "title": "Farming Simulator 17 - Platinum Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP4133/CUSA04640_00/FXJUkilJoDX6GGePhVNHAP28owfIgRop.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA04640_00-FS17EDITPLATDIGI",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP2715-CUSA05451_00-PF17GOLDBUNPS4US",
       "title": "Professional Farmer 2017 - Gold Edition",
       "platform": "PS4",
@@ -325739,25 +325723,6 @@
       "url": "https://store.playstation.com/es-cr/product/UP2715-CUSA05451_00-PF17GOLDBUNPS4US",
       "priceUSD": 19.99,
       "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP4312-PPSA06768_00-0798238744571810",
-      "title": "8 Avatar Saint Patrick’s Day Break 2 Game Bundle",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202403/0202/79ca444b1090d90a760d1c6890047b28b9b870df8853efd3.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA06768_00-0798238744571810",
-      "priceUSD": 6.99,
-      "originalPriceUSD": 6.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -325789,72 +325754,23 @@
       ]
     },
     {
-      "id": "UP1470-CUSA08127_00-REALFARMUSDE0000",
-      "title": "Real Farm - Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1470/CUSA08127_00/qUFJ37kKdtuy0xxTwTAiJZg5AAvuPtV6.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1470-CUSA08127_00-REALFARMUSDE0000",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
+      "id": "UP4312-PPSA06768_00-0798238744571810",
+      "title": "8 Avatar Saint Patrick’s Day Break 2 Game Bundle",
+      "platform": "PS5",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202403/0202/79ca444b1090d90a760d1c6890047b28b9b870df8853efd3.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA06768_00-0798238744571810",
+      "priceUSD": 6.99,
+      "originalPriceUSD": 6.99,
       "onSale": false,
       "discount": 0,
-      "type": "full-game",
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP4133-CUSA04640_00-FS17EDITPLATDIGI",
-      "title": "Farming Simulator 17 - Platinum Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP4133/CUSA04640_00/FXJUkilJoDX6GGePhVNHAP28owfIgRop.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA04640_00-FS17EDITPLATDIGI",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP4133-CUSA11598_00-FS19PLATINUMEDIT",
-      "title": "Farming Simulator 19 - Platinum Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307a4wNwTDVZc_vqlcnNvsND0DF8ltUqBdIDXbMdNgT7AQbK7NvFZDvZIpC0ONv3793FSJMjYSCU7bbDLv8O3lxZs8LvPK.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA11598_00-FS19PLATINUMEDIT",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP4133-CUSA01541_00-FS15COMPLETEEDIT",
-      "title": "Farming Simulator 15: Complete Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2010/e0e9495c6664b45381c094caa232cad295be2bb13d98b836.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4133-CUSA01541_00-FS15COMPLETEEDIT",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
     },
     {
       "id": "UP0700-CUSA14889_00-TSUBASAULTIMATE0",
@@ -325934,25 +325850,6 @@
       ]
     },
     {
-      "id": "UP4556-CUSA15912_00-6923369613962423",
-      "title": "Darkness Rollercoaster - Temple of Speed",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202106/2113/uQQ88CFvbcqLRr6XfEQbr4lP.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4556-CUSA15912_00-6923369613962423",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 5.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP4556-CUSA15912_00-4796952760109574",
       "title": "DARKNESS ROLLERCOASTER - HALLOWEEN EDITION",
       "platform": "PS4",
@@ -325972,16 +325869,16 @@
       ]
     },
     {
-      "id": "UP4556-CUSA15912_00-8626576229905152",
-      "title": "DARKNESS ROLLERCOASTER - LIGHT SABER EDITION",
+      "id": "UP4556-CUSA15912_00-6923369613962423",
+      "title": "Darkness Rollercoaster - Temple of Speed",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202204/2908/W39yEgDCfvdzTQzKmgEuPZsF.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4556-CUSA15912_00-8626576229905152",
-      "priceUSD": 8.99,
-      "originalPriceUSD": 8.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202106/2113/uQQ88CFvbcqLRr6XfEQbr4lP.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4556-CUSA15912_00-6923369613962423",
+      "priceUSD": 5.99,
+      "originalPriceUSD": 5.99,
       "onSale": false,
       "discount": 0,
-      "type": "edition",
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -326010,11 +325907,11 @@
       ]
     },
     {
-      "id": "UP4001-CUSA16195_00-FULLGAME00000000",
-      "title": "DIRT 5  PS4 & PS5",
+      "id": "UP4001-PPSA01552_00-DIRTFIVEPS5EDITI",
+      "title": "DIRT 5 PS4 & PS5",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202007/2111/AU9y67cQ8s4t6S0Tg2peRQ5s.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4001-CUSA16195_00-FULLGAME00000000",
+      "url": "https://store.playstation.com/es-cr/product/UP4001-PPSA01552_00-DIRTFIVEPS5EDITI",
       "priceUSD": 59.99,
       "originalPriceUSD": 59.99,
       "onSale": false,
@@ -326027,11 +325924,11 @@
       "genres": []
     },
     {
-      "id": "UP4001-PPSA01552_00-DIRTFIVEPS5EDITI",
-      "title": "DIRT 5 PS4 & PS5",
+      "id": "UP4001-CUSA16195_00-FULLGAME00000000",
+      "title": "DIRT 5  PS4 & PS5",
       "platform": "PS5/PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202007/2111/AU9y67cQ8s4t6S0Tg2peRQ5s.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4001-PPSA01552_00-DIRTFIVEPS5EDITI",
+      "url": "https://store.playstation.com/es-cr/product/UP4001-CUSA16195_00-FULLGAME00000000",
       "priceUSD": 59.99,
       "originalPriceUSD": 59.99,
       "onSale": false,
@@ -326082,6 +325979,23 @@
       ]
     },
     {
+      "id": "UP1003-CUSA07384_00-W2NCDELUXEBUNDLE",
+      "title": "Wolfenstein® II: The New Colossus™ Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202010/0619/NoR53KV5vGgwUhDMU8oIOO9y.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1003-CUSA07384_00-W2NCDELUXEBUNDLE",
+      "priceUSD": 59.99,
+      "originalPriceUSD": 59.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
       "id": "UP0700-CUSA14889_00-TSUBASADELUXE000",
       "title": "Captain Tsubasa: Rise of New Champions, Deluxe Edition",
       "platform": "PS4",
@@ -326101,23 +326015,6 @@
       ]
     },
     {
-      "id": "UP1003-CUSA07384_00-W2NCDELUXEBUNDLE",
-      "title": "Wolfenstein® II: The New Colossus™ Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202010/0619/NoR53KV5vGgwUhDMU8oIOO9y.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1003-CUSA07384_00-W2NCDELUXEBUNDLE",
-      "priceUSD": 59.99,
-      "originalPriceUSD": 59.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
       "id": "UB0313-CUSA51389_00-0354375431713134",
       "title": "Vagrus - The Riven Realms",
       "platform": "PS4",
@@ -326128,25 +326025,6 @@
       "onSale": false,
       "discount": 0,
       "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP4312-PPSA30909_00-0535633274794412",
-      "title": "Gemz Burst Avatar Bundle",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202507/2122/aa261008a1b9f1dffccb73c6b91988723a522941cc624bd8.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA30909_00-0535633274794412",
-      "priceUSD": 6.99,
-      "originalPriceUSD": 6.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -326211,13 +326089,13 @@
       ]
     },
     {
-      "id": "UP4312-CUSA48627_00-0090207021126445",
-      "title": "Gemz Double Game Bundle",
+      "id": "UP4312-CUSA48627_00-0216127168364812",
+      "title": "Gemz 6 Avatar Bundle",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202412/1805/9730576aa9ea94dc5725e140e9801b9f1c4799a9e052b0e4.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA48627_00-0090207021126445",
-      "priceUSD": 7.99,
-      "originalPriceUSD": 7.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202407/1822/0ad613b14b6fe4ac64e4a8d20c87f65479c5c2254cf7d5ee.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA48627_00-0216127168364812",
+      "priceUSD": 6.99,
+      "originalPriceUSD": 6.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -326230,13 +326108,13 @@
       ]
     },
     {
-      "id": "UP4312-CUSA48627_00-0216127168364812",
-      "title": "Gemz 6 Avatar Bundle",
+      "id": "UP4312-CUSA48627_00-0090207021126445",
+      "title": "Gemz Double Game Bundle",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202407/1822/0ad613b14b6fe4ac64e4a8d20c87f65479c5c2254cf7d5ee.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA48627_00-0216127168364812",
-      "priceUSD": 6.99,
-      "originalPriceUSD": 6.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202412/1805/9730576aa9ea94dc5725e140e9801b9f1c4799a9e052b0e4.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA48627_00-0090207021126445",
+      "priceUSD": 7.99,
+      "originalPriceUSD": 7.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -326285,11 +326163,11 @@
       ]
     },
     {
-      "id": "UP1023-CUSA09130_00-SAKUNADELUXE0000",
-      "title": "Sakuna: Of Rice and Ruin - Digital Deluxe Edition",
+      "id": "UP1023-CUSA17290_00-YSCELCETADELUXE0",
+      "title": "Ys: Memories of Celceta — Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202009/1806/kYq7sniL7aVGal4VMoJmiL10.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1023-CUSA09130_00-SAKUNADELUXE0000",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307cVeVqpxXNSvSdsN0IbRGihrQHMvBADD-DoAHJIXId1AMmHiURuXOPpZX_PEle0DFs65XvOZQUG-dgBl1Kh5CeYgq84S.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1023-CUSA17290_00-YSCELCETADELUXE0",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
       "onSale": false,
@@ -326321,16 +326199,16 @@
       "genres": []
     },
     {
-      "id": "UP4108-CUSA14544_00-BDLDDX0000000000",
-      "title": "Atelier Lulua ~The Scion of Arland~ Digital Deluxe Edition",
+      "id": "UP1023-CUSA09130_00-SAKUNADELUXE0000",
+      "title": "Sakuna: Of Rice and Ruin - Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307Fo-52VS76BnuFoIcWJs1Yxcl7rsX7xUCuHN8JWgvkoAsKFkOd7mEYiY7se7wTgU8H_8fe8ZHi7k6bupa1FZVqQNay9I.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4108-CUSA14544_00-BDLDDX0000000000",
-      "priceUSD": 74.99,
-      "originalPriceUSD": 74.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202009/1806/kYq7sniL7aVGal4VMoJmiL10.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1023-CUSA09130_00-SAKUNADELUXE0000",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
-      "type": "edition",
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -326359,13 +326237,13 @@
       ]
     },
     {
-      "id": "UP1063-CUSA19637_00-DIGITALDELUXE000",
-      "title": "The Legend of Heroes: Trails of Cold Steel IV Digital Deluxe Edition",
+      "id": "UP4108-CUSA14544_00-BDLDDX0000000000",
+      "title": "Atelier Lulua ~The Scion of Arland~ Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1900/gVAjWeXdy9DJwGVfJZEMT2Dx.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1063-CUSA19637_00-DIGITALDELUXE000",
-      "priceUSD": 79.99,
-      "originalPriceUSD": 79.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307Fo-52VS76BnuFoIcWJs1Yxcl7rsX7xUCuHN8JWgvkoAsKFkOd7mEYiY7se7wTgU8H_8fe8ZHi7k6bupa1FZVqQNay9I.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4108-CUSA14544_00-BDLDDX0000000000",
+      "priceUSD": 74.99,
+      "originalPriceUSD": 74.99,
       "onSale": false,
       "discount": 0,
       "type": "edition",
@@ -326397,13 +326275,13 @@
       ]
     },
     {
-      "id": "UP2660-CUSA23291_00-DISJUNCTIONBUNDL",
-      "title": "Disjunction - Digital Deluxe Edition",
+      "id": "UP9000-CUSA08966_00-DAYSGONEDGDELUXE",
+      "title": "Days Gone Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202012/0911/p1JVnlcxQf2oQI7qC2gMfz8n.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2660-CUSA23291_00-DISJUNCTIONBUNDL",
-      "priceUSD": 17.99,
-      "originalPriceUSD": 17.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202011/1206/dREhjM5ezzlBvWjMXKGmX0UW.png",
+      "url": "https://store.playstation.com/es-cr/product/UP9000-CUSA08966_00-DAYSGONEDGDELUXE",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
       "onSale": false,
       "discount": 0,
       "type": "edition",
@@ -326416,13 +326294,32 @@
       ]
     },
     {
-      "id": "UP4415-CUSA31488_00-RIMWORLDDELUXE01",
-      "title": "RimWorld Console Edition - Digital Deluxe",
+      "id": "UP9000-CUSA11834_00-CGDIGITALDELUXE0",
+      "title": "Concrete Genie Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202206/0114/nn77e9mMsmevQfHbOU0Jdv1Z.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4415-CUSA31488_00-RIMWORLDDELUXE01",
-      "priceUSD": 54.99,
-      "originalPriceUSD": 54.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202011/1319/OAfdktSY0lt4WJhTyMVeX6Xe.png",
+      "url": "https://store.playstation.com/es-cr/product/UP9000-CUSA11834_00-CGDIGITALDELUXE0",
+      "priceUSD": 37.89,
+      "originalPriceUSD": 37.89,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP2660-CUSA23291_00-DISJUNCTIONBUNDL",
+      "title": "Disjunction - Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202012/0911/p1JVnlcxQf2oQI7qC2gMfz8n.png",
+      "url": "https://store.playstation.com/es-cr/product/UP2660-CUSA23291_00-DISJUNCTIONBUNDL",
+      "priceUSD": 17.99,
+      "originalPriceUSD": 17.99,
       "onSale": false,
       "discount": 0,
       "type": "edition",
@@ -326452,13 +326349,66 @@
       "genres": []
     },
     {
-      "id": "UP9000-CUSA08966_00-DAYSGONEDGDELUXE",
-      "title": "Days Gone Digital Deluxe Edition",
+      "id": "UP2047-CUSA12289_00-SHENMUEIII000DDE",
+      "title": "Shenmue III - Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202011/1206/dREhjM5ezzlBvWjMXKGmX0UW.png",
-      "url": "https://store.playstation.com/es-cr/product/UP9000-CUSA08966_00-DAYSGONEDGDELUXE",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
+      "imageUrl": "https://image.api.playstation.com/cdn/UP2047/CUSA12289_00/tw5LLduOXaUfEoLhcS5Zg0uxqvfstQOt.png",
+      "url": "https://store.playstation.com/es-cr/product/UP2047-CUSA12289_00-SHENMUEIII000DDE",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP3887-CUSA07244_00-BOUNDLESSUSDDLXU",
+      "title": "BOUNDLESS DIGITAL DELUXE EDITION UPGRADE",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307xsaoYJ4cfKXwtjb5e76f-5Mj1HZpTtyPFI7QX9MW7mwk1vBWwMUt-kD4UDFK8OsBKDUDIrTJM_FfmRuPOxQjsU_glXy.png",
+      "url": "https://store.playstation.com/es-cr/product/UP3887-CUSA07244_00-BOUNDLESSUSDDLXU",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP1001-CUSA04552_00-0000000000000012",
+      "title": "XCOM® 2 Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP1001/CUSA04552_00/mLuW25SWbmJS7Ov1eXODEwRO24WbCtso.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1001-CUSA04552_00-0000000000000012",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
+    },
+    {
+      "id": "UP4415-CUSA31488_00-RIMWORLDDELUXE01",
+      "title": "RimWorld Console Edition - Digital Deluxe",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202206/0114/nn77e9mMsmevQfHbOU0Jdv1Z.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4415-CUSA31488_00-RIMWORLDDELUXE01",
+      "priceUSD": 54.99,
+      "originalPriceUSD": 54.99,
       "onSale": false,
       "discount": 0,
       "type": "edition",
@@ -326509,32 +326459,13 @@
       ]
     },
     {
-      "id": "UP3887-CUSA07244_00-BOUNDLESSUSDDLXU",
-      "title": "BOUNDLESS DIGITAL DELUXE EDITION UPGRADE",
+      "id": "UP0292-CUSA09406_00-WEHAPPYFEWDD0000",
+      "title": "We Happy Few - Digital Deluxe Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307xsaoYJ4cfKXwtjb5e76f-5Mj1HZpTtyPFI7QX9MW7mwk1vBWwMUt-kD4UDFK8OsBKDUDIrTJM_FfmRuPOxQjsU_glXy.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3887-CUSA07244_00-BOUNDLESSUSDDLXU",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP1001-CUSA04552_00-0000000000000012",
-      "title": "XCOM® 2 Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1001/CUSA04552_00/mLuW25SWbmJS7Ov1eXODEwRO24WbCtso.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1001-CUSA04552_00-0000000000000012",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0292/CUSA09406_00/f2G6MHMT1EwQ14xSiDTmiHSPeXmKP4K5.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0292-CUSA09406_00-WEHAPPYFEWDD0000",
+      "priceUSD": 79.99,
+      "originalPriceUSD": 79.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -326543,101 +326474,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP2047-CUSA12289_00-SHENMUEIII000DDE",
-      "title": "Shenmue III - Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP2047/CUSA12289_00/tw5LLduOXaUfEoLhcS5Zg0uxqvfstQOt.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2047-CUSA12289_00-SHENMUEIII000DDE",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP0031-CUSA48540_00-TH2SCDXEDITION00",
-      "title": "Touhou Spell Carnival Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202410/0417/ac39ad9795ce20956a8bd3c2369d1acc9498f4a8f4815a40.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0031-CUSA48540_00-TH2SCDXEDITION00",
-      "priceUSD": 69.99,
-      "originalPriceUSD": 69.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP1023-CUSA12154_00-DIGITALDELUXE000",
-      "title": "Fate/EXTELLA LINK — Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1023/CUSA12154_00/HOsqRjah87ZBEhyW79LYJFhudwumoeFO.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1023-CUSA12154_00-DIGITALDELUXE000",
-      "priceUSD": 59.99,
-      "originalPriceUSD": 59.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0031-CUSA32283_00-DELUXEEDITION000",
-      "title": "Dusk Diver 2 Digital Deluxe Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202208/1000/vX58K3p7o7oGUx0MX1EqMd3y.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0031-CUSA32283_00-DELUXEEDITION000",
-      "priceUSD": 64.99,
-      "originalPriceUSD": 64.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-PPSA01507_00-EDITIONGOLD00000",
-      "title": "IMMORTALS FENYX RISING - GOLD EDITION PS4 & PS5",
-      "platform": "PS5/PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1708/gHqfdbC3nqbuUbi27L9yCCFs.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-PPSA01507_00-EDITIONGOLD00000",
-      "priceUSD": 59.99,
-      "originalPriceUSD": 59.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "aventura",
-        "rpg",
-        "edicion"
-      ]
     },
     {
       "id": "UP0031-CUSA52731_00-CALAMITYBUNDLEDX",
@@ -326773,6 +326609,25 @@
       ]
     },
     {
+      "id": "UP1063-CUSA19637_00-DIGITALDELUXE000",
+      "title": "The Legend of Heroes: Trails of Cold Steel IV Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1900/gVAjWeXdy9DJwGVfJZEMT2Dx.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1063-CUSA19637_00-DIGITALDELUXE000",
+      "priceUSD": 79.99,
+      "originalPriceUSD": 79.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP4382-CUSA11250_00-GRIPDIGITALDELUX",
       "title": "GRIP Digital Deluxe",
       "platform": "PS4",
@@ -326780,6 +326635,25 @@
       "url": "https://store.playstation.com/es-cr/product/UP4382-CUSA11250_00-GRIPDIGITALDELUX",
       "priceUSD": 49.99,
       "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP3168-CUSA10493_00-KBDIGITALDELUXE0",
+      "title": "Kabounce Digital Deluxe",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP3168/CUSA10493_00/XJZmIlbVByYaKe36r6jlVQYdY0AFQwmH.png",
+      "url": "https://store.playstation.com/es-cr/product/UP3168-CUSA10493_00-KBDIGITALDELUXE0",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 19.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -326809,13 +326683,13 @@
       "genres": []
     },
     {
-      "id": "UP1681-CUSA08685_00-LOSTGRIMOIREDEMO",
-      "title": "Lost Grimoires: Stolen Kingdom Demo",
+      "id": "UP0102-CUSA04513_00-DEADRISINGTRIPLE",
+      "title": "Dead Rising Triple Pack",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP1681/CUSA08685_00/JGC2nDE7YWfKDuBCIBVTVmIiLWSZhJK4.png",
-      "url": "https://store.playstation.com/es-cr/product/UP1681-CUSA08685_00-LOSTGRIMOIREDEMO",
-      "priceUSD": 0,
-      "originalPriceUSD": 0,
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0102/CUSA04513_00/rcxUwiWG95H5PTxPsqsXub1PdG7M2o8Q.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0102-CUSA04513_00-DEADRISINGTRIPLE",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
       "type": "full-game",
@@ -326824,25 +326698,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP2251-CUSA41714_00-0957403344202670",
-      "title": "Demonschool - Artbook Bundle",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202511/0800/0790454f0014899405be1749a9e4658438784e64af37fd9b.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2251-CUSA41714_00-0957403344202670",
-      "priceUSD": 28.99,
-      "originalPriceUSD": 28.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP9000-PPSA01342_00-DEMONSSOULSDX000",
@@ -326863,42 +326718,6 @@
         "accion",
         "edicion"
       ]
-    },
-    {
-      "id": "UP9000-PPSA01342_00-DEMONSSOULS00000",
-      "title": "Demon’s Souls",
-      "platform": "PS5",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/rnd/202011/1717/GemRaOZaCMhGxQ9dRhnQQyT5.png",
-      "url": "https://store.playstation.com/es-cr/product/UP9000-PPSA01342_00-DEMONSSOULS00000",
-      "priceUSD": 63.19,
-      "originalPriceUSD": 63.19,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": [
-        "accion"
-      ]
-    },
-    {
-      "id": "UP0102-CUSA04513_00-DEADRISINGTRIPLE",
-      "title": "Dead Rising Triple Pack",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP0102/CUSA04513_00/rcxUwiWG95H5PTxPsqsXub1PdG7M2o8Q.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0102-CUSA04513_00-DEADRISINGTRIPLE",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
     },
     {
       "id": "UP0700-CUSA10410_00-CODEVEINDELUXEED",
@@ -326933,25 +326752,6 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
-    },
-    {
-      "id": "UP2535-CUSA28148_00-SUPERZANGYURASET",
-      "title": "Super Zangyura Edición de lujo",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202202/0106/PysinpUTkGLOZcRf5CrfJYBC.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2535-CUSA28148_00-SUPERZANGYURASET",
-      "priceUSD": 28.99,
-      "originalPriceUSD": 28.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
     },
     {
       "id": "UP4695-CUSA11410_00-INSANEROBOTSUSDL",
@@ -326990,23 +326790,21 @@
       "genres": []
     },
     {
-      "id": "UP3616-CUSA23319_00-5318867972083792",
-      "title": "Tyd wag vir Niemand - Edición de Lujo",
+      "id": "UP0001-CUSA04459_00-WD2GOLDEDITION00",
+      "title": "Watch Dogs 2 - Gold Edition",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2814/nVLiZ0HU0jB82ZyVxDq7UimL.png",
-      "url": "https://store.playstation.com/es-cr/product/UP3616-CUSA23319_00-5318867972083792",
-      "priceUSD": 14.99,
-      "originalPriceUSD": 14.99,
+      "imageUrl": "https://image.api.playstation.com/cdn/UP0001/CUSA04459_00/y8TeaM5QNY5bdsi9nNY2WPUAeJ9FeY6I.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA04459_00-WD2GOLDEDITION00",
+      "priceUSD": 79.99,
+      "originalPriceUSD": 79.99,
       "onSale": false,
       "discount": 0,
-      "type": "edition",
+      "type": "full-game",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
+      "isBundle": false,
+      "genres": []
     },
     {
       "id": "UP4389-CUSA08548_00-WRECKFESTCE000US",
@@ -327016,6 +326814,25 @@
       "url": "https://store.playstation.com/es-cr/product/UP4389-CUSA08548_00-WRECKFESTCE000US",
       "priceUSD": 49.99,
       "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "EP2696-CUSA54859_00-0570634867264348",
+      "title": "Candivity: Complete Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202507/1007/71e496cc308ecc881d037be40d905e9c3cdc666d2670c211.png",
+      "url": "https://store.playstation.com/es-cr/product/EP2696-CUSA54859_00-0570634867264348",
+      "priceUSD": 8.99,
+      "originalPriceUSD": 8.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -327157,194 +326974,6 @@
       ]
     },
     {
-      "id": "UP2844-CUSA28273_00-3724739114551596",
-      "title": "Paper Dolls 2 Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202201/2605/60yoUPrsjcoXJGeqfCNic9L8.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2844-CUSA28273_00-3724739114551596",
-      "priceUSD": 34.99,
-      "originalPriceUSD": 34.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-CUSA08600_00-TC2GOLD200000000",
-      "title": "The Crew® 2 Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202106/1607/BfevxYujMvsVNJaY0SZJM0cq.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA08600_00-TC2GOLD200000000",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2715-CUSA06522_00-IG2BUNDLEPS4US00",
-      "title": "Industry Giant 2 - Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP2715/CUSA06522_00/ZctHPQIXJpMk5xAdYqfTaLSJROWD1pHf.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2715-CUSA06522_00-IG2BUNDLEPS4US00",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2833-CUSA46531_00-0070889208425555",
-      "title": "Astro Miner: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202506/1112/8bfe5aa459572822bef292a2ab18d492a1d565781dafa03b.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA46531_00-0070889208425555",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 5.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2833-CUSA50597_00-0302600653153316",
-      "title": "Uboat Attack: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202504/1010/6dda8df01d3542874f0a3163c3c0c489c23150918636f583.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA50597_00-0302600653153316",
-      "priceUSD": 8.99,
-      "originalPriceUSD": 8.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2833-CUSA46686_00-0295598310645843",
-      "title": "Golf Guys: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202504/2913/56d758cb281cedf2d8919aa713f74ceae377da627eb32bba.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA46686_00-0295598310645843",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 5.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-CUSA05218_00-FHGOLD0000000000",
-      "title": "FOR HONOR - Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1221/f10c3b88866cf438d85186e83d4a0ebe830bb9ef5685afd5.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA05218_00-FHGOLD0000000000",
-      "priceUSD": 59.99,
-      "originalPriceUSD": 59.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2070-CUSA14687_00-SNOOKER000000002",
-      "title": "Snooker 19 Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307nn3H4JVfb0L4AXRoCK1wbuGRgW1eK7K_PS64MgYgm8E1kLsGitwaTW_c_LSGPg5P83q6R6XDUMOqGL7tf9fSZYuBLMp.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2070-CUSA14687_00-SNOOKER000000002",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "full-game",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": false,
-      "genres": []
-    },
-    {
-      "id": "UP2833-CUSA46352_00-0927670963287403",
-      "title": "Johnny Trigger: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202504/0111/11cc448c9aae9ddbf92af71b5d8f4ddbe21b97dffd4fbbe6.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA46352_00-0927670963287403",
-      "priceUSD": 17.99,
-      "originalPriceUSD": 17.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP2833-CUSA46629_00-0791566268440260",
-      "title": "Mob Control: Gold Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202504/2312/86aeb5858ebc9dda418349e63e40b8da206c15a36710317c.png",
-      "url": "https://store.playstation.com/es-cr/product/UP2833-CUSA46629_00-0791566268440260",
-      "priceUSD": 5.99,
-      "originalPriceUSD": 5.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP1001-CUSA01401_00-BLLEGENDARY00000",
       "title": "Borderlands Legendary Collection",
       "platform": "PS4",
@@ -327440,6 +327069,44 @@
       ]
     },
     {
+      "id": "UP2535-CUSA28148_00-SUPERZANGYURASET",
+      "title": "Super Zangyura Edición de lujo",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202202/0106/PysinpUTkGLOZcRf5CrfJYBC.png",
+      "url": "https://store.playstation.com/es-cr/product/UP2535-CUSA28148_00-SUPERZANGYURASET",
+      "priceUSD": 28.99,
+      "originalPriceUSD": 28.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP3616-CUSA23319_00-5318867972083792",
+      "title": "Tyd wag vir Niemand - Edición de Lujo",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2814/nVLiZ0HU0jB82ZyVxDq7UimL.png",
+      "url": "https://store.playstation.com/es-cr/product/UP3616-CUSA23319_00-5318867972083792",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 14.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP9000-PPSA01411_00-MARVELSSMMDDE000",
       "title": "Marvel's Spider-Man: Miles Morales Edición Definitiva",
       "platform": "PS5/PS4",
@@ -327515,21 +327182,23 @@
       ]
     },
     {
-      "id": "UP5541-CUSA15915_00-DELUXEBUNDLE0001",
-      "title": "Edición Deluxe de SAMURAI SHODOWN",
+      "id": "UP0692-CUSA03091_00-MANIGARDENDELUXE",
+      "title": "Edición Deluxe de Manifold Garden",
       "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/cdn/UP5541/CUSA15915_00/WOXBNb2P7PK0MHynQ4BSxFjgs4LmwZOo.png",
-      "url": "https://store.playstation.com/es-cr/product/UP5541-CUSA15915_00-DELUXEBUNDLE0001",
-      "priceUSD": 79.99,
-      "originalPriceUSD": 79.99,
+      "imageUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307-VODuvAWfAkSb_08w9MljmfsloReAGwBGMvQcU0fRqEy8FzyQmixQ91Uul_Z5TsSafZd1T1sdDW_W6S5R1ET6ceUCiu.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0692-CUSA03091_00-MANIGARDENDELUXE",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
       "onSale": false,
       "discount": 0,
-      "type": "full-game",
+      "type": "edition",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
-      "isBundle": false,
-      "genres": []
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
     },
     {
       "id": "EP5609-CUSA48965_00-0693089106793084",
@@ -327549,6 +327218,23 @@
       "genres": [
         "edicion"
       ]
+    },
+    {
+      "id": "UP5541-CUSA15915_00-DELUXEBUNDLE0001",
+      "title": "Edición Deluxe de SAMURAI SHODOWN",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP5541/CUSA15915_00/WOXBNb2P7PK0MHynQ4BSxFjgs4LmwZOo.png",
+      "url": "https://store.playstation.com/es-cr/product/UP5541-CUSA15915_00-DELUXEBUNDLE0001",
+      "priceUSD": 79.99,
+      "originalPriceUSD": 79.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "full-game",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": false,
+      "genres": []
     },
     {
       "id": "UP2514-PPSA01736_00-PLANCODELUXE0000",
@@ -327581,25 +327267,6 @@
       "onSale": false,
       "discount": 0,
       "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
-      "id": "UP0001-CUSA01810_00-THEDIVISIONDE000",
-      "title": "Tom Clancy’s The Division - Definitive Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202601/2122/27f21f2c9e1f0d2c18e9449e931c4fcffa49fecd279b452a.png",
-      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA01810_00-THEDIVISIONDE000",
-      "priceUSD": 49.99,
-      "originalPriceUSD": 49.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "edition",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -327759,25 +327426,6 @@
       ]
     },
     {
-      "id": "UP5325-CUSA15500_00-0588235476808339",
-      "title": "BDSM: Big Drunk Satanic Massacre — Deluxe Bundle",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/1216/a46748b931879fb716ab02dc517989864a445f663c84bb56.png",
-      "url": "https://store.playstation.com/es-cr/product/UP5325-CUSA15500_00-0588235476808339",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP1470-CUSA17979_00-KAZEWILDBUNDLEUS",
       "title": "Kaze and The Wild Masks - Deluxe Edition",
       "platform": "PS4",
@@ -327788,6 +327436,25 @@
       "onSale": false,
       "discount": 0,
       "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP5325-CUSA15500_00-0588235476808339",
+      "title": "BDSM: Big Drunk Satanic Massacre — Deluxe Bundle",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202602/1216/a46748b931879fb716ab02dc517989864a445f663c84bb56.png",
+      "url": "https://store.playstation.com/es-cr/product/UP5325-CUSA15500_00-0588235476808339",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
@@ -327857,6 +327524,25 @@
       "url": "https://store.playstation.com/es-cr/product/UP0006-CUSA15080_00-STARWARSTRIPBUND",
       "priceUSD": 89.99,
       "originalPriceUSD": 89.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP1507-CUSA10547_00-EARTHFALLDELUXE0",
+      "title": "Earthfall™ Deluxe",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/cdn/UP1507/CUSA10547_00/cLpANrbfgcRZXPC5QWkoUuCxFHcx3h7w.png",
+      "url": "https://store.playstation.com/es-cr/product/UP1507-CUSA10547_00-EARTHFALLDELUXE0",
+      "priceUSD": 29.99,
+      "originalPriceUSD": 29.99,
       "onSale": false,
       "discount": 0,
       "type": "bundle",
@@ -328110,6 +327796,25 @@
       "genres": []
     },
     {
+      "id": "UP2533-CUSA33728_00-TWDPAYBAKEDITION",
+      "title": "The Walking Dead: Saints & Sinners – Chapter 2: Retribution - Payback Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202301/1902/nFpJq40Tuw8y9wnTeDTZ1aMB.png",
+      "url": "https://store.playstation.com/es-cr/product/UP2533-CUSA33728_00-TWDPAYBAKEDITION",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 9.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP2070-CUSA02579_00-BUNDLE01COMPLETE",
       "title": "Ironcast: Edición Completa",
       "platform": "PS4",
@@ -328148,6 +327853,25 @@
       ]
     },
     {
+      "id": "UP8522-CUSA48868_00-000000000AGTSCE2",
+      "title": "Against the Storm - Edición Completa",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2411/11b72b432a970b85a734b8509efc480b188c40283ba9a4a3.png",
+      "url": "https://store.playstation.com/es-cr/product/UP8522-CUSA48868_00-000000000AGTSCE2",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
       "id": "UP0700-CUSA10093_00-SAOFBCOMPLETE000",
       "title": "Edición completa de SWORD ART ONLINE: FATAL BULLET",
       "platform": "PS4",
@@ -328163,6 +327887,25 @@
       "ageRating": "",
       "isBundle": false,
       "genres": []
+    },
+    {
+      "id": "UP0001-CUSA01810_00-THEDIVISIONDE000",
+      "title": "Tom Clancy’s The Division - Definitive Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202601/2122/27f21f2c9e1f0d2c18e9449e931c4fcffa49fecd279b452a.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0001-CUSA01810_00-THEDIVISIONDE000",
+      "priceUSD": 49.99,
+      "originalPriceUSD": 49.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
     },
     {
       "id": "UP1470-CUSA08129_00-8BITINVADEUSDE00",
@@ -329355,11 +329098,11 @@
       ]
     },
     {
-      "id": "UP4312-CUSA45294_00-0025733210437698",
+      "id": "UP4312-PPSA18684_00-0169283096358746",
       "title": "Double Play Game Bundle",
-      "platform": "PS4",
+      "platform": "PS5",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202312/1422/8fc8e0b54022288a1bf469483ab3b0ab5b78bb4bc55ff4df.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA45294_00-0025733210437698",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA18684_00-0169283096358746",
       "priceUSD": 7.99,
       "originalPriceUSD": 7.99,
       "onSale": false,
@@ -329374,11 +329117,11 @@
       ]
     },
     {
-      "id": "UP4312-PPSA18684_00-0169283096358746",
+      "id": "UP4312-CUSA45294_00-0025733210437698",
       "title": "Double Play Game Bundle",
-      "platform": "PS5",
+      "platform": "PS4",
       "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202312/1422/8fc8e0b54022288a1bf469483ab3b0ab5b78bb4bc55ff4df.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4312-PPSA18684_00-0169283096358746",
+      "url": "https://store.playstation.com/es-cr/product/UP4312-CUSA45294_00-0025733210437698",
       "priceUSD": 7.99,
       "originalPriceUSD": 7.99,
       "onSale": false,
@@ -330479,25 +330222,6 @@
       ]
     },
     {
-      "id": "UP4040-CUSA11461_00-CONTROLUEBUNDLE0",
-      "title": "Control Ultimate Edition",
-      "platform": "PS4",
-      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/2111/hvVTsd8akckaGtN2eZ3yIuwc.png",
-      "url": "https://store.playstation.com/es-cr/product/UP4040-CUSA11461_00-CONTROLUEBUNDLE0",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "type": "bundle",
-      "releaseDate": "",
-      "comingSoon": false,
-      "ageRating": "",
-      "isBundle": true,
-      "genres": [
-        "edicion"
-      ]
-    },
-    {
       "id": "UP4040-PPSA01949_00-CONTROLUEPS50000",
       "title": "CONTROL Ultimate Edition",
       "platform": "PS5/PS4",
@@ -330514,6 +330238,25 @@
       "isBundle": false,
       "genres": [
         "accion"
+      ]
+    },
+    {
+      "id": "UP4040-CUSA11461_00-CONTROLUEBUNDLE0",
+      "title": "Control Ultimate Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202008/2111/hvVTsd8akckaGtN2eZ3yIuwc.png",
+      "url": "https://store.playstation.com/es-cr/product/UP4040-CUSA11461_00-CONTROLUEBUNDLE0",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
       ]
     },
     {
@@ -330584,6 +330327,25 @@
       "onSale": false,
       "discount": 0,
       "type": "bundle",
+      "releaseDate": "",
+      "comingSoon": false,
+      "ageRating": "",
+      "isBundle": true,
+      "genres": [
+        "edicion"
+      ]
+    },
+    {
+      "id": "UP0031-CUSA32283_00-DELUXEEDITION000",
+      "title": "Dusk Diver 2 Digital Deluxe Edition",
+      "platform": "PS4",
+      "imageUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202208/1000/vX58K3p7o7oGUx0MX1EqMd3y.png",
+      "url": "https://store.playstation.com/es-cr/product/UP0031-CUSA32283_00-DELUXEEDITION000",
+      "priceUSD": 64.99,
+      "originalPriceUSD": 64.99,
+      "onSale": false,
+      "discount": 0,
+      "type": "edition",
       "releaseDate": "",
       "comingSoon": false,
       "ageRating": "",
