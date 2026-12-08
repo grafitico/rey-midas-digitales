@@ -1396,12 +1396,24 @@ async function cuentaNueva(req, res, body) {
 // Últimos correos de PlayStation de un buzón @reymidascr.com: código o enlace
 // de verificación. Solo mensajes de Sony de los últimos 7 días.
 async function correoLeer(req, res, body) {
-  await requireStaff(req);
+  const staff = await requireStaff(req);
   const local = cleanLocal(body.correo);
   if (!local) return res.status(400).json({ error: `Solo se pueden leer correos @${MAIL_DOMAIN}.` });
   const r = readSonyMail(local);
   if (!r.exists) return res.status(404).json({ error: `No encontré el buzón ${local}@${MAIL_DOMAIN} en el hosting (ni el correo comodín ${CATCHALL_LOCAL}@${MAIL_DOMAIN}).` });
-  res.status(200).json({ correo: `${local}@${MAIL_DOMAIN}`, mensajes: r.messages });
+  // Seguridad (08/12/2026): el asistente no ve correos de cambio de
+  // contraseña (con ese enlace o código se puede tomar la cuenta PSN); el
+  // admin sí.
+  const mensajes = staff.assistant ? r.messages.map(soloVerificacion) : r.messages;
+  res.status(200).json({ correo: `${local}@${MAIL_DOMAIN}`, mensajes });
+}
+
+const CAMBIO_CLAVE_RE = /reset|password|passwd|contrase|restablec|recuper|forgot|olvid/i;
+export function soloVerificacion(m) {
+  if (CAMBIO_CLAVE_RE.test(m.asunto || "") || (m.enlaces || []).some(u => CAMBIO_CLAVE_RE.test(u))) {
+    return { ...m, codigos: [], enlaces: [], oculto: "Correo de cambio de contraseña: solo lo ve el admin en el panel." };
+  }
+  return m;
 }
 
 // Diagnóstico sin cambios: ¿cPanel responde y se ven los buzones?

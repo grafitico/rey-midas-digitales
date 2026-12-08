@@ -54,6 +54,15 @@
   web solo usa service_role; antes app_users y purchases tenían RLS apagado).
   `verifyToken` compara la firma en tiempo constante. Todo `makeSessionToken`
   de un admin nuevo tiene que pasar por la verificación en dos pasos.
+  (08/12/2026) El asistente ya no ve correos de cambio de contraseña en
+  `correo-leer` (`soloVerificacion` en api/purchases.js: sin enlaces ni
+  códigos; el admin sí) y sus tokens nuevos duran 30 días. IP real:
+  `deploy/.htaccess` manda `X-RM-Peer` (quién se conectó a Apache) y
+  `clientIp` solo cree `cf-connecting-ip` si esa conexión es de Cloudflare
+  (`esDeCloudflare`, rangos oficiales; si Cloudflare publica rangos nuevos,
+  sumarlos ahí). Diagnóstico: `https://reymidascr.com/api/analytics?ip`.
+  Los avisos de Compras (cuentas sin códigos, canjes corregidos) van plegados
+  (`aviso-plegable`): se abren tocando el título.
 - DNS: el dominio usa los servidores de **Cloudflare** (no los de Banahosting);
   los registros se cambian en dash.cloudflare.com, no en el editor de zonas de
   cPanel.

@@ -58,7 +58,7 @@ import crypto from "crypto";
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { handleError, readJson, signPayload, verifyToken, verifyPassword, requireAssistant } from "./_lib.js";
+import { handleError, readJson, signPayload, verifyToken, verifyPassword, requireAssistant, clientIp } from "./_lib.js";
 
 const ORIGINS = new Set(["https://searcade.reymidascr.com"]);
 // El cuerpo de una consulta tiene tope de 1 MB (server/app.mjs) y el base64
@@ -376,7 +376,7 @@ const iguales = (a, b) => {
 // Intentos fallidos por IP: 5 cada 15 minutos (en memoria, sin temporizadores).
 const FALLOS = new Map();
 const VENTANA = 15 * 60 * 1000, MAX_FALLOS = 5;
-const ipDe = (req) => String(req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim();
+const ipDe = (req) => clientIp(req);
 function bloqueado(ip) {
   const ahora = Date.now();
   for (const [k, v] of FALLOS) if (ahora - v.desde > VENTANA) FALLOS.delete(k);

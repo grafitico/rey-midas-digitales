@@ -307,7 +307,7 @@ export async function requireAdmin(req) {
 // token deja de servir al instante. Solo lo aceptan las acciones que llaman a
 // requireStaff (ver api/purchases.js).
 export const ASSISTANT_SCOPE = "asistente";
-const ASSISTANT_DAYS = 90;
+const ASSISTANT_DAYS = 30; // 90 hasta el 08/12/2026
 
 export function makeAssistantToken(accessId) {
   const now = Math.floor(Date.now() / 1000);
@@ -356,10 +356,35 @@ export async function readJson(req) {
 }
 
 // ---- Límites de uso (en memoria del proceso) ----
-// IP real del cliente: detrás de Cloudflare viene en cf-connecting-ip.
+// IP real del cliente. Detrás de Cloudflare viene en cf-connecting-ip, pero
+// ese encabezado lo puede inventar cualquiera que le pegue directo al hosting
+// (sin pasar por Cloudflare). Apache anota quién se conectó de verdad en
+// X-RM-Peer (deploy/.htaccess; pisa lo que mande el cliente): solo si esa
+// conexión es de Cloudflare se cree cf-connecting-ip; si no, vale la del que
+// se conectó. Sin X-RM-Peer (local, pruebas) queda como antes. (08/12/2026)
+const CF_V4 = ["173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22", "141.101.64.0/18",
+  "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22", "198.41.128.0/17",
+  "162.158.0.0/15", "104.16.0.0/13", "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22"];
+const CF_V6 = ["2400:cb00", "2606:4700", "2803:f800", "2405:b500", "2405:8100", "2c0f:f248"]; // /32
+const ip4num = ip => ip.split(".").reduce((n, x) => n * 256 + Number(x), 0);
+export function esDeCloudflare(ip) {
+  ip = String(ip || "").trim().toLowerCase().replace(/^::ffff:/, "");
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) {
+    const n = ip4num(ip);
+    return CF_V4.some(c => { const [b, bits] = c.split("/"); const size = 2 ** (32 - Number(bits)); return Math.floor(n / size) === Math.floor(ip4num(b) / size); });
+  }
+  if (!ip.includes(":")) return false;
+  const g = ip.split(":");
+  const pre = `${(g[0] || "").padStart(4, "0")}:${(g[1] || "").padStart(4, "0")}`;
+  if (CF_V6.some(p => pre === p.split(":").map(x => x.padStart(4, "0")).join(":"))) return true;
+  return /^2a06:98c[0-7]$/.test(pre.slice(0, 9)); // 2a06:98c0::/29
+}
 export function clientIp(req) {
   const h = req.headers || {};
-  return String(h["cf-connecting-ip"] || String(h["x-forwarded-for"] || "").split(",")[0] || req.socket?.remoteAddress || "?").trim();
+  const cf = String(h["cf-connecting-ip"] || "").trim();
+  const peer = String(h["x-rm-peer"] || "").trim();
+  if (peer && /^[0-9a-f.:]+$/i.test(peer)) return esDeCloudflare(peer) && cf ? cf : peer.replace(/^::ffff:/i, "");
+  return String(cf || String(h["x-forwarded-for"] || "").split(",")[0] || req.socket?.remoteAddress || "?").trim();
 }
 
 // Límite por IP (por minuto y por hora) y global por hora. check(ip) devuelve
