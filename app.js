@@ -10979,7 +10979,7 @@ function invBuildAccounts() {
       || String(c?.created_at || "").slice(0, 10);
     acc.haystack = normalizeSearch([
       acc.email, acc.game, acc.region, c?.notas || "",
-      ...acc.sales.map(s => [s.game_name, s.app_users?.full_name, s.app_users?.email,
+      ...acc.sales.map(s => [s.game_name, s.games || "", s.app_users?.full_name, s.app_users?.email,
         s.app_users?.customer_number ? fmtClientId(s.app_users.customer_number) : ""].join(" ")),
     ].join(" "));
     accounts.push(acc);
@@ -11259,12 +11259,30 @@ function renderInventory() {
 // (sin contar el titular, que ya se ve en la ficha).
 function invExtrasQueCoinciden(a, compiled) {
   if (!compiled?.length) return [];
-  return juegosDeNotas(a.cuenta?.notas)
+  return invJuegosDeCuenta(a)
     .filter(j => invTitleKey(j) !== invTitleKey(a.game) && textMatchesQuery(j, compiled));
 }
-// Texto de juego de una cuenta: titular, juegos del bundle y su código.
+// Todos los juegos de una cuenta: los de sus notas ("Juegos: …") y los de la
+// lista "Juegos incluidos" de cada venta (muchas cuentas viejas los tienen
+// solo ahí). Sin "(Game)", tamaños ni repetidos.
+function invJuegosDeCuenta(a) {
+  if (a._juegos) return a._juegos;
+  const vistos = new Set([invTitleKey(a.game)].filter(Boolean));
+  const out = [];
+  const lineas = [...juegosDeNotas(a.cuenta?.notas),
+    ...(a.sales || []).flatMap(s => [s.game_name, ...String(s.games || "").split(/\r?\n/)])];
+  for (const l of lineas) {
+    const j = String(l || "").split("|")[0].replace(/\s*\((?:game|juego)\)\s*$/i, "").trim();
+    const k = invTitleKey(j);
+    if (!j || !k || vistos.has(k)) continue;
+    vistos.add(k);
+    out.push(j);
+  }
+  return (a._juegos = out);
+}
+// Texto de juego de una cuenta: titular, todos sus juegos y su código de bundle.
 function invGameText(a) {
-  return [a.game, ...juegosDeNotas(a.cuenta?.notas), a.bundleId].filter(Boolean).join(" ");
+  return [a.game, ...invJuegosDeCuenta(a), a.bundleId].filter(Boolean).join(" ");
 }
 // Cupos libres de una cuenta, listos para mostrar: [{ k, n, espera }].
 // `espera`: la secundaria que se vende después de las principales.
