@@ -3647,7 +3647,13 @@ function bundleCardHTML(b, type = "nintendo") {
     : `${placeholderHTML()}`;
   const firstGame = b.games && b.games[0] ? b.games[0].name : "";
   const hasDual = b.priceCRC_principal !== undefined || b.priceCRC_secundaria !== undefined;
-  const priceRows = hasDual ? `
+  const pub = type !== "nintendo" ? bundlePrecioPublico(b, type) : null;
+  const priceRows = pub ? `
+      <div class="price-row${pub.modo === "secundaria" ? " secundaria" : ""}">
+        <span class="price-tag">${pub.label}</span>
+        <span class="price-value">${formatCRC(pub.precio)}</span>
+      </div>
+  ` : hasDual ? `
     ${b.priceCRC_principal != null ? `
       <div class="price-row">
         <span class="price-tag">Principal</span>
@@ -3671,12 +3677,12 @@ function bundleCardHTML(b, type = "nintendo") {
       <div class="card-image">
         ${cover}
         <span class="badge-platform">${badges[type]}</span>
-        ${b.discountPct ? `<span class="badge-discount">−${b.discountPct}%</span>` : ""}
+        ${b.discountPct && pub?.modo !== "secundaria" ? `<span class="badge-discount">−${b.discountPct}%</span>` : ""}
         ${bundleShareButtonHTML(b, type, "card-share-btn")}
       </div>
       <div class="card-body">
         <div class="card-title">${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</div>
-        ${b.discountPct ? `<div class="card-offer">Ahorra un ${b.discountPct}%</div>` : ""}
+        ${pub?.modo === "secundaria" ? `<div class="card-offer bundle-solo-sec">Solo queda ${pub.label === "Segundo plano" ? "el Segundo plano" : "la secundaria"}</div>` : b.discountPct ? `<div class="card-offer">Ahorra un ${b.discountPct}%</div>` : ""}
         <div class="bundle-meta">
           <span>${b.games?.length || 0} juegos</span>
           ${b.totalSize ? `<span>&middot; ${escapeHtml(b.totalSize)}</span>` : ""}
@@ -3738,12 +3744,23 @@ async function renderBundle(id, type = "nintendo") {
 
   // Bundles PS/Xbox tienen 2 precios (principal/secundaria), Nintendo tiene 1.
   const hasDual = b.priceCRC_principal !== undefined || b.priceCRC_secundaria !== undefined;
-  const priceForMsg = hasDual
+  const pub = type !== "nintendo" ? bundlePrecioPublico(b, type) : null;
+  const priceForMsg = pub ? pub.precio : hasDual
     ? (b.priceCRC_principal || b.priceCRC_secundaria)
     : b.priceCRC;
-  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id} (${b.games?.length || 0} juegos por ${formatCRC(priceForMsg)}). ¿Sigue disponible?`);
+  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id}${pub?.modo === "secundaria" ? ` en ${pub.label.toUpperCase()}` : ""} (${b.games?.length || 0} juegos por ${formatCRC(priceForMsg)}). ¿Sigue disponible?`);
 
-  const priceBlock = hasDual ? `
+  const priceBlock = pub ? `
+    <div class="price-options">
+      <div class="price-card ${pub.modo}">
+        <div class="price-label">${pub.modo === "secundaria" ? (type === "xbox" ? "Segundo plano" : "Cuenta Secundaria") : "Cuenta Principal"}</div>
+        <div class="price-amount">${formatCRC(pub.precio)}</div>
+        <div class="price-note">${pub.modo === "secundaria"
+          ? `Solo queda ${type === "xbox" ? "el Segundo plano" : "la secundaria"} · jugás con internet, desde la cuenta que te damos`
+          : "Juega con tu cuenta personal · Solo para una consola · No necesita internet"}</div>
+      </div>
+    </div>
+  ` : hasDual ? `
     <div class="price-options">
       ${b.priceCRC_principal != null ? `
         <div class="price-card principal">
@@ -3773,7 +3790,7 @@ async function renderBundle(id, type = "nintendo") {
       <div class="product-grid">
         <div class="product-image">
           ${cover}
-          ${b.discountPct ? `<span class="badge-discount badge-discount-lg">−${b.discountPct}%</span>` : ""}
+          ${b.discountPct && pub?.modo !== "secundaria" ? `<span class="badge-discount badge-discount-lg">−${b.discountPct}%</span>` : ""}
           ${bundleShareButtonHTML(b, type, "product-share-btn bundle-share-btn")}
         </div>
         <div class="product-info">
@@ -3781,7 +3798,7 @@ async function renderBundle(id, type = "nintendo") {
           <h1>${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</h1>
           <p class="product-desc">Cuenta ${escapeHtml(src.platform)} con los siguientes juegos preinstalados. Total: ${b.games?.length || 0} juegos${b.totalSize ? ` &middot; ${escapeHtml(b.totalSize)}` : ""}.</p>
 
-          ${b.discountPct ? `
+          ${b.discountPct && pub?.modo !== "secundaria" ? `
             <div class="bundle-offer">
               <span class="bundle-offer-pct">🔥 Ahorra un ${b.discountPct}%</span>
               <span class="bundle-offer-note">Oferta por tiempo limitado y única</span>
@@ -3790,11 +3807,10 @@ async function renderBundle(id, type = "nintendo") {
 
           ${priceBlock}
 
-          ${(type === "ps" || type === "xbox") && Number(b.priceCRC_principal ?? b.priceCRC) > 0 ? `
+          ${(type === "ps" || type === "xbox") && pub?.modo === "principal" && Number(b.priceCRC_principal ?? b.priceCRC) > 0 ? `
             <div class="bundle-carrito">
               <button type="button" class="cta" id="bundleAddBtn">🛒 Agregar al carrito (Principal · ${formatCRC(Number(b.priceCRC_principal ?? b.priceCRC))})</button>
               <div class="cart-entrega" id="bundleEntrega"></div>
-              <p class="bundle-carrito-nota">Por la tienda el bundle se vende como cuenta principal. ¿Querés ${type === "xbox" ? "el Segundo plano? Pedilo" : "la secundaria? Pedila"} por WhatsApp.</p>
             </div>` : ""}
           <div class="bundle-cta-row">
             <a class="cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${waMsg}" target="_blank" rel="noopener">
@@ -3822,7 +3838,7 @@ async function renderBundle(id, type = "nintendo") {
       </div>
     </section>
   `;
-  if (type === "ps" || type === "xbox") montarBundleCarrito(b);
+  if ((type === "ps" || type === "xbox") && pub?.modo === "principal") montarBundleCarrito(b);
 }
 
 // Bundle de la web en el carrito: id "bundle:BPS005" (Xbox "bundle:BXB001"), solo principal.
@@ -5075,6 +5091,25 @@ let comboInventoryPromise = null;
 function bundleLleno(b) {
   const id = String(b?.id || "").toUpperCase();
   return comboBundlesEnlazados.has(id) && !comboBundles[id];
+}
+// Bundles PS/Xbox (10/12/2026): se publican SOLO con la principal. Cuando a
+// su cuenta enlazada ya no le quedan principales pero sí la secundaria
+// (`sec` en el inventario del servidor), se publican como secundaria.
+const BUNDLE_SEC_PCT = 0.55; // secundaria sin precio cargado: 55 % de la principal (lo que venían costando)
+function bundleSoloSecundaria(b) {
+  const inv = comboBundles[String(b?.id || "").toUpperCase()];
+  return !!inv && inv.sec > 0 && !Object.entries(inv).some(([k, n]) => k !== "sec" && n > 0);
+}
+function bundleSecCRC(b) {
+  const s = Number(b?.priceCRC_secundaria);
+  if (s > 0) return s;
+  const p = Number(b?.priceCRC_principal ?? b?.priceCRC);
+  return p > 0 ? Math.max(1000, Math.round(p * BUNDLE_SEC_PCT / 100) * 100) : null;
+}
+// Lo que se muestra de un bundle PS/Xbox: un solo precio (principal o secundaria).
+function bundlePrecioPublico(b, type) {
+  if (bundleSoloSecundaria(b)) return { modo: "secundaria", precio: bundleSecCRC(b), label: type === "xbox" ? "Segundo plano" : "Secundaria" };
+  return { modo: "principal", precio: b.priceCRC_principal ?? b.priceCRC, label: "Principal" };
 }
 // Espera el inventario como mucho `ms` (si tarda, la página sale igual).
 function inventarioListo(ms = 3000) {
@@ -7629,11 +7664,14 @@ const BUNDLE_RUTAS = { nintendo: "nintendo", ps: "ps-bundle", xbox: "xbox-bundle
 const BUNDLE_PLAT = { nintendo: "Switch", ps: "PS5/PS4", xbox: "Xbox" };
 function bundleShareButtonHTML(b, type = "nintendo", extraClass = "") {
   const hasDual = b.priceCRC_principal !== undefined || b.priceCRC_secundaria !== undefined;
-  const pri = hasDual ? b.priceCRC_principal : b.priceCRC;
+  const pub = type !== "nintendo" ? bundlePrecioPublico(b, type) : null;
+  // PS/Xbox: un solo precio en la ficha (principal, o secundaria si es lo único que queda).
+  const pri = pub ? (pub.modo === "principal" ? pub.precio : null) : hasDual ? b.priceCRC_principal : b.priceCRC;
+  const secShare = pub ? (pub.modo === "secundaria" ? pub.precio : null) : hasDual ? b.priceCRC_secundaria : null;
   const titulo = b.title || `Bundle ${b.id}`;
   const juegos = (b.games || []).map(g => g.name).filter(Boolean).join(" | ");
   return `
-    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(`${location.origin}/${BUNDLE_RUTAS[type] || "nintendo"}/${encodeURIComponent(b.id)}`)}" data-share-title="${escapeAttr(titulo)}" data-share-price="${escapeAttr(pri != null ? formatCRC(pri) : "")}" data-share-sec="${escapeAttr(hasDual && b.priceCRC_secundaria != null ? formatCRC(b.priceCRC_secundaria) : "")}" data-share-sec-label="${type === "xbox" ? "Segundo plano" : ""}" data-share-img="${escapeAttr(b.coverUrl || "")}" data-share-plat="${escapeAttr(BUNDLE_PLAT[type] || "")}" data-share-desc="${escapeAttr(b.discountPct ? String(b.discountPct) : "")}" data-share-juegos="${escapeAttr(juegos)}" aria-label="Compartir ${escapeAttr(titulo)}" title="Compartir">
+    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(`${location.origin}/${BUNDLE_RUTAS[type] || "nintendo"}/${encodeURIComponent(b.id)}`)}" data-share-title="${escapeAttr(titulo)}" data-share-price="${escapeAttr(pri != null ? formatCRC(pri) : "")}" data-share-sec="${escapeAttr(secShare != null ? formatCRC(secShare) : "")}" data-share-sec-label="${type === "xbox" ? "Segundo plano" : ""}" data-share-img="${escapeAttr(b.coverUrl || "")}" data-share-plat="${escapeAttr(BUNDLE_PLAT[type] || "")}" data-share-desc="${escapeAttr(b.discountPct && pub?.modo !== "secundaria" ? String(b.discountPct) : "")}" data-share-juegos="${escapeAttr(juegos)}" aria-label="Compartir ${escapeAttr(titulo)}" title="Compartir">
       ${ICONS.share}
     </button>
   `;
@@ -9267,7 +9305,8 @@ async function renderAdmin() {
               <input name="priceCRC" id="bundlePrice" type="number" min="1000" step="1" required placeholder="25000">
             </label>
             <label>Precio secundaria (₡) — opcional
-              <input name="priceCRC_secundaria" id="bundlePriceSec" type="number" min="1000" step="1" placeholder="13000">
+              <input name="priceCRC_secundaria" id="bundlePriceSec" type="number" min="1000" step="1" placeholder="Vacío = 55 % de la principal">
+              <small class="field-hint">No se publica: la web muestra solo la principal. Se usa cuando a la cuenta del bundle le quede solo la secundaria.</small>
             </label>
           </div>
           <div class="row">
@@ -11670,7 +11709,7 @@ async function pfApplyAccount(email, preferSlot) {
       const xb = esBundleXbox(acc.bundleId);
       const b = (adminBundlesCache[xb ? "xbox" : "ps"] || []).find(x => String(x.id).toUpperCase() === acc.bundleId.toUpperCase());
       const sec = pick?.slot === "sec";
-      const precio = b && (sec ? b.priceCRC_secundaria : (b.priceCRC_principal || b.priceCRC));
+      const precio = b && (sec ? bundleSecCRC(b) : (b.priceCRC_principal || b.priceCRC));
       if (precio) fill("amount", precio);
     } else {
       // Monto que había puesto otra cuenta (bundle): se borra si nadie lo tocó.
@@ -12070,7 +12109,7 @@ function cuentaExtrasEditor(modal) {
     if (!desc) return;
     if (!(pri > 0)) { // sin referencia completa: se borra solo lo que había llenado el panel
       if (desc.dataset.auto && desc.value.trim() === desc.dataset.auto) { desc.value = ""; desc.dataset.auto = ""; }
-      if (sec) sec.placeholder = "Opcional: 6000";
+      if (sec) sec.placeholder = "Vacío = 55 % de la principal";
       return;
     }
     if (precio > 0 && (!desc.value.trim() || desc.value.trim() === desc.dataset.auto)) {
@@ -12371,7 +12410,7 @@ async function openCuentaModal(acc, pre = {}) {
           <label>Precio principal (₡)
             <input name="b_precio" type="number" min="1000" step="1" placeholder="8500">
           </label>
-          <label>Precio secundaria (₡)
+          <label>Precio secundaria (₡) — no se publica
             <input name="b_precio_sec" type="number" min="1000" step="1" placeholder="Opcional: 6000">
           </label>
         </div>

@@ -891,8 +891,16 @@ export async function datosInventario(fresco = false) {
       // El bundle tiene que ser de la plataforma de la cuenta (BXB → Xbox).
       if (!bundleId || (a.fam === "Xbox") !== bundleId.startsWith("BXB")) continue;
       const prin = a.fam === "Xbox" ? { xbox: libres.xbox || 0 } : { ps4: libres.ps4 || 0, ps5: libres.ps5 || 0 };
-      if (!Object.values(prin).some(n => n > 0)) continue;
       const b = bundles[bundleId] || (a.fam === "Xbox" ? { xbox: 0 } : { ps4: 0, ps5: 0 });
+      if (!Object.values(prin).some(n => n > 0)) {
+        // Sin principales: si le queda la secundaria, el bundle se publica
+        // como secundaria (10/12/2026). `sec` solo existe cuando no hay
+        // principales libres (la secundaria espera a las principales).
+        if (!(libres.sec > 0)) continue;
+        b.sec = (b.sec || 0) + libres.sec;
+        bundles[bundleId] = b;
+        continue;
+      }
       for (const [c, n] of Object.entries(prin)) b[c] += n;
       bundles[bundleId] = b;
       porCuenta.push({ correo: a.correo, fam: a.fam, tipo: a.tipo, juego: a.juego, juegos: [], bundleId, libres: prin });

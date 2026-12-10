@@ -266,6 +266,12 @@
   bundle con cuenta "Web: B…", con o sin cupo); la tienda oculta de la lista
   y de su página los enlazados que no están en `bundles` (`bundleLleno` en
   app.js). Los que no tienen cuenta enlazada siguen visibles siempre.
+  Solo principal (10/12/2026): los bundles PS/Xbox se publican con UN precio
+  (`bundlePrecioPublico` en app.js): la principal; cuando a la cuenta enlazada
+  ya no le quedan principales pero sí la secundaria, `inventario-combo` manda
+  `bundles[BPS…] = { ps4: 0, ps5: 0, sec: 1 }` y la tienda lo muestra como
+  secundaria (precio `priceCRC_secundaria`, o 55 % de la principal si no tiene:
+  `bundleSecCRC`), sin descuento ni carrito: se pide por WhatsApp.
   Bundle sin portada (08/12/2026, BPS069): `/api/bundles` (save y
   `publicarBundleNuevo`) pone sola la portada del primer juego conocido
   (`portadaDeJuegos`, con `findCover`) y no repite un juego dos veces.
