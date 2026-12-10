@@ -384,10 +384,9 @@
   cliente (`textoEntrega`), que se puede corregir, copiar o abrir en el
   WhatsApp del cliente. Los códigos no van en el mensaje: se ven en Mis
   compras.
-  En Ventas → Por cuenta y juego, "📉 Conviene reponer" (`invReponerHTML`,
-  `invStockPorJuego`): juegos vendidos 2+ veces en 60 días sin ninguna
-  principal libre (sin cuentas de bundle ni VIP), con la oferta de hoy si hay.
-  "🛒 Conviene comprar ahora" suma la columna "Libres hoy" y pone primero los
-  que no tienen principales libres.
+  "🛒 Conviene comprar ahora" tiene la columna "Libres hoy"
+  (`invStockPorJuego`). El dueño trabaja por pedido: casi nunca compra una
+  licencia antes de que se la paguen, así que no proponer listas de "qué
+  reponer" ni compras por adelantado (10/12/2026: se quitó "Conviene reponer").
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.

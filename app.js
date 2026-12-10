@@ -11022,39 +11022,6 @@ function invStockPorJuego() {
   }
   return map;
 }
-// Juegos que se venden y se quedaron sin principales libres: hay que comprar
-// otra licencia (o avisar que es por pedido).
-function invReponerHTML() {
-  const rows = [...invStockPorJuego().values()].filter(g => g.vendidas >= 2 && !g.pri)
-    .sort((a, b) => b.vendidas - a.vendidas || b.last.localeCompare(a.last));
-  if (!rows.length) return "";
-  const oferta = g => {
-    if (g.fam !== "PlayStation" || !invSaleIndex) return "";
-    let o = invSaleIndex.get(g.key);
-    if (!o) for (const [sk, sv] of invSaleIndex) if (sk.startsWith(g.key + " ")) { o = sv; break; }
-    return o ? `<span class="inv-chip is-free">en oferta: $${o.usd} (−${Math.round((1 - o.usd / o.orig) * 100)}%)</span>` : "";
-  };
-  return `
-    <details class="inv-ofertas inv-reponer" open>
-      <summary>📉 Conviene reponer: ${rows.length} ${rows.length === 1 ? "juego que se vende se quedó" : "juegos que se venden se quedaron"} sin principales libres</summary>
-      <p class="inv-freebreak">Vendidos 2 o más veces en los últimos ${INV_REPONER_DIAS} días y sin ninguna principal libre (sin contar cuentas de bundle ni VIP). Tocá el juego para ver sus cuentas.</p>
-      <div class="sr-tablewrap">
-        <table class="sr-table inv-table">
-          <thead><tr><th>Juego</th><th class="sr-num">Vendidas (${INV_REPONER_DIAS} días)</th><th>Última venta</th><th>Queda</th></tr></thead>
-          <tbody>${rows.slice(0, 15).map(g => `
-            <tr>
-              <td><button type="button" class="inv-gamelink" data-inv-game="${escapeAttr(g.name)}">${escapeHtml(g.name)}</button> <span class="inv-chip">${escapeHtml(g.fam)}</span> ${oferta(g)}</td>
-              <td class="sr-num">${g.vendidas}</td>
-              <td>${escapeHtml(g.last)}</td>
-              <td>${g.sec ? `<span class="inv-chip is-free">${g.sec} ${g.fam === "Xbox" ? "2º plano" : "secundaria"}</span>` : g.secEspera ? `<span class="inv-chip is-warn">${g.secEspera} secundaria (espera)</span>` : `<span class="inv-chip is-full">Nada</span>`}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-      ${rows.length > 15 ? `<p class="inv-more">Y ${rows.length - 15} más.</p>` : ""}
-    </details>`;
-}
-
 function invOfertasHTML() {
   if (!invSaleIndex?.size) return "";
   const desde = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
@@ -11204,7 +11171,7 @@ function renderInventory() {
   const warn = invCuentas === null
     ? `<p class="admin-cofre-warn inv-warn">Para registrar cuentas sin ventas (＋ Cuenta) falta crear la tabla: en Supabase → SQL Editor → New query, pegá <code>migrations/add_cuentas.sql</code> y dale Run.</p>`
     : "";
-  const ofertas = invReponerHTML() + invOfertasHTML();
+  const ofertas = invOfertasHTML();
   if (!list.length) {
     box.innerHTML = warn + ofertas + kpis + `<div class="sr-empty">Ninguna cuenta coincide con esos filtros.</div>`;
     return;
