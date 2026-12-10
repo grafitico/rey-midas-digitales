@@ -10996,6 +10996,65 @@ function invEconomicsChip(a) {
 
 // Los juegos que más se venden (últimos 90 días) y hoy están en oferta en
 // PlayStation: conviene comprar licencias ahora y venderlas a precio normal.
+// Por juego (clave del título + consola): ventas recientes y cupos que se
+// pueden vender ya. No cuenta cuentas de bundle (se venden enteras) ni VIP.
+const INV_REPONER_DIAS = 60;
+function invStockPorJuego() {
+  const desde = new Date(Date.now() - INV_REPONER_DIAS * 86400000).toISOString().slice(0, 10);
+  const map = new Map();
+  for (const a of invAccounts()) {
+    if (a.bundleId || a.vip || a.email === "(sin correo)" || a.family === "Nintendo") continue;
+    const k = invTitleKey(a.game);
+    if (!k) continue;
+    const id = `${k}|${a.family}`;
+    if (!map.has(id)) map.set(id, { key: k, name: a.game, fam: a.family, vendidas: 0, last: "", pri: 0, sec: 0, secEspera: 0, cuentas: 0 });
+    const g = map.get(id);
+    g.cuentas++;
+    for (const s of a.sales) {
+      const d = String(s.purchase_date || "");
+      if (d >= desde) g.vendidas++;
+      if (d > g.last) g.last = d;
+    }
+    for (const l of invCuposLibres(a)) {
+      if (l.k === "sec") { if (l.espera) g.secEspera += l.n; else g.sec += l.n; }
+      else g.pri += l.n;
+    }
+  }
+  return map;
+}
+// Juegos que se venden y se quedaron sin principales libres: hay que comprar
+// otra licencia (o avisar que es por pedido).
+function invReponerHTML() {
+  const rows = [...invStockPorJuego().values()].filter(g => g.vendidas >= 2 && !g.pri)
+    .sort((a, b) => b.vendidas - a.vendidas || b.last.localeCompare(a.last));
+  if (!rows.length) return "";
+  const oferta = g => {
+    if (g.fam !== "PlayStation" || !invSaleIndex) return "";
+    let o = invSaleIndex.get(g.key);
+    if (!o) for (const [sk, sv] of invSaleIndex) if (sk.startsWith(g.key + " ")) { o = sv; break; }
+    return o ? `<span class="inv-chip is-free">en oferta: $${o.usd} (−${Math.round((1 - o.usd / o.orig) * 100)}%)</span>` : "";
+  };
+  return `
+    <details class="inv-ofertas inv-reponer" open>
+      <summary>📉 Conviene reponer: ${rows.length} ${rows.length === 1 ? "juego que se vende se quedó" : "juegos que se venden se quedaron"} sin principales libres</summary>
+      <p class="inv-freebreak">Vendidos 2 o más veces en los últimos ${INV_REPONER_DIAS} días y sin ninguna principal libre (sin contar cuentas de bundle ni VIP). Tocá el juego para ver sus cuentas.</p>
+      <div class="sr-tablewrap">
+        <table class="sr-table inv-table">
+          <thead><tr><th>Juego</th><th class="sr-num">Vendidas (${INV_REPONER_DIAS} días)</th><th>Última venta</th><th>Queda</th></tr></thead>
+          <tbody>${rows.slice(0, 15).map(g => `
+            <tr>
+              <td><button type="button" class="inv-gamelink" data-inv-game="${escapeAttr(g.name)}">${escapeHtml(g.name)}</button> <span class="inv-chip">${escapeHtml(g.fam)}</span> ${oferta(g)}</td>
+              <td class="sr-num">${g.vendidas}</td>
+              <td>${escapeHtml(g.last)}</td>
+              <td>${g.sec ? `<span class="inv-chip is-free">${g.sec} ${g.fam === "Xbox" ? "2º plano" : "secundaria"}</span>` : g.secEspera ? `<span class="inv-chip is-warn">${g.secEspera} secundaria (espera)</span>` : `<span class="inv-chip is-full">Nada</span>`}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      ${rows.length > 15 ? `<p class="inv-more">Y ${rows.length - 15} más.</p>` : ""}
+    </details>`;
+}
+
 function invOfertasHTML() {
   if (!invSaleIndex?.size) return "";
   const desde = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
@@ -11020,17 +11079,20 @@ function invOfertasHTML() {
     // Lo que rinde la licencia completa vendida a precio NORMAL (después de la oferta).
     const p = principalCRC(o.orig, o.platform), sec = secundariaCRC(o.orig, o.platform);
     const rinde = (ps5Only ? 2 : 4) * p + sec;
-    rows.push({ ...v, o, costo, ahorro: costoNormal - costo, rinde, ps5Only });
+    rows.push({ ...v, key: k, o, costo, ahorro: costoNormal - costo, rinde, ps5Only });
   }
   if (!rows.length) return "";
-  rows.sort((a, b) => b.n - a.n || b.ahorro - a.ahorro);
+  const stock = invStockPorJuego();
+  // Primero lo que no tiene cupos: comprar en oferta lo que ya sobra no apura.
+  const sinCupo = r => (stock.get(`${r.key}|PlayStation`)?.pri ? 1 : 0);
+  rows.sort((a, b) => sinCupo(a) - sinCupo(b) || b.n - a.n || b.ahorro - a.ahorro);
   return `
     <details class="inv-ofertas" open>
       <summary>🛒 Conviene comprar ahora: ${rows.length} ${rows.length === 1 ? "juego que vendés está" : "juegos que vendés están"} en oferta en PlayStation</summary>
       <p class="inv-freebreak">Comprá las licencias durante la oferta y vendelas cuando termine, a precio normal. "Rinde" = la licencia vendida completa (${"4 primarias + secundaria"}, o 2 + secundaria si es solo PS5) con los precios normales de la tienda.</p>
       <div class="sr-tablewrap">
         <table class="sr-table inv-table">
-          <thead><tr><th>Juego</th><th class="sr-num">Vendidas (90 días)</th><th class="sr-num">Licencia hoy</th><th class="sr-num">Ahorrás</th><th class="sr-num">Rinde</th></tr></thead>
+          <thead><tr><th>Juego</th><th class="sr-num">Vendidas (90 días)</th><th class="sr-num">Licencia hoy</th><th class="sr-num">Ahorrás</th><th class="sr-num">Rinde</th><th class="sr-num">Libres hoy</th></tr></thead>
           <tbody>${rows.slice(0, 15).map(r => `
             <tr>
               <td>${escapeHtml(r.o.title)} <span class="inv-chip">${escapeHtml(r.o.platform)}</span> <span class="inv-chip is-free">−${Math.round((1 - r.o.usd / r.o.orig) * 100)}%</span></td>
@@ -11038,6 +11100,10 @@ function invOfertasHTML() {
               <td class="sr-num">$${r.o.usd} · ${escapeHtml(formatCRC(r.costo))}</td>
               <td class="sr-num">${escapeHtml(formatCRC(r.ahorro))}</td>
               <td class="sr-num sr-crc">${escapeHtml(formatCRC(r.rinde))}</td>
+              <td class="sr-num">${(() => {
+                const st = stock.get(`${r.key}|PlayStation`);
+                return st?.pri ? `<span class="inv-chip">${st.pri} ${st.pri === 1 ? "principal" : "principales"}</span>` : `<span class="inv-chip is-warn">0 · reponer</span>`;
+              })()}</td>
             </tr>`).join("")}
           </tbody>
         </table>
@@ -11138,7 +11204,7 @@ function renderInventory() {
   const warn = invCuentas === null
     ? `<p class="admin-cofre-warn inv-warn">Para registrar cuentas sin ventas (＋ Cuenta) falta crear la tabla: en Supabase → SQL Editor → New query, pegá <code>migrations/add_cuentas.sql</code> y dale Run.</p>`
     : "";
-  const ofertas = invOfertasHTML();
+  const ofertas = invReponerHTML() + invOfertasHTML();
   if (!list.length) {
     box.innerHTML = warn + ofertas + kpis + `<div class="sr-empty">Ninguna cuenta coincide con esos filtros.</div>`;
     return;
