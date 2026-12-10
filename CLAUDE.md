@@ -395,5 +395,8 @@
   …?" para corregirla; avisa si algún juego es solo de PS5. Con "Publicar en
   Bundles" muestra lo que valen los juegos sueltos y llena el descuento contra
   eso (el dueño lo pone a ojo: solo si el campo está vacío o lo llenó el panel).
+  Las ediciones vienen con `isBundle` en los catálogos (FC 27 Ultimate, Forza
+  Standard): se sugieren igual. Si a un juego le falta el precio, la suma no
+  se usa y el descuento no se llena solo.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
