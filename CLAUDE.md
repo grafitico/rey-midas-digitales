@@ -369,5 +369,20 @@
   (`syncCanjeMonto`, sin pregunta) y `canjes-con-monto` ya no pide nada:
   corrige solo las que encuentre al abrir Compras y el panel avisa cuáles.
   Un canje de verdad va sin monto.
+- **Panel más rápido (10/12/2026):** arriba de Admin → Compras está
+  "🔎 ¿Lo tengo?" (`ltRender`): busca el juego en las cuentas y en los juegos
+  de sus bundles y muestra los cupos libres, cada uno con su botón para
+  vender (`invSellSlot`). El buscador de Ventas → Por cuenta y juego, el
+  campo "Cuenta vendida (juego o correo)" de la venta y "¿Lo tengo?" usan la
+  búsqueda de la tienda (`textMatchesQuery`: "spiderman", "gow 2", "gta").
+  Ese campo acepta escribir el juego, pero la venta solo se guarda con un
+  correo. Al escribir el juego titular sin cuenta elegida, se ofrecen las
+  cuentas con cupo (`pfGameHint`). En ＋ Cuenta, el Juego sugiere nombres
+  del catálogo (`cuentaJuegoAutocompletar`; en Xbox lee xbox-catalog.json
+  completo) y avisa si ya hay cuentas del mismo juego con cupos libres
+  (`invCuentasConCupoDe`). Al guardar una venta sale el mensaje para el
+  cliente (`textoEntrega`), que se puede corregir, copiar o abrir en el
+  WhatsApp del cliente. Los códigos no van en el mensaje: se ven en Mis
+  compras.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.

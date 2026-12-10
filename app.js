@@ -3249,6 +3249,21 @@ function searchCatalog(q) {
     .map(x => x.g);
 }
 
+// Lo mismo que la búsqueda de la tienda pero sobre cualquier texto (el panel:
+// cuentas, juegos de un bundle). "spiderman", "gow 2", "re 4" o "gta"
+// encuentran aunque el texto no sea idéntico ni esté en el mismo orden.
+function textMatchesQuery(text, compiled) {
+  return searchTextMatches(searchText(text), compiled);
+}
+// Igual, con el texto ya pasado por searchText (para listas largas).
+function searchTextMatches(t, compiled) {
+  if (!compiled?.length) return true;
+  if (!t) return false;
+  const words = t.split(" ");
+  const squashed = t.replace(/ /g, "");
+  return compiled.every(alts => alts.some(seq => seq.every(tok => tokenMatches(tok, words, squashed))));
+}
+
 function busquedaTitleHTML(term, n) {
   // Los juegos de Switch se venden en bundles (no están en este catálogo):
   // enlace para buscar lo mismo ahí.
@@ -8756,6 +8771,24 @@ async function renderAdmin() {
       </div>
 
       <div class="admin-panel" data-panel="compras" role="tabpanel" hidden>
+      <section class="lotengo" aria-label="¿Lo tengo? Buscar cupos libres de un juego">
+        <div class="lotengo-bar">
+          <label class="af-field af-term">
+            <span>🔎 ¿Lo tengo?</span>
+            <input id="loTengoQ" type="search" placeholder="Escribí el juego que te piden: gta, spiderman 2, fc 26…" autocomplete="off">
+          </label>
+          <label class="af-field">
+            <span>Consola</span>
+            <select id="loTengoFam">
+              <option value="">Todas</option>
+              <option value="PlayStation">PlayStation</option>
+              <option value="Xbox">Xbox</option>
+              <option value="Nintendo">Nintendo</option>
+            </select>
+          </label>
+        </div>
+        <div id="loTengoRes" class="lotengo-res" hidden></div>
+      </section>
       <div id="dosPasosAviso" class="canjes-revisar" hidden></div>
       <div id="codigosAgotados" class="canjes-revisar" hidden></div>
       <div id="canjesRevisar" class="canjes-revisar" hidden></div>
@@ -8809,8 +8842,8 @@ async function renderAdmin() {
             </label>
           </div>
           <div class="pf-acc-field">
-            <label>Email de la cuenta vendida
-              <input name="account_email" id="pfAccountEmail" type="text" required autocomplete="off" placeholder="Escribí para buscar una cuenta que ya vendiste">
+            <label>Cuenta vendida (juego o correo)
+              <input name="account_email" id="pfAccountEmail" type="text" required autocomplete="off" placeholder="Escribí el juego (gta, fc 26…) o el correo de la cuenta">
             </label>
             <div id="pfAccountSuggest" class="pf-acc-suggest" hidden></div>
           </div>
@@ -8821,6 +8854,7 @@ async function renderAdmin() {
           <label>Nombre del juego titular
             <input name="game_name" type="text" placeholder="Ej: God of War Ragnarök">
           </label>
+          <div id="pfGameHint" class="pf-game-hint" hidden></div>
           <label>Juegos incluidos en la cuenta
             <textarea name="games" rows="4" placeholder="Uno por línea"></textarea>
           </label>
@@ -8854,6 +8888,7 @@ async function renderAdmin() {
           </label>
           <button type="submit">Guardar compra</button>
           <p id="purchaseFormStatus" class="form-status"></p>
+          <div id="pfEntregaMsg" class="pf-entrega" hidden></div>
         </form>
 
         <div class="admin-list">
@@ -9305,6 +9340,7 @@ async function renderAdmin() {
   setupSalesReport();
   setupInventory();
   setupPurchaseAccountPicker();
+  setupLoTengo();
   setupClientSearch();
   setupPurchaseClientPicker();
   setupOcultos();
@@ -10649,6 +10685,7 @@ function invTitleKey(t) {
 let invPsIndex = null; // Map: clave del título → Set de plataformas ("PS4", "PS5", "PS5/PS4")
 let invPriceIndex = null; // Map: clave del título → precio NORMAL más bajo en USD (para estimar el costo)
 let invSaleIndex = null; // Map: clave del título → oferta de hoy { title, platform, usd, orig } (la más barata)
+let invCatalogPs = null; // juegos de ps-catalog.json (para sugerir nombres al registrar una cuenta)
 async function invLoadPsIndex() {
   if (invPsIndex) return invPsIndex;
   let games = fullCatalogRaw?.ps?.length ? fullCatalogRaw.ps : null;
@@ -10681,6 +10718,7 @@ async function invLoadPsIndex() {
   for (const g of games) addSale(g);
   for (const g of allGames || []) if (/PS/.test(g.platform || "")) addSale(g);
   invSaleIndex = sales;
+  invCatalogPs = games;
   for (const g of games) if (!g.isBundle) add(g.title, String(g.platform || "").trim(), regular(g));
   for (const g of allGames || []) if (/PS/.test(g.platform || "")) add(g.title, String(g.platform).trim(), regular(g));
   invPsIndex = idx;
@@ -11010,6 +11048,7 @@ function invOfertasHTML() {
 function invFilterState() {
   return {
     q: normalizeSearch(document.getElementById("invQ").value.trim()),
+    qc: compileSearch(document.getElementById("invQ").value.trim()),
     view: document.getElementById("invView").value,
     fam: document.getElementById("invFam").value,
     state: document.getElementById("invState").value,
@@ -11044,7 +11083,7 @@ function renderInventory() {
   let list = invAccounts().filter(a => {
     if (f.fam && a.family !== f.fam) return false;
     if (f.region && (a.region || "").toLowerCase() !== f.region.toLowerCase()) return false;
-    if (f.q && !a.haystack.includes(f.q)) return false;
+    if (f.q && !a.haystack.includes(f.q) && !textMatchesQuery(a.haystack, f.qc)) return false;
     if (f.state === "libres" && !a.freeTotal) return false;
     if (f.state === "llenas" && a.freeTotal) return false;
     if (f.state === "ps4" && !a.free.ps4) return false;
@@ -11062,6 +11101,8 @@ function renderInventory() {
   });
   // Lo vendido en el rango elegido (o en total si no hay rango).
   for (const a of list) {
+    // Bundle: qué juego de los que trae coincidió con la búsqueda (si no es el titular).
+    a.matchExtras = f.q && !textMatchesQuery(a.game, f.qc) ? invExtrasQueCoinciden(a, f.qc) : [];
     const rs = ranged ? a.sales.filter(inRange) : a.sales;
     a.count = rs.length;
     a.crc = rs.reduce((t, s) => t + invAmount(s), 0);
@@ -11142,6 +11183,32 @@ function renderInventory() {
     `<div class="inv-list">${shown.map(a => invAccountCard(a, ranged ? inRange : null)).join("")}</div>`;
 }
 
+// Juegos de las notas ("Juegos: a | b | c") que coinciden con la búsqueda
+// (sin contar el titular, que ya se ve en la ficha).
+function invExtrasQueCoinciden(a, compiled) {
+  if (!compiled?.length) return [];
+  return juegosDeNotas(a.cuenta?.notas)
+    .filter(j => invTitleKey(j) !== invTitleKey(a.game) && textMatchesQuery(j, compiled));
+}
+// Texto de juego de una cuenta: titular, juegos del bundle y su código.
+function invGameText(a) {
+  return [a.game, ...juegosDeNotas(a.cuenta?.notas), a.bundleId].filter(Boolean).join(" ");
+}
+// Cupos libres de una cuenta, listos para mostrar: [{ k, n, espera }].
+// `espera`: la secundaria que se vende después de las principales.
+function invCuposLibres(a) {
+  if (a.full || a.vip) return [];
+  const order = a.family === "PlayStation" ? ["ps4", "ps5", "pri", "sec"] : a.family === "Nintendo" ? ["full"] : ["pri", "sec"];
+  const out = [];
+  for (const k of order) {
+    const n = a.free?.[k] || 0;
+    if (!n) continue;
+    const espera = k === "sec" && invSlotOptions(a).filter(o => o.slot === "sec").every(o => invSecWaiting(a, o.platform));
+    out.push({ k, n, espera });
+  }
+  return out;
+}
+
 function invSort(arr, sort, nameOf) {
   const byName = (a, b) => nameOf(a).localeCompare(nameOf(b), "es");
   const cmp = {
@@ -11217,6 +11284,7 @@ function invAccountCard(a, inRange) {
           ${a.region ? `<span class="inv-chip">${escapeHtml(a.region)}</span>` : ""}
           ${a.origen === "excel" ? `<span class="inv-chip" title="Cuenta de antes del sistema (importada del Excel)">Anterior (Excel)</span>` : ""}
           ${a.bundleId ? `<span class="inv-chip is-free" title="Se vende en la web como bundle">Bundle web ${escapeHtml(a.bundleId)}</span>` : ""}
+          ${a.matchExtras?.length ? `<span class="inv-chip is-match" title="Coincide con lo que buscaste">🔎 Incluye: ${escapeHtml(a.matchExtras.join(", "))}</span>` : ""}
           ${a.vip ? `<span class="inv-chip is-vip" title="Cuenta de un solo cliente: no se vende a nadie más">⭐ VIP · ${escapeHtml(a.vip)}</span>` : ""}
           ${a.kind === "xbox" ? `<span class="inv-chip">2 cupos</span>` : ""}
           ${a.kind === "nintendo" ? `<span class="inv-chip">Venta única (bundle)</span>` : ""}
@@ -11318,6 +11386,98 @@ async function invSellSlot(ref, slot) {
   showToast("Elegí el cliente y el monto para terminar la venta");
 }
 
+// ===== 🔎 "¿Lo tengo?": cupos libres de un juego, de un vistazo =====
+// Arriba de Compras. Busca en el juego de cada cuenta y en los juegos de sus
+// bundles (notas "Juegos: …"), con la misma búsqueda de la tienda. Cada cupo
+// libre es un botón que abre el formulario con esa cuenta y ese cupo.
+const LT_SLOT = { ps4: "PS4", ps5: "PS5", pri: "Principal", sec: "Secundaria", full: "Completa" };
+function ltSlotName(k, fam) {
+  if (k === "sec" && fam === "Xbox") return "2º plano";
+  if (k === "pri" && fam === "PlayStation") return "Principal (PS4 o PS5)";
+  return LT_SLOT[k] || k;
+}
+// Cuentas cuyo juego (o un juego de su bundle) coincide con lo buscado.
+function invCuentasDeJuego(q, fam = "") {
+  const compiled = compileSearch(q);
+  if (!compiled.length) return [];
+  return invAccounts().filter(a => (!fam || a.family === fam) && a.email !== "(sin correo)" && textMatchesQuery(invGameText(a), compiled))
+    .map(a => ({ a, extras: textMatchesQuery(a.game, compiled) ? [] : invExtrasQueCoinciden(a, compiled), libres: invCuposLibres(a) }));
+}
+function ltRender() {
+  const box = document.getElementById("loTengoRes");
+  const q = document.getElementById("loTengoQ")?.value.trim() || "";
+  const fam = document.getElementById("loTengoFam")?.value || "";
+  if (!box) return;
+  if (searchText(q).length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  if (!invLoaded) {
+    box.innerHTML = `<p class="lt-empty">Cargando cuentas…</p>`;
+    loadInventory().then(ltRender);
+    return;
+  }
+  const hits = invCuentasDeJuego(q, fam);
+  const conCupo = hits.filter(h => h.libres.some(l => !l.espera))
+    .sort((x, y) => y.libres.filter(l => !l.espera).reduce((t, l) => t + l.n, 0) - x.libres.filter(l => !l.espera).reduce((t, l) => t + l.n, 0)
+      || x.extras.length - y.extras.length || String(x.a.game).localeCompare(String(y.a.game), "es"));
+  const soloEspera = hits.filter(h => h.libres.length && h.libres.every(l => l.espera));
+  const llenas = hits.filter(h => !h.libres.length);
+  // Resumen: cuántos cupos hay de cada tipo (sumando PlayStation y Xbox por separado).
+  const tot = new Map();
+  for (const h of hits) for (const l of h.libres) {
+    const k = `${h.a.family}|${l.k}|${l.espera ? 1 : 0}`;
+    tot.set(k, (tot.get(k) || 0) + l.n);
+  }
+  const resumen = [...tot.entries()].sort((x, y) => x[0].localeCompare(y[0])).map(([k, n]) => {
+    const [f, slot, esp] = k.split("|");
+    return `<span class="inv-chip ${esp === "1" ? "is-warn" : "is-free"}">${fam ? "" : `${f === "PlayStation" ? "PS" : f} · `}${escapeHtml(ltSlotName(slot, f))} ×${n}${esp === "1" ? " (después)" : ""}</span>`;
+  }).join(" ");
+  const fila = (h) => {
+    const a = h.a;
+    const botones = h.libres.map(l => l.espera
+      ? `<span class="lt-slot is-wait" title="La secundaria se vende después de las principales (en la ficha de la cuenta podés venderla igual)">${escapeHtml(ltSlotName(l.k, a.family))}${l.n > 1 ? ` ×${l.n}` : ""} · después</span>`
+      : `<button type="button" class="lt-slot" data-lt-sell="${escapeAttr(a.key)}" data-lt-slot="${escapeAttr(l.k)}" title="Vender este cupo">＋ ${escapeHtml(ltSlotName(l.k, a.family))}${l.n > 1 ? ` ×${l.n}` : ""}</button>`).join("");
+    return `<div class="lt-row">
+      <div class="lt-info">
+        <strong>${a.bundleId ? `<span class="inv-bundle-code">${escapeHtml(a.bundleId)}</span> ` : ""}${escapeHtml(a.game || "(sin juego)")}</strong>
+        ${h.extras.length ? `<span class="lt-incluye">🔎 incluye ${escapeHtml(h.extras.join(", "))}</span>` : ""}
+        <span class="inv-email copy-able" data-copy="${escapeAttr(a.email)}">${escapeHtml(a.email)}</span>
+        <span class="lt-meta">${escapeHtml(a.family)}${a.family === "PlayStation" && a.kind !== "psplus" ? (a.unknown ? " · ¿PS4 o PS5?" : a.ps5Only ? " · solo PS5" : " · PS4 y PS5") : ""}${a.region ? ` · ${escapeHtml(a.region)}` : ""}</span>
+      </div>
+      <div class="lt-slots">${botones}</div>
+    </div>`;
+  };
+  const MAX = 12;
+  const lista = [...conCupo, ...soloEspera];
+  box.innerHTML = !hits.length
+    ? `<p class="lt-empty">No hay ninguna cuenta de “${escapeHtml(q)}”${fam ? ` en ${escapeHtml(fam)}` : ""}. <button type="button" class="pc-btn" data-lt-nueva="${escapeAttr(q)}">＋ Registrar una cuenta nueva</button></p>`
+    : `<div class="lt-head">
+        <strong>${conCupo.length ? `✅ Sí: ${conCupo.length} ${conCupo.length === 1 ? "cuenta con cupo" : "cuentas con cupo"}` : "❌ Sin cupos libres para vender ya"}</strong>
+        ${resumen}
+        ${llenas.length ? `<span class="lt-meta">· ${llenas.length} ${llenas.length === 1 ? "llena" : "llenas"}</span>` : ""}
+      </div>
+      ${lista.slice(0, MAX).map(fila).join("")}
+      ${lista.length > MAX ? `<p class="lt-meta">Y ${lista.length - MAX} más: escribí el nombre más completo.</p>` : ""}
+      ${!conCupo.length ? `<p class="lt-empty"><button type="button" class="pc-btn" data-lt-nueva="${escapeAttr(q)}">＋ Registrar una cuenta nueva</button></p>` : ""}`;
+}
+function setupLoTengo() {
+  const input = document.getElementById("loTengoQ");
+  const box = document.getElementById("loTengoRes");
+  if (!input || !box) return;
+  let t = null;
+  input.addEventListener("focus", () => { if (!invLoaded) loadInventory(); }, { once: true });
+  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(ltRender, 180); });
+  input.addEventListener("keydown", e => { if (e.key === "Escape") { input.value = ""; ltRender(); } });
+  document.getElementById("loTengoFam").addEventListener("change", ltRender);
+  box.addEventListener("click", async e => {
+    const b = e.target.closest("[data-lt-sell]");
+    if (b) { invSellSlot(b.dataset.ltSell, b.dataset.ltSlot); return; }
+    const n = e.target.closest("[data-lt-nueva]");
+    if (n) {
+      await openCuentaModal(null, { juego: n.dataset.ltNueva, plataforma: document.getElementById("loTengoFam").value });
+    }
+  });
+}
+
 // ===== Formulario "Cargar nueva compra": cuenta y cupo =====
 let pfAccount = null;       // cuenta existente elegida (de invAccounts) o null
 let pfAccountReq = 0;       // para descartar respuestas viejas
@@ -11357,6 +11517,17 @@ function setupPurchaseAccountPicker() {
   });
   // Cuenta nueva: los cupos dependen del juego y la consola elegidos.
   form.querySelector('[name="game_name"]').addEventListener("change", () => { if (!pfAccount) pfRenderSlots(); });
+  // Empezar por el juego: si todavía no hay cuenta elegida, se ofrecen las que
+  // tienen cupo de ese juego.
+  let tg = null;
+  form.querySelector('[name="game_name"]').addEventListener("input", () => { clearTimeout(tg); tg = setTimeout(pfGameHint, 250); });
+  document.getElementById("pfGameHint").addEventListener("click", e => {
+    const b = e.target.closest("[data-pf-acc]");
+    if (!b) return;
+    input.value = invRef(b.dataset.pfAcc).email;
+    pfApplyAccount(b.dataset.pfAcc);
+    pfGameHint();
+  });
   form.querySelector('[name="platform"]').addEventListener("change", () => {
     fillModalitySelect(form.querySelector('[name="modality"]'), form.querySelector('[name="platform"]').value);
     pfRenderSlots();
@@ -11371,25 +11542,57 @@ function setupPurchaseAccountPicker() {
   });
 }
 
+async function pfGameHint() {
+  const box = document.getElementById("pfGameHint");
+  const form = document.getElementById("purchaseForm");
+  if (!box || !form) return;
+  const q = form.querySelector('[name="game_name"]').value.trim();
+  const cuenta = form.querySelector('[name="account_email"]').value.trim();
+  if (pfAccount || cuenta.includes("@") || searchText(q).length < 3) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!invLoaded) await loadInventory();
+  const fam = invFamKey(form.querySelector('[name="platform"]').value);
+  const hits = invCuentasDeJuego(q, fam).filter(h => !h.a.bundleId && h.libres.some(l => !l.espera)).slice(0, 4);
+  if (!hits.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = `<span class="field-hint">Hay ${hits.length === 1 ? "una cuenta" : "cuentas"} de ese juego con cupo:</span> ` + hits.map(h => `
+    <button type="button" class="pc-btn" data-pf-acc="${escapeAttr(h.a.key)}">${escapeHtml(h.a.email)} · ${h.libres.filter(l => !l.espera).map(l => `${escapeHtml(ltSlotName(l.k, h.a.family))}${l.n > 1 ? ` ×${l.n}` : ""}`).join(", ")}</button>`).join("");
+  box.hidden = false;
+}
+
 async function pfSuggest(text) {
   const box = document.getElementById("pfAccountSuggest");
   const q = normalizeSearch(String(text || "").trim());
   if (q.length < 2) { box.hidden = true; return; }
   if (!invLoaded) await loadInventory();
+  // Por correo (texto tal cual) o por juego, también los de un bundle, con la
+  // búsqueda de la tienda. Primero las que tienen cupo para vender ya y, entre
+  // esas, las de la consola elegida.
+  const compiled = compileSearch(text);
+  const fam = invFamKey(document.querySelector('#purchaseForm [name="platform"]')?.value);
+  const venderYa = a => invCuposLibres(a).some(l => !l.espera);
   const list = invAccounts()
-    .filter(a => normalizeSearch(a.email + " " + a.game + " " + a.bundleId).includes(q))
-    .sort((a, b) => (b.freeTotal > 0) - (a.freeTotal > 0) || a.email.localeCompare(b.email))
-    .slice(0, 8);
+    .filter(a => normalizeSearch(a.email + " " + a.game + " " + a.bundleId).includes(q) || textMatchesQuery(invGameText(a), compiled))
+    .sort((a, b) => venderYa(b) - venderYa(a) || (b.family === fam) - (a.family === fam) || a.email.localeCompare(b.email))
+    .slice(0, 10);
   if (!list.length) {
-    box.innerHTML = `<div class="pf-acc-none">Cuenta nueva: no hay ventas con ese correo.</div>`;
+    box.innerHTML = String(text).includes("@")
+      ? `<div class="pf-acc-none">Cuenta nueva: no hay ventas con ese correo.</div>`
+      : `<div class="pf-acc-none">No hay cuentas de “${escapeHtml(String(text).trim())}”. Si es una cuenta nueva, escribí su correo completo.</div>`;
     box.hidden = false;
     return;
   }
   box.innerHTML = list.map(a => `
     <button type="button" class="pf-acc-opt" data-pf-acc="${escapeAttr(a.key)}">
       <span class="pf-acc-mail">${escapeHtml(a.email)}</span>
-      <span class="pf-acc-game">${a.bundleId ? `${escapeHtml(a.bundleId)} · ` : ""}${escapeHtml(a.game || "(sin juego)")}</span>
-      <span class="inv-chip ${a.freeTotal ? "is-free" : "is-full"}">${a.freeTotal ? `${a.freeTotal} ${a.freeTotal === 1 ? "libre" : "libres"}` : "Llena"}</span>
+      <span class="pf-acc-game">${a.bundleId ? `${escapeHtml(a.bundleId)} · ` : ""}${escapeHtml(a.game || "(sin juego)")}${(() => {
+        const ex = textMatchesQuery(a.game, compiled) ? [] : invExtrasQueCoinciden(a, compiled);
+        return ex.length ? ` · <span class="lt-incluye">incluye ${escapeHtml(ex.join(", "))}</span>` : "";
+      })()}</span>
+      <span class="inv-chip">${escapeHtml(a.family === "PlayStation" ? "PS" : a.family)}</span>
+      ${a.vip ? `<span class="inv-chip is-vip">⭐ VIP · ${escapeHtml(a.vip)}</span>` : (() => {
+        const libres = invCuposLibres(a);
+        return libres.length ? libres.map(l => `<span class="inv-chip ${l.espera ? "is-warn" : "is-free"}">${escapeHtml(ltSlotName(l.k, a.family))}${l.n > 1 ? ` ×${l.n}` : ""}${l.espera ? " · después" : ""}</span>`).join("")
+          : `<span class="inv-chip is-full">Llena</span>`;
+      })()}
     </button>`).join("");
   box.hidden = false;
 }
@@ -11505,6 +11708,8 @@ function pfRenderSlots() {
   const form = document.getElementById("purchaseForm");
   if (!box || !form) return;
   const email = form.querySelector('[name="account_email"]').value.trim();
+  const gh = document.getElementById("pfGameHint");
+  if (gh && pfAccount) { gh.hidden = true; gh.innerHTML = ""; }
   if (!email && !pfAccount) { box.hidden = true; box.innerHTML = ""; return; }
   const acc = pfAccount || pfVirtualAccount(form);
   const platform = form.querySelector('[name="platform"]').value;
@@ -11590,6 +11795,114 @@ function pfSlotTaken(email, platform, modality) {
   return "";
 }
 
+
+// ===== Juego de una cuenta: nombres del catálogo y aviso de cuentas con cupo =====
+// Elegir el nombre exacto del catálogo hace que los cupos salgan bien (PS4 y
+// PS5 o solo PS5) y no quede "¿PS4 o PS5? sin identificar".
+const invTitulos = { PlayStation: null, Xbox: null };
+async function invTitulosCatalogo(fam) {
+  if (!(fam in invTitulos)) return [];
+  if (invTitulos[fam]) return invTitulos[fam];
+  let games = [];
+  if (fam === "Xbox") {
+    // El archivo completo: lo que la tienda tiene en memoria puede venir filtrado.
+    try { games = (await (await fetch("/xbox-catalog.json")).json())?.games || []; } catch { games = []; }
+    if (!games.length) games = fullCatalogRaw?.xbox || [];
+    games = [...games, ...(allGames || []).filter(g => /xbox/i.test(g.platform || ""))];
+  } else {
+    await invLoadPsIndex();
+    games = [...(invCatalogPs || []), ...(allGames || []).filter(g => /PS/.test(g.platform || ""))];
+  }
+  const vistos = new Map();
+  for (const g of games) {
+    // En PlayStation, "isBundle" son packs de varios juegos; en Xbox marca
+    // ediciones ("Forza Horizon 5 Standard Edition"), que sí se sugieren.
+    if (g.isBundle && fam !== "Xbox") continue;
+    const title = String(g.title || "").replace(/\s+/g, " ").trim();
+    if (!title) continue;
+    const k = title.toLowerCase();
+    if (!vistos.has(k)) vistos.set(k, { title, st: searchText(title), plats: new Set() });
+    const pl = String(g.platform || "").trim();
+    if (pl) vistos.get(k).plats.add(pl);
+  }
+  return (invTitulos[fam] = [...vistos.values()]);
+}
+function invTitulosQueCoinciden(lista, q, max = 8) {
+  const compiled = compileSearch(q);
+  if (!compiled.length) return [];
+  const out = [];
+  for (const x of lista) if (searchTextMatches(x.st, compiled)) out.push(x);
+  return out.map(x => ({ x, r: searchRank({ title: x.title }, q) }))
+    .sort((a, b) => a.r - b.r || a.x.title.length - b.x.title.length || a.x.title.localeCompare(b.x.title, "es"))
+    .slice(0, max).map(o => o.x);
+}
+// Cuentas de la misma consola con ese juego (titular o dentro de un bundle)
+// que todavía tienen cupos para vender ya.
+function invCuentasConCupoDe(juego, fam) {
+  const key = invTitleKey(juego);
+  if (!invLoaded || key.length < 3) return [];
+  return invAccounts()
+    .filter(a => a.family === fam && (invTitleKey(a.game) === key || juegosDeNotas(a.cuenta?.notas).some(j => invTitleKey(j) === key)))
+    .map(a => ({ a, libres: invCuposLibres(a).filter(l => !l.espera) }))
+    .filter(h => h.libres.length);
+}
+function cuentaJuegoAutocompletar(modal, { nueva, alElegir }) {
+  const input = modal.querySelector('[name="juego"]');
+  const box = modal.querySelector(".cuenta-juego-suggest");
+  const plat = modal.querySelector('[name="plataforma"]');
+  const dup = modal.querySelector(".cuenta-dup-hint");
+  if (!input || !box) return;
+  let t = null, req = 0, tocado = false;
+  const syncDup = () => {
+    if (!dup) return;
+    const hits = invCuentasConCupoDe(input.value, plat.value);
+    dup.hidden = !hits.length;
+    if (!hits.length) { dup.innerHTML = ""; return; }
+    dup.innerHTML = `⚠ Ya tenés ${hits.length === 1 ? "una cuenta" : `${hits.length} cuentas`} de este juego con cupos libres: ` +
+      hits.slice(0, 3).map(h => `<b>${escapeHtml(h.a.email)}</b>${h.a.bundleId ? ` (bundle ${escapeHtml(h.a.bundleId)})` : ""} · ${h.libres.map(l => `${escapeHtml(ltSlotName(l.k, h.a.family))}${l.n > 1 ? ` ×${l.n}` : ""}`).join(", ")}`).join(" — ") +
+      `${hits.length > 3 ? ` y ${hits.length - 3} más` : ""}. Revisá si hace falta comprar otra licencia.`;
+  };
+  const sugerir = async () => {
+    const q = input.value.trim();
+    const mio = ++req;
+    const ocultar = () => { box.hidden = true; box.innerHTML = ""; };
+    if (searchText(q).length < 2 || plat.value === "Nintendo") { ocultar(); return; }
+    const lista = await invTitulosCatalogo(plat.value);
+    if (mio !== req) return;
+    const res = invTitulosQueCoinciden(lista, q);
+    // Si ya está escrito exacto, no hace falta la lista.
+    if (!res.length || (res.length === 1 && res[0].title.toLowerCase() === q.toLowerCase())) { ocultar(); return; }
+    box.innerHTML = res.map(x => {
+      const ps = plat.value === "PlayStation";
+      const tipo = ps ? ([...x.plats].some(p => /PS4/.test(p)) ? "PS4 y PS5" : "Solo PS5") : [...x.plats].join(" · ");
+      return `<button type="button" class="pf-acc-opt" data-juego="${escapeAttr(x.title)}">
+        <span class="pf-acc-game cuenta-juego-opt">${escapeHtml(x.title)}</span>
+        ${tipo ? `<span class="inv-chip">${escapeHtml(tipo)}</span>` : ""}
+      </button>`;
+    }).join("");
+    box.hidden = false;
+  };
+  input.addEventListener("input", () => {
+    tocado = true;
+    clearTimeout(t);
+    t = setTimeout(() => { sugerir(); syncDup(); }, 160);
+  });
+  input.addEventListener("focus", () => { if (plat.value !== "Nintendo") invTitulosCatalogo(plat.value); });
+  input.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) { e.stopPropagation(); e.preventDefault(); box.hidden = true; } });
+  input.addEventListener("blur", () => setTimeout(() => { box.hidden = true; }, 180));
+  box.addEventListener("mousedown", e => e.preventDefault()); // que el blur no gane al clic
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-juego]");
+    if (!b) return;
+    input.value = b.dataset.juego;
+    box.hidden = true;
+    syncDup();
+    alElegir?.();
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  plat.addEventListener("change", () => { syncDup(); if (tocado) sugerir(); });
+  if (nueva) syncDup();
+}
 
 // Nombre base del correo con el estilo de la tienda: juego + edición, corto
 // y sin espacios ("Grand Theft Auto VI Ultimate" → "gta6ultimate",
@@ -11740,7 +12053,8 @@ async function siguienteBundleId(fam) {
 }
 const tituloBundle = id => `Bundle ${esBundleXbox(id) ? "Xbox" : "Play Station"} ⚔️ ${id}`;
 
-async function openCuentaModal(acc) {
+// pre: datos para una cuenta nueva ({ juego, plataforma }), p. ej. desde "¿Lo tengo?".
+async function openCuentaModal(acc, pre = {}) {
   let modal = document.getElementById("cuentaModal");
   if (!modal) {
     modal = document.createElement("dialog");
@@ -11758,8 +12072,8 @@ async function openCuentaModal(acc) {
     } catch (err) { showToast(err.message); }
   }
   const v = {
-    plataforma: c?.plataforma || acc?.family || "PlayStation",
-    juego: c?.juego || acc?.game || "",
+    plataforma: c?.plataforma || acc?.family || pre.plataforma || "PlayStation",
+    juego: c?.juego || acc?.game || pre.juego || "",
     correo: c?.correo || acc?.email || "",
     region: c?.region || "",
     tipo: c?.tipo || "auto",
@@ -11792,9 +12106,13 @@ async function openCuentaModal(acc) {
         <datalist id="cuentaRegions">${regions.map(r => `<option value="${escapeAttr(r)}">`).join("")}</datalist>
       </label>
     </div>
-    <label>Juego
-      <input name="juego" type="text" required value="${escapeAttr(v.juego)}" placeholder="Ej: Grand Theft Auto VI">
-    </label>
+    <div class="pf-acc-field cuenta-juego-field">
+      <label>Juego
+        <input name="juego" type="text" required value="${escapeAttr(v.juego)}" placeholder="Escribí y elegí de la lista: Grand Theft Auto V…" autocomplete="off">
+      </label>
+      <div class="pf-acc-suggest cuenta-juego-suggest" hidden></div>
+    </div>
+    ${!c && !acc ? `<p class="field-hint cuenta-dup-hint" hidden></p>` : ""}
     <label class="cuenta-tipo-field">Cupos (PlayStation)
       <select name="tipo">
         <option value="auto">Automático (según el catálogo)</option>
@@ -11966,6 +12284,8 @@ async function openCuentaModal(acc) {
   });
   $("juego").addEventListener("input", syncTipo);
   syncTipo();
+  cuentaJuegoAutocompletar(modal, { nueva: !c && !acc, alElegir: syncTipo }); // el "change" del juego hace lo demás (correo, costo, bundle)
+  if (pre.juego && !c && !acc) sugerir(false);
   // Costo: muestra en colones y, si está vacío, sugiere el precio normal del catálogo.
   const costoHint = modal.querySelector(".cuenta-costo-hint");
   const syncCosto = () => {
@@ -12507,6 +12827,73 @@ function resumenCuentaDeVenta(c) {
   return t;
 }
 
+// ===== Mensaje de entrega para el cliente (después de guardar una venta) =====
+// Texto listo para WhatsApp con los datos de la cuenta. Los códigos de
+// verificación NO van en el mensaje: el cliente los ve en Mis compras (así
+// toca "Ya lo usé" y recibe otro).
+const MODALIDAD_TXT = { principal: "Principal", secundaria: "Secundaria", bundle: "Bundle (cuenta completa)", individual: "Cuenta completa" };
+function textoEntrega(e) {
+  const nombre = String(e.cliente?.full_name || "").trim().split(/\s+/)[0] || "";
+  const xbox = /xbox/i.test(e.platform || "");
+  const modalidad = xbox && e.modality === "secundaria" ? "Segundo plano" : (MODALIDAD_TXT[e.modality] || "");
+  const juegos = parseGamesText(e.juegos).map(g => g.name).filter(g => invTitleKey(g) !== invTitleKey(e.juego));
+  const lineas = [
+    `¡Hola${nombre ? ` ${nombre}` : ""}! 👑 Gracias por tu compra en Rey Midas Digitales.`,
+    "",
+    `🎮 ${e.juego || "Tu juego"}`,
+    `🕹️ ${e.platform}${modalidad ? ` · ${modalidad}` : ""}`,
+    `📧 Correo: ${e.correo}`,
+    `🔑 Contraseña: ${e.password}`,
+  ];
+  if (juegos.length) lineas.push(`📦 Incluye también: ${juegos.join(", ")}`);
+  lineas.push("");
+  if (!xbox && e.codigos !== 0) {
+    lineas.push(`🔐 ${e.codigos ? `Tus ${e.codigos} códigos de verificación` : "Tus códigos de verificación"} están en reymidascr.com/mi-cuenta → Mis compras. Cada código sirve una sola vez: cuando uses uno, tocá "Ya lo usé" y te damos otro.`);
+    lineas.push("");
+  }
+  lineas.push("Cualquier duda con la instalación, escribinos por aquí. ¡A jugar! 🎮");
+  return lineas.join("\n");
+}
+function waClienteUrl(phone, texto) {
+  let n = normalizePhone(phone);
+  if (n.length === 8) n = "506" + n; // celular de Costa Rica sin código de país
+  return n.length >= 10 ? `https://wa.me/${n}?text=${encodeURIComponent(texto)}` : "";
+}
+function pfMostrarEntrega(e) {
+  const box = document.getElementById("pfEntregaMsg");
+  if (!box) return;
+  const texto = textoEntrega(e);
+  const nombre = e.cliente?.full_name || e.cliente?.email || "el cliente";
+  box.innerHTML = `
+    <div class="pf-entrega-head">
+      <strong>📩 Mensaje para ${escapeHtml(nombre)}</strong>
+      <button type="button" class="pf-entrega-x" data-entrega-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <textarea rows="11" class="pf-entrega-txt" aria-label="Mensaje para el cliente">${escapeHtml(texto)}</textarea>
+    <div class="pf-entrega-btns">
+      <button type="button" class="pc-btn" data-entrega-copiar>📋 Copiar mensaje</button>
+      ${e.cliente?.phone ? `<button type="button" class="pc-btn" data-entrega-wa="${escapeAttr(e.cliente.phone)}">💬 Abrir WhatsApp de ${escapeHtml(String(e.cliente.full_name || "").split(/\s+/)[0] || "el cliente")}</button>` : `<span class="field-hint">El cliente no tiene celular registrado: copiá el mensaje.</span>`}
+    </div>
+    <p class="field-hint">Podés corregir el texto antes de copiarlo.</p>`;
+  box.hidden = false;
+}
+document.addEventListener("click", (ev) => {
+  const box = ev.target.closest("#pfEntregaMsg");
+  if (!box) return;
+  const txt = () => box.querySelector(".pf-entrega-txt")?.value || "";
+  if (ev.target.closest("[data-entrega-cerrar]")) { box.hidden = true; box.innerHTML = ""; return; }
+  if (ev.target.closest("[data-entrega-copiar]")) {
+    navigator.clipboard?.writeText(txt()).then(() => showToast("Mensaje copiado ✓"), () => showToast("No se pudo copiar: seleccioná el texto y copialo a mano"));
+    return;
+  }
+  const wa = ev.target.closest("[data-entrega-wa]");
+  if (wa) {
+    const url = waClienteUrl(wa.dataset.entregaWa, txt());
+    if (url) window.open(url, "_blank", "noopener");
+    else showToast("El celular del cliente no es válido: copiá el mensaje");
+  }
+});
+
 async function handleAdminSubmit(e) {
   e.preventDefault();
   const form = e.target;
@@ -12522,6 +12909,14 @@ async function handleAdminSubmit(e) {
   }
 
 
+
+  // El campo de la cuenta también busca por juego: lo que se guarda tiene que ser un correo.
+  if (!String(fd.get("account_email") || "").includes("@")) {
+    status.textContent = "Elegí la cuenta de la lista (escribí el juego o el correo) o poné el correo completo de una cuenta nueva.";
+    status.className = "form-status error";
+    document.getElementById("pfAccountEmail")?.focus();
+    return;
+  }
 
   // Si la cuenta ya existe y ese cupo está lleno, preguntamos antes de guardar.
   const taken = pfSlotTaken(fd.get("account_email"), fd.get("platform"), fd.get("modality"));
@@ -12555,12 +12950,23 @@ async function handleAdminSubmit(e) {
       : "✓ Compra cargada") + resumenCuentaDeVenta(creada?.cuenta);
     if (creada?.cuenta?.bundle) adminBundlesCache = { ps: [], xbox: [] }; // se relee con el bundle nuevo
     status.className = "form-status ok";
+    pfMostrarEntrega({
+      cliente: allClientsCache.find(c => String(c.email || "").toLowerCase() === clientEmail) || null,
+      correo: String(fd.get("account_email") || "").trim(),
+      password: String(fd.get("account_password") || ""),
+      platform: fd.get("platform"),
+      modality: fd.get("modality") || "",
+      juego: String(fd.get("game_name") || "").trim(),
+      juegos: String(fd.get("games") || ""),
+      codigos: cod ? cod.entregados : null,
+    });
     form.reset();
     syncCanjeMonto(form);
     fillModalitySelect(form.querySelector('[name="modality"]'), form.querySelector('[name="platform"]').value, "");
     form.querySelector('input[name="purchase_date"]').value = new Date().toISOString().slice(0,10);
     clearPurchaseClientSelection();
     pfResetAccount();
+    pfGameHint();
     invMarkStale();
     loadAdminPurchases();
   } catch (err) {
