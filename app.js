@@ -11848,13 +11848,14 @@ async function invTitulosCatalogo(fam) {
   }
   const vistos = new Map();
   for (const g of games) {
-    // En PlayStation, "isBundle" son packs de varios juegos; en Xbox marca
-    // ediciones ("Forza Horizon 5 Standard Edition"), que sí se sugieren.
-    if (g.isBundle && fam !== "Xbox") continue;
+    // "isBundle" también marca ediciones de un solo juego ("EA SPORTS FC 27
+    // Ultimate Edition", "Forza Horizon 5 Standard Edition"): se sugieren
+    // todas; al buscar por clave gana el juego suelto (ver porClave).
     const title = String(g.title || "").replace(/\s+/g, " ").trim();
     if (!title) continue;
     const k = title.toLowerCase();
-    if (!vistos.has(k)) vistos.set(k, { title, st: searchText(title), key: invTitleKey(title), plats: new Set(), usd: 0 });
+    if (!vistos.has(k)) vistos.set(k, { title, st: searchText(title), key: invTitleKey(title), plats: new Set(), usd: 0, lote: !!g.isBundle });
+    if (!g.isBundle) vistos.get(k).lote = false;
     const x = vistos.get(k);
     const pl = String(g.platform || "").trim();
     if (pl) x.plats.add(pl);
@@ -11864,6 +11865,7 @@ async function invTitulosCatalogo(fam) {
   }
   const lista = [...vistos.values()];
   lista.porClave = new Map();
+  for (const x of lista) if (x.key && !x.lote && !lista.porClave.has(x.key)) lista.porClave.set(x.key, x);
   for (const x of lista) if (x.key && !lista.porClave.has(x.key)) lista.porClave.set(x.key, x);
   return (invTitulos[fam] = lista);
 }
@@ -12050,8 +12052,14 @@ function cuentaExtrasEditor(modal) {
         const pl = fam === "Xbox" ? "Xbox" : tipoDeTitulo(f.x, fam) === "Solo PS5" ? "PS5" : "PS5/PS4";
         pri += principalCRC(f.x.usd, pl); sec += secundariaCRC(f.x.usd, pl); n++;
       }
-      ref.dataset.pri = pri; ref.dataset.sec = sec;
-      ref.textContent = n ? `💡 Sueltos en la tienda: principal ${formatCRC(pri)} · secundaria ${formatCRC(sec)} (${n} de ${filas.length + 1} juegos con precio). El descuento se calcula solo contra eso; lo podés cambiar.` : "";
+      // Si a algún juego le falta el precio, la suma no sirve para el descuento.
+      const total = filas.length + 1, completa = n === total;
+      const sinPrecio = [tit.x?.usd ? null : juego.value.trim(), ...filas.filter(f => !f.x?.usd).map(f => f.name)].filter(Boolean);
+      ref.dataset.pri = completa ? pri : 0; ref.dataset.sec = completa ? sec : 0;
+      ref.classList.toggle("is-warn", !!n && !completa);
+      ref.textContent = !n ? ""
+        : completa ? `💡 Sueltos en la tienda: principal ${formatCRC(pri)} · secundaria ${formatCRC(sec)}. El descuento se calcula solo contra eso; lo podés cambiar.`
+        : `⚠ Falta el precio de ${sinPrecio.join(", ")} (no está en el catálogo con ese nombre): con ${n} de ${total} juegos la suma (${formatCRC(pri)}) no sirve de referencia y el descuento no se llena solo.`;
       syncDesc();
     }
   };
@@ -12059,7 +12067,12 @@ function cuentaExtrasEditor(modal) {
   const syncDesc = () => {
     const precio = Number($("b_precio")?.value), desc = $("b_desc"), sec = $("b_precio_sec");
     const pri = Number(ref?.dataset.pri), secRef = Number(ref?.dataset.sec);
-    if (!desc || !(pri > 0)) return;
+    if (!desc) return;
+    if (!(pri > 0)) { // sin referencia completa: se borra solo lo que había llenado el panel
+      if (desc.dataset.auto && desc.value.trim() === desc.dataset.auto) { desc.value = ""; desc.dataset.auto = ""; }
+      if (sec) sec.placeholder = "Opcional: 6000";
+      return;
+    }
     if (precio > 0 && (!desc.value.trim() || desc.value.trim() === desc.dataset.auto)) {
       const pct = Math.round((1 - precio / pri) * 100);
       desc.value = pct >= 1 && pct <= 99 ? String(pct) : "";

@@ -6343,3 +6343,4 @@ html { scroll-behavior: smooth; }
 .cx-x:hover { color: #ff5c7a; }
 .cx-ps5 { margin: .3rem 0 0; font-size: .82rem; color: var(--gold); }
 .cuenta-bundle-ref { display: block; margin-top: .35rem; color: var(--green); }
+.cuenta-bundle-ref.is-warn { color: var(--gold); }
