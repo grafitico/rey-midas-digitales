@@ -388,5 +388,12 @@
   (`invStockPorJuego`). El dueño trabaja por pedido: casi nunca compra una
   licencia antes de que se la paguen, así que no proponer listas de "qué
   reponer" ni compras por adelantado (10/12/2026: se quitó "Conviene reponer").
+  Juegos extra de ＋ Cuenta (`cuentaExtrasEditor`): el cuadro de texto sigue
+  siendo lo que se guarda, pero se puede agregar desde el catálogo, pegar una
+  lista (`limpiarListaJuegos`: saca viñetas, números, precios y repetidos) y
+  cada línea se marca ✓ o ⚠ contra el catálogo (`juegoEnCatalogo`), con "¿Es
+  …?" para corregirla; avisa si algún juego es solo de PS5. Con "Publicar en
+  Bundles" muestra lo que valen los juegos sueltos y llena el descuento contra
+  eso (el dueño lo pone a ojo: solo si el campo está vacío o lo llenó el panel).
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.

@@ -11854,11 +11854,18 @@ async function invTitulosCatalogo(fam) {
     const title = String(g.title || "").replace(/\s+/g, " ").trim();
     if (!title) continue;
     const k = title.toLowerCase();
-    if (!vistos.has(k)) vistos.set(k, { title, st: searchText(title), plats: new Set() });
+    if (!vistos.has(k)) vistos.set(k, { title, st: searchText(title), key: invTitleKey(title), plats: new Set(), usd: 0 });
+    const x = vistos.get(k);
     const pl = String(g.platform || "").trim();
-    if (pl) vistos.get(k).plats.add(pl);
+    if (pl) x.plats.add(pl);
+    // Precio normal (sin oferta), el más bajo: referencia para el precio de un bundle.
+    const usd = Number(g.originalPriceUSD) > 0 ? Number(g.originalPriceUSD) : Number(g.priceUSD) || 0;
+    if (usd > 0 && (!x.usd || usd < x.usd)) x.usd = usd;
   }
-  return (invTitulos[fam] = [...vistos.values()]);
+  const lista = [...vistos.values()];
+  lista.porClave = new Map();
+  for (const x of lista) if (x.key && !lista.porClave.has(x.key)) lista.porClave.set(x.key, x);
+  return (invTitulos[fam] = lista);
 }
 function invTitulosQueCoinciden(lista, q, max = 8) {
   const compiled = compileSearch(q);
@@ -11935,6 +11942,184 @@ function cuentaJuegoAutocompletar(modal, { nueva, alElegir }) {
   });
   plat.addEventListener("change", () => { syncDup(); if (tocado) sugerir(); });
   if (nueva) syncDup();
+}
+
+// ===== Juegos extra de una cuenta (bundles): catálogo, lista pegada y precio =====
+// El cuadro de texto "extras" sigue siendo lo que se guarda (una línea por
+// juego, "Nombre | peso"); esto lo ayuda a llenar con nombres del catálogo.
+const BUNDLE_PLAT_RE = /\(\s*ps[45](?:\s*(?:&|y|\/|,)\s*ps[45])?\s*\)|\bps4\s*(?:&|y|\/|,)\s*ps5\b|\bps5\s*(?:&|y|\/|,)\s*ps4\b|\(\s*xbox[^)]*\)/gi;
+function limpiarLineaJuego(line) {
+  let [name, ...rest] = String(line || "").split("|");
+  name = name.replace(/^[\s\-–•*·>]+/, "").replace(/^\d{1,2}\s*[.)]\s+/, "")
+    .replace(/(?:US)?\$\s?\d+(?:[.,]\d+)?/gi, "").replace(/₡\s?[\d .,]+/g, "")
+    .replace(/\s{2,}/g, " ").replace(/[\s\-–:,]+$/, "").trim();
+  const size = rest.join("|").trim();
+  return name ? (size ? `${name} | ${size}` : name) : "";
+}
+// Texto pegado → una línea por juego, sin viñetas, precios ni repetidos.
+function limpiarListaJuegos(texto, titular = "") {
+  let lineas = String(texto || "").split(/\r?\n/);
+  // Una sola línea con 3+ juegos separados por comas: se separan.
+  if (lineas.filter(l => l.trim()).length === 1 && lineas.join("").split(",").length >= 3) lineas = lineas.join("").split(",");
+  const vistos = new Set([invTitleKey(titular)].filter(Boolean));
+  const out = [];
+  for (const l of lineas) {
+    const limpia = limpiarLineaJuego(l);
+    const k = invTitleKey(limpia.split("|")[0]);
+    if (!limpia || !k || vistos.has(k)) continue;
+    vistos.add(k);
+    out.push(limpia);
+  }
+  return out.join("\n");
+}
+// Un nombre contra el catálogo: { x } si se reconoce, { sug } si hay uno parecido.
+function juegoEnCatalogo(lista, nombre) {
+  const n = String(nombre || "").trim();
+  if (!n || !lista) return {};
+  const lower = n.toLowerCase();
+  const exacto = lista.find(x => x.title.toLowerCase() === lower);
+  if (exacto) return { x: exacto };
+  const st = searchText(n);
+  const igual = lista.find(x => x.st === st); // solo cambian mayúsculas, tildes o signos
+  if (igual) return { x: igual };
+  const porClave = lista.porClave?.get(invTitleKey(n));
+  if (porClave) return { x: porClave };
+  const q = n.replace(BUNDLE_PLAT_RE, " ").replace(/&/g, " ");
+  return { sug: invTitulosQueCoinciden(lista, q, 1)[0] || null };
+}
+function tipoDeTitulo(x, fam) {
+  if (!x) return "";
+  if (fam === "PlayStation") return [...x.plats].some(p => /PS4/.test(p)) ? "PS4 y PS5" : "Solo PS5";
+  return [...x.plats].join(" · ");
+}
+function cuentaExtrasEditor(modal) {
+  const $ = n => modal.querySelector(`[name="${n}"]`);
+  const ta = $("extras"), plat = $("plataforma"), juego = $("juego");
+  const q = modal.querySelector(".cuenta-extra-q");
+  const sugBox = modal.querySelector(".cuenta-extra-suggest");
+  const check = modal.querySelector(".cuenta-extras-check");
+  const ref = modal.querySelector(".cuenta-bundle-ref");
+  if (!ta || !q || !check) return;
+  const lineas = () => ta.value.split(/\r?\n/).filter(l => l.trim());
+  const escribir = (arr) => {
+    ta.value = arr.join("\n");
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  let req = 0;
+  const pintar = async () => {
+    const mio = ++req;
+    const fam = plat.value;
+    const ls = lineas();
+    if (!ls.length || fam === "Nintendo") { check.hidden = true; check.innerHTML = ""; if (ref) ref.textContent = ""; return; }
+    const lista = await invTitulosCatalogo(fam);
+    if (mio !== req) return;
+    const filas = ls.map((l, i) => ({ i, l, name: l.split("|")[0].trim(), size: l.split("|").slice(1).join("|").trim(), ...juegoEnCatalogo(lista, l.split("|")[0]) }));
+    // Mismo nombre que el catálogo salvo mayúsculas o tildes: se escribe como en el catálogo.
+    const arreglar = filas.filter(f => f.x && f.name !== f.x.title && searchText(f.name) === f.x.st);
+    if (arreglar.length) {
+      for (const f of arreglar) ls[f.i] = f.size ? `${f.x.title} | ${f.size}` : f.x.title;
+      escribir(ls);
+      return; // el "input" vuelve a pintar
+    }
+    const conSug = filas.filter(f => !f.x && f.sug);
+    const tit = juegoEnCatalogo(lista, juego.value);
+    const solo5 = fam === "PlayStation" ? [tit.x ? { name: juego.value.trim(), x: tit.x } : null, ...filas].filter(f => f?.x && tipoDeTitulo(f.x, fam) === "Solo PS5").map(f => f.name) : [];
+    const algunoPs4 = fam === "PlayStation" && [tit, ...filas].some(f => f?.x && tipoDeTitulo(f.x, fam) === "PS4 y PS5");
+    check.innerHTML = `
+      <div class="cx-head"><strong>${filas.length} ${filas.length === 1 ? "juego extra" : "juegos extra"}</strong>
+        ${filas.filter(f => f.x).length ? `<span class="inv-chip is-free">✓ ${filas.filter(f => f.x).length} en el catálogo</span>` : ""}
+        ${filas.filter(f => !f.x).length ? `<span class="inv-chip is-warn">⚠ ${filas.filter(f => !f.x).length} sin reconocer</span>` : ""}
+        ${conSug.length >= 2 ? `<button type="button" class="pc-btn" data-cx-todos>✨ Corregir los ${conSug.length} con el catálogo</button>` : ""}
+      </div>
+      ${filas.map(f => `<div class="cx-row${f.x ? "" : " is-warn"}">
+        <span class="cx-name">${f.x ? "✓" : "⚠"} ${escapeHtml(f.name)}${f.size ? ` <span class="lt-meta">· ${escapeHtml(f.size)}</span>` : ""}</span>
+        ${f.x ? `<span class="inv-chip">${escapeHtml(tipoDeTitulo(f.x, fam))}</span>`
+          : f.sug ? `<button type="button" class="pc-btn cx-usar" data-cx-usar="${f.i}" data-cx-titulo="${escapeAttr(f.sug.title)}">¿Es “${escapeHtml(f.sug.title)}”?</button>`
+          : `<span class="lt-meta">No está en el catálogo (se guarda igual)</span>`}
+        <button type="button" class="cx-x" data-cx-quitar="${f.i}" aria-label="Quitar ${escapeAttr(f.name)}">✕</button>
+      </div>`).join("")}
+      ${solo5.length && algunoPs4 ? `<p class="cx-ps5">⚠ Solo de PS5: <b>${escapeHtml(solo5.join(", "))}</b>. A un cliente de PS4 avisale que ${solo5.length === 1 ? "ese juego no le va a funcionar" : "esos juegos no le van a funcionar"}.</p>` : ""}`;
+    check.hidden = false;
+    // Precio de referencia: los mismos juegos sueltos en la tienda.
+    if (ref) {
+      const todos = [tit.x ? { x: tit.x } : null, ...filas].filter(Boolean);
+      let pri = 0, sec = 0, n = 0;
+      for (const f of todos) {
+        if (!f.x?.usd) continue;
+        const pl = fam === "Xbox" ? "Xbox" : tipoDeTitulo(f.x, fam) === "Solo PS5" ? "PS5" : "PS5/PS4";
+        pri += principalCRC(f.x.usd, pl); sec += secundariaCRC(f.x.usd, pl); n++;
+      }
+      ref.dataset.pri = pri; ref.dataset.sec = sec;
+      ref.textContent = n ? `💡 Sueltos en la tienda: principal ${formatCRC(pri)} · secundaria ${formatCRC(sec)} (${n} de ${filas.length + 1} juegos con precio). El descuento se calcula solo contra eso; lo podés cambiar.` : "";
+      syncDesc();
+    }
+  };
+  // Descuento sugerido = precio del bundle contra los sueltos (solo si no lo escribiste a mano).
+  const syncDesc = () => {
+    const precio = Number($("b_precio")?.value), desc = $("b_desc"), sec = $("b_precio_sec");
+    const pri = Number(ref?.dataset.pri), secRef = Number(ref?.dataset.sec);
+    if (!desc || !(pri > 0)) return;
+    if (precio > 0 && (!desc.value.trim() || desc.value.trim() === desc.dataset.auto)) {
+      const pct = Math.round((1 - precio / pri) * 100);
+      desc.value = pct >= 1 && pct <= 99 ? String(pct) : "";
+      desc.dataset.auto = desc.value;
+    }
+    if (sec && precio > 0 && secRef > 0) sec.placeholder = `Sugerida: ${Math.max(1000, Math.round(precio * secRef / pri / 100) * 100)}`;
+  };
+  $("b_precio")?.addEventListener("input", syncDesc);
+  let t = null;
+  ta.addEventListener("input", () => { clearTimeout(t); t = setTimeout(pintar, 250); });
+  ta.addEventListener("paste", () => setTimeout(() => {
+    const limpio = limpiarListaJuegos(ta.value, juego.value);
+    if (limpio !== ta.value) escribir(limpio.split("\n"));
+  }, 0));
+  plat.addEventListener("change", pintar);
+  juego.addEventListener("change", pintar);
+  check.addEventListener("click", e => {
+    const quitar = e.target.closest("[data-cx-quitar]");
+    const usar = e.target.closest("[data-cx-usar]");
+    const ls = lineas();
+    if (quitar) { ls.splice(Number(quitar.dataset.cxQuitar), 1); escribir(ls); pintar(); return; }
+    const pon = (i, titulo) => { const size = ls[i].split("|").slice(1).join("|").trim(); ls[i] = size ? `${titulo} | ${size}` : titulo; };
+    if (usar) { pon(Number(usar.dataset.cxUsar), usar.dataset.cxTitulo); escribir(ls); pintar(); return; }
+    if (e.target.closest("[data-cx-todos]")) {
+      check.querySelectorAll("[data-cx-usar]").forEach(b => pon(Number(b.dataset.cxUsar), b.dataset.cxTitulo));
+      escribir(ls); pintar();
+    }
+  });
+  // Agregar un juego desde el catálogo.
+  let tq = null, rq = 0;
+  const sugerir = async () => {
+    const mio = ++rq;
+    const texto = q.value.trim();
+    if (searchText(texto).length < 2 || plat.value === "Nintendo") { sugBox.hidden = true; sugBox.innerHTML = ""; return; }
+    const lista = await invTitulosCatalogo(plat.value);
+    if (mio !== rq) return;
+    const res = invTitulosQueCoinciden(lista, texto);
+    sugBox.innerHTML = res.map(x => `<button type="button" class="pf-acc-opt" data-juego="${escapeAttr(x.title)}">
+        <span class="pf-acc-game cuenta-juego-opt">${escapeHtml(x.title)}</span>
+        <span class="inv-chip">${escapeHtml(tipoDeTitulo(x, plat.value))}</span></button>`).join("")
+      + `<button type="button" class="pf-acc-opt" data-juego="${escapeAttr(texto)}"><span class="pf-acc-game">＋ Agregar “${escapeHtml(texto)}” así como está</span></button>`;
+    sugBox.hidden = false;
+  };
+  const agregar = (titulo) => {
+    const ls = lineas();
+    if (!ls.some(l => invTitleKey(l.split("|")[0]) === invTitleKey(titulo))) ls.push(titulo);
+    escribir(ls);
+    q.value = ""; sugBox.hidden = true; sugBox.innerHTML = "";
+    pintar();
+    q.focus();
+  };
+  q.addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(sugerir, 160); });
+  q.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !sugBox.hidden) { e.preventDefault(); e.stopPropagation(); sugBox.hidden = true; }
+    if (e.key === "Enter") { e.preventDefault(); const b = sugBox.querySelector("[data-juego]"); if (b && !sugBox.hidden) agregar(b.dataset.juego); }
+  });
+  q.addEventListener("blur", () => setTimeout(() => { sugBox.hidden = true; }, 180));
+  sugBox.addEventListener("mousedown", e => e.preventDefault());
+  sugBox.addEventListener("click", e => { const b = e.target.closest("[data-juego]"); if (b) agregar(b.dataset.juego); });
+  pintar();
 }
 
 // Nombre base del correo con el estilo de la tienda: juego + edición, corto
@@ -12156,8 +12341,13 @@ async function openCuentaModal(acc, pre = {}) {
     </label>
     <label>Juegos extra de la cuenta (opcional)
       <textarea name="extras" rows="3" autocomplete="off" placeholder="Si la cuenta trae más juegos, uno por línea:&#10;Need for Speed Payback&#10;Hogwarts Legacy | 80 GB">${escapeHtml(extrasGuardados.join("\n"))}</textarea>
-      <small class="field-hint">Quedan anotados en la cuenta (“Juegos: …” en las notas). Opcional el peso después de “ | ”.</small>
+      <small class="field-hint">Quedan anotados en la cuenta (“Juegos: …” en las notas). Opcional el peso después de “ | ”. Podés pegar la lista entera.</small>
     </label>
+    <div class="pf-acc-field cuenta-extra-add">
+      <input class="cuenta-extra-q" type="text" placeholder="＋ Agregar un juego: escribí y elegí de la lista (re 4, gta…)" autocomplete="off" aria-label="Agregar un juego extra">
+      <div class="pf-acc-suggest cuenta-extra-suggest" hidden></div>
+    </div>
+    <div class="cuenta-extras-check" hidden></div>
     ${!yaWeb ? `<div class="cuenta-bundle" hidden>
       <label class="checkbox-label">
         <input name="pub_bundle" type="checkbox">
@@ -12187,6 +12377,7 @@ async function openCuentaModal(acc, pre = {}) {
           <input name="b_portada" type="text" placeholder="https://…/portada.jpg" autocomplete="off">
         </label>
         <small class="field-hint cuenta-bundle-hint"></small>
+        <small class="field-hint cuenta-bundle-ref"></small>
       </div>
     </div>` : ""}
     <label>Correo de la cuenta
@@ -12363,6 +12554,7 @@ async function openCuentaModal(acc, pre = {}) {
     $("juego").addEventListener("change", () => { if ($("pub_bundle").checked) syncBundle(); });
     syncBundle(); // al editar una cuenta con juegos extra, la casilla aparece de una vez
   }
+  cuentaExtrasEditor(modal);
   // Notas que se guardan: las escritas + "Web: BPS006" + "Juegos: a | b | c"
   // (al final: así lo leen el inventario y la Entrega inmediata).
   const notasFinales = (webId) => {
