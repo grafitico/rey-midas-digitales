@@ -10923,6 +10923,8 @@ function setupInventory() {
     if (b) openCuentaModal(invFindAccount(b.dataset.invCuenta));
     const k = e.target.closest("[data-inv-codigos]");
     if (k) openCodigosModal(k.dataset.invCodigos);
+    const j = e.target.closest("[data-inv-juego]");
+    if (j) openJuegoModal(j.dataset.invJuego);
   });
   report.addEventListener("keydown", onSlot);
 
@@ -11416,6 +11418,7 @@ function invAccountCard(a, inRange) {
           <h4>${a.bundleId ? `<span class="inv-bundle-code">${escapeHtml(a.bundleId)}</span> ` : ""}${escapeHtml(a.game || "(sin juego)")}</h4>
           <span class="inv-email copy-able" data-copy="${escapeAttr(a.email)}">${escapeHtml(a.email)}</span>
           <button type="button" class="inv-acc-edit" data-inv-cuenta="${escapeAttr(a.key)}">${a.cuenta ? "✎ Editar cuenta" : "✎ Registrar cuenta"}</button>
+          ${a.cuenta?.id && a.family !== "Nintendo" ? `<button type="button" class="inv-acc-edit" data-inv-juego="${escapeAttr(a.key)}" title="Sumar un juego a esta cuenta${a.bundleId ? ` y a su bundle ${escapeAttr(a.bundleId)}` : ""}">＋ Juego</button>` : ""}
           ${a.cuenta ? invCodigosChip(a) : ""}
         </div>
         <div class="inv-badges">
@@ -12283,6 +12286,185 @@ function modalFijo(modal) {
   modal.addEventListener("input", () => { modal.dataset.sucio = "1"; });
   modal.addEventListener("cancel", e => {
     if (modal.dataset.sucio && !confirm("¿Cerrar sin guardar? Se pierde lo que escribiste.")) e.preventDefault();
+  });
+}
+
+// ===== ＋ Juego (11/12/2026) =====
+// Suma un juego a una cuenta con un toque. Si la cuenta está enlazada a un
+// bundle publicado ("Web: BPS0xx"), en el mismo paso agrega el juego al
+// bundle de la tienda y propone el precio nuevo (mismo descuento contra los
+// juegos sueltos), así el bundle nunca queda con el precio viejo.
+function sueltosDe(lista, nombres, fam) {
+  let pri = 0, sec = 0, n = 0;
+  for (const nombre of nombres) {
+    const x = juegoEnCatalogo(lista, nombre).x;
+    if (!x?.usd) continue;
+    const pl = fam === "Xbox" ? "Xbox" : tipoDeTitulo(x, fam) === "Solo PS5" ? "PS5" : "PS5/PS4";
+    pri += principalCRC(x.usd, pl); sec += secundariaCRC(x.usd, pl); n++;
+  }
+  return { pri, sec, completa: n === nombres.length && n > 0 };
+}
+// Precio nuevo del bundle: el mismo descuento que tenía contra los sueltos.
+// Sin referencia completa (algún juego sin precio), queda el precio actual.
+function precioBundleNuevo(precio, antes, despues) {
+  if (!(precio > 0) || !antes.completa || !despues.completa || !(antes.pri > 0)) return precio;
+  return Math.max(1000, Math.round(precio * despues.pri / antes.pri / 500) * 500);
+}
+
+async function openJuegoModal(ref) {
+  const acc = invFindAccount(ref);
+  if (!acc?.cuenta?.id) { showToast("Registrá la cuenta primero (✎ Registrar cuenta)."); return; }
+  const fam = acc.family;
+  let modal = document.getElementById("juegoModal");
+  if (!modal) {
+    modal = document.createElement("dialog");
+    modal.id = "juegoModal";
+    modal.className = "edit-modal admin-form";
+    document.body.appendChild(modal);
+  }
+  modalFijo(modal);
+  const actuales = juegosDeNotas(acc.cuenta.notas);
+  const lista0 = actuales.length ? actuales : [acc.game].filter(Boolean);
+  modal.innerHTML = `
+    <h3>＋ Juego en ${escapeHtml(acc.email)}</h3>
+    <p class="field-hint">${escapeHtml(fam)} · ya tiene: ${escapeHtml(lista0.join(", ") || "(sin juegos anotados)")}</p>
+    <div class="jm-q">
+      <label>Juego
+        <input type="text" name="jq" autocomplete="off" placeholder="Escribí el nombre y elegilo del catálogo">
+      </label>
+      <div class="pf-acc-suggest" data-jm-sug hidden></div>
+    </div>
+    <div data-jm-bundle></div>
+    <p class="form-status" data-jm-status></p>
+    <div class="edit-modal-actions">
+      <button type="button" data-jm-save disabled>Agregar</button>
+      <button type="button" class="admin-modal-cancel" data-jm-cancel>Cancelar</button>
+    </div>`;
+  const q = modal.querySelector('[name="jq"]');
+  const sugBox = modal.querySelector("[data-jm-sug]");
+  const bBox = modal.querySelector("[data-jm-bundle]");
+  const status = modal.querySelector("[data-jm-status]");
+  const saveBtn = modal.querySelector("[data-jm-save]");
+  modal.querySelector("[data-jm-cancel]").addEventListener("click", () => modal.close());
+  modal.showModal();
+  q.focus();
+
+  const plat = fam === "Xbox" ? "xbox" : "ps";
+  let elegido = "", bundle = null, lista = [];
+  invTitulosCatalogo(fam).then(l => { lista = l; });
+  if (acc.bundleId) {
+    if (!(adminBundlesCache[plat] || []).length) {
+      try { const d = await apiPost("/api/bundles", { action: "list" }); adminBundlesCache = { ps: d.ps || [], xbox: d.xbox || [] }; } catch {}
+    }
+    bundle = (adminBundlesCache[plat] || []).find(b => String(b.id).toUpperCase() === acc.bundleId.toUpperCase()) || null;
+  }
+
+  const pintarBundle = async () => {
+    if (!elegido || !acc.bundleId) { bBox.innerHTML = ""; return; }
+    if (!bundle) {
+      bBox.innerHTML = `<p class="field-hint">La cuenta dice “Web: ${escapeHtml(acc.bundleId)}” pero ese bundle no está publicado: solo se suma a la cuenta.</p>`;
+      return;
+    }
+    lista = await invTitulosCatalogo(fam);
+    const antesN = (bundle.games || []).map(g => g.name);
+    const despuesN = [...antesN, elegido];
+    const antes = sueltosDe(lista, antesN, fam), despues = sueltosDe(lista, despuesN, fam);
+    const precio = Number(bundle.priceCRC_principal || bundle.priceCRC) || 0;
+    const nuevo = precioBundleNuevo(precio, antes, despues);
+    const secAct = Number(bundle.priceCRC_secundaria) || 0;
+    const secNuevo = secAct && precio ? Math.max(1000, Math.round(secAct * nuevo / precio / 100) * 100) : 0;
+    bBox.innerHTML = `
+      <div class="jm-bundle">
+        <label class="jm-check"><input type="checkbox" name="jb" checked> Sumarlo también al bundle <b>${escapeHtml(bundle.id)}</b> en la tienda</label>
+        <p class="field-hint">Ahora: ${antesN.length} ${antesN.length === 1 ? "juego" : "juegos"} a ${formatCRC(precio)}${bundle.discountPct ? ` (−${bundle.discountPct} %)` : ""}.
+          ${despues.completa ? `Sueltos en la tienda con el juego nuevo: ${formatCRC(despues.pri)}.` : "A algún juego le falta el precio en el catálogo: no hay suma de referencia."}
+          ${nuevo !== precio ? `Manteniendo la misma proporción contra los sueltos, el precio nuevo sería ${formatCRC(nuevo)}.` : ""}</p>
+        <label>Precio principal del bundle (₡)
+          <input type="number" name="jp" min="1000" step="500" value="${nuevo || ""}">
+        </label>
+        ${secAct ? `<label>Precio secundaria (₡)
+          <input type="number" name="js" min="1000" step="100" value="${secNuevo || secAct}">
+        </label>` : ""}
+      </div>`;
+  };
+
+  const elegir = (titulo) => {
+    elegido = String(titulo || "").replace(/\|/g, " ").trim();
+    q.value = elegido; sugBox.hidden = true; sugBox.innerHTML = "";
+    const ya = [...lista0, acc.game].some(j => invTitleKey(j) === invTitleKey(elegido));
+    status.textContent = ya ? `Ojo: “${elegido}” parece estar ya en la cuenta.` : "";
+    status.className = ya ? "form-status error" : "form-status";
+    saveBtn.disabled = !elegido;
+    pintarBundle();
+  };
+  let tq = null, rq = 0;
+  q.addEventListener("input", () => {
+    elegido = ""; saveBtn.disabled = true; bBox.innerHTML = "";
+    clearTimeout(tq);
+    tq = setTimeout(async () => {
+      const mio = ++rq, texto = q.value.trim();
+      if (searchText(texto).length < 2) { sugBox.hidden = true; return; }
+      const l = await invTitulosCatalogo(fam);
+      if (mio !== rq) return;
+      sugBox.innerHTML = invTitulosQueCoinciden(l, texto).map(x => `<button type="button" class="pf-acc-opt" data-juego="${escapeAttr(x.title)}">
+          <span class="pf-acc-game">${escapeHtml(x.title)}</span><span class="inv-chip">${escapeHtml(tipoDeTitulo(x, fam))}</span></button>`).join("")
+        + `<button type="button" class="pf-acc-opt" data-juego="${escapeAttr(texto)}"><span class="pf-acc-game">＋ “${escapeHtml(texto)}” así como está</span></button>`;
+      sugBox.hidden = false;
+    }, 160);
+  });
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const b = sugBox.querySelector("[data-juego]"); if (b && !sugBox.hidden) elegir(b.dataset.juego); }
+  });
+  sugBox.addEventListener("mousedown", e => e.preventDefault());
+  sugBox.addEventListener("click", e => { const b = e.target.closest("[data-juego]"); if (b) elegir(b.dataset.juego); });
+
+  saveBtn.addEventListener("click", async () => {
+    if (!elegido) return;
+    const conBundle = bundle && modal.querySelector('[name="jb"]')?.checked;
+    const precio = Number(modal.querySelector('[name="jp"]')?.value);
+    const secIn = modal.querySelector('[name="js"]');
+    if (conBundle && !(precio >= 1000)) {
+      status.textContent = "El precio del bundle va completo en colones (mínimo ₡1 000).";
+      status.className = "form-status error";
+      return;
+    }
+    saveBtn.disabled = true;
+    status.textContent = "Guardando…"; status.className = "form-status";
+    try {
+      await apiPost("/api/purchases", { action: "cuenta-juego", id: acc.cuenta.id, juego: elegido });
+    } catch (err) {
+      status.textContent = `No se guardó: ${err.message}`; status.className = "form-status error";
+      saveBtn.disabled = false;
+      return;
+    }
+    let extra = "";
+    if (conBundle) {
+      status.textContent = `Actualizando el bundle ${bundle.id}…`;
+      const payload = { action: "save", platform: plat, bundle: {
+        id: bundle.id,
+        title: bundle.title || tituloBundle(bundle.id),
+        priceCRC: precio,
+        priceCRC_secundaria: secIn ? secIn.value.trim() : "",
+        discountPct: bundle.discountPct ?? "", // el descuento lo pone el dueño a ojo: no se toca
+        totalSize: bundle.totalSize || "",
+        coverUrl: bundle.coverUrl || "",
+        date: bundle.date,
+        games: [...(bundle.games || []), { name: elegido, size: "" }],
+      } };
+      try {
+        const d = await apiPost("/api/bundles", payload);
+        if (d.bundles) adminBundlesCache[plat] = d.bundles;
+        try { renderAdminBundles(); } catch {}
+        extra = ` · 📦 ${bundle.id} a ${formatCRC(precio)} (sale en la web en 2–3 min)`;
+      } catch (err) {
+        alert(`El juego quedó en la cuenta, pero el bundle ${bundle.id} no se actualizó: ${err.message}\n\nEditalo en Admin → Bundles.`);
+      }
+    }
+    modal.dataset.sucio = "";
+    modal.close();
+    showToast(`“${elegido}” sumado a ${acc.email} ✓${extra}`);
+    invMarkStale();
+    loadInventory();
   });
 }
 

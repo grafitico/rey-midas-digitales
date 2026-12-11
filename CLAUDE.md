@@ -415,5 +415,14 @@
   salir (`cofrePopupLuego`). Los parsers de Telegram y la tienda descartan
   nombres tipo "PERSISTED_QUERY_NOT_FOUND". Vista previa de /nintendo/<id>:
   `og-index.json` trae `nintendo` (índice chico, `buildNintendoIndex`).
+- **＋ Juego (11/12/2026):** botón en cada cuenta del inventario
+  (`openJuegoModal` en app.js, acción `cuenta-juego` en api/purchases.js):
+  suma un juego a "Juegos: …" de las notas sin tocar contraseña ni costo (si
+  no había lista, arranca con el titular; repetidos → 409, sin tildes; guarda
+  solo si `updated_at` no cambió). Si la cuenta tiene "Web: BPS0xx" y ese
+  bundle está publicado, en el mismo paso lo agrega al bundle y propone el
+  precio nuevo en la misma proporción contra los sueltos (`precioBundleNuevo`);
+  el dueño lo puede cambiar. El `discountPct` del bundle no se toca (lo pone a
+  ojo). Se hizo en lugar de un aviso de "bundle con más juegos que su precio".
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.

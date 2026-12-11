@@ -6369,3 +6369,8 @@ html { scroll-behavior: smooth; }
 .rsb-fb { color: var(--gold); font-weight: 700; text-decoration: underline; white-space: nowrap; }
 .big-total + .rsb-fb { display: block; margin-top: 0.4rem; font-size: 0.85rem; }
 .resenas-cta .cta-secondary { margin-left: 0.5rem; }
+.jm-bundle { border: 1px solid rgba(245,196,81,0.35); border-radius: 10px; padding: 0.8rem; margin-top: 0.6rem; }
+.jm-check { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; }
+.jm-q { position: relative; }
+.admin-form .jm-check { display: flex; gap: 0.5rem; align-items: center; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 0.9rem; }
+.admin-form .jm-check input { width: auto; display: inline-block; margin: 0; }

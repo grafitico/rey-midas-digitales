@@ -50,6 +50,7 @@ export default async function handler(req, res) {
     if (body.action === "by-account") return await byAccount(req, res, body);
     if (body.action === "cofre-adjust") return await cofreAdjust(req, res, body);
     if (body.action === "cuenta-save") return await trasCambio(cuentaSave(req, res, body));
+    if (body.action === "cuenta-juego") return await trasCambio(cuentaJuego(req, res, body));
     if (body.action === "cuenta-delete") return await trasCambio(cuentaDelete(req, res, body));
     if (body.action === "client-lookup") return await clientLookup(req, res, body);
     if (body.action === "cuenta-nueva") return await trasCambio(cuentaNueva(req, res, body));
@@ -1042,6 +1043,43 @@ function cuentasMissingError() {
 function cleanText(v, max) {
   const t = String(v ?? "").trim();
   return t ? t.slice(0, max) : null;
+}
+
+// ＋ Juego (11/12/2026): suma un juego a "Juegos: …" de las notas de una cuenta
+// sin tocar nada más (contraseña, costo, región). Si la cuenta no tenía lista,
+// arranca con el juego titular. Responde la lista nueva para que el panel
+// actualice el bundle enlazado ("Web: BPS0xx"), si lo hay.
+async function cuentaJuego(req, res, body) {
+  const staff = await requireStaff(req);
+  const id = String(body.id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: "Cuenta inválida" });
+  const nuevo = cleanText(body.juego, 200);
+  if (!nuevo || nuevo.includes("|")) return res.status(400).json({ error: "Escribí el nombre del juego (sin “|”)." });
+  for (let intento = 0; intento < 3; intento++) {
+    const rows = await sb(`cuentas?id=eq.${id}&select=id,juego,correo,notas,updated_at`);
+    const cuenta = rows[0];
+    if (!cuenta) return res.status(404).json({ error: "Esa cuenta ya no existe" });
+    const anotados = (String(cuenta.notas || "").match(/Juegos:\s*(.+)$/i) || [])[1];
+    const juegos = anotados ? anotados.split("|").map(x => x.trim()).filter(Boolean) : [String(cuenta.juego || "").trim()].filter(Boolean);
+    const k = t => claveJuego(String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+    if (juegos.some(j => k(j) === k(nuevo)) || k(cuenta.juego) === k(nuevo)) {
+      return res.status(409).json({ error: `“${nuevo}” ya está en esta cuenta.` });
+    }
+    juegos.push(nuevo);
+    const notas = notasConJuegos(cuenta.notas, { juegos });
+    if (String(notas).length > 500) return res.status(400).json({ error: "Las notas de la cuenta se pasan de 500 caracteres: editá la cuenta y acortá algún nombre." });
+    // Solo si nadie la cambió desde que se leyó (dos toques a la vez no se pisan).
+    const filtro = cuenta.updated_at ? `&updated_at=eq.${encodeURIComponent(cuenta.updated_at)}` : "";
+    const r = await sb(`cuentas?id=eq.${id}${filtro}`, {
+      method: "PATCH", headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ notas, updated_at: new Date().toISOString() }),
+    });
+    if (Array.isArray(r) && r.length) {
+      if (staff.assistant) console.log(`[asistente] juego sumado a ${cuenta.correo} (acceso ${staff.tid}): ${nuevo}`);
+      return res.status(200).json({ ok: true, notas, juegos, web: (String(notas).match(/\bWeb:\s*(B(?:PS|XB)\d{3,})/i) || [])[1] || "" });
+    }
+  }
+  return res.status(409).json({ error: "La cuenta cambió mientras se guardaba. Probá de nuevo." });
 }
 
 async function cuentaSave(req, res, body) {
