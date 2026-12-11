@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T20:42:18.562Z",
-  "count": 2017,
+  "updatedAt": "2026-12-11T21:49:33.920Z",
+  "count": 2019,
   "games": [
     {
       "id": "xbox-9N26VC8F7MZT",
@@ -1923,6 +1923,19 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9MVL6BQ9LW2J",
+      "title": "GGST Season Pass 3",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47085.13861375207306655.9961c3d9-a3a5-4eac-a2c7-668c7a16d0a3.c6c51584-8954-48a3-a2d2-08971853d657",
+      "url": "https://www.xbox.com/games/store/_/9MVL6BQ9LW2J",
+      "priceUSD": 9.99,
+      "originalPriceUSD": 24.99,
+      "onSale": true,
+      "discount": 60,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9MZ0SR207MG8",
       "title": "Forza Horizon 5 Premium Add-Ons Bundle",
       "platform": "Xbox",
@@ -2033,6 +2046,19 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9NW3VT00M7KC",
+      "title": "FPV Simulator",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.41171.14452671749628330.5dd3451b-6920-40b0-9c98-0a25548d06e5.bbad44b5-9491-4a49-89e5-9db637426c8b",
+      "url": "https://www.xbox.com/games/store/_/9NW3VT00M7KC",
+      "priceUSD": 5.99,
+      "originalPriceUSD": 12.49,
+      "onSale": true,
+      "discount": 52,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NGLST31DG26",
       "title": "A Game About Digging A Hole™",
       "platform": "Xbox",
@@ -2056,6 +2082,21 @@
       "url": "https://www.xbox.com/games/store/_/9N7358JZPX1Z",
       "priceUSD": 34.99,
       "originalPriceUSD": 69.99,
+      "onSale": true,
+      "discount": 50,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
+      "id": "xbox-9NTZH69PZSH0",
+      "title": "STARSEEKER: Astroneer Expeditions (Game Preview)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47054.14404967494100621.db4c6510-99dc-4d95-a150-57e95d6d631f.c7d8cc3a-a5da-4b8a-bf6a-9b21ac5d345d",
+      "url": "https://www.xbox.com/games/store/_/9NTZH69PZSH0",
+      "priceUSD": 14.99,
+      "originalPriceUSD": 29.99,
       "onSale": true,
       "discount": 50,
       "consoles": [
@@ -2148,6 +2189,35 @@
       "discount": 50,
       "consoles": [
         "Xbox Series X|S"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9NH9W35B55G3",
+      "title": "GGST Season Pass 4",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.53156.13633826440464308.4a723491-217a-4166-b7d6-2344920e3e4d.e7758c4d-dde8-40f0-ba6c-0ec099b2ba87",
+      "url": "https://www.xbox.com/games/store/_/9NH9W35B55G3",
+      "priceUSD": 12.49,
+      "originalPriceUSD": 24.99,
+      "onSale": true,
+      "discount": 50,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9MZDL6L34KF2",
+      "title": "Guilty Gear -Strive-",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27922.13872214727680763.7401cf68-944c-4d38-9d71-4d4226492658.f804fdb8-d65e-4ab3-970d-8abfdca5118a",
+      "url": "https://www.xbox.com/games/store/_/9MZDL6L34KF2",
+      "priceUSD": 19.99,
+      "originalPriceUSD": 39.99,
+      "onSale": true,
+      "discount": 50,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
       ],
       "isBundle": false
     },
@@ -2408,19 +2478,6 @@
       "originalPriceUSD": 4.99,
       "onSale": true,
       "discount": 50,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NW3VT00M7KC",
-      "title": "FPV Simulator",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.41171.14452671749628330.5dd3451b-6920-40b0-9c98-0a25548d06e5.bbad44b5-9491-4a49-89e5-9db637426c8b",
-      "url": "https://www.xbox.com/games/store/_/9NW3VT00M7KC",
-      "priceUSD": 6.79,
-      "originalPriceUSD": 12.49,
-      "onSale": true,
-      "discount": 46,
       "consoles": [],
       "isBundle": false
     },
@@ -3205,21 +3262,6 @@
       "url": "https://www.xbox.com/games/store/_/9NT9204DGTS8",
       "priceUSD": 23.99,
       "originalPriceUSD": 29.99,
-      "onSale": true,
-      "discount": 20,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
-      "id": "xbox-9MXHK2CZ5SZD",
-      "title": "GSS Ultimate Pack 5 in 1 (Xbox Series)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.967.14632364814870424.fef17eaa-51eb-4e7d-b8ec-cd0ff29dea1d.81066e00-a0e8-480c-8161-8ea5de3c3b13",
-      "url": "https://www.xbox.com/games/store/_/9MXHK2CZ5SZD",
-      "priceUSD": 25.59,
-      "originalPriceUSD": 31.99,
       "onSale": true,
       "discount": 20,
       "consoles": [
@@ -8450,21 +8492,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NTZH69PZSH0",
-      "title": "STARSEEKER: Astroneer Expeditions (Game Preview)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47054.14404967494100621.db4c6510-99dc-4d95-a150-57e95d6d631f.c7d8cc3a-a5da-4b8a-bf6a-9b21ac5d345d",
-      "url": "https://www.xbox.com/games/store/_/9NTZH69PZSH0",
-      "priceUSD": 29.99,
-      "originalPriceUSD": 29.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
       "id": "xbox-9NT4X7P8B9NB",
       "title": "State of Decay 2: Juggernaut Edition",
       "platform": "Xbox",
@@ -8981,7 +9008,7 @@
       "id": "xbox-9NR13RF1V2WV",
       "title": "The Outlast Trials",
       "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.39196.13759164993259851.afe3e81c-3f73-456d-8531-4dcf681989bc.32da26ec-0ccb-4a9d-a041-1eb79584da9c",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.24567.13759164993259851.ca32dbce-4ad8-44c6-8fed-a1ac2755954f.ca5d4fb6-39a6-4bc2-ac8a-1bf5404cda29",
       "url": "https://www.xbox.com/games/store/_/9NR13RF1V2WV",
       "priceUSD": 39.99,
       "originalPriceUSD": 39.99,
@@ -11283,6 +11310,22 @@
       "url": "https://www.xbox.com/games/store/_/BPRC68M9R1JZ",
       "priceUSD": 59.99,
       "originalPriceUSD": 59.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9N3TFDSQ531T",
+      "title": "Atari 50: The Anniversary Celebration",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.29937.13996233039055516.822ad6df-7a9e-4dc9-a490-9909272ca030.3c4ad15b-7f1e-4806-854e-1c289f293c76",
+      "url": "https://www.xbox.com/games/store/_/9N3TFDSQ531T",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -16465,32 +16508,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9MVL6BQ9LW2J",
-      "title": "GGST Season Pass 3",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47085.13861375207306655.9961c3d9-a3a5-4eac-a2c7-668c7a16d0a3.c6c51584-8954-48a3-a2d2-08971853d657",
-      "url": "https://www.xbox.com/games/store/_/9MVL6BQ9LW2J",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NH9W35B55G3",
-      "title": "GGST Season Pass 4",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.53156.13633826440464308.4a723491-217a-4166-b7d6-2344920e3e4d.e7758c4d-dde8-40f0-ba6c-0ec099b2ba87",
-      "url": "https://www.xbox.com/games/store/_/9NH9W35B55G3",
-      "priceUSD": 24.99,
-      "originalPriceUSD": 24.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9NBNL5ZWSLHH",
       "title": "GGST Season Pass 5",
       "platform": "Xbox",
@@ -16829,6 +16846,21 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9MXHK2CZ5SZD",
+      "title": "GSS Ultimate Pack 5 in 1 (Xbox Series)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.967.14632364814870424.fef17eaa-51eb-4e7d-b8ec-cd0ff29dea1d.81066e00-a0e8-480c-8161-8ea5de3c3b13",
+      "url": "https://www.xbox.com/games/store/_/9MXHK2CZ5SZD",
+      "priceUSD": 31.99,
+      "originalPriceUSD": 31.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9WZDNCRCS86D",
       "title": "GS Kids! Preschool Games Pro",
       "platform": "Xbox",
@@ -16852,22 +16884,6 @@
       "onSale": false,
       "discount": 0,
       "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9MZDL6L34KF2",
-      "title": "Guilty Gear -Strive-",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27922.13872214727680763.7401cf68-944c-4d38-9d71-4d4226492658.f804fdb8-d65e-4ab3-970d-8abfdca5118a",
-      "url": "https://www.xbox.com/games/store/_/9MZDL6L34KF2",
-      "priceUSD": 39.99,
-      "originalPriceUSD": 39.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
       "isBundle": false
     },
     {
@@ -23893,6 +23909,19 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9PJ0N2X20FQS",
+      "title": "Pzlizer – Create, Share & Play Jigsaw Puzzles",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.58960.14225980124207847.bc0cc517-23e8-4483-a1ea-d8788c4b636a.30afa8e1-4532-432d-880e-a4e8acf07021",
+      "url": "https://www.xbox.com/games/store/_/9PJ0N2X20FQS",
+      "priceUSD": 7.29,
+      "originalPriceUSD": 7.29,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
       "isBundle": false
     },
     {
