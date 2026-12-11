@@ -1713,7 +1713,7 @@ async function renderProduct(id) {
             <div class="reviews-mini-summary">
               <span class="rsb-num small">${(reviewStats.averageRating || 0).toFixed(1)}</span>
               <span class="rsb-stars small">${"★".repeat(Math.round(reviewStats.averageRating))}</span>
-              <span class="rsb-total small">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver más en Facebook</a></span>
+              <span class="rsb-total small">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">${reviewStats.facebookReviews ? `${reviewStats.facebookReviews} en Facebook` : "Ver más en Facebook"}</a></span>
             </div>
           </div>
           <div class="testimonials-grid product-reviews">
@@ -6218,7 +6218,7 @@ function reviewsStatsBarHTML() {
       <div class="rsb-rating">
         <span class="rsb-num">${rating.toFixed(1)}</span>
         <div class="rsb-stars">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
-        <span class="rsb-total">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver más en Facebook</a></span>
+        <span class="rsb-total">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">${reviewStats.facebookReviews ? `${reviewStats.facebookReviews} en Facebook` : "Ver más en Facebook"}</a></span>
       </div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.totalClients)}</strong><span>Clientes felices</span></div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.yearsInBusiness)} años</strong><span>En el mercado</span></div>
@@ -6433,7 +6433,7 @@ function renderResenas() {
             <span class="big-num">${(reviewStats.averageRating || 0).toFixed(1)}</span>
             <div class="big-stars">${"★".repeat(Math.round(reviewStats.averageRating))}${"☆".repeat(5 - Math.round(reviewStats.averageRating))}</div>
             <span class="big-total">basado en ${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
-            <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver todas las reseñas en Facebook</a>
+            <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">${reviewStats.facebookReviews ? `Ver las ${reviewStats.facebookReviews} reseñas en Facebook` : "Ver todas las reseñas en Facebook"}</a>
           </div>
           <div class="resenas-breakdown">
             ${breakdown.map(b => `
