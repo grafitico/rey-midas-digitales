@@ -253,6 +253,15 @@ export function buildMeta(pathname, data) {
     return { title: `${b.title || "Bundle"} — Rey Midas Digitales`, description: desc, image: b.coverUrl || "", url, ogType: "product" };
   }
 
+  // Bundles de Nintendo Switch (/nintendo/<id>): índice chico de og-index.json.
+  if (parts[0] === "nintendo" && parts[1]) {
+    const b = data.nintendo?.[parts[1]];
+    if (!b) return { url };
+    const juegos = b.n === 1 ? "1 juego" : `${b.n} juegos`;
+    const desc = `${juegos}: ${b.j.join(", ")}${b.n > b.j.length ? " y más" : ""}. ${formatCRC(b.p)}. Cuenta de Nintendo Switch, entrega por WhatsApp.`;
+    return { title: `Bundle Nintendo Switch: ${b.j[0]}${b.n > 1 ? ` y ${b.n - 1} más` : ""} — Rey Midas Digitales`, description: desc, image: b.c || "", url, ogType: "product" };
+  }
+
   if (parts[0] === "plataforma" && parts[1]) {
     const p = parts[1];
     return {

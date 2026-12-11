@@ -162,7 +162,7 @@
     if (history.length === 0) {
       appendMessage(
         "assistant",
-        "¡Hola! 👑 Soy **Midas**, tu asistente de Rey Midas Digitales. Contame qué buscás y te ayudo a encontrar tu juego, o resolvé cualquier duda. ¡Estoy disponible 24/7!",
+        "¡Hola! 👑 Soy **Midas**, tu asistente de Rey Midas Digitales. Contame qué buscás y te ayudo a encontrar tu juego, o resolvé cualquier duda. Respondo dudas a cualquier hora; las entregas son de lunes a sábado, 8am a 8pm.",
         null
       );
       renderQuickReplies();
@@ -325,7 +325,7 @@
           '<div class="rmd-chat-avatar" aria-hidden="true">👑</div>' +
           '<div>' +
             '<div class="rmd-chat-title">Midas · Asistente</div>' +
-            '<div class="rmd-chat-status"><span class="rmd-chat-dot"></span>En línea 24/7</div>' +
+            '<div class="rmd-chat-status"><span class="rmd-chat-dot"></span>Asistente en línea</div>' +
           '</div>' +
         '</div>' +
         '<button type="button" class="rmd-chat-close" aria-label="Cerrar">&times;</button>' +

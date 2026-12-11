@@ -336,7 +336,8 @@ function parseGames(text) {
       size = sizeMatch[1].toLowerCase().replace(/\s+/g, " ").trim();
       name = content.slice(0, sizeMatch.index).replace(/[\s\-–—]+$/, "").trim();
     }
-    if (name) out.push({ name, size });
+    // Errores técnicos que a veces trae el post ("PERSISTED_QUERY_NOT_FOUND") no son juegos.
+    if (name && !/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(name)) out.push({ name, size });
   }
   return out;
 }

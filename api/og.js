@@ -55,6 +55,20 @@ export function buildGamesIndex(read) {
   return games;
 }
 
+// Bundles de Nintendo Switch para la vista previa de /nintendo/<id>: el archivo
+// entero pesa ~3 MB, así que solo van precio, portada y los primeros juegos.
+const ERR_JUEGO = /^[A-Z0-9]+(?:_[A-Z0-9]+)+$/;
+export function buildNintendoIndex(read) {
+  const out = {};
+  for (const b of read("nintendo-bundles.json")?.bundles || []) {
+    if (!b?.id || !(Number(b.priceCRC) > 0)) continue;
+    const nombres = (b.games || []).map(x => String(x?.name || "").trim()).filter(n => n && !ERR_JUEGO.test(n));
+    if (!nombres.length) continue;
+    out[b.id] = { p: Number(b.priceCRC), c: b.coverUrl || "", n: nombres.length, j: nombres.slice(0, 4).map(n => n.slice(0, 60)) };
+  }
+  return out;
+}
+
 function load() {
   const stamp = FILES.map(f => { try { return fs.statSync(path.join(SITE_DIR, f)).mtimeMs; } catch { return 0; } }).join("|");
   if (cache.data && cache.stamp === stamp) return cache;
@@ -63,7 +77,9 @@ function load() {
   const html = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
   // og-index.json lo genera la publicación; si falta (p. ej. en pruebas
   // locales), se arma desde los catálogos.
-  const games = readJson("og-index.json")?.games || buildGamesIndex(readJson);
+  const idx = readJson("og-index.json");
+  const games = idx?.games || buildGamesIndex(readJson);
+  const nintendo = idx?.nintendo || {};
   const reservaMap = {};
   for (const r of readJson("reservaciones.json")?.items || []) if (r?.id) reservaMap[r.id] = r;
   const faqs = readJson("faq.json")?.faqs || [];
@@ -71,7 +87,7 @@ function load() {
   for (const b of readJson("ps-bundles.json")?.bundles || []) if (b?.id) bundles.ps[b.id] = b;
   for (const b of readJson("xbox-bundles.json")?.bundles || []) if (b?.id) bundles.xbox[b.id] = b;
 
-  cache = { stamp, html, data: { games, reservaMap, faqs, bundles } };
+  cache = { stamp, html, data: { games, reservaMap, faqs, bundles, nintendo } };
   return cache;
 }
 

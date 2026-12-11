@@ -404,5 +404,16 @@
   Las ediciones vienen con `isBundle` en los catálogos (FC 27 Ultimate, Forza
   Standard): se sugieren igual. Si a un juego le falta el precio, la suma no
   se usa y el descuento no se llena solo.
+- **Revisión del sitio (11/12/2026):** la ficha lee el mismo inventario que el
+  carrito (`marcarStockFicha` usa `entregaCarrito`): "En stock · Entrega
+  inmediata" o "Por pedido", y la secundaria sin cupo sale "Agotada" sin
+  botón de agregar. Horario único en todo el sitio: menos de 10 min si está
+  en stock, 1 a 3 h por pedido, lunes a sábado 8am–8pm (no volver a poner
+  "24/7"; solo el asistente responde a toda hora). Las reseñas muestran la
+  cantidad y el promedio reales de testimonials.json (no `stats.totalReviews`).
+  El Cofre ya no sale solo a los 25 s: al agregar al carrito o al intentar
+  salir (`cofrePopupLuego`). Los parsers de Telegram y la tienda descartan
+  nombres tipo "PERSISTED_QUERY_NOT_FOUND". Vista previa de /nintendo/<id>:
+  `og-index.json` trae `nintendo` (índice chico, `buildNintendoIndex`).
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.

@@ -6344,3 +6344,25 @@ html { scroll-behavior: smooth; }
 .cx-ps5 { margin: .3rem 0 0; font-size: .82rem; color: var(--gold); }
 .cuenta-bundle-ref { display: block; margin-top: .35rem; color: var(--green); }
 .cuenta-bundle-ref.is-warn { color: var(--gold); }
+
+/* Ficha: stock leído del mismo inventario que el carrito */
+.tag-delivery--pedido { color: var(--text-dim); border-color: var(--border); }
+.price-stock { font-size: 0.78rem; font-weight: 700; color: var(--green); margin: -0.5rem 0 0.8rem; }
+.price-card.agotada { opacity: 0.85; border-color: var(--border); }
+.price-card.agotada .price-amount { text-decoration: line-through; color: var(--text-dim); }
+.price-agotada { font-size: 0.85rem; font-weight: 800; color: #ff8a8a; margin-bottom: 0.6rem; }
+.price-card .price-cta.price-cta--wa { background: transparent; border: 1px solid var(--green); color: var(--green); text-align: center; text-decoration: none; justify-content: center; }
+.info-list.info-list--no li::before { content: "✕"; color: #ff6b6b; }
+/* Enlaces del aviso de Tarjeta en el carrito: dorados, no azul sobre oscuro */
+.trey-cart-hint a { color: var(--gold); font-weight: 700; text-decoration: underline; }
+.cyber-traffic-panel[hidden] { display: none; }
+.cyber-bar-value a { color: inherit; text-decoration: underline; }
+/* Las imágenes del banner ya traen su texto: el título y la bajada quedan solo
+   para lectores de pantalla y Google (se montaban encima y no se leía nada). */
+.hero-slide .hero-title,
+.hero-slide .hero-subtitle {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* El botón de compartir de la ficha va abajo: arriba tapaba la etiqueta de descuento. */
+.product-image .product-share-btn { top: auto; bottom: 0.75rem; }

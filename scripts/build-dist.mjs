@@ -69,10 +69,11 @@ copy(path.join(ROOT, "deploy", ".htaccess"), path.join(DIST, ".htaccess"));
 // app Node.js no lee ps-catalog.json (11 MB), que la hacía pasar el tope de
 // memoria del hosting.
 {
-  const { buildGamesIndex } = await import("../api/og.js");
+  const { buildGamesIndex, buildNintendoIndex } = await import("../api/og.js");
   const read = name => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, name), "utf8")); } catch { return null; } };
   const games = buildGamesIndex(read);
-  const json = JSON.stringify({ generated: new Date().toISOString(), games });
+  const nintendo = buildNintendoIndex(read);
+  const json = JSON.stringify({ generated: new Date().toISOString(), games, nintendo });
   fs.writeFileSync(path.join(DIST, "og-index.json"), json);
   console.log(`[build-dist] og-index.json: ${Object.keys(games).length} juegos, ${(json.length / 1024 / 1024).toFixed(1)} MB`);
 }

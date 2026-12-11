@@ -537,6 +537,7 @@ function addToCart(game, modality) {
   });
   saveCart(items);
   updateCartBadge(true); // con bump
+  cofrePopupLuego("carrito");
   return true;
 }
 function removeFromCart(id, modality) {
@@ -905,6 +906,13 @@ async function load() {
     if (bann.status === "fulfilled" && Array.isArray(bann.value?.banners)) banners = bann.value.banners;
     if (test.status === "fulfilled" && Array.isArray(test.value?.testimonials)) testimonials = test.value.testimonials;
     if (test.status === "fulfilled" && test.value?.stats) reviewStats = { ...reviewStats, ...test.value.stats };
+    // Una sola cifra en todo el sitio: la cantidad y el promedio de las reseñas
+    // que se muestran (antes decía "247+" y la página de reseñas mostraba 12).
+    if (testimonials.length) {
+      reviewStats.totalReviews = testimonials.length;
+      const avg = testimonials.reduce((t, x) => t + (Number(x.rating) || 5), 0) / testimonials.length;
+      reviewStats.averageRating = Math.round(avg * 10) / 10;
+    }
     if (fq.status === "fulfilled" && Array.isArray(fq.value?.faqs)) faqs = fq.value.faqs;
     if (psp.status === "fulfilled" && Array.isArray(psp.value?.plans)) psPlusPlans = psp.value.plans;
     if (gp.status === "fulfilled" && Array.isArray(gp.value?.plans)) gamePassPlans = gp.value.plans;
@@ -1191,7 +1199,13 @@ function ensureNintendo() {
       .then(data => {
         // Fuera los bundles sin precio: se veían como "₡0" y no son vendibles.
         if (data && Array.isArray(data.bundles)) {
-          nintendo = { ...data, bundles: data.bundles.filter(hasBundlePrice) };
+          // Y fuera errores técnicos del post ("PERSISTED_QUERY_NOT_FOUND") y
+          // los bundles que se quedan sin juegos: no se puede vender lo que no se ve.
+          const ERR = /^[A-Z0-9]+(?:_[A-Z0-9]+)+$/;
+          const bundles = data.bundles.filter(hasBundlePrice)
+            .map(b => ({ ...b, games: (b.games || []).filter(x => x && x.name && !ERR.test(x.name)) }))
+            .filter(b => b.games.length > 0);
+          nintendo = { ...data, bundles };
         }
         enrichBundleCovers(); // best-effort en background, cacheado en localStorage
       })
@@ -1564,7 +1578,6 @@ async function renderProduct(id) {
   const origUSD = Number(g.originalPriceUSD) || Number(g.priceUSD) || 0;
   const psnCRC = origUSD > 0 ? Math.round(origUSD * CONFIG.pricing.exchangeRate) : 0;
   const savings = (psnCRC > 0 && principal != null && psnCRC > principal) ? psnCRC - principal : 0;
-  const savingsPct = savings > 0 ? Math.round((savings / psnCRC) * 100) : 0;
   const psnComparisonHTML = savings > 0 && /PS/i.test(g.platform) ? `
     <div class="psn-comparison">
       <div class="psn-row">
@@ -1575,7 +1588,7 @@ async function renderProduct(id) {
         <span class="psn-label">Acá</span>
         <span class="psn-price psn-price--ours">${formatCRC(principal)}</span>
       </div>
-      <div class="psn-savings">Ahorrás ${formatCRC(savings)} (${savingsPct}%)</div>
+      <div class="psn-savings">Ahorrás ${formatCRC(savings)} frente a PSN</div>
     </div>
   ` : "";
 
@@ -1603,13 +1616,13 @@ async function renderProduct(id) {
           ${productFacetsHTML(g)}
 
           <div class="product-tags">
-            <span class="tag tag-stock">
+            ${g.comingSoon ? `<span class="tag tag-stock">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
-              ${g.comingSoon ? "En preventa" : "En stock"}
-            </span>
-            <span class="tag tag-delivery">
+              En preventa
+            </span>` : ""}
+            <span class="tag tag-delivery" id="fichaEntregaTag">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              ${g.comingSoon ? "Entrega el día de lanzamiento" : "Entrega inmediata"}
+              ${g.comingSoon ? "Entrega el día de lanzamiento" : "Entrega por WhatsApp"}
             </span>
             <span class="tag tag-warranty">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1617,14 +1630,14 @@ async function renderProduct(id) {
             </span>
           </div>
 
-          <p class="product-desc">Juego digital para <strong>${escapeHtml(g.platform)}</strong>. Te entregamos el acceso por WhatsApp en menos de 10 minutos luego de confirmar el pago por SINPE Móvil o transferencia bancaria. Sin esperas, sin envíos físicos.</p>
+          <p class="product-desc">Juego digital para <strong>${escapeHtml(g.platform)}</strong>. Pagás por SINPE Móvil o transferencia bancaria y te entregamos el acceso por WhatsApp: en menos de 10 minutos si está en stock, o de 1 a 3 horas si es por pedido (lunes a sábado, 8am a 8pm). Sin envíos físicos.</p>
 
           <div class="price-options">
             ${principal != null ? `
               <div class="price-card principal">
                 <div class="price-label">Cuenta Principal</div>
                 <div class="price-amount">${formatCRC(principal)}</div>
-                <div class="price-note">Juega con tu cuenta personal · Solo para una consola · No necesita internet</div>
+                <div class="price-note">Jugás con tu usuario personal · Una sola consola · No necesita internet</div>
                 <button class="price-cta" data-add="principal" data-id="${escapeAttr(g.id)}">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                   Agregar al carrito
@@ -1658,25 +1671,20 @@ async function renderProduct(id) {
       </section>
 
       <section class="product-section">
-        <h2 class="product-section-title">Sobre este juego</h2>
-        <div id="game-sobre-slot" data-title="${escapeAttr(g.title)}">
-          <p class="product-section-desc">
-            <strong>${escapeHtml(g.title)}</strong> — cargando información del juego…
-          </p>
-        </div>
+        <h2 class="product-section-title">Sobre tu compra</h2>
         <div class="product-features">
           <div class="product-feature">
             <span class="pf-icon">${ICONS.zap}</span>
             <div>
               <strong>Entrega inmediata</strong>
-              <span>Recibís los datos por WhatsApp en menos de 10 minutos.</span>
+              <span>En stock: menos de 10 min por WhatsApp. Lunes a sábado, 8am a 8pm.</span>
             </div>
           </div>
           <div class="product-feature">
             <span class="pf-icon">${ICONS.shield}</span>
             <div>
               <strong>Garantía real</strong>
-              <span>Si la cuenta falla, te la reemplazamos sin costo.</span>
+              <span>Si la cuenta falla, te la reemplazamos sin costo (Principal: mientras la consola esté activada; Secundaria: 6 meses).</span>
             </div>
           </div>
           <div class="product-feature">
@@ -1703,7 +1711,7 @@ async function renderProduct(id) {
             <div class="reviews-mini-summary">
               <span class="rsb-num small">${(reviewStats.averageRating || 0).toFixed(1)}</span>
               <span class="rsb-stars small">${"★".repeat(Math.round(reviewStats.averageRating))}</span>
-              <span class="rsb-total small">${reviewStats.totalReviews}+ reseñas</span>
+              <span class="rsb-total small">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
             </div>
           </div>
           <div class="testimonials-grid product-reviews">
@@ -1727,6 +1735,41 @@ async function renderProduct(id) {
   `;
   bindAddButtons(g);
   enrichGameFicha(g);
+  if (!g.comingSoon) marcarStockFicha(g);
+}
+
+// La ficha lee el MISMO inventario que el carrito (entregaCarrito): si dice
+// "Entrega inmediata" acá, el carrito dice lo mismo; una secundaria sin cupo
+// sale como "Agotada" y no se puede agregar (antes la ficha decía "En stock"
+// y el carrito después la rechazaba).
+async function marcarStockFicha(g) {
+  await ensureComboInventory().catch(() => null);
+  if (parseRoute().name !== "product" || String(parseRoute().id) !== String(g.id)) return;
+  const base = { id: g.id, title: g.title, platform: g.platform };
+  const ePri = entregaCarrito({ ...base, modality: "principal" });
+  const tag = document.getElementById("fichaEntregaTag");
+  if (tag) {
+    const svg = tag.querySelector("svg")?.outerHTML || "";
+    tag.innerHTML = ePri === "inmediata"
+      ? `${svg} En stock · Entrega inmediata`
+      : `${svg} Por pedido · de 1 a 3 horas máximo`;
+    tag.classList.toggle("tag-delivery--pedido", ePri !== "inmediata");
+  }
+  const card = document.querySelector(".price-card.secundaria");
+  if (!card) return;
+  if (entregaCarrito({ ...base, modality: "secundaria" }) !== "sin-secundaria") {
+    const note = card.querySelector(".price-note");
+    if (note && !card.querySelector(".price-stock")) note.insertAdjacentHTML("afterend", `<div class="price-stock">⚡ Disponible ya</div>`);
+    return;
+  }
+  if (card.classList.contains("agotada")) return; // ya marcada (render repetido)
+  card.classList.add("agotada");
+  const btn = card.querySelector(".price-cta");
+  if (btn) {
+    const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Rey Midas, ¿tienen cuenta SECUNDARIA de ${g.title} (${g.platform})?`)}`;
+    btn.outerHTML = `<div class="price-agotada">Agotada por ahora</div>
+      <a class="price-cta price-cta--wa" href="${wa}" target="_blank" rel="noopener">Avisarme por WhatsApp</a>`;
+  }
 }
 
 // ============================================================
@@ -3684,7 +3727,7 @@ function bundleCardHTML(b, type = "nintendo") {
         <div class="card-title">${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</div>
         ${pub?.modo === "secundaria" ? `<div class="card-offer bundle-solo-sec">Solo queda ${pub.label === "Segundo plano" ? "el Segundo plano" : "la secundaria"}</div>` : b.discountPct ? `<div class="card-offer">Ahorra un ${b.discountPct}%</div>` : ""}
         <div class="bundle-meta">
-          <span>${b.games?.length || 0} juegos</span>
+          <span>${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"}</span>
           ${b.totalSize ? `<span>&middot; ${escapeHtml(b.totalSize)}</span>` : ""}
         </div>
         ${firstGame ? `<div class="bundle-first">Incluye: ${escapeHtml(firstGame)}…</div>` : ""}
@@ -3748,7 +3791,7 @@ async function renderBundle(id, type = "nintendo") {
   const priceForMsg = pub ? pub.precio : hasDual
     ? (b.priceCRC_principal || b.priceCRC_secundaria)
     : b.priceCRC;
-  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id}${pub?.modo === "secundaria" ? ` en ${pub.label.toUpperCase()}` : ""} (${b.games?.length || 0} juegos por ${formatCRC(priceForMsg)}). ¿Sigue disponible?`);
+  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id}${pub?.modo === "secundaria" ? ` en ${pub.label.toUpperCase()}` : ""} (${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"} por ${formatCRC(priceForMsg)}). ¿Sigue disponible?`);
 
   const priceBlock = pub ? `
     <div class="price-options">
@@ -3757,7 +3800,7 @@ async function renderBundle(id, type = "nintendo") {
         <div class="price-amount">${formatCRC(pub.precio)}</div>
         <div class="price-note">${pub.modo === "secundaria"
           ? `Solo queda ${type === "xbox" ? "el Segundo plano" : "la secundaria"} · jugás con internet, desde la cuenta que te damos`
-          : "Juega con tu cuenta personal · Solo para una consola · No necesita internet"}</div>
+          : "Jugás con tu usuario personal · Una sola consola · No necesita internet"}</div>
       </div>
     </div>
   ` : hasDual ? `
@@ -3766,7 +3809,7 @@ async function renderBundle(id, type = "nintendo") {
         <div class="price-card principal">
           <div class="price-label">Cuenta Principal</div>
           <div class="price-amount">${formatCRC(b.priceCRC_principal)}</div>
-          <div class="price-note">Juega con tu cuenta personal · Solo para una consola · No necesita internet</div>
+          <div class="price-note">Jugás con tu usuario personal · Una sola consola · No necesita internet</div>
         </div>
       ` : ""}
       ${b.priceCRC_secundaria != null ? `
@@ -3796,7 +3839,7 @@ async function renderBundle(id, type = "nintendo") {
         <div class="product-info">
           <span class="product-platform">${escapeHtml(src.platform)}</span>
           <h1>${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</h1>
-          <p class="product-desc">Cuenta ${escapeHtml(src.platform)} con los siguientes juegos preinstalados. Total: ${b.games?.length || 0} juegos${b.totalSize ? ` &middot; ${escapeHtml(b.totalSize)}` : ""}.</p>
+          <p class="product-desc">Cuenta ${escapeHtml(src.platform)} con los siguientes juegos preinstalados. Total: ${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"}${b.totalSize ? ` &middot; ${escapeHtml(b.totalSize)}` : ""}.</p>
 
           ${b.discountPct && pub?.modo !== "secundaria" ? `
             <div class="bundle-offer">
@@ -5793,13 +5836,13 @@ function comoComprarHTML() {
         <h2>Comprar en 4 pasos</h2>
         <ol class="info-steps">
           <li>
-            <strong>Elegí tus juegos del catálogo.</strong> Navegá por PS5, PS4, Xbox o Switch. Click en el juego para ver detalles. Decidí si lo querés en <em>Cuenta Principal</em> (juega con tu cuenta personal, solo para una consola, no necesita internet) o <em>Cuenta Secundaria</em> (más barata: jugás con internet, desde la cuenta que te damos).
+            <strong>Elegí tus juegos del catálogo.</strong> Navegá por PS5, PS4, Xbox o Switch. Click en el juego para ver detalles. Decidí si lo querés en <em>Cuenta Principal</em> (jugás con tu usuario personal, en una sola consola, sin necesitar internet) o <em>Cuenta Secundaria</em> (más barata: jugás con internet, desde la cuenta que te damos).
           </li>
           <li>
             <strong>Agregá al carrito y enviá el pedido por WhatsApp.</strong> Click en "Agregar al carrito" en cada juego. Cuando termines, andá al carrito (icono arriba a la derecha) y click en "Enviar pedido por WhatsApp". Te abre el chat con la lista lista para mandar.
           </li>
           <li>
-            <strong>Confirmamos disponibilidad y te pasamos los datos de pago.</strong> En menos de 10 minutos te respondemos por WhatsApp confirmando los juegos y el total final, junto con los datos para pagar por SINPE Móvil o transferencia bancaria.
+            <strong>Confirmamos disponibilidad y te pasamos los datos de pago.</strong> En horario de atención (lunes a sábado, 8am a 8pm) te respondemos por WhatsApp en minutos confirmando los juegos y el total final, junto con los datos para pagar por SINPE Móvil o transferencia bancaria.
           </li>
           <li>
             <strong>Pagás y recibís la cuenta inmediatamente.</strong> Apenas confirmamos tu pago, te enviamos por WhatsApp: el email de la cuenta, la contraseña, los códigos del verificador 2FA (si los tiene) y la guía de instalación específica para tu consola.
@@ -5885,7 +5928,7 @@ function garantiaHTML() {
         </ul>
 
         <h3>¿Qué NO cubre la garantía?</h3>
-        <ul class="info-list">
+        <ul class="info-list info-list--no">
           <li>Modificaciones que el cliente haga a la cuenta (cambio de email/contraseña sin avisar).</li>
           <li>Uso de la cuenta para revender o compartir con terceros.</li>
           <li>Baneos por hacer trampa, jugar online con jailbreak, o violar términos de uso del fabricante.</li>
@@ -5894,7 +5937,7 @@ function garantiaHTML() {
 
       <div class="info-cta">
         <h3>¿Problema con tu cuenta?</h3>
-        <p>Escribinos por WhatsApp. Respondemos en minutos.</p>
+        <p>Escribinos por WhatsApp. Respondemos en minutos, de lunes a sábado de 8am a 8pm.</p>
         <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, tengo un problema con mi cuenta.")}" target="_blank" rel="noopener">Reclamar garantía</a>
       </div>
     </section>
@@ -5908,7 +5951,7 @@ function terminosHTML() {
         <p class="info-meta">Última actualización: enero 2026</p>
 
         <h2>1. Aceptación de los términos</h2>
-        <p>Al usar el sitio reymidascr.com y/o realizar una compra, usted acepta los siguientes términos y condiciones. Si no está de acuerdo, le pedimos no usar el servicio.</p>
+        <p>Al usar el sitio reymidascr.com y/o realizar una compra, aceptás los siguientes términos y condiciones. Si no estás de acuerdo, te pedimos no usar el servicio.</p>
 
         <h2>2. Sobre el servicio</h2>
         <p>Rey Midas Digitales vende acceso a cuentas digitales de PlayStation, Xbox y Nintendo con juegos comprados legalmente en sus tiendas oficiales. Los juegos son originales y se entregan a través de credenciales de acceso.</p>
@@ -5919,7 +5962,7 @@ function terminosHTML() {
         <p><strong>Bundles:</strong> conjuntos de varios juegos en una sola cuenta a precio promocional.</p>
 
         <h2>4. Pagos y entrega</h2>
-        <p>Aceptamos SINPE Móvil y transferencia bancaria. La entrega se realiza por WhatsApp en un máximo de 10 minutos en horario laboral (lunes a sábado, 8am a 8pm) una vez confirmado el pago.</p>
+        <p>Aceptamos SINPE Móvil y transferencia bancaria. La entrega se realiza por WhatsApp una vez confirmado el pago, en horario de atención (lunes a sábado, 8am a 8pm): en un máximo de 10 minutos si el juego está en stock, o de 1 a 3 horas si es por pedido.</p>
 
         <h2>5. Garantía</h2>
         <p>Cada compra cuenta con garantía según el detalle publicado en la sección Garantía. Reclamos fuera del período de garantía se evalúan caso por caso.</p>
@@ -6039,7 +6082,7 @@ function heroHTML() {
               <div class="container">
                 ${b.title ? `<h1 class="hero-title">${escapeHtml(b.title)}</h1>` : ""}
                 ${b.subtitle ? `<p class="hero-subtitle">${escapeHtml(b.subtitle)}</p>` : ""}
-                ${b.ctaText && b.ctaHref ? `<a class="cta" href="${escapeAttr(b.ctaHref)}">${escapeHtml(b.ctaText)}</a>` : ""}
+                ${b.ctaText && b.ctaHref ? `<a class="cta" href="${escapeAttr(String(b.ctaHref).replace(/^#(?=\/)/, ""))}">${escapeHtml(b.ctaText)}</a>` : ""}
               </div>
             </div>
           </div>
@@ -6103,7 +6146,7 @@ function trustBarHTML() {
       <div class="container trust-bar-inner">
         <div class="trust-item">
           <span class="trust-icon">${ICONS.zap}</span>
-          <div><strong>Entrega inmediata</strong><span>en menos de 10 min</span></div>
+          <div><strong>Entrega inmediata</strong><span>menos de 10 min si está en stock</span></div>
         </div>
         <div class="trust-item">
           <span class="trust-icon">${ICONS.shield}</span>
@@ -6115,7 +6158,7 @@ function trustBarHTML() {
         </div>
         <div class="trust-item">
           <span class="trust-icon">${ICONS.chat}</span>
-          <div><strong>Soporte 24/7</strong><span>por WhatsApp</span></div>
+          <div><strong>Soporte por WhatsApp</strong><span>lunes a sábado, 8am a 8pm</span></div>
         </div>
       </div>
     </section>
@@ -6173,7 +6216,7 @@ function reviewsStatsBarHTML() {
       <div class="rsb-rating">
         <span class="rsb-num">${rating.toFixed(1)}</span>
         <div class="rsb-stars">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
-        <span class="rsb-total">${reviewStats.totalReviews}+ reseñas</span>
+        <span class="rsb-total">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
       </div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.totalClients)}</strong><span>Clientes felices</span></div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.yearsInBusiness)} años</strong><span>En el mercado</span></div>
@@ -6212,6 +6255,7 @@ function cyberStatsHTML() {
   ];
   const barsHTML = platforms.map(({ label, key, clr }) => {
     const count = byPlatform[key] || 0;
+    // Switch sin contar (los bundles se bajan solo en su página): enlace "Bundles".
     const pct = Math.round((count / maxCount) * 100);
     return `
       <div class="cyber-bar-row">
@@ -6219,7 +6263,7 @@ function cyberStatsHTML() {
         <div class="cyber-bar-track">
           <div class="cyber-bar-fill" style="--pct:${pct}%;--clr:${clr}"></div>
         </div>
-        <span class="cyber-bar-value">${count > 0 ? count.toLocaleString("es") : "—"}</span>
+        <span class="cyber-bar-value">${count > 0 ? count.toLocaleString("es") : key === "Switch" ? `<a href="/plataforma/Switch">Bundles</a>` : "—"}</span>
       </div>`;
   }).join("");
 
@@ -6233,12 +6277,12 @@ function cyberStatsHTML() {
     <section class="cyber-stats-section" id="cyberStats">
       <div class="container">
         <div class="cyber-header">
-          <div class="cyber-tag">// SISTEMA_ACTIVO :: DIAGNÓSTICO EN VIVO</div>
+          <div class="cyber-tag">La tienda en números</div>
           <h2 class="cyber-title">
             <span class="cyber-title-glitch">REY MIDAS</span>
             <span class="cyber-accent"> STATS</span>
           </h2>
-          <p class="cyber-subtitle">REYMIDASCR.COM &nbsp;::&nbsp; FEED EN TIEMPO REAL</p>
+          <p class="cyber-subtitle">Catálogo y clientes de reymidascr.com</p>
         </div>
 
         <div class="cyber-counters-grid">
@@ -6255,7 +6299,7 @@ function cyberStatsHTML() {
           <div class="cyber-counter-card">
             <span class="cyber-counter-icon">◈</span>
             <span class="cyber-counter-num" data-target="${daysOnline}">0</span>
-            <span class="cyber-counter-label">Días en línea</span>
+            <span class="cyber-counter-label">Días con la tienda web</span>
           </div>
           <div class="cyber-counter-card">
             <span class="cyber-counter-icon">◈</span>
@@ -6266,13 +6310,13 @@ function cyberStatsHTML() {
 
         <div class="cyber-chart-panel">
           <div class="cyber-chart-title">
-            <span>◈ DISTRIBUCIÓN DE CATÁLOGO POR PLATAFORMA</span>
+            <span>◈ JUEGOS POR PLATAFORMA</span>
             <span class="cyber-total-badge">${totalGames.toLocaleString("es")} JUEGOS</span>
           </div>
           <div class="cyber-bars">${barsHTML}</div>
         </div>
 
-        <div class="cyber-traffic-panel">
+        <div class="cyber-traffic-panel" id="cyberTraffic" hidden>
           <div class="cyber-chart-title">
             <span>◈ TRÁFICO DEL SITIO</span>
             <span class="cyber-live-badge"><span class="cyber-live-dot-anim"></span>EN VIVO</span>
@@ -6295,7 +6339,7 @@ function cyberStatsHTML() {
 
         <div class="cyber-footer-row">
           <div class="cyber-status-dot"></div>
-          <span>SISTEMA OPERATIVO &nbsp;::&nbsp; CATÁLOGO ACTUALIZADO DIARIAMENTE</span>
+          <span>Catálogo actualizado todos los días</span>
           <div class="cyber-status-dot"></div>
         </div>
       </div>
@@ -6318,7 +6362,7 @@ function mountCyberStats() {
         const duration = 1800;
         const start   = performance.now();
         const tick = now => {
-          const p     = Math.min(1, (now - start) / duration);
+          const p     = Math.max(0, Math.min(1, (now - start) / duration));
           const eased = 1 - Math.pow(1 - p, 3);
           const val   = eased * target;
           el.textContent = isFloat
@@ -6345,6 +6389,10 @@ function mountCyberStats() {
           const elToday  = document.getElementById("cyberStatToday");
           const elTotal  = document.getElementById("cyberStatTotal");
           const elOnline = document.getElementById("cyberStatOnline");
+          // Sin datos, el bloque queda oculto (antes mostraba solo guiones).
+          if (!stats || !(Number(stats.total) > 0)) return;
+          const panel = document.getElementById("cyberTraffic");
+          if (panel) panel.hidden = false;
           if (elToday)  elToday.textContent  = (stats.today  || 0).toLocaleString("es");
           if (elTotal)  elTotal.textContent  = (stats.total  || 0).toLocaleString("es");
           if (elOnline) {
@@ -6364,7 +6412,7 @@ function mountCyberStats() {
 // ============================================================
 function renderResenas() {
   setPageMeta("Reseñas de clientes | Rey Midas Digitales",
-    "Lee lo que opinan nuestros clientes sobre Rey Midas Digitales. Más de 100 compras verificadas en Costa Rica.");
+    "Lee lo que opinan nuestros clientes sobre Rey Midas Digitales. Reseñas de compras reales en Costa Rica.");
   if (!testimonials.length) {
     app.innerHTML = `<section class="container empty-state"><h2>Sin reseñas todavía</h2><a class="cta" href="/">Volver al inicio</a></section>`;
     return;
@@ -6382,7 +6430,7 @@ function renderResenas() {
           <div class="resenas-big-rating">
             <span class="big-num">${(reviewStats.averageRating || 0).toFixed(1)}</span>
             <div class="big-stars">${"★".repeat(Math.round(reviewStats.averageRating))}${"☆".repeat(5 - Math.round(reviewStats.averageRating))}</div>
-            <span class="big-total">basado en ${reviewStats.totalReviews}+ reseñas</span>
+            <span class="big-total">basado en ${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
           </div>
           <div class="resenas-breakdown">
             ${breakdown.map(b => `
@@ -6395,7 +6443,7 @@ function renderResenas() {
           </div>
         </div>
         <div class="resenas-cta">
-          <h3>¿Ya comprate con nosotros?</h3>
+          <h3>¿Ya compraste con nosotros?</h3>
           <p>Compartí tu experiencia y ayudá a otros clientes a elegir con confianza.</p>
           <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero dejarles una reseña sobre mi compra.")}" target="_blank" rel="noopener">
             Dejar reseña por WhatsApp
@@ -6430,7 +6478,7 @@ function faqInlineHTML(limit) {
     <section class="faq-section">
       <div class="container">
         <div class="section-title centered">
-          <h2>Preguntas frecuentes</h2>
+          ${limit ? "<h2>Preguntas frecuentes</h2>" : ""}
           <p>Lo que más nos preguntan antes de comprar.</p>
         </div>
         <div class="faq-list">
@@ -7124,7 +7172,7 @@ function howToHTML() {
           <div class="step-card">
             <div class="step-num">4</div>
             <h3>Recibís tu cuenta</h3>
-            <p>En menos de 10 minutos recibís el correo, contraseña y guía de instalación por WhatsApp.</p>
+            <p>Si está en stock, en menos de 10 minutos recibís el correo, contraseña y guía de instalación por WhatsApp (lunes a sábado, 8am a 8pm).</p>
           </div>
         </div>
         <div class="cta-row">
@@ -13655,16 +13703,29 @@ function mountNewsletter() {
   // Migración: la clave vieja del código de descuento ya no se usa.
   localStorage.removeItem("rmd_discount_code");
 
-  // Mostrar popup automáticamente si no se vio antes
-  const seen = localStorage.getItem(POPUP_SEEN_KEY);
-  if (!seen) {
-    setTimeout(() => {
-      // No molestar si está en checkout/admin/login
-      const r = parseRoute();
-      if (["cart", "admin", "login", "mi-cuenta"].includes(r.name)) return;
-      openDiscountPopup();
-    }, 25000); // 25 segundos después de cargar
-  }
+  // Ya no sale sola a los 25 s (tapaba "Agregar al carrito" en las fichas):
+  // aparece al intentar salir de la página (computadora) o unos segundos
+  // después de agregar algo al carrito. Una sola vez.
+  const t0 = Date.now();
+  document.addEventListener("mouseout", (e) => {
+    if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 8000) return;
+    cofrePopupLuego("salida");
+  });
+}
+
+let cofrePopupPendiente = false;
+function cofrePopupLuego(motivo) {
+  try { if (localStorage.getItem(POPUP_SEEN_KEY)) return; } catch { return; }
+  if (cofrePopupPendiente) return;
+  cofrePopupPendiente = true;
+  setTimeout(() => {
+    cofrePopupPendiente = false;
+    // No molestar en checkout/admin/login
+    if (["cart", "admin", "login", "mi-cuenta", "crear-cuenta", "completar-datos"].includes(parseRoute().name)) return;
+    try { if (localStorage.getItem(POPUP_SEEN_KEY)) return; } catch { return; }
+    const p = document.getElementById("discountPopup");
+    if (p && p.hidden) openDiscountPopup();
+  }, motivo === "carrito" ? 3500 : 0);
 }
 
 function openDiscountPopup() {
@@ -13752,8 +13813,8 @@ function startLiveActivity() {
     },
     {
       type: "viewing",
-      text: `<strong>Entrega en &lt;10 min</strong><br>por WhatsApp tras el pago`,
-      time: "siempre",
+      text: `<strong>Entrega en &lt;10 min</strong><br>si está en stock, tras el pago`,
+      time: "L a S, 8am–8pm",
     },
   ];
   let factIdx = 0;
@@ -13789,7 +13850,10 @@ function startLiveActivity() {
   // No mostrar en estas rutas
   function shouldShow() {
     const r = parseRoute();
-    return !["cart", "admin", "login", "mi-cuenta", "auth-callback"].includes(r.name);
+    if (["cart", "admin", "login", "mi-cuenta", "auth-callback"].includes(r.name)) return false;
+    // Con la barrita del carrito abajo no hay lugar: se montaban uno encima del otro.
+    const mini = document.getElementById("miniCart");
+    return !(mini && !mini.hidden);
   }
 
   let timer;
