@@ -12652,6 +12652,7 @@ async function openCuentaModal(acc, pre = {}) {
       <div class="pf-acc-suggest cuenta-extra-suggest" hidden></div>
     </div>
     <div class="cuenta-extras-check" hidden></div>
+    ${yaWeb ? `<div class="cuenta-bundle-sync" hidden></div>` : ""}
     ${!yaWeb ? `<div class="cuenta-bundle" hidden>
       <label class="checkbox-label">
         <input name="pub_bundle" type="checkbox">
@@ -12859,6 +12860,109 @@ async function openCuentaModal(acc, pre = {}) {
     syncBundle(); // al editar una cuenta con juegos extra, la casilla aparece de una vez
   }
   cuentaExtrasEditor(modal);
+  // Cuenta ya enlazada a un bundle publicado (11/12/2026): si al editarla la
+  // lista de juegos no coincide con la del bundle, se ofrece actualizar el
+  // bundle en el mismo guardado (como ＋ Juego). Se suman los juegos de la
+  // cuenta que el bundle no tiene; se quitan solo los que se borraron de la
+  // cuenta en esta edición (nunca por faltar en notas viejas).
+  const syncBox = modal.querySelector(".cuenta-bundle-sync");
+  const normJ = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const listaGuardada = [v.juego, ...extrasGuardados].filter(Boolean);
+  let bundleSync = null; // { bundle, plat, games } cuando hay algo que actualizar
+  const bundleEnlazado = async () => {
+    const plat = $("plataforma").value === "Xbox" ? "xbox" : "ps";
+    if (!(adminBundlesCache[plat] || []).length) {
+      try { const d = await apiPost("/api/bundles", { action: "list" }); adminBundlesCache = { ps: d.ps || [], xbox: d.xbox || [] }; } catch {}
+    }
+    const b = (adminBundlesCache[plat] || []).find(x => String(x.id).toUpperCase() === webId) || null;
+    return b ? { bundle: b, plat } : null;
+  };
+  let reqSync = 0;
+  const pintarSync = async () => {
+    if (!syncBox) return;
+    const mio = ++reqSync;
+    const enl = await bundleEnlazado();
+    if (mio !== reqSync) return;
+    bundleSync = null;
+    if (!enl) { syncBox.hidden = true; syncBox.innerHTML = ""; return; }
+    const { bundle, plat } = enl;
+    const extras = extrasDe();
+    const cuenta = [{ name: $("juego").value.trim(), size: "" }, ...extras].filter(g => g.name);
+    const enCuenta = new Set(cuenta.map(g => normJ(g.name)));
+    const borrados = new Set(listaGuardada.map(normJ).filter(k => !enCuenta.has(k)));
+    const actuales = bundle.games || [];
+    const enBundle = new Set(actuales.map(g => normJ(g.name)));
+    const nuevos = cuenta.filter(g => !enBundle.has(normJ(g.name)));
+    const quitados = actuales.filter(g => borrados.has(normJ(g.name)));
+    if (!nuevos.length && !quitados.length) { syncBox.hidden = true; syncBox.innerHTML = ""; return; }
+    const games = [...actuales.filter(g => !borrados.has(normJ(g.name))), ...nuevos.map(g => ({ name: g.name, size: g.size || "" }))];
+    const fam = $("plataforma").value;
+    const lista = await invTitulosCatalogo(fam);
+    if (mio !== reqSync) return;
+    const antes = sueltosDe(lista, actuales.map(g => g.name), fam), despues = sueltosDe(lista, games.map(g => g.name), fam);
+    const precio = Number(bundle.priceCRC_principal || bundle.priceCRC) || 0;
+    const nuevo = precioBundleNuevo(precio, antes, despues);
+    const secAct = Number(bundle.priceCRC_secundaria) || 0;
+    const secNuevo = secAct && precio ? Math.max(1000, Math.round(secAct * nuevo / precio / 100) * 100) : 0;
+    // Lo que el dueño ya tocó en el formulario se respeta al repintar.
+    const prev = { on: syncBox.querySelector('[name="bs_on"]'), p: syncBox.querySelector('[name="bs_precio"]'), s: syncBox.querySelector('[name="bs_sec"]') };
+    syncBox.innerHTML = `
+      <div class="jm-bundle">
+        <label class="jm-check"><input type="checkbox" name="bs_on" checked> Actualizar también el bundle <b>${escapeHtml(bundle.id)}</b> de la tienda</label>
+        <p class="field-hint">El bundle tiene ${actuales.length} ${actuales.length === 1 ? "juego" : "juegos"} a ${formatCRC(precio)}${bundle.discountPct ? ` (−${bundle.discountPct} %)` : ""}.
+          ${nuevos.length ? `Se suma: ${escapeHtml(nuevos.map(g => g.name).join(", "))}.` : ""}
+          ${quitados.length ? `Se quita: ${escapeHtml(quitados.map(g => g.name).join(", "))}.` : ""}
+          ${despues.completa ? `Sueltos en la tienda: ${formatCRC(despues.pri)}.` : "A algún juego le falta el precio en el catálogo: no hay suma de referencia."}
+          ${nuevo !== precio ? `Con la misma proporción contra los sueltos, el precio sería ${formatCRC(nuevo)}.` : ""}</p>
+        <label>Precio principal del bundle (₡)
+          <input type="number" name="bs_precio" min="1000" step="500" value="${nuevo || ""}">
+        </label>
+        ${secAct ? `<label>Precio secundaria (₡)
+          <input type="number" name="bs_sec" min="1000" step="100" value="${secNuevo || secAct}">
+        </label>` : ""}
+      </div>`;
+    const keep = (el, n) => { const nv = syncBox.querySelector(`[name="${n}"]`); if (el && nv && el.dataset.tocado) { nv.value = el.value; nv.dataset.tocado = "1"; } };
+    keep(prev.p, "bs_precio"); keep(prev.s, "bs_sec");
+    if (prev.on && !prev.on.checked) syncBox.querySelector('[name="bs_on"]').checked = false;
+    syncBox.querySelectorAll('input[type="number"]').forEach(i => i.addEventListener("input", () => { i.dataset.tocado = "1"; }));
+    syncBox.hidden = false;
+    bundleSync = { bundle, plat, games };
+  };
+  if (syncBox) {
+    let tSync = null;
+    const luego = () => { clearTimeout(tSync); tSync = setTimeout(pintarSync, 250); };
+    ["extras", "juego", "plataforma"].forEach(n => { $(n).addEventListener("input", luego); $(n).addEventListener("change", luego); });
+    pintarSync();
+  }
+  // Actualiza el bundle enlazado después de guardar la cuenta. Si falla, la
+  // cuenta ya quedó guardada: se avisa para editarlo en Bundles.
+  const actualizarBundle = async () => {
+    if (!bundleSync || !syncBox?.querySelector('[name="bs_on"]')?.checked) return "";
+    const { bundle, plat, games } = bundleSync;
+    const precio = Number(syncBox.querySelector('[name="bs_precio"]')?.value);
+    const secIn = syncBox.querySelector('[name="bs_sec"]');
+    status.textContent = `Actualizando el bundle ${bundle.id}…`;
+    try {
+      const d = await apiPost("/api/bundles", { action: "save", platform: plat, bundle: {
+        id: bundle.id,
+        title: bundle.title || tituloBundle(bundle.id),
+        priceCRC: precio,
+        priceCRC_secundaria: secIn ? secIn.value.trim() : "",
+        discountPct: bundle.discountPct ?? "", // el descuento lo pone el dueño a ojo: no se toca
+        totalSize: bundle.totalSize || "",
+        coverUrl: bundle.coverUrl || "",
+        date: bundle.date,
+        games,
+      } });
+      if (d.bundles) adminBundlesCache[plat] = d.bundles;
+      try { renderAdminBundles(); } catch {}
+      return ` · 📦 ${bundle.id} actualizado a ${formatCRC(precio)} (sale en la web en 2–3 min)`;
+    } catch (err) {
+      alert(`La cuenta quedó guardada, pero el bundle ${bundle.id} no se actualizó: ${err.message}\n\nEditalo en Admin → Bundles.`);
+      return "";
+    }
+  };
   // Notas que se guardan: las escritas + "Web: BPS006" + "Juegos: a | b | c"
   // (al final: así lo leen el inventario y la Entrega inmediata).
   const notasFinales = (webId) => {
@@ -12932,6 +13036,11 @@ async function openCuentaModal(acc, pre = {}) {
       if (file) payload.coverFile = { dataBase64: await readFileAsBase64(file), ext: (file.name.split(".").pop() || "jpg").toLowerCase() };
       pub = { platform, payload };
     }
+    if (bundleSync && syncBox.querySelector('[name="bs_on"]')?.checked && !(Number(syncBox.querySelector('[name="bs_precio"]')?.value) >= 1000)) {
+      status.textContent = "El precio del bundle va completo en colones (mínimo ₡1 000), o desmarcá “Actualizar también el bundle”.";
+      status.className = "form-status error";
+      return;
+    }
     const notas = notasFinales(pub ? bundleIdNuevo : webPendiente);
     // Publica el bundle después de registrar la cuenta. Si falla, la cuenta
     // ya quedó enlazada ("Web: …"): se carga a mano en Bundles con ese código.
@@ -13000,7 +13109,7 @@ async function openCuentaModal(acc, pre = {}) {
         fecha_compra: $("fecha_compra").value,
       });
       // El bundle se publica también al editar una cuenta (antes solo con las nuevas).
-      const cods = (c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value)) + await publicar();
+      const cods = (c ? "" : await guardarCodigos($("correo").value.trim(), $("plataforma").value)) + await publicar() + await actualizarBundle();
       showToast((c ? "Cuenta actualizada ✓" : "Cuenta registrada ✓") + cods);
       modal.close();
       invMarkStale();

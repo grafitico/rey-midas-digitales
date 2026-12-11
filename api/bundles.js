@@ -176,7 +176,24 @@ export function siguienteIdBundle(pre, textos) {
   for (const t of textos) for (const m of String(t || "").matchAll(re)) max = Math.max(max, Number(m[1]));
   return pre + String(max + 1).padStart(3, "0");
 }
+// El mismo juego dos veces se deja una sola vez (11/12/2026: BPS068 tenía
+// "Grand Theft Auto VI: Ultimate Edition" repetido). Se compara sin
+// mayúsculas, tildes, ™/® ni signos: "Crash Bandicoot™ N. Sane Trilogy" =
+// "Crash Bandicoot N Sane Trilogy". Queda la primera aparición.
+const claveJuego = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+export function juegosSinRepetir(games) {
+  const vistos = new Set();
+  return (games || []).filter(g => {
+    const k = claveJuego(g?.name);
+    if (!k || vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
+}
+
 export async function publicarBundleNuevo(platform, { games, priceCRC, coverUrl = "", usados = [] }) {
+  games = juegosSinRepetir(games);
   const file = FILES[platform];
   if (!file) throw new Error("Plataforma inválida (ps o xbox).");
   if (precioBundleSospechoso(priceCRC)) throw new Error(precioBundleSospechoso(priceCRC));
@@ -230,13 +247,13 @@ async function save(req, res, body) {
   const malPrecio = precioBundleSospechoso(priceCRC, input.priceCRC_secundaria);
   if (malPrecio) return res.status(400).json({ error: malPrecio });
 
-  const games = Array.isArray(input.games)
+  let games = Array.isArray(input.games)
     ? input.games
         .map(g => ({ name: String(g.name || "").trim(), size: String(g.size || "").trim() }))
         .filter(g => g.name)
-        // El mismo juego dos veces (titular + extras) se deja una sola vez.
-        .filter((g, i, a) => a.findIndex(x => x.name.toLowerCase() === g.name.toLowerCase()) === i)
     : [];
+  // El mismo juego dos veces (titular + extras) se deja una sola vez.
+  games = juegosSinRepetir(games);
   if (!games.length) return res.status(400).json({ error: "Agregá al menos un juego." });
 
   let discountPct = null;

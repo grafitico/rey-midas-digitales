@@ -424,5 +424,12 @@
   precio nuevo en la misma proporción contra los sueltos (`precioBundleNuevo`);
   el dueño lo puede cambiar. El `discountPct` del bundle no se toca (lo pone a
   ojo). Se hizo en lugar de un aviso de "bundle con más juegos que su precio".
+  Editar la cuenta también (11/12/2026, BPS066 quedó sin FC 27): si la cuenta
+  tiene "Web: BPS0xx" publicado y su lista de juegos no coincide con la del
+  bundle, el formulario muestra "Actualizar también el bundle" (marcado) con
+  lo que se suma/quita y el precio propuesto; se quita del bundle solo lo que
+  se borró de la cuenta en esa edición. Juegos repetidos (BPS068 tenía GTA VI
+  dos veces): `juegosSinRepetir` en api/bundles.js (sin tildes, ™/® ni signos)
+  en `save` y `publicarBundleNuevo`.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
