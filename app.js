@@ -144,6 +144,8 @@ let fullCatalogPromise = null;
 let fullCatalogLoaded = false; // true cuando ps-catalog.json + xbox-catalog.json ya se mergearon a allGames
 let banners = [];
 let testimonials = [];
+// Reseñas de la página de Facebook (enlace "Ver más en Facebook").
+const FB_RESENAS = "https://www.facebook.com/ReyMidasCR/reviews";
 let reviewStats = { totalClients: "500+", yearsInBusiness: "5", averageRating: 4.9, totalReviews: 247 };
 let faqs = [];
 let psPlusPlans = [];
@@ -1711,7 +1713,7 @@ async function renderProduct(id) {
             <div class="reviews-mini-summary">
               <span class="rsb-num small">${(reviewStats.averageRating || 0).toFixed(1)}</span>
               <span class="rsb-stars small">${"★".repeat(Math.round(reviewStats.averageRating))}</span>
-              <span class="rsb-total small">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
+              <span class="rsb-total small">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver más en Facebook</a></span>
             </div>
           </div>
           <div class="testimonials-grid product-reviews">
@@ -6216,7 +6218,7 @@ function reviewsStatsBarHTML() {
       <div class="rsb-rating">
         <span class="rsb-num">${rating.toFixed(1)}</span>
         <div class="rsb-stars">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
-        <span class="rsb-total">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
+        <span class="rsb-total">${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"} · <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver más en Facebook</a></span>
       </div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.totalClients)}</strong><span>Clientes felices</span></div>
       <div class="rsb-stat"><strong>${escapeHtml(reviewStats.yearsInBusiness)} años</strong><span>En el mercado</span></div>
@@ -6431,6 +6433,7 @@ function renderResenas() {
             <span class="big-num">${(reviewStats.averageRating || 0).toFixed(1)}</span>
             <div class="big-stars">${"★".repeat(Math.round(reviewStats.averageRating))}${"☆".repeat(5 - Math.round(reviewStats.averageRating))}</div>
             <span class="big-total">basado en ${reviewStats.totalReviews} ${reviewStats.totalReviews === 1 ? "reseña" : "reseñas"}</span>
+            <a class="rsb-fb" href="${FB_RESENAS}" target="_blank" rel="noopener">Ver todas las reseñas en Facebook</a>
           </div>
           <div class="resenas-breakdown">
             ${breakdown.map(b => `
@@ -6448,6 +6451,7 @@ function renderResenas() {
           <a class="cta cta-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero dejarles una reseña sobre mi compra.")}" target="_blank" rel="noopener">
             Dejar reseña por WhatsApp
           </a>
+          <a class="cta-secondary" href="${FB_RESENAS}" target="_blank" rel="noopener">Dejar reseña en Facebook</a>
         </div>
       </div>
 

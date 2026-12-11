@@ -6366,3 +6366,6 @@ html { scroll-behavior: smooth; }
 }
 /* El botón de compartir de la ficha va abajo: arriba tapaba la etiqueta de descuento. */
 .product-image .product-share-btn { top: auto; bottom: 0.75rem; }
+.rsb-fb { color: var(--gold); font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.big-total + .rsb-fb { display: block; margin-top: 0.4rem; font-size: 0.85rem; }
+.resenas-cta .cta-secondary { margin-left: 0.5rem; }
