@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T20:31:25.735Z",
+  "updatedAt": "2026-12-13T19:48:18.591Z",
   "count": 2019,
   "games": [
     {
@@ -2841,6 +2841,19 @@
       "originalPriceUSD": 6.99,
       "onSale": true,
       "discount": 30,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9NPJMKTS7PH3",
+      "title": "MMO: Realm Architect",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.59003.13788377837619814.ab835308-202f-4cef-a657-5069add4888c.b7f4c1e8-f79a-40aa-ae21-c9626681e00f",
+      "url": "https://www.xbox.com/games/store/_/9NPJMKTS7PH3",
+      "priceUSD": 4.99,
+      "originalPriceUSD": 6.99,
+      "onSale": true,
+      "discount": 29,
       "consoles": [],
       "isBundle": false
     },
@@ -12882,8 +12895,8 @@
       "platform": "Xbox",
       "imageUrl": "https://store-images.s-microsoft.com/image/apps.52558.69063017116484329.3a4aab19-8654-41c5-a482-64500cb74403.e8eddcc3-c12e-4b3d-a2e8-bba0bb3b6d62",
       "url": "https://www.xbox.com/games/store/_/BQBQ968QQW82",
-      "priceUSD": 8.99,
-      "originalPriceUSD": 8.99,
+      "priceUSD": 9.99,
+      "originalPriceUSD": 9.99,
       "onSale": false,
       "discount": 0,
       "consoles": [
@@ -24229,19 +24242,6 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9P8776JZK4KW",
-      "title": "Rhythm World - Master Project",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.13536.14093053977133206.1790182f-1003-4d9a-8087-2d8a125533ab.c46575cc-c809-4ee7-aeb9-db20a93a4285",
-      "url": "https://www.xbox.com/games/store/_/9P8776JZK4KW",
-      "priceUSD": 0.99,
-      "originalPriceUSD": 0.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [],
       "isBundle": false
     },
     {
