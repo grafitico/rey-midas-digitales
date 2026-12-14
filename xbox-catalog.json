@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T19:48:18.591Z",
-  "count": 2019,
+  "updatedAt": "2026-12-14T22:11:21.254Z",
+  "count": 2020,
   "games": [
     {
       "id": "xbox-9N26VC8F7MZT",
@@ -2253,6 +2253,21 @@
       "isBundle": true
     },
     {
+      "id": "xbox-9PK85WVFH32Q",
+      "title": "NHL® 27 Standard Edition XBOX Series X|S",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.52613.14271521974376913.00ee92f4-aa82-4f78-a13a-2fd3f4218bb3.ea060368-337c-4751-bb49-afd2da237951",
+      "url": "https://www.xbox.com/games/store/_/9PK85WVFH32Q",
+      "priceUSD": 34.99,
+      "originalPriceUSD": 69.99,
+      "onSale": true,
+      "discount": 50,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
+      "isBundle": true
+    },
+    {
       "id": "xbox-9MVVS7FB2CWT",
       "title": "NTBSS Top Secret Training Set - Season 8 Characters",
       "platform": "Xbox",
@@ -2829,6 +2844,21 @@
       "onSale": true,
       "discount": 30,
       "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9N6D60SBZN05",
+      "title": "Phasmophobia (Game Preview)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.9045.14020606539089642.f080e5a8-2e29-4355-a9e1-8aad7f690719.33b8d401-f715-44b3-97c5-942cb99746f7",
+      "url": "https://www.xbox.com/games/store/_/9N6D60SBZN05",
+      "priceUSD": 13.99,
+      "originalPriceUSD": 19.99,
+      "onSale": true,
+      "discount": 30,
+      "consoles": [
+        "Xbox Series X|S"
+      ],
       "isBundle": false
     },
     {
@@ -3797,21 +3827,6 @@
       "platform": "Xbox",
       "imageUrl": "https://store-images.s-microsoft.com/image/apps.18465.14036865830677680.e3b49c32-835f-4209-adb5-b25cddfb1586.cdcba076-8190-47ba-8d37-f1c81a09a892",
       "url": "https://www.xbox.com/games/store/_/9N5KC05F95XM",
-      "priceUSD": 62.99,
-      "originalPriceUSD": 69.99,
-      "onSale": true,
-      "discount": 10,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": true
-    },
-    {
-      "id": "xbox-9PK85WVFH32Q",
-      "title": "NHL® 27 Standard Edition XBOX Series X|S",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.52613.14271521974376913.00ee92f4-aa82-4f78-a13a-2fd3f4218bb3.ea060368-337c-4751-bb49-afd2da237951",
-      "url": "https://www.xbox.com/games/store/_/9PK85WVFH32Q",
       "priceUSD": 62.99,
       "originalPriceUSD": 69.99,
       "onSale": true,
@@ -23331,21 +23346,6 @@
       "isBundle": true
     },
     {
-      "id": "xbox-9N6D60SBZN05",
-      "title": "Phasmophobia (Game Preview)",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.9045.14020606539089642.f080e5a8-2e29-4355-a9e1-8aad7f690719.33b8d401-f715-44b3-97c5-942cb99746f7",
-      "url": "https://www.xbox.com/games/store/_/9N6D60SBZN05",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 19.99,
-      "onSale": false,
-      "discount": 0,
-      "consoles": [
-        "Xbox Series X|S"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9N5LQBHSPGLV",
       "title": "Phantom Breaker: Omnia",
       "platform": "Xbox",
@@ -24152,6 +24152,19 @@
       "url": "https://www.xbox.com/games/store/_/9PFC4KMGQ74V",
       "priceUSD": 9.99,
       "originalPriceUSD": 9.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9NNN37M7S9HK",
+      "title": "RC RUMBLE",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47349.13735114730450016.8d101532-ad72-462f-b7de-da7b29f55d69.ab44cb08-5b0d-4cd3-906b-20d764ebd6a0",
+      "url": "https://www.xbox.com/games/store/_/9NNN37M7S9HK",
+      "priceUSD": 1.89,
+      "originalPriceUSD": 1.89,
       "onSale": false,
       "discount": 0,
       "consoles": [],
