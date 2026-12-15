@@ -5356,7 +5356,7 @@ async function renderCombo(precio) {
           </div>
         </aside>
       </div>
-      <p class="cofre-fine-print">Los juegos del combo se entregan en <strong>cuenta principal</strong>. Solo podés elegir juegos que entren en el combo junto con los que ya escogiste. Te confirmamos disponibilidad y los datos de pago (SINPE Móvil o transferencia) por WhatsApp.</p>
+      <p class="cofre-fine-print">Los juegos del combo se entregan en <strong>cuenta principal</strong>, por pedido: <strong>de 1 a 3 horas máximo</strong>. Solo podés elegir juegos que entren en el combo junto con los que ya escogiste. Te confirmamos disponibilidad y los datos de pago (SINPE Móvil o transferencia) por WhatsApp.</p>
     </section>
   `;
 
@@ -5427,7 +5427,7 @@ async function renderCombo(precio) {
     gridBox.innerHTML = list.slice(0, shown).map(g => {
       const on = taken.has(g.id);
       return `<button type="button" class="combo-game${on ? " selected" : ""}" data-id="${escapeAttr(g.id)}"${!on && full ? " disabled" : ""}>
-        <span class="combo-game-img">${g.imageUrl ? `<img src="${escapeAttr(g.imageUrl)}" alt="" loading="lazy" decoding="async">` : placeholderHTML()}<span class="badge-platform">${escapeHtml(g.platform)}</span>${comboInStock(g) ? `<span class="combo-stock">⚡ Entrega inmediata</span>` : ""}</span>
+        <span class="combo-game-img">${g.imageUrl ? `<img src="${escapeAttr(g.imageUrl)}" alt="" loading="lazy" decoding="async">` : placeholderHTML()}<span class="badge-platform">${escapeHtml(g.platform)}</span></span>
         <span class="combo-game-title">${escapeHtml(g.title)}</span>
         <span class="combo-game-foot"><span class="combo-game-act">${on ? "✓ En tu combo" : "Agregar"}</span><span class="combo-game-price" title="Lo que ocupa de tu combo">${escapeHtml(formatCRC(comboPrice(g)))}</span></span>
       </button>`;
