@@ -3413,7 +3413,7 @@ function renderSubscriptions(service) {
     psplus: {
       plans: psPlusPlans,
       title: "PlayStation Plus",
-      subtitle: "Essential, Extra y Premium — 12 meses, cuenta región Ucrania 🇺🇦. Multijugador online, catálogo de juegos PS4/PS5 y clásicos.",
+      subtitle: "Essential, Extra y Premium — 12 meses. Multijugador online, catálogo de juegos PS4/PS5 y clásicos.",
       brandClass: "brand-ps",
       brandIcon: "🎮",
       themeColor: "cyan",
