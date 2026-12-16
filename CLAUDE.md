@@ -66,9 +66,10 @@
 - **Deploy con "Timeout (control socket)" (16/12/2026):** de 10:53 a 13:15
   (hora CR) todos los deploys fallaron al conectar al FTP de Banahosting
   (paso "Subir la tienda por FTP"). Según el dueño, la causa fue la
-  verificación en dos pasos de cPanel; cuando la resolvió, el reintento
-  publicó bien. Si vuelve a pasar, preguntarle primero por eso antes de
-  tocar el workflow; para reintentar: `rerun-failed-jobs` del run fallido.
+  verificación en dos pasos de cPanel: el FTP no deja entrar hasta que el
+  dueño abre sesión en cPanel (con el código). Abrió sesión y el reintento
+  publicó bien. Si vuelve a pasar, pedirle que entre a cPanel antes de tocar
+  el workflow; después reintentar con `rerun-failed-jobs` del run fallido.
 - DNS: el dominio usa los servidores de **Cloudflare** (no los de Banahosting);
   los registros se cambian en dash.cloudflare.com, no en el editor de zonas de
   cPanel.
