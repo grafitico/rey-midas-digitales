@@ -2,6 +2,2518 @@
   "telegramChannel": "https://t.me/bundlesnintendo",
   "bundles": [
     {
+      "id": "33033559",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CookingSimulator_image500w.jpg",
+      "totalSize": "2.1gb",
+      "games": [
+        {
+          "name": "Cooking Simulator",
+          "size": "2.1 gb"
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:59:29.000Z"
+    },
+    {
+      "id": "33036399",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TonyHawksProSkater1And2_image500w.jpg",
+      "totalSize": "49.8gb",
+      "games": [
+        {
+          "name": "Tony Hawk’s Pro Skater 1 + 2",
+          "size": "11.5 gb"
+        },
+        {
+          "name": "Overcooked! 2",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Family Feud 2021",
+          "size": ""
+        },
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:59:25.000Z"
+    },
+    {
+      "id": "33037836",
+      "priceCRC": 11000,
+      "coverUrl": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/n6ccmw2yhxnvqwt5u9sv",
+      "totalSize": "18.1gb",
+      "games": [
+        {
+          "name": "LEGO Harry Potter Collection",
+          "size": "12.3 gb"
+        },
+        {
+          "name": "Overcooked! Special Edition",
+          "size": "5.8 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:59:22.000Z"
+    },
+    {
+      "id": "33039619",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MonsterEnergySupercrossTheOfficialVideogame2_image500w.jpg",
+      "totalSize": "",
+      "games": [
+        {
+          "name": "Monster Energy Supercross - The Official Videogame 2",
+          "size": ""
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:59:19.000Z"
+    },
+    {
+      "id": "33039112",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SidMeiersCivilizationVI_image500w.jpg",
+      "totalSize": "17.0gb",
+      "games": [
+        {
+          "name": "Sid Meier's Civilization VI",
+          "size": "17.0 gb"
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:59:16.000Z"
+    },
+    {
+      "id": "33039504",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_PowerWashSimulator_image500w.jpg",
+      "totalSize": "32.5gb",
+      "games": [
+        {
+          "name": "PowerWash Simulator – Cruise Ship Sun Deck – Summer 2024",
+          "size": ""
+        },
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:59:13.000Z"
+    },
+    {
+      "id": "16363528",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_HouseFlipper_image500w.jpg",
+      "totalSize": "0.2gb",
+      "games": [
+        {
+          "name": "House Flipper: Mega Pack",
+          "size": "0.2 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:59:09.000Z"
+    },
+    {
+      "id": "16363413",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CrysisRemastered_image500w.jpg",
+      "totalSize": "28.5gb",
+      "games": [
+        {
+          "name": "Crysis Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Crysis 2 Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Crysis 3 Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Dying Light: Platinum Edition",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Call of Juarez: Gunslinger",
+          "size": "2.7 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:59:06.000Z"
+    },
+    {
+      "id": "16372663",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SuikaGame_image500w.jpg",
+      "totalSize": "1.4gb",
+      "games": [
+        {
+          "name": "Suika Game",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Untitled Goose Game",
+          "size": "1.0 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:59:03.000Z"
+    },
+    {
+      "id": "23417362",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicxshadowgenerations/1x1_SonicXShadowGenerations_image500w.jpg",
+      "totalSize": "80.0gb",
+      "games": [
+        {
+          "name": "SONIC X SHADOW GENERATIONS Sonic Jam Skin",
+          "size": "14.7 gb"
+        },
+        {
+          "name": "True Explorers Quest Pack",
+          "size": ""
+        },
+        {
+          "name": "Retro Diner Style Amy Costume",
+          "size": ""
+        },
+        {
+          "name": "Shadow Costume for Sonic",
+          "size": "14.7 gb"
+        },
+        {
+          "name": "LEGO Sonic Skin",
+          "size": ""
+        },
+        {
+          "name": "Sonic Holiday Costume",
+          "size": "14.7 gb"
+        },
+        {
+          "name": "Sonic Frontiers: Monster Hunter Collaboration Pack",
+          "size": "10.6 gb"
+        },
+        {
+          "name": "SANIC T-SHIRTS",
+          "size": ""
+        },
+        {
+          "name": "EPISODE SHADOW",
+          "size": "1.5 gb"
+        },
+        {
+          "name": "Sonic Frontiers: Holiday Cheer Suit",
+          "size": "15.3 gb"
+        },
+        {
+          "name": "SUPER SONIC",
+          "size": "4.5 gb"
+        },
+        {
+          "name": "Sonic Origins: Plus Content Pack",
+          "size": "4.0 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:59:00.000Z"
+    },
+    {
+      "id": "23426472",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SuperBearAdventure_image500w.jpg",
+      "totalSize": "0.4gb",
+      "games": [
+        {
+          "name": "Super Bear Adventure",
+          "size": "0.4 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:58:56.000Z"
+    },
+    {
+      "id": "23434974",
+      "priceCRC": 8000,
+      "coverUrl": "",
+      "totalSize": "8.1gb",
+      "games": [
+        {
+          "name": "Knockout City",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "Minecraft Dungeons",
+          "size": "4.1 gb"
+        },
+        {
+          "name": "Descenders",
+          "size": ""
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:58:53.000Z"
+    },
+    {
+      "id": "82914922",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fishingvalley/1x1_FishingValley_image500w.jpg",
+      "totalSize": "25.5gb",
+      "games": [
+        {
+          "name": "Fishing Valley - Fresh Delivery",
+          "size": "0.5 gb"
+        },
+        {
+          "name": "Street Drag Racing: Rise of GELENVAGEN",
+          "size": ""
+        },
+        {
+          "name": "MLB The Show 23",
+          "size": "25.0 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:58:50.000Z"
+    },
+    {
+      "id": "56251132",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NintendoSwitchSports_2024_image500w.jpg",
+      "totalSize": "24.2gb",
+      "games": [
+        {
+          "name": "Nintendo Switch Sports",
+          "size": "3.0 gb"
+        },
+        {
+          "name": "Moonstone Packs",
+          "size": ""
+        },
+        {
+          "name": "Disney Dreamlight Valley",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "Overcooked! 2 - Gourmet Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Stardew Valley",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Overcooked Special Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "size": ""
+        },
+        {
+          "name": "Castle Crashers Remastered",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "PICO PARK",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "Carnival Games",
+          "size": ""
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2026-12-19T18:58:47.000Z"
+    },
+    {
+      "id": "76331783",
+      "priceCRC": 32000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_NewSuperMarioBrosUDeluxe_image500w.jpg",
+      "totalSize": "75.3gb",
+      "games": [
+        {
+          "name": "New Super Mario Bros. U Deluxe",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Japanese Rail Sim: Journey to Kyoto",
+          "size": ""
+        },
+        {
+          "name": "Nickelodeon Kart Racers",
+          "size": "1.0 gb"
+        },
+        {
+          "name": "KIDS: FARM COLORING",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Piano",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Carnival Games",
+          "size": ""
+        },
+        {
+          "name": "Hungry Shark World",
+          "size": "2.5 gb"
+        },
+        {
+          "name": "STORY OF SEASONS: Pioneers of Olive Town + Expansion Pass Set",
+          "size": "1.5 gb"
+        },
+        {
+          "name": "LEGO The Incredibles",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Truck Driver",
+          "size": "1.7 gb"
+        },
+        {
+          "name": "4x4 Dirt Track",
+          "size": "0.6 gb"
+        },
+        {
+          "name": "Urban Trial Tricky",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Mini Trains",
+          "size": "2.1 gb"
+        },
+        {
+          "name": "Pet Shop Snacks",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "Cars 3: Driven to Win",
+          "size": "4.4 gb"
+        },
+        {
+          "name": "Spyro Reignited Trilogy",
+          "size": "6.2 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Bowling",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Go! Fish Go!",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Kids: Farm Colouring",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Unrailed!",
+          "size": "0.9 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        }
+      ],
+      "priceEUR": 32,
+      "date": "2026-12-19T18:58:43.000Z"
+    },
+    {
+      "id": "56246584",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperMario3DWorldAndBowsersFury_image500w.jpg",
+      "totalSize": "16.6gb",
+      "games": [
+        {
+          "name": "Super Mario 3D World + Bowser's Fury",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Overcooked! Special Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "You adorable! Elfin Clay 2",
+          "size": ""
+        },
+        {
+          "name": "Elfin Clay 2",
+          "size": ""
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2026-12-19T18:58:40.000Z"
+    },
+    {
+      "id": "19431750",
+      "priceCRC": 24000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "21.8gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Just Dance 2024 Edition",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Acrylic Nails!",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "SpongeBob: Krusty Cook-Off",
+          "size": ""
+        },
+        {
+          "name": "Yum Yum Cookstar",
+          "size": ""
+        },
+        {
+          "name": "Little Friends: Puppy Island",
+          "size": ""
+        },
+        {
+          "name": "JUST DANCE FREE EXPERIENCE",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Cooking Simulator",
+          "size": "2.1 gb"
+        }
+      ],
+      "priceEUR": 24,
+      "date": "2026-12-19T18:58:37.000Z"
+    },
+    {
+      "id": "4463274",
+      "priceCRC": 34000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperMario3DAllstars_image500w.jpg",
+      "totalSize": "70.1gb",
+      "games": [
+        {
+          "name": "Super Mario 3D All-Stars",
+          "size": "4.8 gb"
+        },
+        {
+          "name": "Crash Bandicoot N. Sane Trilogy",
+          "size": "5.3 gb"
+        },
+        {
+          "name": "The Legend of Zelda: Skyward Sword HD",
+          "size": "7.1 gb"
+        },
+        {
+          "name": "Hyrule Warriors: Age of Calamity + dlc",
+          "size": "11.1 gb"
+        },
+        {
+          "name": "Hyrule Warriors: Definitive Edition",
+          "size": "11.1 gb"
+        },
+        {
+          "name": "Crysis 3 Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Crysis 2 Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Crysis Remastered",
+          "size": "7.7 gb"
+        },
+        {
+          "name": "Nintendo Switch Sports",
+          "size": "3.0 gb"
+        },
+        {
+          "name": "Animus",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Solitaire TriPeaks Flowers",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "The Legend of Zelda: Breath of the Wild | only dlc",
+          "size": "1.4 gb"
+        }
+      ],
+      "priceEUR": 34,
+      "date": "2026-12-19T18:58:34.000Z"
+    },
+    {
+      "id": "4465580",
+      "priceCRC": 45000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SuperMarioBrosWonder_image500w.jpg",
+      "totalSize": "77.0gb",
+      "games": [
+        {
+          "name": "Super Mario Bros. Wonder",
+          "size": "3.5 gb"
+        },
+        {
+          "name": "Kirby and the Forgotten Land",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Luigi's Mansion 3",
+          "size": "7.4 gb"
+        },
+        {
+          "name": "Super Mario 3D World + Bowser's Fury",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Super Mario 3D All-Stars",
+          "size": "4.8 gb"
+        },
+        {
+          "name": "Kirby’s Return to Dream Land Deluxe",
+          "size": "5.0 gb"
+        },
+        {
+          "name": "Pokémon Legends: Arceus",
+          "size": "6.1 gb"
+        },
+        {
+          "name": "Pokémon Scarlet",
+          "size": "12.3 gb"
+        },
+        {
+          "name": "Paper Mario: The Origami King",
+          "size": "6.5 gb"
+        },
+        {
+          "name": "Minecoins",
+          "size": ""
+        },
+        {
+          "name": "Don't Starve Together",
+          "size": "5.2 gb"
+        },
+        {
+          "name": "Bendy and the Ink Machine",
+          "size": ""
+        },
+        {
+          "name": "Disney Illusion Island",
+          "size": ""
+        },
+        {
+          "name": "Kirby Fighters 2",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Piano: Learn and Play",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Disney Dreamlight Valley",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "Kirby's Dream Buffet",
+          "size": "1.2 gb"
+        },
+        {
+          "name": "Cuphead + dlc",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Minecraft",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Sonic Mania",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Pokémon Shield | only dlc",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 45,
+      "date": "2026-12-19T18:58:31.000Z"
+    },
+    {
+      "id": "41520107",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLegendsArceus_EN_image500w.jpg",
+      "totalSize": "24.0gb",
+      "games": [
+        {
+          "name": "Pokémon Legends: Arceus",
+          "size": "6.1 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:58:27.000Z"
+    },
+    {
+      "id": "18806888",
+      "priceCRC": 47000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofzeldaocarinaoftime/banners/1x1_NSwitch2_TloZOcarinaOfTime_UK_en_image500w.jpg",
+      "totalSize": "81.4gb",
+      "games": [
+        {
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "size": ""
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        },
+        {
+          "name": "DRAGON BALL FighterZ",
+          "size": "9.9 gb"
+        },
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        },
+        {
+          "name": "Super Mario Party",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "SEGA AGES SONIC THE HEDGEHOG",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Wheel of Fortune",
+          "size": ""
+        }
+      ],
+      "priceEUR": 47,
+      "date": "2026-12-19T18:58:24.000Z"
+    },
+    {
+      "id": "17865201",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/patapon1and2replay/1x1_Patapon1And2Replay_image500w.jpg",
+      "totalSize": "28.5gb",
+      "games": [
+        {
+          "name": "PATAPON 1+2 REPLAY",
+          "size": ""
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Kitaria Fables: Deluxe Edition",
+          "size": ""
+        },
+        {
+          "name": "JUMP FORCE - Deluxe Edition",
+          "size": "2.3 gb"
+        },
+        {
+          "name": "Overcooked! 2",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Kitaria Fables + dlc",
+          "size": ""
+        },
+        {
+          "name": "JUMP FORCE Deluxe Edition",
+          "size": "2.3 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2026-12-19T18:58:21.000Z"
+    },
+    {
+      "id": "96161477",
+      "priceCRC": 32000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_20/SQ_WiiU_TheLegendOfZeldaBreathOfTheWild_image500w.jpg",
+      "totalSize": "59.5gb",
+      "games": [
+        {
+          "name": "The Legend of Zelda: Breath of the Wild",
+          "size": "14.4 gb"
+        },
+        {
+          "name": "Super Mario RPG",
+          "size": "5.0 gb"
+        },
+        {
+          "name": "Pokémon Legends: Arceus",
+          "size": "6.1 gb"
+        },
+        {
+          "name": "Pokémon Brilliant Diamond",
+          "size": "6.9 gb"
+        },
+        {
+          "name": "The Elder Scrolls V: Skyrim",
+          "size": "15.0 gb"
+        },
+        {
+          "name": "Dragon's Dogma: Dark Arisen",
+          "size": "12.1 gb"
+        }
+      ],
+      "priceEUR": 32,
+      "date": "2026-12-19T18:58:17.000Z"
+    },
+    {
+      "id": "84896300",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PokemonScarletViolet_Scarlet_enGB_image500w.jpg",
+      "totalSize": "20.4gb",
+      "games": [
+        {
+          "name": "Pokémon™ Scarlet",
+          "size": "10.0 gb"
+        },
+        {
+          "name": "Feudal Alloy",
+          "size": "1.8 gb"
+        },
+        {
+          "name": "Hades",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Pokémon Shield Expansion Pass",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:58:14.000Z"
+    },
+    {
+      "id": "3762309",
+      "priceCRC": 29000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MarioLuigiBrothership_Base_GB_en_image500w.jpg",
+      "totalSize": "56.5gb",
+      "games": [
+        {
+          "name": "Mario & Luigi: Brothership",
+          "size": "10.0 gb"
+        },
+        {
+          "name": "Xenoblade Chronicles 3",
+          "size": "14.4 gb"
+        },
+        {
+          "name": "DRAGON BALL FIGHTERZ",
+          "size": "9.9 gb"
+        },
+        {
+          "name": "Little Nightmares Complete Edition",
+          "size": "3.1 gb"
+        },
+        {
+          "name": "Lost in Random",
+          "size": "4.3 gb"
+        },
+        {
+          "name": "SteamWorld Heist: Ultimate Edition",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Moonlighter",
+          "size": ""
+        },
+        {
+          "name": "Scott Pilgrim vs. The World: The Game  Complete Edition",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Death's Door",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Hades",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "ONE PIECE: Unlimited World Red Deluxe Edition\\",
+          "size": "2.2 gb"
+        },
+        {
+          "name": "Pokémon Sword Expansion Pass",
+          "size": "2.8 gb"
+        },
+        {
+          "name": "Spyro™ Reignited Trilogy",
+          "size": ""
+        }
+      ],
+      "priceEUR": 29,
+      "date": "2026-12-19T18:58:11.000Z"
+    },
+    {
+      "id": "75890802",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "73.6gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Super Mario Party",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "MONOPOLY for Nintendo Switch",
+          "size": "4.1 gb"
+        },
+        {
+          "name": "The Four Kings Casino and Slots",
+          "size": "3.5 gb"
+        },
+        {
+          "name": "Assassin's Creed III: Remastered",
+          "size": "15.2 gb"
+        },
+        {
+          "name": "NBA 2K20",
+          "size": "40.0 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2026-12-19T18:58:08.000Z"
+    },
+    {
+      "id": "58400812",
+      "priceCRC": 24000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "68.8gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe + dlc",
+          "size": "11.3 gb"
+        },
+        {
+          "name": "Mario + Rabbids® Kingdom Battle",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "RESIDENT EVIL REVELATIONS 2",
+          "size": "24.1 gb"
+        },
+        {
+          "name": "Super Smash Bros.™ Ultimate: Fighters Pass",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Hades",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "size": ""
+        },
+        {
+          "name": "resident evil 4",
+          "size": "12.1 gb"
+        },
+        {
+          "name": "Deadly Premonition Origins",
+          "size": ""
+        },
+        {
+          "name": "Crash Bandicoot™ N. Sane Trilogy",
+          "size": "5.3 gb"
+        },
+        {
+          "name": "Hyper Light Drifter - Special Edition",
+          "size": ""
+        },
+        {
+          "name": "Thief Simulator",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Chocobo's Mystery Dungeon EVERY BUDDY!",
+          "size": "1.5 gb"
+        },
+        {
+          "name": "FINAL FANTASY VII",
+          "size": "3.9 gb"
+        },
+        {
+          "name": "DOOM 64",
+          "size": "0.1 gb"
+        }
+      ],
+      "priceEUR": 24,
+      "date": "2026-12-19T18:58:05.000Z"
+    },
+    {
+      "id": "59852978",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/littlenightmaresiii/1x1_LittleNightmaresIII_image500w.jpg",
+      "totalSize": "3.1gb",
+      "games": [
+        {
+          "name": "Little Nightmares",
+          "size": "3.1 gb"
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:58:01.000Z"
+    },
+    {
+      "id": "66720816",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AmongUs_image500w.jpg",
+      "totalSize": "3.5gb",
+      "games": [
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Little Nightmares Complete Edition",
+          "size": "3.1 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:57:58.000Z"
+    },
+    {
+      "id": "66720511",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MonsterHunterRise_image500w.jpg",
+      "totalSize": "40.2gb",
+      "games": [
+        {
+          "name": "Monster Hunter Rise: Sunbreak",
+          "size": "14.3 gb"
+        },
+        {
+          "name": "ARK: Survival Evolved",
+          "size": "7.5 gb"
+        },
+        {
+          "name": "Hellblade: Senua's Sacrifice",
+          "size": "18.4 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:57:55.000Z"
+    },
+    {
+      "id": "45186750",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AmongUs_image500w.jpg",
+      "totalSize": "1.6gb",
+      "games": [
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
+          "size": "1.2 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:57:52.000Z"
+    },
+    {
+      "id": "89248103",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftns2/minecraft/1x1_Minecraft_image500w.jpg",
+      "totalSize": "11.0gb",
+      "games": [
+        {
+          "name": "Minecraft",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Splatoon 2",
+          "size": "9.9 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:57:48.000Z"
+    },
+    {
+      "id": "51661590",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AssassinsCreedTheRebelCollection_image500w.jpg",
+      "totalSize": "15.2gb",
+      "games": [
+        {
+          "name": "Assassin’s Creed®: The Rebel Collection",
+          "size": "15.2 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:57:45.000Z"
+    },
+    {
+      "id": "46760618",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_OvercookedSpecialEdition_image500w.jpg",
+      "totalSize": "8.7gb",
+      "games": [
+        {
+          "name": "Overcooked Special Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "LEGO® Marvel Super Heroes 2 Season Pass",
+          "size": "2.5 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:57:42.000Z"
+    },
+    {
+      "id": "27749159",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheElderScrollsVSkyrim_image500w.jpg",
+      "totalSize": "15.0gb",
+      "games": [
+        {
+          "name": "The Elder Scrolls V: Skyrim",
+          "size": "15.0 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:57:39.000Z"
+    },
+    {
+      "id": "27750504",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonSword_enGB_image500w.jpg",
+      "totalSize": "9.5gb",
+      "games": [
+        {
+          "name": "Pokémon Sword",
+          "size": "9.5 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:57:36.000Z"
+    },
+    {
+      "id": "27752200",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioGolfSuperRush_image500w.jpg",
+      "totalSize": "17.7gb",
+      "games": [
+        {
+          "name": "Mario Golf: Super Rush",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Sid Meier's Civilization VI + dlc",
+          "size": "17.0 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:57:32.000Z"
+    },
+    {
+      "id": "27757935",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AssassinsCreedIIIDefinitiveEdition_image500w.jpg",
+      "totalSize": "15.2gb",
+      "games": [
+        {
+          "name": "Assassin's Creed Ⅲ Remastered + dlc",
+          "size": "15.2 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:57:29.000Z"
+    },
+    {
+      "id": "27759992",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "8.4gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "DOOM 64",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Terraria",
+          "size": "0.4 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:57:26.000Z"
+    },
+    {
+      "id": "58768650",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DiabloIIIEternalCollection_image500w.jpg",
+      "totalSize": "13.6gb",
+      "games": [
+        {
+          "name": "Diablo III: Eternal Collection",
+          "size": "13.6 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:57:23.000Z"
+    },
+    {
+      "id": "17094477",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLegendsArceus_EN_image500w.jpg",
+      "totalSize": "6.1gb",
+      "games": [
+        {
+          "name": "Pokémon Legends: Arceus",
+          "size": "6.1 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:57:19.000Z"
+    },
+    {
+      "id": "17095463",
+      "priceCRC": 32000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CallOfJuarez_image500w.jpg",
+      "totalSize": "118.2gb",
+      "games": [
+        {
+          "name": "Call of Juarez: Gunslinger",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Welcome to Hanwell",
+          "size": ""
+        },
+        {
+          "name": "Donut County",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Little Nightmares II",
+          "size": "3.1 gb"
+        },
+        {
+          "name": "Tony Hawk's Pro Skater 1 + 2",
+          "size": "11.5 gb"
+        },
+        {
+          "name": "DRAGON BALL FIGHTERZ",
+          "size": "9.9 gb"
+        },
+        {
+          "name": "South Park: The Fractured but Whole - Standard Edition",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "SUPERHOT",
+          "size": "3.0 gb"
+        },
+        {
+          "name": "Little Nightmares Complete Edition",
+          "size": "3.1 gb"
+        },
+        {
+          "name": "NARUTO SHIPPUDEN: Ultimate Ninja Storm Trilogy",
+          "size": "17.6 gb"
+        },
+        {
+          "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET",
+          "size": "15.8 gb"
+        },
+        {
+          "name": "Grand Theft Auto: The Trilogy  The Definitive Edition",
+          "size": "25.4 gb"
+        },
+        {
+          "name": "RICO",
+          "size": ""
+        },
+        {
+          "name": "Mario + Rabbids Kingdom Battle",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Hello Neighbor",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "Bullet Battle: Evolution",
+          "size": "0.6 gb"
+        },
+        {
+          "name": "Saints Row IV: Re-Elected",
+          "size": "8.6 gb"
+        },
+        {
+          "name": "Breakout",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Car Driving School Simulator",
+          "size": "2.0 gb"
+        },
+        {
+          "name": "Guts & Glory",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        }
+      ],
+      "priceEUR": 32,
+      "date": "2026-12-19T18:57:16.000Z"
+    },
+    {
+      "id": "17098477",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DokiDokiLiteratureClubPlus_image500w.jpg",
+      "totalSize": "2.1gb",
+      "games": [
+        {
+          "name": "Doki Doki Literature Club Plus",
+          "size": "2.1 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:57:13.000Z"
+    },
+    {
+      "id": "17099315",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
+      "totalSize": "19.4gb",
+      "games": [
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        },
+        {
+          "name": "Hollow Knight",
+          "size": "1.5 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:57:10.000Z"
+    },
+    {
+      "id": "22193332",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_PianoLearnAndPlay_image500w.jpg",
+      "totalSize": "6.8gb",
+      "games": [
+        {
+          "name": "Piano: Learn and Play",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Overcooked! 2",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "MONOPOLY® for Nintendo Switch™",
+          "size": "0.8 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:57:06.000Z"
+    },
+    {
+      "id": "71648912",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_StreetBasketball_image500w.jpg",
+      "totalSize": "17.9gb",
+      "games": [
+        {
+          "name": "Street Basketball",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "NARUTO SHIPPUDEN: Ultimate Ninja Storm Trilogy",
+          "size": "17.6 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:57:03.000Z"
+    },
+    {
+      "id": "11008966",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SouthParkTheStickOfTruth_enGB_image500w.jpg",
+      "totalSize": "28.8gb",
+      "games": [
+        {
+          "name": "South Park™: The Stick of Truth™",
+          "size": ""
+        },
+        {
+          "name": "Danganronpa S: Ultimate Summer Camp",
+          "size": "0.6 gb"
+        },
+        {
+          "name": "Hatsune Miku: Project DIVA Mega Mix T-Shirt Design Pack",
+          "size": "14.1 gb"
+        },
+        {
+          "name": "Hatsune Miku: Project DIVA Mega Mix Theme Song Pack",
+          "size": "14.1 gb"
+        },
+        {
+          "name": "Danganronpa 2: Goodbye Despair Anniversary Edition",
+          "size": ""
+        },
+        {
+          "name": "Danganronpa: Trigger Happy Havoc Anniversary Edition",
+          "size": ""
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:57:00.000Z"
+    },
+    {
+      "id": "95744394",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonShield_enGB_image500w.jpg",
+      "totalSize": "2.8gb",
+      "games": [
+        {
+          "name": "Pokémon Shield | only dlc",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:56:57.000Z"
+    },
+    {
+      "id": "25248637",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BioShockTheCollection_image500w.jpg",
+      "totalSize": "31.1gb",
+      "games": [
+        {
+          "name": "BioShock: The Collection",
+          "size": "31.1 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:56:54.000Z"
+    },
+    {
+      "id": "67008116",
+      "priceCRC": 16000,
+      "coverUrl": "",
+      "totalSize": "171.3gb",
+      "games": [
+        {
+          "name": "NBA 2K23",
+          "size": "55.8 gb"
+        },
+        {
+          "name": "Need for Speed™ Hot Pursuit Remastered",
+          "size": "8.0 gb"
+        },
+        {
+          "name": "NBA 2K22",
+          "size": "52.0 gb"
+        },
+        {
+          "name": "Gear.Club Unlimited - Limited Edition Cars Pack #2",
+          "size": ""
+        },
+        {
+          "name": "Gear.Club Unlimited 2",
+          "size": ""
+        },
+        {
+          "name": "NBA 2K20 Digital Deluxe",
+          "size": "53.0 gb"
+        },
+        {
+          "name": "LEGO® NINJAGO® Movie Video Game",
+          "size": "2.5 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:56:50.000Z"
+    },
+    {
+      "id": "93245160",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/1x1_NSwitch2_HogwartsLegacy_image500w.jpg",
+      "totalSize": "15.2gb",
+      "games": [
+        {
+          "name": "Hogwarts Legacy",
+          "size": "15.2 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:56:47.000Z"
+    },
+    {
+      "id": "93248435",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarvelUltimateAlliance3TheBlackOrder_image500w.jpg",
+      "totalSize": "1.5gb",
+      "games": [
+        {
+          "name": "MARVEL ULTIMATE ALLIANCE 3: The Black Order Expansion Pass",
+          "size": "1.5 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:56:44.000Z"
+    },
+    {
+      "id": "93246610",
+      "priceCRC": 32000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/electronicssupermarketsimulator/1x1_ElectronicsSupermarketSimulator_image500w.jpg",
+      "totalSize": "50.6gb",
+      "games": [
+        {
+          "name": "Electronics Supermarket Simulator",
+          "size": "0.8 gb"
+        },
+        {
+          "name": "Waterpark Simulator 25",
+          "size": ""
+        },
+        {
+          "name": "Unpacking",
+          "size": "1.0 gb"
+        },
+        {
+          "name": "Wobbly Life",
+          "size": "2.0 gb"
+        },
+        {
+          "name": "Bus Driving Simulator 22",
+          "size": "5.0 gb"
+        },
+        {
+          "name": "Supermarket Simulator 2025",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Laundry Simulator 2025",
+          "size": "2.5 gb"
+        },
+        {
+          "name": "Supermarket Simulator 2024",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "MySims: Cozy Bundle",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Taxi Driver - The Simulation",
+          "size": "1.3 gb"
+        },
+        {
+          "name": "THE GAME OF LIFE 2",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Birds and Blocks 2",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Overcooked Special Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Electronics Supermarket Simulator + dlc",
+          "size": "0.8 gb"
+        },
+        {
+          "name": "My Universe - Puppies and Kittens",
+          "size": ""
+        },
+        {
+          "name": "Animal Crossing: New Horizons + dlc",
+          "size": "10.9 gb"
+        },
+        {
+          "name": "Farming Tractor Simulator 2023 : Drive Trucks & Combine",
+          "size": "0.8 gb"
+        },
+        {
+          "name": "Overcooked! Special Edition",
+          "size": "5.8 gb"
+        }
+      ],
+      "priceEUR": 32,
+      "date": "2026-12-19T18:56:40.000Z"
+    },
+    {
+      "id": "93248942",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioPartySuperStars_image500w.jpg",
+      "totalSize": "7.7gb",
+      "games": [
+        {
+          "name": "Mario Party Superstars",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "South Park: The Fractured But Whole",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "South Park: The Fractured but Whole - Standard Edition",
+          "size": "2.4 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2026-12-19T18:56:37.000Z"
+    },
+    {
+      "id": "93253257",
+      "priceCRC": 8000,
+      "coverUrl": "",
+      "totalSize": "1.8gb",
+      "games": [
+        {
+          "name": "TRIVIAL PURSUIT Live!",
+          "size": "1.8 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:56:34.000Z"
+    },
+    {
+      "id": "93253764",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FarmingSimulatorNintendoSwitchEdition_enGB_image500w.jpg",
+      "totalSize": "1.0gb",
+      "games": [
+        {
+          "name": "Farming Simulator Nintendo Switch Edition",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons | only dlc",
+          "size": "0.7 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:56:31.000Z"
+    },
+    {
+      "id": "14759281",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AnimalCrossingNewHorizons_image500w.jpg",
+      "totalSize": "10.2gb",
+      "games": [
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:56:28.000Z"
+    },
+    {
+      "id": "68161117",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "7.9gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:56:24.000Z"
+    },
+    {
+      "id": "78949284",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DragonBallFighterZ_image500w.jpg",
+      "totalSize": "9.9gb",
+      "games": [
+        {
+          "name": "DRAGON BALL FighterZ",
+          "size": "9.9 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:56:21.000Z"
+    },
+    {
+      "id": "78949676",
+      "priceCRC": 24000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfZeldaLinksAwakening_image500w.jpg",
+      "totalSize": "46.6gb",
+      "games": [
+        {
+          "name": "The Legend of Zelda: Link's Awakening",
+          "size": "5.9 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons + dlc",
+          "size": "10.9 gb"
+        },
+        {
+          "name": "Everdream Valley",
+          "size": "0.5 gb"
+        },
+        {
+          "name": "Disney Dreamlight Valley",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "LEGO DC Super-Villains + dlc",
+          "size": "11.4 gb"
+        },
+        {
+          "name": "LEGO CITY UNDERCOVER",
+          "size": ""
+        },
+        {
+          "name": "LEGO MARVEL Super Heroes 2",
+          "size": "10.9 gb"
+        },
+        {
+          "name": "Stardew Valley",
+          "size": "0.7 gb"
+        }
+      ],
+      "priceEUR": 24,
+      "date": "2026-12-19T18:56:18.000Z"
+    },
+    {
+      "id": "31488331",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CookingSimulator_image500w.jpg",
+      "totalSize": "9.8gb",
+      "games": [
+        {
+          "name": "Cooking Simulator",
+          "size": "2.1 gb"
+        },
+        {
+          "name": "Octodad: Dadliest Catch",
+          "size": ""
+        },
+        {
+          "name": "Overcooked Special Edition",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Goat Simulator: The GOATY",
+          "size": "1.9 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:56:14.000Z"
+    },
+    {
+      "id": "32096108",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_BratzFlauntYourFashion_enGB_image500w.jpg",
+      "totalSize": "",
+      "games": [
+        {
+          "name": "Bratz: Flaunt your fashion",
+          "size": ""
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:56:11.000Z"
+    },
+    {
+      "id": "6999325",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "29.2gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe + dlc",
+          "size": "11.3 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2026-12-19T18:56:08.000Z"
+    },
+    {
+      "id": "51628647",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_JustShapesAndBeats_image500w.jpg",
+      "totalSize": "16.8gb",
+      "games": [
+        {
+          "name": "Just Shapes & Beats",
+          "size": "1.4 gb"
+        },
+        {
+          "name": "Minecraft Dungeons",
+          "size": "4.1 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Minecraft",
+          "size": "1.1 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:56:05.000Z"
+    },
+    {
+      "id": "51631268",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioTennisAces_image500w.jpg",
+      "totalSize": "13.9gb",
+      "games": [
+        {
+          "name": "Mario Tennis Aces",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Super Mario Party",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Just Dance 2023 Deluxe Edition",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Family Feud 2021",
+          "size": ""
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2026-12-19T18:56:02.000Z"
+    },
+    {
+      "id": "51633715",
+      "priceCRC": 11000,
+      "coverUrl": "",
+      "totalSize": "35.7gb",
+      "games": [
+        {
+          "name": "JUST DANCE 2022 + dlc",
+          "size": "0.8 gb"
+        },
+        {
+          "name": "South Park: The Stick Of Truth",
+          "size": "2.4 gb"
+        },
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:55:58.000Z"
+    },
+    {
+      "id": "42836542",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_HouseFlipper_image500w.jpg",
+      "totalSize": "3.4gb",
+      "games": [
+        {
+          "name": "House Flipper",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Pokémon Shield Expansion Pass",
+          "size": "2.8 gb"
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-12-19T18:55:55.000Z"
+    },
+    {
+      "id": "53017982",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonShield_enGB_image500w.jpg",
+      "totalSize": "2.8gb",
+      "games": [
+        {
+          "name": "Pokémon Shield | only dlc",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:55:52.000Z"
+    },
+    {
+      "id": "38752291",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "36.3gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Super Mario Party",
+          "size": "2.9 gb"
+        },
+        {
+          "name": "Overcooked! 2",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Pokémon Sword",
+          "size": "9.5 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2026-12-19T18:55:49.000Z"
+    },
+    {
+      "id": "38753163",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "7.9gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+          "size": ""
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:55:46.000Z"
+    },
+    {
+      "id": "80990826",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MortalKombat11_image500w.jpg",
+      "totalSize": "32.5gb",
+      "games": [
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:55:42.000Z"
+    },
+    {
+      "id": "846451",
+      "priceCRC": 32000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "143.7gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Jet Ski Rush",
+          "size": "0.5 gb"
+        },
+        {
+          "name": "Puzzle Galaxy",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "resident evil 4",
+          "size": "12.1 gb"
+        },
+        {
+          "name": "Urban Trial Playground + dlc",
+          "size": "1.3 gb"
+        },
+        {
+          "name": "Cuphead",
+          "size": "3.3 gb"
+        },
+        {
+          "name": "Super Street: Racer",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Crash Drive 3",
+          "size": "1.4 gb"
+        },
+        {
+          "name": "Taiko no Tatsujin: Drum ‘n’ Fun!",
+          "size": "1.8 gb"
+        },
+        {
+          "name": "Need For Speed Hot Pursuit Remastered",
+          "size": "8.0 gb"
+        },
+        {
+          "name": "Mean Greens",
+          "size": "3.1 gb"
+        },
+        {
+          "name": "RESIDENT EVIL REVELATIONS 2",
+          "size": "24.1 gb"
+        },
+        {
+          "name": "Tony Hawk’s Pro Skater 1 + 2",
+          "size": "11.5 gb"
+        },
+        {
+          "name": "ACA NEOGEO METAL SLUG 4",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "OMG Police",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "Mortal Kombat 11",
+          "size": "32.5 gb"
+        },
+        {
+          "name": "Team Sonic Racing",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "CONTRA: ROGUE CORPS",
+          "size": ""
+        },
+        {
+          "name": "This War of Mine: Complete Edition",
+          "size": "2.1 gb"
+        },
+        {
+          "name": "Carnival Games",
+          "size": ""
+        },
+        {
+          "name": "Hotshot Racing",
+          "size": "3.3 gb"
+        },
+        {
+          "name": "Ultimate Fishing Simulator",
+          "size": "3.9 gb"
+        },
+        {
+          "name": "Knockout City",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "Mini Trains",
+          "size": "2.1 gb"
+        },
+        {
+          "name": "Eyes: The Horror Game",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "#RaceDieRun",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Pocket Mini Golf",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Robonauts",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "REKT",
+          "size": ""
+        },
+        {
+          "name": "Mini Motor Racing X",
+          "size": "1.7 gb"
+        },
+        {
+          "name": "Big Buck Hunter Arcade",
+          "size": "3.8 gb"
+        },
+        {
+          "name": "ATV Drift & Tricks",
+          "size": ""
+        },
+        {
+          "name": "Panzer Dragoon: Remake",
+          "size": "9.0 gb"
+        },
+        {
+          "name": "Ghostbusters: The Video Game Remastered",
+          "size": ""
+        },
+        {
+          "name": "Contra Anniversary Collection",
+          "size": ""
+        },
+        {
+          "name": "Castlevania Anniversary Collection",
+          "size": "1.4 gb"
+        },
+        {
+          "name": "Castle of Heart",
+          "size": ""
+        },
+        {
+          "name": "Comic Coloring Book",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "MetaChampions",
+          "size": ""
+        },
+        {
+          "name": "Bowling",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Gear.Club Unlimited",
+          "size": ""
+        },
+        {
+          "name": "Among Us",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "NBA 2K Playgrounds 2",
+          "size": ""
+        }
+      ],
+      "priceEUR": 32,
+      "date": "2026-12-19T18:55:39.000Z"
+    },
+    {
+      "id": "65986669",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_LegoMarvelSuperHeroes2_image500w.jpg",
+      "totalSize": "13.4gb",
+      "games": [
+        {
+          "name": "LEGO Marvel Super Heroes 2",
+          "size": "10.9 gb"
+        },
+        {
+          "name": "LEGO NINJAGO Movie Video Game",
+          "size": "2.5 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:55:36.000Z"
+    },
+    {
+      "id": "28399450",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_MegaManZeroZXLegacyCollection_image500w.jpg",
+      "totalSize": "7.2gb",
+      "games": [
+        {
+          "name": "Mega Man Zero/ZX Legacy Collection",
+          "size": "3.2 gb"
+        },
+        {
+          "name": "Knockout City",
+          "size": "4.0 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:55:33.000Z"
+    },
+    {
+      "id": "22866326",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "51.3gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "MLB The Show 24",
+          "size": "25.0 gb"
+        },
+        {
+          "name": "PGA TOUR 2K21p",
+          "size": "8.5 gb"
+        },
+        {
+          "name": "Splatoon 2",
+          "size": "9.9 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-12-19T18:55:29.000Z"
+    },
+    {
+      "id": "22868613",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioGolfSuperRush_image500w.jpg",
+      "totalSize": "0.7gb",
+      "games": [
+        {
+          "name": "Mario Golf: Super Rush",
+          "size": "0.7 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:55:26.000Z"
+    },
+    {
+      "id": "31701279",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonSword_enGB_image500w.jpg",
+      "totalSize": "2.8gb",
+      "games": [
+        {
+          "name": "Pokémon Sword Expansion Pass",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:55:23.000Z"
+    },
+    {
+      "id": "74912945",
+      "priceCRC": 11000,
+      "coverUrl": "",
+      "totalSize": "0.2gb",
+      "games": [
+        {
+          "name": "Farming Real Simulation Tractor",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Combine Trucks Farmer Land Game",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Burnout™ Paradise Remastered",
+          "size": ""
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:55:20.000Z"
+    },
+    {
+      "id": "10697488",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "2.4gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe | only dlc",
+          "size": "1.7 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons | only dlc",
+          "size": "0.7 gb"
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:55:16.000Z"
+    },
+    {
+      "id": "10701833",
+      "priceCRC": 6000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Splatoon2_image500w.jpg",
+      "totalSize": "9.9gb",
+      "games": [
+        {
+          "name": "Splatoon 2",
+          "size": "9.9 gb"
+        }
+      ],
+      "priceEUR": 6,
+      "date": "2026-12-19T18:55:13.000Z"
+    },
+    {
+      "id": "93636653",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
+      "totalSize": "1.4gb",
+      "games": [
+        {
+          "name": "Super Smash Bros. Ultimate: Fighters Pass",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate: Fighters Pass Vol. 2",
+          "size": "0.7 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:55:10.000Z"
+    },
+    {
+      "id": "44608170",
+      "priceCRC": 11000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheElderScrollsVSkyrim_image500w.jpg",
+      "totalSize": "15.0gb",
+      "games": [
+        {
+          "name": "The Elder Scrolls V: Skyrim",
+          "size": "15.0 gb"
+        }
+      ],
+      "priceEUR": 11,
+      "date": "2026-12-19T18:55:06.000Z"
+    },
+    {
+      "id": "63488277",
+      "priceCRC": 29000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/1x1_NSwitch_TomodachiLiveLTD_BASE_UK_image500w.jpg",
+      "totalSize": "29.1gb",
+      "games": [
+        {
+          "name": "Tomodachi Life: Living the Dream",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "Hades II",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "The Escapists: Complete Edition",
+          "size": "0.6 gb"
+        },
+        {
+          "name": "Don't Starve: Nintendo Switch Edition",
+          "size": "1.6 gb"
+        },
+        {
+          "name": "The Escapists: Complete Edition",
+          "size": "0.6 gb"
+        },
+        {
+          "name": "Don't Starve Together",
+          "size": "5.2 gb"
+        },
+        {
+          "name": "Hades",
+          "size": "5.8 gb"
+        },
+        {
+          "name": "Cult of the Lamb: Cultist Edition",
+          "size": "1.9 gb"
+        },
+        {
+          "name": "A Little to the Left",
+          "size": ""
+        },
+        {
+          "name": "Unpacking",
+          "size": "1.0 gb"
+        },
+        {
+          "name": "Spelunky",
+          "size": "0.3 gb"
+        }
+      ],
+      "priceEUR": 29,
+      "date": "2026-12-19T18:55:03.000Z"
+    },
+    {
+      "id": "76224770",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneydreamlightvalley/1x1_DisneyDreamlightValley16_image500w.jpg",
+      "totalSize": "6.3gb",
+      "games": [
+        {
+          "name": "Disney Dreamlight Valley",
+          "size": "6.3 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:55:00.000Z"
+    },
+    {
+      "id": "81782163",
+      "priceCRC": 13000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioAndRabbidsKingdomBattle_EU_image500w.jpg",
+      "totalSize": "2.9gb",
+      "games": [
+        {
+          "name": "Mario + Rabbids Kingdom Battle",
+          "size": "2.9 gb"
+        }
+      ],
+      "priceEUR": 13,
+      "date": "2026-12-19T18:54:57.000Z"
+    },
+    {
+      "id": "81783540",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CapcomArcadeStadium_image500w.jpg",
+      "totalSize": "1.4gb",
+      "games": [
+        {
+          "name": "Capcom Arcade Stadium + dlc",
+          "size": "1.4 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:54:53.000Z"
+    },
+    {
+      "id": "60736755",
+      "priceCRC": 8000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftns2/minecraft/1x1_Minecraft_image500w.jpg",
+      "totalSize": "1.1gb",
+      "games": [
+        {
+          "name": "Minecraft",
+          "size": "1.1 gb"
+        }
+      ],
+      "priceEUR": 8,
+      "date": "2026-12-19T18:54:50.000Z"
+    },
+    {
+      "id": "51840212",
+      "priceCRC": 26000,
+      "coverUrl": "",
+      "totalSize": "",
+      "games": [
+        {
+          "name": "Throwback Axe",
+          "size": ""
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2026-12-19T18:54:47.000Z"
+    },
+    {
+      "id": "97219180",
+      "priceCRC": 3000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_20/SQ_WiiU_TheLegendOfZeldaBreathOfTheWild_image500w.jpg",
+      "totalSize": "1.4gb",
+      "games": [
+        {
+          "name": "The Legend of Zelda: Breath of the Wild | only dlc",
+          "size": "1.4 gb"
+        }
+      ],
+      "priceEUR": 3,
+      "date": "2026-12-19T18:54:44.000Z"
+    },
+    {
+      "id": "60190859",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PokemonScarletViolet_Violet_enGB_image500w.jpg",
+      "totalSize": "42.4gb",
+      "games": [
+        {
+          "name": "Pokémon Violet",
+          "size": "12.3 gb"
+        },
+        {
+          "name": "Super Smash Bros. Ultimate + dlc",
+          "size": "19.9 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2026-12-19T18:54:41.000Z"
+    },
+    {
       "id": "65497228",
       "priceCRC": 3000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AmongUs_image500w.jpg",
@@ -6462,24 +8974,6 @@
       "date": "2026-12-15T16:03:49.000Z"
     },
     {
-      "id": "71ZX20",
-      "priceCRC": 10000,
-      "coverUrl": "",
-      "totalSize": "15.1gb",
-      "games": [
-        {
-          "name": "FIFA 23 Legacy Edition",
-          "size": "14.0 gb"
-        },
-        {
-          "name": "Minecraft for Nintendo Switch",
-          "size": "1.1 gb"
-        }
-      ],
-      "priceEUR": 10,
-      "date": "2026-12-15T16:03:39.000Z"
-    },
-    {
       "id": "28KY47",
       "priceCRC": 12000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ItTakesTwo_image500w.jpg",
@@ -6598,28 +9092,6 @@
       ],
       "priceEUR": 22,
       "date": "2026-12-15T00:05:43.000Z"
-    },
-    {
-      "id": "03ZI80",
-      "priceCRC": 16000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_download_software_3/SQ_WiiUDS_HollowKnight_image500w.jpg",
-      "totalSize": "13.8gb",
-      "games": [
-        {
-          "name": "Hollow Knight",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "OMORI",
-          "size": ""
-        },
-        {
-          "name": "Pokémon Scarlet",
-          "size": "12.3 gb"
-        }
-      ],
-      "priceEUR": 16,
-      "date": "2026-12-15T00:05:36.000Z"
     },
     {
       "id": "56TD76",
@@ -6934,44 +9406,6 @@
       ],
       "priceEUR": 16,
       "date": "2026-12-15T00:04:55.000Z"
-    },
-    {
-      "id": "94DO29",
-      "priceCRC": 24000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DontStarveTogether_image500w.jpg",
-      "totalSize": "35.8gb",
-      "games": [
-        {
-          "name": "Don't Starve Together",
-          "size": "5.2 gb"
-        },
-        {
-          "name": "Shred!2 - ft Sam Pilgrim",
-          "size": "1.8 gb"
-        },
-        {
-          "name": "Risk",
-          "size": "0.2 gb"
-        },
-        {
-          "name": "Super Mario Party",
-          "size": "2.9 gb"
-        },
-        {
-          "name": "Animal Crossing: New Horizons",
-          "size": "10.2 gb"
-        },
-        {
-          "name": "Splatoon 2",
-          "size": "9.9 gb"
-        },
-        {
-          "name": "SUPER MARIO ODYSSEY",
-          "size": "5.6 gb"
-        }
-      ],
-      "priceEUR": 24,
-      "date": "2026-12-15T00:04:49.000Z"
     },
     {
       "id": "18PO90",
@@ -7484,56 +9918,6 @@
       "date": "2026-12-15T00:01:40.000Z"
     },
     {
-      "id": "25EE66",
-      "priceCRC": 25000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crossoutlegends/1x1_CrossoutLegends_image500w.jpg",
-      "totalSize": "98.7gb",
-      "games": [
-        {
-          "name": "Crossout Legends",
-          "size": "3.2 gb"
-        },
-        {
-          "name": "The Four Kings Casino and Slots",
-          "size": "3.5 gb"
-        },
-        {
-          "name": "Overcooked! 2",
-          "size": "5.8 gb"
-        },
-        {
-          "name": "Pokémon Shield [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "NBA 2K21",
-          "size": "41.5 gb"
-        },
-        {
-          "name": "Minecraft for Nintendo Switch",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "The Escapists 2",
-          "size": "0.6 gb"
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild",
-          "size": "14.4 gb"
-        },
-        {
-          "name": "Mario Kart 8 Deluxe",
-          "size": "7.9 gb"
-        },
-        {
-          "name": "Super Smash Bros. Ultimate",
-          "size": "17.9 gb"
-        }
-      ],
-      "priceEUR": 25,
-      "date": "2026-12-14T23:59:38.000Z"
-    },
-    {
       "id": "65FN20",
       "priceCRC": 5000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/overwatch2/1x1_Overwatch2_S21_image500w.jpg",
@@ -7746,84 +10130,6 @@
       ],
       "priceEUR": 16,
       "date": "2026-12-14T23:58:45.000Z"
-    },
-    {
-      "id": "02BJ24",
-      "priceCRC": 24000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_RedDeadRedemption_image500w.jpg",
-      "totalSize": "95.9gb",
-      "games": [
-        {
-          "name": "Red Dead Redemption",
-          "size": "11.5 gb"
-        },
-        {
-          "name": "Grand Theft Auto: Vice City – The Definitive Edition",
-          "size": "6.5 gb"
-        },
-        {
-          "name": "Grand Theft Auto: San Andreas – The Definitive Edition",
-          "size": "15.4 gb"
-        },
-        {
-          "name": "Grand Theft Auto III – The Definitive Edition",
-          "size": "3.5 gb"
-        },
-        {
-          "name": "Gothic II",
-          "size": ""
-        },
-        {
-          "name": "DOOM 3",
-          "size": "8.9 gb"
-        },
-        {
-          "name": "DOOM 64",
-          "size": "0.1 gb"
-        },
-        {
-          "name": "DOOM 2",
-          "size": "8.9 gb"
-        },
-        {
-          "name": "Diablo III: Eternal Collection [DLC Only]",
-          "size": "2.7 gb"
-        },
-        {
-          "name": "Splatoon 2 [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "Among Us",
-          "size": "0.4 gb"
-        },
-        {
-          "name": "Dead by Daylight",
-          "size": "4.7 gb"
-        },
-        {
-          "name": "DOOM",
-          "size": "22.0 gb"
-        },
-        {
-          "name": "JUST DANCE® 2019",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "Minecraft for Nintendo Switch",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Minecraft: Nintendo Switch Edition",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "SUPER MARIO ODYSSEY",
-          "size": "5.6 gb"
-        }
-      ],
-      "priceEUR": 24,
-      "date": "2026-12-14T23:54:27.000Z"
     },
     {
       "id": "16FF98",
@@ -8144,76 +10450,6 @@
       ],
       "priceEUR": 22,
       "date": "2026-12-14T23:53:41.000Z"
-    },
-    {
-      "id": "83RW28",
-      "priceCRC": 22000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rounds/1x1_Rounds_image500w.jpg",
-      "totalSize": "42.0gb",
-      "games": [
-        {
-          "name": "ROUNDS",
-          "size": ""
-        },
-        {
-          "name": "Slime Rancher: Plortable Edition",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Stardew Valley",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "Heave Ho",
-          "size": "0.8 gb"
-        },
-        {
-          "name": "Mario Kart 8 Deluxe",
-          "size": "7.9 gb"
-        },
-        {
-          "name": "nPaint [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "Cats in Boxes",
-          "size": ""
-        },
-        {
-          "name": "Goat Simulator",
-          "size": "2.4 gb"
-        },
-        {
-          "name": "Pokémon Legends: Arceus",
-          "size": "6.1 gb"
-        },
-        {
-          "name": "Game Builder Garage",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "Pokémon Shining Pearl",
-          "size": "6.9 gb"
-        },
-        {
-          "name": "Thief Simulator",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Hello Neighbor",
-          "size": "2.4 gb"
-        },
-        {
-          "name": "Overcooked! Special Edition",
-          "size": "5.8 gb"
-        },
-        {
-          "name": "Cuphead",
-          "size": "3.3 gb"
-        }
-      ],
-      "priceEUR": 22,
-      "date": "2026-12-14T23:52:34.000Z"
     },
     {
       "id": "47PE79",
@@ -8624,48 +10860,6 @@
       "date": "2026-12-14T23:49:00.000Z"
     },
     {
-      "id": "62BD86",
-      "priceCRC": 22000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ChildrenOfMorta_image500w.jpg",
-      "totalSize": "54.0gb",
-      "games": [
-        {
-          "name": "Children of Morta [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "DRAGON QUEST MONSTERS: The Dark Prince [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "Persona 5 Strikers Bonus Content",
-          "size": "12.0 gb"
-        },
-        {
-          "name": "Tails of Iron [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Rocket League® [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "Hogwarts Legacy [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "EA SPORTS FC 26",
-          "size": "32.1 gb"
-        },
-        {
-          "name": "Hollow Knight: Silksong – Nintendo Switch 2 Edition",
-          "size": "1.5 gb"
-        }
-      ],
-      "priceEUR": 22,
-      "date": "2026-12-14T23:48:53.000Z"
-    },
-    {
       "id": "12PT87",
       "priceCRC": 14000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LonelyMountainsDownhill_image500w.jpg",
@@ -8690,60 +10884,6 @@
       ],
       "priceEUR": 14,
       "date": "2026-12-14T23:48:46.000Z"
-    },
-    {
-      "id": "71IV49",
-      "priceCRC": 34000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/contentwarning_1/1x1_ContentWarning_image500w.jpg",
-      "totalSize": "47.6gb",
-      "games": [
-        {
-          "name": "Content Warning",
-          "size": ""
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild – Nintendo Switch 2 Edition [DLC Only]",
-          "size": "1.4 gb"
-        },
-        {
-          "name": "The Legend of Zelda: Tears of the Kingdom – Nintendo Switch 2 Edition",
-          "size": "18.2 gb"
-        },
-        {
-          "name": "The Exit 8 Nintendo Switch 2 Edition",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Hollow Knight: Silksong – Nintendo Switch 2 Edition",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "Minecraft for Nintendo Switch",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Cuphead [DLC Only]",
-          "size": "0.8 gb"
-        },
-        {
-          "name": "Donkey Kong Bananza",
-          "size": "10.0 gb"
-        },
-        {
-          "name": "Poppy Playtime: Chapter 2",
-          "size": "5.3 gb"
-        },
-        {
-          "name": "Super Mario 3D World + Bowser's Fury",
-          "size": "2.9 gb"
-        },
-        {
-          "name": "Poppy Playtime: Chapter 1",
-          "size": "5.3 gb"
-        }
-      ],
-      "priceEUR": 34,
-      "date": "2026-12-14T23:48:40.000Z"
     },
     {
       "id": "64TX45",
@@ -8826,40 +10966,6 @@
       ],
       "priceEUR": 10,
       "date": "2026-12-14T23:47:19.000Z"
-    },
-    {
-      "id": "36NK22",
-      "priceCRC": 24000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AnimalCrossingNewHorizons_image500w.jpg",
-      "totalSize": "37.7gb",
-      "games": [
-        {
-          "name": "Animal Crossing: New Horizons",
-          "size": "10.2 gb"
-        },
-        {
-          "name": "Cadence of Hyrule: Crypt of the NecroDancer featuring The Legend of Zelda",
-          "size": "1.6 gb"
-        },
-        {
-          "name": "MONSTER HUNTER RISE",
-          "size": "10.5 gb"
-        },
-        {
-          "name": "Human Fall Flat [DLC Only]",
-          "size": "1.0 gb"
-        },
-        {
-          "name": "Wolfenstein: Youngblood [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild",
-          "size": "14.4 gb"
-        }
-      ],
-      "priceEUR": 24,
-      "date": "2026-12-14T23:47:13.000Z"
     },
     {
       "id": "04TK06",
@@ -9810,82 +11916,6 @@
       ],
       "priceEUR": 20,
       "date": "2026-12-14T23:41:45.000Z"
-    },
-    {
-      "id": "14PF20",
-      "priceCRC": 22000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hollowknightsilksong/1x1_HollowKnightSilksong_image500w.jpg",
-      "totalSize": "29.1gb",
-      "games": [
-        {
-          "name": "Hollow Knight: Silksong",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "LEGO® MARVEL Super Heroes",
-          "size": "10.9 gb"
-        },
-        {
-          "name": "Overcooked! 2 [DLC Only]",
-          "size": "1.2 gb"
-        },
-        {
-          "name": "Untitled Goose Game",
-          "size": "1.0 gb"
-        },
-        {
-          "name": "UNO [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "AAA Clock [DLC Only]",
-          "size": "0.5 gb"
-        },
-        {
-          "name": "Cuphead",
-          "size": "3.3 gb"
-        },
-        {
-          "name": "Mario Kart 8 Deluxe",
-          "size": "7.9 gb"
-        }
-      ],
-      "priceEUR": 22,
-      "date": "2026-12-14T23:41:38.000Z"
-    },
-    {
-      "id": "87QV85",
-      "priceCRC": 24000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Overlanders_image500w.jpg",
-      "totalSize": "40.3gb",
-      "games": [
-        {
-          "name": "Overlanders",
-          "size": "6.4 gb"
-        },
-        {
-          "name": "Pokémon Sword",
-          "size": "9.5 gb"
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild",
-          "size": "14.4 gb"
-        },
-        {
-          "name": "Zaccaria Pinball",
-          "size": "1.3 gb"
-        },
-        {
-          "name": "Minecraft for Nintendo Switch",
-          "size": "1.1 gb"
-        },
-        {
-          "name": "Rogue Trooper Redux",
-          "size": "7.6 gb"
-        }
-      ],
-      "priceEUR": 24,
-      "date": "2026-12-14T23:41:31.000Z"
     },
     {
       "id": "41755952",
@@ -17050,36 +19080,6 @@
       "date": "2026-12-04T04:43:12.000Z"
     },
     {
-      "id": "56UT23",
-      "priceCRC": 27000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PokemonScarletViolet_Violet_enGB_image500w.jpg",
-      "totalSize": "107.6gb",
-      "games": [
-        {
-          "name": "Pokémon Violet + DLC",
-          "size": "15.5 gb"
-        },
-        {
-          "name": "Borderlands: Game of the Year Edition",
-          "size": "13.7 gb"
-        },
-        {
-          "name": "Mario Kart 8 Deluxe",
-          "size": "7.9 gb"
-        },
-        {
-          "name": "Mortal Kombat 11 + DLC",
-          "size": "64.4 gb"
-        },
-        {
-          "name": "Pokémon Legends: Arceus",
-          "size": "6.1 gb"
-        }
-      ],
-      "priceEUR": 27,
-      "date": "2026-12-04T04:43:02.000Z"
-    },
-    {
       "id": "23GN10",
       "priceCRC": 17000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_NeedForSpeedHotPursuitRemastered_image500w.jpg",
@@ -18637,248 +20637,6 @@
       "date": "2026-12-04T04:33:12.000Z"
     },
     {
-      "id": "69IL13",
-      "priceCRC": 14000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
-      "totalSize": "25.9gb",
-      "games": [
-        {
-          "name": "Super Smash Bros. Ultimate [DLC Only]",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "Nintendo Switch Sports",
-          "size": "3.0 gb"
-        },
-        {
-          "name": "Diablo® II: Resurrected™",
-          "size": "8.4 gb"
-        },
-        {
-          "name": "60 Seconds Reatomized",
-          "size": "0.8 gb"
-        },
-        {
-          "name": "Among Us",
-          "size": "0.4 gb"
-        },
-        {
-          "name": "Ultimate Chicken Horse",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "Animal Crossing: New Horizons [DLC Only]",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild [DLC Only]",
-          "size": "1.4 gb"
-        },
-        {
-          "name": "Conduct TOGETHER!",
-          "size": "0.5 gb"
-        },
-        {
-          "name": "Revenge of the Bird King",
-          "size": ""
-        },
-        {
-          "name": "Two Point Hospital",
-          "size": "3.8 gb"
-        },
-        {
-          "name": "Cuphead",
-          "size": "3.3 gb"
-        },
-        {
-          "name": "Five Nights at Freddy's 3",
-          "size": "0.4 gb"
-        },
-        {
-          "name": "Draw a Stickman: EPIC 2",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "10 Second Run RETURNS",
-          "size": "0.1 gb"
-        },
-        {
-          "name": "Castle of Heart",
-          "size": ""
-        },
-        {
-          "name": "Avenger Bird",
-          "size": "0.2 gb"
-        },
-        {
-          "name": "SpaceRibbon",
-          "size": ""
-        }
-      ],
-      "priceEUR": 14,
-      "date": "2026-12-04T04:33:02.000Z"
-    },
-    {
-      "id": "73WQ49",
-      "priceCRC": 41000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SouthParkTheStickOfTruth_enGB_image500w.jpg",
-      "totalSize": "110.8gb",
-      "games": [
-        {
-          "name": "South Park™: The Stick Of Truth™",
-          "size": ""
-        },
-        {
-          "name": "South Park™: The Fractured But Whole™ + DLC",
-          "size": "2.4 gb"
-        },
-        {
-          "name": "Hades",
-          "size": "5.8 gb"
-        },
-        {
-          "name": "Nintendo Switch Sports",
-          "size": "3.0 gb"
-        },
-        {
-          "name": "Tiny Bookshop",
-          "size": ""
-        },
-        {
-          "name": "Stardew Valley Nintendo Switch 2 Edition",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "Pokémon FireRed Version",
-          "size": "0.1 gb"
-        },
-        {
-          "name": "Hollow Knight – Nintendo Switch 2 Edition",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "Red Dead Redemption – Nintendo Switch 2 Edition",
-          "size": "11.5 gb"
-        },
-        {
-          "name": "DAVE THE DIVER – Nintendo Switch 2 Edition + DLC",
-          "size": "1.3 gb"
-        },
-        {
-          "name": "Overcooked! 2 – Nintendo Switch 2 Edition + DLC",
-          "size": "1.3 gb"
-        },
-        {
-          "name": "Discounty",
-          "size": "0.5 gb"
-        },
-        {
-          "name": "Hollow Knight: Silksong – Nintendo Switch 2 Edition",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "Cuphead",
-          "size": "3.3 gb"
-        },
-        {
-          "name": "Little Nightmares II",
-          "size": "3.1 gb"
-        },
-        {
-          "name": "DELTARUNE",
-          "size": "0.7 gb"
-        },
-        {
-          "name": "No Man's Sky - Nintendo Switch 2 Edition",
-          "size": "6.8 gb"
-        },
-        {
-          "name": "Mario Kart World",
-          "size": "24.0 gb"
-        },
-        {
-          "name": "The Legend of Zelda: Breath of the Wild – Nintendo Switch 2 Edition",
-          "size": "15.8 gb"
-        },
-        {
-          "name": "Hogwarts Legacy + DLC",
-          "size": "15.2 gb"
-        },
-        {
-          "name": "LEGO® Harry Potter™ Collection",
-          "size": "12.3 gb"
-        }
-      ],
-      "priceEUR": 41,
-      "date": "2026-12-04T04:32:52.000Z"
-    },
-    {
-      "id": "28RA51",
-      "priceCRC": 24000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MidnightDrifterDriftRacingCarDrivingSimulator2023Speed_image500w.jpg",
-      "totalSize": "145.9gb",
-      "games": [
-        {
-          "name": "Midnight Drifter-Drift Racing Car Racing Driving Simulator 2023 + DLC",
-          "size": "2.2 gb"
-        },
-        {
-          "name": "Grand Theft Auto: Vice City – The Definitive Edition",
-          "size": "6.5 gb"
-        },
-        {
-          "name": "Grand Theft Auto: San Andreas – The Definitive Edition",
-          "size": "15.4 gb"
-        },
-        {
-          "name": "Grand Theft Auto III – The Definitive Edition",
-          "size": "3.5 gb"
-        },
-        {
-          "name": "Pokémon Violet",
-          "size": "12.3 gb"
-        },
-        {
-          "name": "Resident Evil 5",
-          "size": "18.7 gb"
-        },
-        {
-          "name": "Mortal Kombat 11",
-          "size": "32.5 gb"
-        },
-        {
-          "name": "AAA Clock [DLC Only]",
-          "size": "0.5 gb"
-        },
-        {
-          "name": "Saints Row: The Third - The Full Package",
-          "size": "7.8 gb"
-        },
-        {
-          "name": "ZOMBIE Beyond Terror: FPS Survival",
-          "size": "0.2 gb"
-        },
-        {
-          "name": "DOOM",
-          "size": "22.0 gb"
-        },
-        {
-          "name": "Among Us",
-          "size": "0.4 gb"
-        },
-        {
-          "name": "Friday the 13th: The Game Ultimate Slasher Edition",
-          "size": "4.0 gb"
-        },
-        {
-          "name": "Super Smash Bros. Ultimate + DLC",
-          "size": "19.9 gb"
-        }
-      ],
-      "priceEUR": 24,
-      "date": "2026-12-04T04:32:22.000Z"
-    },
-    {
       "id": "75GO03",
       "priceCRC": 3000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_CapitalsQuizzer_GBen_image500w.jpg",
@@ -19265,40 +21023,6 @@
       ],
       "priceEUR": 15,
       "date": "2026-12-04T04:29:35.000Z"
-    },
-    {
-      "id": "74KU56",
-      "priceCRC": 20000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_EaSportsFc24_Uefa_image500w.jpg",
-      "totalSize": "58.8gb",
-      "games": [
-        {
-          "name": "EA SPORTS FC 24",
-          "size": "31.2 gb"
-        },
-        {
-          "name": "GRID™ Autosport [DLC Only]",
-          "size": "1.0 gb"
-        },
-        {
-          "name": "Burnout Paradise Remastered",
-          "size": ""
-        },
-        {
-          "name": "Super Smash Bros. Ultimate",
-          "size": "17.9 gb"
-        },
-        {
-          "name": "Overcooked! 2",
-          "size": "5.8 gb"
-        },
-        {
-          "name": "Super Mario Party",
-          "size": "2.9 gb"
-        }
-      ],
-      "priceEUR": 20,
-      "date": "2026-12-04T04:29:25.000Z"
     },
     {
       "id": "61LU55",
@@ -19765,32 +21489,6 @@
       ],
       "priceEUR": 14,
       "date": "2026-12-04T04:25:09.000Z"
-    },
-    {
-      "id": "15WC83",
-      "priceCRC": 5000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FreddyFazbearsPizzeriaSimulator_image500w.jpg",
-      "totalSize": "7.3gb",
-      "games": [
-        {
-          "name": "Freddy Fazbear's Pizzeria Simulator",
-          "size": ""
-        },
-        {
-          "name": "Happy Game",
-          "size": "1.3 gb"
-        },
-        {
-          "name": "Poppy Playtime: Chapter 1",
-          "size": "5.3 gb"
-        },
-        {
-          "name": "Super Smash Bros. Ultimate [DLC Only]",
-          "size": "0.7 gb"
-        }
-      ],
-      "priceEUR": 5,
-      "date": "2026-12-04T04:23:59.000Z"
     },
     {
       "id": "01JY47",
@@ -61516,272 +63214,6 @@
       "date": "2026-07-27T07:41:33.000Z"
     },
     {
-      "id": "15OU54",
-      "priceCRC": 50000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/1x1_EfootballKickOff_image500w.jpg",
-      "totalSize": "64.2gb",
-      "games": [
-        {
-          "name": "eFootball™ Kick-Off! + DLC",
-          "size": ""
-        },
-        {
-          "name": "ONE PIECE 海賊無双4 Nintendo Switch 2 Edition + DLC",
-          "size": ""
-        },
-        {
-          "name": "Persona 5 Royal",
-          "size": ""
-        },
-        {
-          "name": "STORY OF SEASONS: Grand Bazaar [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "DAVE THE DIVER – Nintendo Switch 2 Edition",
-          "size": ""
-        },
-        {
-          "name": "Tomodachi Life: Living the Dream",
-          "size": "6.3 gb"
-        },
-        {
-          "name": "LoveIsAllAround2",
-          "size": ""
-        },
-        {
-          "name": "God bless, or Goddess",
-          "size": ""
-        },
-        {
-          "name": "LoveKami -Divinity Stage-",
-          "size": ""
-        },
-        {
-          "name": "Lovekami -Useless Goddess-",
-          "size": ""
-        },
-        {
-          "name": "Pokémon Pokopia",
-          "size": "10.0 gb"
-        },
-        {
-          "name": "牧场物语　重聚矿石镇 + DLC",
-          "size": ""
-        },
-        {
-          "name": "SD GUNDAM 激斗同盟",
-          "size": ""
-        },
-        {
-          "name": "the game of life for nintendo switch",
-          "size": "0.4 gb"
-        },
-        {
-          "name": "歧路旅人0 OCTOPATH TRAVELER 0 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "INAZUMA ELEVEN: Victory Road - Nintendo Switch 2 Edition + DLC",
-          "size": ""
-        },
-        {
-          "name": "Fire Emblem Engage [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Let's Play! Oink Games + DLC",
-          "size": ""
-        },
-        {
-          "name": "Headbangers: Rhythm Royale + DLC",
-          "size": ""
-        },
-        {
-          "name": "Ultimate Chicken Horse",
-          "size": "1.5 gb"
-        },
-        {
-          "name": "FANTASY LIFE i: The Girl Who Steals Time - Nintendo Switch 2 Edition [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Rune Factory: Guardians of Azuma [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "mario kart world",
-          "size": "24.0 gb"
-        },
-        {
-          "name": "Overcooked! All You Can Eat",
-          "size": "15.5 gb"
-        },
-        {
-          "name": "Overcooked! 2",
-          "size": ""
-        },
-        {
-          "name": "Voice Love on Air",
-          "size": ""
-        },
-        {
-          "name": "ソードアート・オンライン -ホロウ・リアリゼーション- DELUXE EDITION",
-          "size": ""
-        },
-        {
-          "name": "牧场物语 Welcome！美丽人生 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "LoveKami -Healing Harem-",
-          "size": ""
-        },
-        {
-          "name": "MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.2 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.1 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Rune Factory 3 Special [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Banner of the Maid + DLC",
-          "size": ""
-        },
-        {
-          "name": "Zumba Burn It Up!",
-          "size": ""
-        },
-        {
-          "name": "dragon quest builders 2",
-          "size": "0.2 gb"
-        },
-        {
-          "name": "Re:ゼロから始める異世界生活　偽りの王選候補",
-          "size": ""
-        },
-        {
-          "name": "哆啦A梦 牧场物语 自然王国与和乐家人 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "if my heart had wings",
-          "size": "4.2 gb"
-        },
-        {
-          "name": "Sakuna: Of Rice and Ruin",
-          "size": ""
-        },
-        {
-          "name": "MONSTER HUNTER RISE [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "an npcs odyssey",
-          "size": "0.2 gb"
-        },
-        {
-          "name": "KUUKIYOMI: Consider It",
-          "size": ""
-        },
-        {
-          "name": "GOD EATER™ 3",
-          "size": ""
-        },
-        {
-          "name": "Tales of Djungarian Hamster + DLC",
-          "size": ""
-        },
-        {
-          "name": "Sword Art Online: Fatal Bullet Complete Edition",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ～それから～",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ2nd",
-          "size": ""
-        },
-        {
-          "name": "想い出にかわる君～メモリーズオフ～",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ6～T-wave～",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ#5 とぎれたフィルム",
-          "size": ""
-        },
-        {
-          "name": "メモリーズオフ ゆびきりの記憶",
-          "size": ""
-        },
-        {
-          "name": "Taiko No Tatsujin Nintendo Switch Version! [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "burger chef tycoon",
-          "size": "0.3 gb"
-        },
-        {
-          "name": "LITTLE FRIENDS -DOGS & CATS-",
-          "size": ""
-        },
-        {
-          "name": "牧场物语 橄榄镇与希望的大地 [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Fitness Boxing 2: Rhythm & Exercise [DLC Only]",
-          "size": ""
-        },
-        {
-          "name": "Crayon Shinchan The Storm Called! Flaming Kasukabe Runner!",
-          "size": ""
-        },
-        {
-          "name": "gaokao love 100days",
-          "size": "1.6 gb"
-        },
-        {
-          "name": "Lily of the Hollow - Resurrection",
-          "size": ""
-        },
-        {
-          "name": "Pokémon Shield",
-          "size": ""
-        },
-        {
-          "name": "戦場のヴァルキュリア4",
-          "size": ""
-        },
-        {
-          "name": "Fire Emblem: Three Houses + DLC",
-          "size": ""
-        },
-        {
-          "name": "Good Job!",
-          "size": ""
-        }
-      ],
-      "priceEUR": 50,
-      "date": "2026-07-27T07:41:12.000Z"
-    },
-    {
       "id": "46WS35",
       "priceCRC": 10000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SoftDrift_image500w.jpg",
@@ -62014,40 +63446,6 @@
       ],
       "priceEUR": 4,
       "date": "2026-07-27T07:40:19.000Z"
-    },
-    {
-      "id": "75RG97",
-      "priceCRC": 10000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioAndRabbidsSparksOfHope_enGB_image500w.jpg",
-      "totalSize": "39.8gb",
-      "games": [
-        {
-          "name": "Mario + Rabbids® Sparks of Hope [DLC Only]",
-          "size": "9.0 gb"
-        },
-        {
-          "name": "DRAGON BALL XENOVERSE 2 FOR NINTENDO SWITCH [DLC Only]",
-          "size": "7.9 gb"
-        },
-        {
-          "name": "DRAGON BALL FighterZ + DLC",
-          "size": "7.9 gb"
-        },
-        {
-          "name": "knockout city",
-          "size": "4.0 gb"
-        },
-        {
-          "name": "Mega Man 11 [DLC Only]",
-          "size": "2.8 gb"
-        },
-        {
-          "name": "SONIC FORCES [DLC Only]",
-          "size": "0.3 gb"
-        }
-      ],
-      "priceEUR": 10,
-      "date": "2026-07-27T07:39:08.000Z"
     },
     {
       "id": "98OF29",
@@ -70720,20 +72118,6 @@
       "date": "2026-07-26T15:50:42.000Z"
     },
     {
-      "id": "70VC14",
-      "priceCRC": 15000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/1x1_NSwitch2_HogwartsLegacy_image500w.jpg",
-      "totalSize": "2.8gb",
-      "games": [
-        {
-          "name": "Hogwarts Legacy + DLC",
-          "size": "2.8 gb"
-        }
-      ],
-      "priceEUR": 15,
-      "date": "2026-07-27T06:10:01.000Z"
-    },
-    {
       "id": "93WK42",
       "priceCRC": 14000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Bioshock2Remastered_image500w.jpg",
@@ -71882,32 +73266,6 @@
       ],
       "priceEUR": 5,
       "date": "2026-07-27T05:58:24.000Z"
-    },
-    {
-      "id": "90CC67",
-      "priceCRC": 16000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GraveyardKeeper_image500w.jpg",
-      "totalSize": "0.3gb",
-      "games": [
-        {
-          "name": "Graveyard Keeper + DLC",
-          "size": ""
-        },
-        {
-          "name": "punch club",
-          "size": "0.3 gb"
-        },
-        {
-          "name": "Pokémon Shining Pearl",
-          "size": ""
-        },
-        {
-          "name": "Pokémon Violet [DLC Only]",
-          "size": ""
-        }
-      ],
-      "priceEUR": 16,
-      "date": "2026-07-27T05:57:13.000Z"
     },
     {
       "id": "91RM00",
@@ -81717,44 +83075,6 @@
       "date": "2026-07-28T17:34:35.000Z"
     },
     {
-      "id": "33VC96",
-      "priceCRC": 14000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MiraculousRiseOfTheSphinx_image500w.jpg",
-      "totalSize": "12.4gb",
-      "games": [
-        {
-          "name": "Miraculous: Rise of the Sphinx",
-          "size": ""
-        },
-        {
-          "name": "WinX Club: The Magic is Back",
-          "size": ""
-        },
-        {
-          "name": "LEGO® Harry Potter™ Collection",
-          "size": "12.3 gb"
-        },
-        {
-          "name": "LEGO® Les Indestructibles",
-          "size": ""
-        },
-        {
-          "name": "LEGO® CITY UNDERCOVER",
-          "size": ""
-        },
-        {
-          "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET",
-          "size": "0.1 gb"
-        },
-        {
-          "name": "Tinykin",
-          "size": ""
-        }
-      ],
-      "priceEUR": 14,
-      "date": "2026-07-28T17:34:23.000Z"
-    },
-    {
       "id": "55XB14",
       "priceCRC": 5000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_PrisonLifeSimulatorJailGangster_image500w.jpg",
@@ -83009,20 +84329,6 @@
       ],
       "priceEUR": 12,
       "date": "2026-08-01T21:49:58.000Z"
-    },
-    {
-      "id": "70LX78",
-      "priceCRC": 5000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
-      "totalSize": "17.9gb",
-      "games": [
-        {
-          "name": "Super Smash Bros. Ultimate DLC",
-          "size": "17.9 gb"
-        }
-      ],
-      "priceEUR": 5,
-      "date": "2026-08-01T21:49:48.000Z"
     },
     {
       "id": "39KT78",
@@ -85009,36 +86315,6 @@
       "date": "2026-08-01T21:33:29.000Z"
     },
     {
-      "id": "66RW55",
-      "priceCRC": 19000,
-      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TromboneChamp_image500w.jpg",
-      "totalSize": "78.5gb",
-      "games": [
-        {
-          "name": "Trombone Champ",
-          "size": ""
-        },
-        {
-          "name": "stick fight the game  [0.3 GB]",
-          "size": "0.3 gb"
-        },
-        {
-          "name": "mario kart world  [24.0 GB]",
-          "size": "24.0 gb"
-        },
-        {
-          "name": "mortal kombat 11  [42.9 GB]",
-          "size": "42.9 gb"
-        },
-        {
-          "name": "Mario Kart 8 Deluxe DLC",
-          "size": "11.3 gb"
-        }
-      ],
-      "priceEUR": 19,
-      "date": "2026-08-01T21:33:08.000Z"
-    },
-    {
       "id": "56RM17",
       "priceCRC": 6000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
@@ -86549,20 +87825,6 @@
       ],
       "priceEUR": 20,
       "date": "2026-08-01T21:16:49.000Z"
-    },
-    {
-      "id": "69OV01",
-      "priceCRC": 14000,
-      "coverUrl": "",
-      "totalSize": "1.1gb",
-      "games": [
-        {
-          "name": "team sonic racing  [1.1 GB]",
-          "size": "1.1 gb"
-        }
-      ],
-      "priceEUR": 14,
-      "date": "2026-08-01T21:16:28.000Z"
     },
     {
       "id": "64IS86",
@@ -92032,6 +93294,442 @@
       ],
       "priceEUR": 20,
       "date": "2026-08-11T01:40:38.000Z"
+    },
+    {
+      "id": "70LX78",
+      "priceCRC": 5000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
+      "totalSize": "17.9gb",
+      "games": [
+        {
+          "name": "Super Smash Bros. Ultimate DLC",
+          "size": "17.9 gb"
+        }
+      ],
+      "priceEUR": 5,
+      "date": "2026-08-01T21:49:48.000Z"
+    },
+    {
+      "id": "66RW55",
+      "priceCRC": 19000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TromboneChamp_image500w.jpg",
+      "totalSize": "78.5gb",
+      "games": [
+        {
+          "name": "Trombone Champ",
+          "size": ""
+        },
+        {
+          "name": "stick fight the game  [0.3 GB]",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "mario kart world  [24.0 GB]",
+          "size": "24.0 gb"
+        },
+        {
+          "name": "mortal kombat 11  [42.9 GB]",
+          "size": "42.9 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe DLC",
+          "size": "11.3 gb"
+        }
+      ],
+      "priceEUR": 19,
+      "date": "2026-08-01T21:33:08.000Z"
+    },
+    {
+      "id": "69OV01",
+      "priceCRC": 14000,
+      "coverUrl": "",
+      "totalSize": "1.1gb",
+      "games": [
+        {
+          "name": "team sonic racing  [1.1 GB]",
+          "size": "1.1 gb"
+        }
+      ],
+      "priceEUR": 14,
+      "date": "2026-08-01T21:16:28.000Z"
+    },
+    {
+      "id": "33VC96",
+      "priceCRC": 14000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MiraculousRiseOfTheSphinx_image500w.jpg",
+      "totalSize": "12.4gb",
+      "games": [
+        {
+          "name": "Miraculous: Rise of the Sphinx",
+          "size": ""
+        },
+        {
+          "name": "WinX Club: The Magic is Back",
+          "size": ""
+        },
+        {
+          "name": "LEGO® Harry Potter™ Collection",
+          "size": "12.3 gb"
+        },
+        {
+          "name": "LEGO® Les Indestructibles",
+          "size": ""
+        },
+        {
+          "name": "LEGO® CITY UNDERCOVER",
+          "size": ""
+        },
+        {
+          "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET",
+          "size": "0.1 gb"
+        },
+        {
+          "name": "Tinykin",
+          "size": ""
+        }
+      ],
+      "priceEUR": 14,
+      "date": "2026-07-28T17:34:23.000Z"
+    },
+    {
+      "id": "15OU54",
+      "priceCRC": 50000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/1x1_EfootballKickOff_image500w.jpg",
+      "totalSize": "64.2gb",
+      "games": [
+        {
+          "name": "eFootball™ Kick-Off! + DLC",
+          "size": ""
+        },
+        {
+          "name": "ONE PIECE 海賊無双4 Nintendo Switch 2 Edition + DLC",
+          "size": ""
+        },
+        {
+          "name": "Persona 5 Royal",
+          "size": ""
+        },
+        {
+          "name": "STORY OF SEASONS: Grand Bazaar [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "DAVE THE DIVER – Nintendo Switch 2 Edition",
+          "size": ""
+        },
+        {
+          "name": "Tomodachi Life: Living the Dream",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "LoveIsAllAround2",
+          "size": ""
+        },
+        {
+          "name": "God bless, or Goddess",
+          "size": ""
+        },
+        {
+          "name": "LoveKami -Divinity Stage-",
+          "size": ""
+        },
+        {
+          "name": "Lovekami -Useless Goddess-",
+          "size": ""
+        },
+        {
+          "name": "Pokémon Pokopia",
+          "size": "10.0 gb"
+        },
+        {
+          "name": "牧场物语　重聚矿石镇 + DLC",
+          "size": ""
+        },
+        {
+          "name": "SD GUNDAM 激斗同盟",
+          "size": ""
+        },
+        {
+          "name": "the game of life for nintendo switch",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "歧路旅人0 OCTOPATH TRAVELER 0 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "INAZUMA ELEVEN: Victory Road - Nintendo Switch 2 Edition + DLC",
+          "size": ""
+        },
+        {
+          "name": "Fire Emblem Engage [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Let's Play! Oink Games + DLC",
+          "size": ""
+        },
+        {
+          "name": "Headbangers: Rhythm Royale + DLC",
+          "size": ""
+        },
+        {
+          "name": "Ultimate Chicken Horse",
+          "size": "1.5 gb"
+        },
+        {
+          "name": "FANTASY LIFE i: The Girl Who Steals Time - Nintendo Switch 2 Edition [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Rune Factory: Guardians of Azuma [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "mario kart world",
+          "size": "24.0 gb"
+        },
+        {
+          "name": "Overcooked! All You Can Eat",
+          "size": "15.5 gb"
+        },
+        {
+          "name": "Overcooked! 2",
+          "size": ""
+        },
+        {
+          "name": "Voice Love on Air",
+          "size": ""
+        },
+        {
+          "name": "ソードアート・オンライン -ホロウ・リアリゼーション- DELUXE EDITION",
+          "size": ""
+        },
+        {
+          "name": "牧场物语 Welcome！美丽人生 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "LoveKami -Healing Harem-",
+          "size": ""
+        },
+        {
+          "name": "MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.2 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.1 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Rune Factory 3 Special [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Banner of the Maid + DLC",
+          "size": ""
+        },
+        {
+          "name": "Zumba Burn It Up!",
+          "size": ""
+        },
+        {
+          "name": "dragon quest builders 2",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "Re:ゼロから始める異世界生活　偽りの王選候補",
+          "size": ""
+        },
+        {
+          "name": "哆啦A梦 牧场物语 自然王国与和乐家人 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "if my heart had wings",
+          "size": "4.2 gb"
+        },
+        {
+          "name": "Sakuna: Of Rice and Ruin",
+          "size": ""
+        },
+        {
+          "name": "MONSTER HUNTER RISE [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "an npcs odyssey",
+          "size": "0.2 gb"
+        },
+        {
+          "name": "KUUKIYOMI: Consider It",
+          "size": ""
+        },
+        {
+          "name": "GOD EATER™ 3",
+          "size": ""
+        },
+        {
+          "name": "Tales of Djungarian Hamster + DLC",
+          "size": ""
+        },
+        {
+          "name": "Sword Art Online: Fatal Bullet Complete Edition",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ～それから～",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ2nd",
+          "size": ""
+        },
+        {
+          "name": "想い出にかわる君～メモリーズオフ～",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ6～T-wave～",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ#5 とぎれたフィルム",
+          "size": ""
+        },
+        {
+          "name": "メモリーズオフ ゆびきりの記憶",
+          "size": ""
+        },
+        {
+          "name": "Taiko No Tatsujin Nintendo Switch Version! [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "burger chef tycoon",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "LITTLE FRIENDS -DOGS & CATS-",
+          "size": ""
+        },
+        {
+          "name": "牧场物语 橄榄镇与希望的大地 [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Fitness Boxing 2: Rhythm & Exercise [DLC Only]",
+          "size": ""
+        },
+        {
+          "name": "Crayon Shinchan The Storm Called! Flaming Kasukabe Runner!",
+          "size": ""
+        },
+        {
+          "name": "gaokao love 100days",
+          "size": "1.6 gb"
+        },
+        {
+          "name": "Lily of the Hollow - Resurrection",
+          "size": ""
+        },
+        {
+          "name": "Pokémon Shield",
+          "size": ""
+        },
+        {
+          "name": "戦場のヴァルキュリア4",
+          "size": ""
+        },
+        {
+          "name": "Fire Emblem: Three Houses + DLC",
+          "size": ""
+        },
+        {
+          "name": "Good Job!",
+          "size": ""
+        }
+      ],
+      "priceEUR": 50,
+      "date": "2026-07-27T07:41:12.000Z"
+    },
+    {
+      "id": "75RG97",
+      "priceCRC": 10000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioAndRabbidsSparksOfHope_enGB_image500w.jpg",
+      "totalSize": "39.8gb",
+      "games": [
+        {
+          "name": "Mario + Rabbids® Sparks of Hope [DLC Only]",
+          "size": "9.0 gb"
+        },
+        {
+          "name": "DRAGON BALL XENOVERSE 2 FOR NINTENDO SWITCH [DLC Only]",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "DRAGON BALL FighterZ + DLC",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "knockout city",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "Mega Man 11 [DLC Only]",
+          "size": "2.8 gb"
+        },
+        {
+          "name": "SONIC FORCES [DLC Only]",
+          "size": "0.3 gb"
+        }
+      ],
+      "priceEUR": 10,
+      "date": "2026-07-27T07:39:08.000Z"
+    },
+    {
+      "id": "70VC14",
+      "priceCRC": 15000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/1x1_NSwitch2_HogwartsLegacy_image500w.jpg",
+      "totalSize": "2.8gb",
+      "games": [
+        {
+          "name": "Hogwarts Legacy + DLC",
+          "size": "2.8 gb"
+        }
+      ],
+      "priceEUR": 15,
+      "date": "2026-07-27T06:10:01.000Z"
+    },
+    {
+      "id": "90CC67",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GraveyardKeeper_image500w.jpg",
+      "totalSize": "0.3gb",
+      "games": [
+        {
+          "name": "Graveyard Keeper + DLC",
+          "size": ""
+        },
+        {
+          "name": "punch club",
+          "size": "0.3 gb"
+        },
+        {
+          "name": "Pokémon Shining Pearl",
+          "size": ""
+        },
+        {
+          "name": "Pokémon Violet [DLC Only]",
+          "size": ""
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2026-07-27T05:57:13.000Z"
     },
     {
       "id": "87915736",
@@ -99041,7 +100739,8 @@
     "assassin’s creed rogue": "2026-12-18",
     "fifa 22 legacy edition nintendo switch": "2026-12-18",
     "cms": "2026-12-19",
-    "just dance® 2023 edition": "2026-12-19"
+    "just dance® 2023 edition": "2026-12-19",
+    "farming real simulation tractor": "2026-12-19"
   },
   "coverVersion": 3
 }
