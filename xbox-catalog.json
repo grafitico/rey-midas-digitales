@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T12:13:44.932Z",
-  "count": 2015,
+  "updatedAt": "2026-12-25T12:00:11.537Z",
+  "count": 2016,
   "games": [
     {
       "id": "xbox-9NMGP6S6NJPR",
@@ -1961,6 +1961,19 @@
         "Xbox Series X|S",
         "Xbox One"
       ],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9N9KXP8RRPB5",
+      "title": "Atomic Heart (Windows)",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47017.13535329055099418.082ed7bb-5194-4ea8-9fa9-c54f61a9ec1d.79e4743e-2f58-462a-b4d3-5072c87efbe0",
+      "url": "https://www.xbox.com/games/store/_/9N9KXP8RRPB5",
+      "priceUSD": 11.99,
+      "originalPriceUSD": 59.99,
+      "onSale": true,
+      "discount": 80,
+      "consoles": [],
       "isBundle": false
     },
     {
@@ -7015,19 +7028,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9MVL6BQ9LW2J",
-      "title": "GGST Season Pass 3",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47085.13861375207306655.9961c3d9-a3a5-4eac-a2c7-668c7a16d0a3.c6c51584-8954-48a3-a2d2-08971853d657",
-      "url": "https://www.xbox.com/games/store/_/9MVL6BQ9LW2J",
-      "priceUSD": 9.99,
-      "originalPriceUSD": 24.99,
-      "onSale": true,
-      "discount": 60,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9N3NBRGQWP1S",
       "title": "GYLT",
       "platform": "Xbox",
@@ -8265,35 +8265,6 @@
       "isBundle": false
     },
     {
-      "id": "xbox-9NH9W35B55G3",
-      "title": "GGST Season Pass 4",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.53156.13633826440464308.4a723491-217a-4166-b7d6-2344920e3e4d.e7758c4d-dde8-40f0-ba6c-0ec099b2ba87",
-      "url": "https://www.xbox.com/games/store/_/9NH9W35B55G3",
-      "priceUSD": 12.49,
-      "originalPriceUSD": 24.99,
-      "onSale": true,
-      "discount": 50,
-      "consoles": [],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9MZDL6L34KF2",
-      "title": "Guilty Gear -Strive-",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27922.13872214727680763.7401cf68-944c-4d38-9d71-4d4226492658.f804fdb8-d65e-4ab3-970d-8abfdca5118a",
-      "url": "https://www.xbox.com/games/store/_/9MZDL6L34KF2",
-      "priceUSD": 19.99,
-      "originalPriceUSD": 39.99,
-      "onSale": true,
-      "discount": 50,
-      "consoles": [
-        "Xbox Series X|S",
-        "Xbox One"
-      ],
-      "isBundle": false
-    },
-    {
       "id": "xbox-9P01JWGQGQ9C",
       "title": "Gunfire Reborn",
       "platform": "Xbox",
@@ -9281,19 +9252,6 @@
       "consoles": [
         "Xbox Series X|S"
       ],
-      "isBundle": false
-    },
-    {
-      "id": "xbox-9NH5N7SVZCQB",
-      "title": "CT Wars Tower Defense",
-      "platform": "Xbox",
-      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60138.13636567081890853.c24fff7c-fd62-42a2-a473-17c3620d6464.f3c648ee-1dba-4ac2-94e9-b182ec9add94",
-      "url": "https://www.xbox.com/games/store/_/9NH5N7SVZCQB",
-      "priceUSD": 6.89,
-      "originalPriceUSD": 11.49,
-      "onSale": true,
-      "discount": 40,
-      "consoles": [],
       "isBundle": false
     },
     {
@@ -17003,6 +16961,19 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9NH5N7SVZCQB",
+      "title": "CT Wars Tower Defense",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.60138.13636567081890853.c24fff7c-fd62-42a2-a473-17c3620d6464.f3c648ee-1dba-4ac2-94e9-b182ec9add94",
+      "url": "https://www.xbox.com/games/store/_/9NH5N7SVZCQB",
+      "priceUSD": 11.49,
+      "originalPriceUSD": 11.49,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NW8QGBQH7JM",
       "title": "Ctrl Alt Ego",
       "platform": "Xbox",
@@ -19177,6 +19148,32 @@
       "isBundle": false
     },
     {
+      "id": "xbox-9MVL6BQ9LW2J",
+      "title": "GGST Season Pass 3",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.47085.13861375207306655.9961c3d9-a3a5-4eac-a2c7-668c7a16d0a3.c6c51584-8954-48a3-a2d2-08971853d657",
+      "url": "https://www.xbox.com/games/store/_/9MVL6BQ9LW2J",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9NH9W35B55G3",
+      "title": "GGST Season Pass 4",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.53156.13633826440464308.4a723491-217a-4166-b7d6-2344920e3e4d.e7758c4d-dde8-40f0-ba6c-0ec099b2ba87",
+      "url": "https://www.xbox.com/games/store/_/9NH9W35B55G3",
+      "priceUSD": 24.99,
+      "originalPriceUSD": 24.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [],
+      "isBundle": false
+    },
+    {
       "id": "xbox-9NBNL5ZWSLHH",
       "title": "GGST Season Pass 5",
       "platform": "Xbox",
@@ -19559,6 +19556,22 @@
       "onSale": false,
       "discount": 0,
       "consoles": [],
+      "isBundle": false
+    },
+    {
+      "id": "xbox-9MZDL6L34KF2",
+      "title": "Guilty Gear -Strive-",
+      "platform": "Xbox",
+      "imageUrl": "https://store-images.s-microsoft.com/image/apps.27922.13872214727680763.7401cf68-944c-4d38-9d71-4d4226492658.f804fdb8-d65e-4ab3-970d-8abfdca5118a",
+      "url": "https://www.xbox.com/games/store/_/9MZDL6L34KF2",
+      "priceUSD": 39.99,
+      "originalPriceUSD": 39.99,
+      "onSale": false,
+      "discount": 0,
+      "consoles": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
       "isBundle": false
     },
     {
