@@ -44,6 +44,14 @@ for (const name of fs.readdirSync(ROOT)) {
   copy(path.join(ROOT, name), path.join(DIST, name));
 }
 copy(path.join(ROOT, "deploy", ".htaccess"), path.join(DIST, ".htaccess"));
+// Panel de revendedores: ?v= nuevo solo cuando cambia alguno de sus archivos.
+{
+  const dir = path.join(DIST, "revendedores");
+  const h = crypto.createHash("sha256");
+  for (const f of fs.readdirSync(dir).sort()) h.update(fs.readFileSync(path.join(dir, f)));
+  const v = h.digest("hex").slice(0, 12);
+  for (const f of ["index.html", "admin.html"]) fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(dir, f), "utf8").replaceAll("__V__", v));
+}
 // ps-catalog.json para el navegador sin lo que la tienda no usa (~3 MB menos de
 // 11 MB): "url" se arma con el id, ageRating/releaseDate vienen siempre
 // vacíos, y los false/0 por defecto se omiten (undefined se lee igual). El

@@ -440,3 +440,15 @@
   en `save` y `publicarBundleNuevo`.
 - La cuenta PSN y la compra en playstation.com las hace el dueño: Sony lo
   bloquea a programas y sus términos lo prohíben.
+- **Panel de revendedores (26/12/2026):** negocio APARTE de la tienda, en
+  `reymidascr.com/revendedores/` (archivos en `revendedores/`) y
+  `/revendedores/admin.html` para el dueño (usa la sesión de admin de la
+  tienda). API `api/revendedores.js`, tablas `revendedores` y `reventas`
+  (migrations/add_revendedores.sql). No mezclarlo con `app_users`, `purchases`,
+  inventario, Cofre, ranking ni `CONFIG.pricing`: el dueño escribe el precio de
+  playstation.com en US$ y se descuenta el % del revendedor (60 por defecto;
+  el total lo calcula el servidor). El revendedor se registra, el dueño lo
+  aprueba y SOLO el dueño carga ventas (correo a activar, país, plataforma,
+  método de pago). Garantía: 30 días desde `inicio`, fecha de Costa Rica.
+  Sesión propia: cookie `rv_session` con scope "revendedor". No está enlazado
+  desde la tienda y lleva noindex.

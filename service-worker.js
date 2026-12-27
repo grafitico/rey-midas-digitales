@@ -93,6 +93,8 @@ self.addEventListener('fetch', (event) => {
 
   // API dinámica y video con Range: sin interceptar.
   if (url.pathname.startsWith('/api/')) return;
+  // Panel de revendedores: web aparte, no pasa por la caché de la tienda.
+  if (url.pathname.startsWith('/revendedores')) return;
   if (url.pathname.endsWith('.mp4') || request.headers.has('range')) return;
 
   // Navegación SPA → network-first con caída al shell.
