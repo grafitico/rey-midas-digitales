@@ -4906,6 +4906,29 @@ html { scroll-behavior: smooth; }
   font-size: 0.82rem;
   letter-spacing: 0.2px;
 }
+/* Bundle de Nintendo que trae solo DLC, sin el juego */
+.bundle-solo-dlc {
+  color: #ffb74d;
+  font-weight: 800;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+.bundle-solo-dlc-lg {
+  font-size: 1.05rem;
+  padding: 12px 14px;
+  margin: 14px 0;
+  border: 1px solid rgba(255, 183, 77, 0.55);
+  border-radius: 12px;
+  background: rgba(255, 183, 77, 0.1);
+}
+.bundle-solo-dlc-lg span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: #d8d8de;
+}
 .bundle-offer {
   display: flex;
   flex-direction: column;

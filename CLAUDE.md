@@ -452,3 +452,13 @@
   método de pago). Garantía: 30 días desde `inicio`, fecha de Costa Rica.
   Sesión propia: cookie `rv_session` con scope "revendedor". No está enlazado
   desde la tienda y lleva noindex.
+- **Bundles de Nintendo: solo DLC y portadas (30/12/2026):** un bundle en el
+  que ningún renglón trae el juego ("[DLC Only]", "| only dlc", "| no game" o
+  un pase de expansión suelto; `esSoloDlc`) sale con "⚠️ Solo DLC, no incluye
+  el juego" en tarjeta, ficha, imagen para compartir, vista previa y mensaje de
+  WhatsApp. La regla está en DOS lugares que tienen que coincidir: `app.js` y
+  `api/_nintendo-cover.js`. "Juego + dlc" sí trae el juego; "Juego DLC" a secas
+  es ambiguo y no se marca. Si Nintendo no tiene la portada del primer juego,
+  el robot usa la de otro juego del mismo bundle y lo anota en `coverPrestada`
+  (misma URL que `coverUrl`): se vuelve a resolver en cada corrida; una
+  portada pegada a mano no se toca.

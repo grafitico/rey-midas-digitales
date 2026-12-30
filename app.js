@@ -3684,7 +3684,35 @@ function preorderCardHTML(g) {
   `;
 }
 
+// ¿Este renglón del bundle es SOLO el complemento, sin el juego base? El
+// proveedor lo escribe "[DLC Only]", "| only dlc" o "| no game"; un pase de
+// expansión suelto tampoco trae el juego. "Juego + dlc" sí lo trae.
+const SOLO_DLC = /\b(?:dlc\s+only|only\s+dlc)\b|\|\s*(?:only\s+)?no\s+game\b/i;
+const PASE_SUELTO = /\b(?:expansion|season|booster\s+course|fighters)\s+pass\b/i;
+const TRAE_JUEGO = /[+&]\s*(?:dlc|expansion|season|booster|fighters)\b|\b(?:with|includes?|incluye|con)\b/i;
+function esSoloDlc(nombre) {
+  const n = String(nombre || "");
+  return SOLO_DLC.test(n) || (PASE_SUELTO.test(n) && !TRAE_JUEGO.test(n));
+}
+// Nombre sin las marcas del proveedor ni el tamaño ("Zelda | only dlc" → "Zelda").
+function nombreLimpio(nombre) {
+  return String(nombre || "")
+    .replace(/\[\s*[\d.,]+\s*[GM]B\s*\]/gi, " ")
+    .replace(/[[(|]?\s*\b(?:dlc\s+only|only\s+dlc)\b\s*[\])]?/gi, " ")
+    .replace(/\|\s*(?:only\s+)?no\s+game\b/gi, " ")
+    .replace(/\s+/g, " ").replace(/[\s/|]+$/, "").trim();
+}
+const nombreConDlc = n => esSoloDlc(n) ? `${nombreLimpio(n)} (solo DLC)` : nombreLimpio(n);
+// Bundle de Nintendo en el que NINGÚN renglón trae el juego: "" o el aviso.
+// Misma regla que api/_nintendo-cover.js (vista previa del enlace).
+function avisoSoloDlc(b, type) {
+  const g = b?.games || [];
+  if (type !== "nintendo" || !g.length || !g.every(x => esSoloDlc(x.name))) return "";
+  return `Solo DLC, no incluye ${g.length === 1 ? "el juego" : "los juegos"}`;
+}
+
 function bundleCardHTML(b, type = "nintendo") {
+  const soloDlc = avisoSoloDlc(b, type);
   const routes = { nintendo: "nintendo", ps: "ps-bundle", xbox: "xbox-bundle" };
   const badges = { nintendo: "Switch", ps: "PlayStation", xbox: "Xbox" };
   const cover = b.coverUrl
@@ -3728,11 +3756,12 @@ function bundleCardHTML(b, type = "nintendo") {
       <div class="card-body">
         <div class="card-title">${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</div>
         ${pub?.modo === "secundaria" ? `<div class="card-offer bundle-solo-sec">Solo queda ${pub.label === "Segundo plano" ? "el Segundo plano" : "la secundaria"}</div>` : b.discountPct ? `<div class="card-offer">Ahorra un ${b.discountPct}%</div>` : ""}
+        ${soloDlc ? `<div class="bundle-solo-dlc">⚠️ ${soloDlc}</div>` : ""}
         <div class="bundle-meta">
-          <span>${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"}</span>
+          <span>${b.games?.length || 0} ${soloDlc ? "DLC" : (b.games?.length || 0) === 1 ? "juego" : "juegos"}</span>
           ${b.totalSize ? `<span>&middot; ${escapeHtml(b.totalSize)}</span>` : ""}
         </div>
-        ${firstGame ? `<div class="bundle-first">Incluye: ${escapeHtml(firstGame)}…</div>` : ""}
+        ${firstGame ? `<div class="bundle-first">Incluye: ${escapeHtml(type === "nintendo" ? nombreConDlc(firstGame) : firstGame)}…</div>` : ""}
         <div class="price-rows">
           ${priceRows}
         </div>
@@ -3776,11 +3805,12 @@ async function renderBundle(id, type = "nintendo") {
     `;
     return;
   }
+  const soloDlc = avisoSoloDlc(b, type);
   // Título y vista previa propios (Google y al compartir por WhatsApp).
   {
-    const nombres = (b.games || []).map(x => String(x.name || x).replace(/\s*\|.*$/, "").trim()).filter(Boolean);
+    const nombres = (b.games || []).map(x => type === "nintendo" ? nombreConDlc(x.name) : String(x.name || x).replace(/\s*\|.*$/, "").trim()).filter(Boolean);
     setPageMeta(`${b.title || "Bundle"} | Rey Midas Digitales`,
-      nombres.length ? `${nombres.length} juegos: ${nombres.slice(0, 4).join(", ")}${nombres.length > 4 ? " y más" : ""}. Cuenta digital lista para jugar.` : "Bundle de juegos digitales en Rey Midas Digitales.",
+      nombres.length ? `${soloDlc ? `${soloDlc}. ${nombres.length} DLC` : `${nombres.length} ${nombres.length === 1 ? "juego" : "juegos"}`}: ${nombres.slice(0, 4).join(", ")}${nombres.length > 4 ? " y más" : ""}. Cuenta digital lista para jugar.` : "Bundle de juegos digitales en Rey Midas Digitales.",
       b.coverUrl || b.imageUrl || undefined);
   }
   const cover = b.coverUrl
@@ -3793,7 +3823,7 @@ async function renderBundle(id, type = "nintendo") {
   const priceForMsg = pub ? pub.precio : hasDual
     ? (b.priceCRC_principal || b.priceCRC_secundaria)
     : b.priceCRC;
-  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id}${pub?.modo === "secundaria" ? ` en ${pub.label.toUpperCase()}` : ""} (${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"} por ${formatCRC(priceForMsg)}). ¿Sigue disponible?`);
+  const waMsg = encodeURIComponent(`Hola, me interesa el BUNDLE ${b.id}${pub?.modo === "secundaria" ? ` en ${pub.label.toUpperCase()}` : ""} (${b.games?.length || 0} ${soloDlc ? "DLC" : (b.games?.length || 0) === 1 ? "juego" : "juegos"} por ${formatCRC(priceForMsg)}).${soloDlc ? ` Entiendo que es ${soloDlc.replace(/^S/, "s")}.` : ""} ¿Sigue disponible?`);
 
   const priceBlock = pub ? `
     <div class="price-options">
@@ -3841,8 +3871,13 @@ async function renderBundle(id, type = "nintendo") {
         <div class="product-info">
           <span class="product-platform">${escapeHtml(src.platform)}</span>
           <h1>${b.title ? escapeHtml(b.title) : `Bundle ${escapeHtml(b.id)}`}</h1>
-          <p class="product-desc">Cuenta ${escapeHtml(src.platform)} con los siguientes juegos preinstalados. Total: ${b.games?.length || 0} ${(b.games?.length || 0) === 1 ? "juego" : "juegos"}${b.totalSize ? ` &middot; ${escapeHtml(b.totalSize)}` : ""}.</p>
+          <p class="product-desc">Cuenta ${escapeHtml(src.platform)} con ${soloDlc ? "los siguientes DLC (contenido adicional)" : "los siguientes juegos preinstalados"}. Total: ${b.games?.length || 0} ${soloDlc ? "DLC" : (b.games?.length || 0) === 1 ? "juego" : "juegos"}${b.totalSize ? ` &middot; ${escapeHtml(b.totalSize)}` : ""}.</p>
 
+          ${soloDlc ? `
+            <div class="bundle-solo-dlc bundle-solo-dlc-lg">⚠️ ${soloDlc}
+              <span>Es contenido adicional: para usarlo necesitás tener el juego.</span>
+            </div>
+          ` : ""}
           ${b.discountPct && pub?.modo !== "secundaria" ? `
             <div class="bundle-offer">
               <span class="bundle-offer-pct">🔥 Ahorra un ${b.discountPct}%</span>
@@ -3869,11 +3904,11 @@ async function renderBundle(id, type = "nintendo") {
           </div>
 
           <div class="bundle-games">
-            <h3>Juegos incluidos</h3>
+            <h3>${soloDlc ? "DLC incluidos" : "Juegos incluidos"}</h3>
             <ul>
               ${(b.games || []).map(g => `
                 <li>
-                  <span class="g-name">${escapeHtml(g.name)}</span>
+                  <span class="g-name">${escapeHtml(type === "nintendo" ? nombreConDlc(g.name) : g.name)}</span>
                   ${g.size ? `<span class="g-size">${escapeHtml(g.size)}</span>` : ""}
                 </li>
               `).join("")}
@@ -7721,9 +7756,10 @@ function bundleShareButtonHTML(b, type = "nintendo", extraClass = "") {
   const pri = pub ? (pub.modo === "principal" ? pub.precio : null) : hasDual ? b.priceCRC_principal : b.priceCRC;
   const secShare = pub ? (pub.modo === "secundaria" ? pub.precio : null) : hasDual ? b.priceCRC_secundaria : null;
   const titulo = b.title || `Bundle ${b.id}`;
-  const juegos = (b.games || []).map(g => g.name).filter(Boolean).join(" | ");
+  const juegos = (b.games || []).map(g => type === "nintendo" ? nombreConDlc(g.name) : g.name).filter(Boolean).join(" | ");
+  const soloDlc = avisoSoloDlc(b, type);
   return `
-    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(`${location.origin}/${BUNDLE_RUTAS[type] || "nintendo"}/${encodeURIComponent(b.id)}`)}" data-share-title="${escapeAttr(titulo)}" data-share-price="${escapeAttr(pri != null ? formatCRC(pri) : "")}" data-share-sec="${escapeAttr(secShare != null ? formatCRC(secShare) : "")}" data-share-sec-label="${type === "xbox" ? "Segundo plano" : ""}" data-share-img="${escapeAttr(b.coverUrl || "")}" data-share-plat="${escapeAttr(BUNDLE_PLAT[type] || "")}" data-share-desc="${escapeAttr(b.discountPct && pub?.modo !== "secundaria" ? String(b.discountPct) : "")}" data-share-juegos="${escapeAttr(juegos)}" aria-label="Compartir ${escapeAttr(titulo)}" title="Compartir">
+    <button type="button" class="share-btn ${extraClass}" data-share-url="${escapeAttr(`${location.origin}/${BUNDLE_RUTAS[type] || "nintendo"}/${encodeURIComponent(b.id)}`)}" data-share-title="${escapeAttr(titulo)}" data-share-price="${escapeAttr(pri != null ? formatCRC(pri) : "")}" data-share-sec="${escapeAttr(secShare != null ? formatCRC(secShare) : "")}" data-share-sec-label="${type === "xbox" ? "Segundo plano" : ""}" data-share-img="${escapeAttr(b.coverUrl || "")}" data-share-plat="${escapeAttr(BUNDLE_PLAT[type] || "")}" data-share-desc="${escapeAttr(b.discountPct && pub?.modo !== "secundaria" ? String(b.discountPct) : "")}" data-share-juegos="${escapeAttr(juegos)}" data-share-dlc="${escapeAttr(soloDlc)}" aria-label="Compartir ${escapeAttr(titulo)}" title="Compartir">
       ${ICONS.share}
     </button>
   `;
@@ -7844,7 +7880,7 @@ async function armarFichaCompartir(d) {
     const precioTop = H - 64 - alto;
     const libre = precioTop - 26 - (top + 4);
     ctx.fillStyle = "#f5c451"; ctx.font = `800 30px ${fuente}`;
-    ctx.fillText(`INCLUYE ${juegos.length} ${juegos.length === 1 ? "JUEGO" : "JUEGOS"}`, 40, top + 30);
+    ctx.fillText(d.dlc ? `⚠️ ${d.dlc.toUpperCase()}` : `INCLUYE ${juegos.length} ${juegos.length === 1 ? "JUEGO" : "JUEGOS"}`, 40, top + 30);
     const cols = juegos.length <= Math.floor((libre - 50) / 52) ? 1 : 2;
     const lineH = cols === 1 ? 52 : 44;
     const porCol = Math.max(1, Math.floor((libre - 50) / lineH));
@@ -7885,6 +7921,7 @@ async function armarFichaCompartir(d) {
 
 function textoCompartir(d, url) {
   const lineas = [`🎮 ${d.title}`];
+  if (d.dlc) lineas.push(`⚠️ ${d.dlc}`);
   const juegos = String(d.juegos || "").split("|").map(x => x.trim()).filter(Boolean);
   if (juegos.length) lineas.push(`🕹️ Incluye: ${juegos.join(", ")}`);
   if (d.price) lineas.push(`✅ Principal: ${d.price}`);
@@ -7929,7 +7966,7 @@ async function shareGame(d) {
   document.body.appendChild(hoja);
   const cerrar = () => hoja.remove();
   hoja.querySelectorAll("[data-cerrar]").forEach(el => el.addEventListener("click", cerrar));
-  hoja.querySelector("#shareLinkBtn").addEventListener("click", () => { cerrar(); compartirSoloEnlace(url, d.title, d.price); });
+  hoja.querySelector("#shareLinkBtn").addEventListener("click", () => { cerrar(); compartirSoloEnlace(url, d.dlc ? `${d.title} (${d.dlc})` : d.title, d.price); });
 
   let blob = null;
   try { blob = await armarFichaCompartir(d); } catch { blob = null; }
@@ -7976,7 +8013,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   e.stopPropagation();
   const b = btn.dataset;
-  shareGame({ url: b.shareUrl, title: b.shareTitle, price: b.sharePrice || "", sec: b.shareSec || "", img: b.shareImg || "", plat: b.sharePlat || "", desc: b.shareDesc || "", secLabel: b.shareSecLabel || "", juegos: b.shareJuegos || "" });
+  shareGame({ url: b.shareUrl, title: b.shareTitle, price: b.sharePrice || "", sec: b.shareSec || "", img: b.shareImg || "", plat: b.sharePlat || "", desc: b.shareDesc || "", secLabel: b.shareSecLabel || "", juegos: b.shareJuegos || "", dlc: b.shareDlc || "" });
 });
 
 // Actualiza <title> y las meta tags og:title / description / og:url de la página.

@@ -264,7 +264,7 @@ async function upsertBundleInGithub(bundle) {
   if (idx >= 0) {
     // Preservamos coverUrl si ya tenía uno cargado manualmente.
     const prev = bundles[idx];
-    bundles[idx] = { ...bundle, coverUrl: prev.coverUrl || bundle.coverUrl };
+    bundles[idx] = { ...bundle, coverUrl: prev.coverUrl || bundle.coverUrl, ...(prev.coverPrestada ? { coverPrestada: prev.coverPrestada } : {}) };
     action = "updated";
   } else {
     bundles.unshift(bundle);

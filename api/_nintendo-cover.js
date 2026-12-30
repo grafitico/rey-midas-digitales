@@ -5,6 +5,25 @@
 //   - api/cover.js (?q=<título>): respaldo para los bundles que el robot no
 //     resolvió todavía.
 
+// ¿Este renglón del bundle es SOLO el complemento, sin el juego base? El
+// proveedor lo escribe "[DLC Only]", "| only dlc" o "| no game"; un pase de
+// expansión suelto tampoco trae el juego. "Juego + dlc" sí lo trae.
+const SOLO_DLC = /\b(?:dlc\s+only|only\s+dlc)\b|\|\s*(?:only\s+)?no\s+game\b/i;
+const PASE_SUELTO = /\b(?:expansion|season|booster\s+course|fighters)\s+pass\b/i;
+const TRAE_JUEGO = /[+&]\s*(?:dlc|expansion|season|booster|fighters)\b|\b(?:with|includes?|incluye|con)\b/i;
+export function esSoloDlc(nombre) {
+  const n = String(nombre || "");
+  return SOLO_DLC.test(n) || (PASE_SUELTO.test(n) && !TRAE_JUEGO.test(n));
+}
+// Nombre sin las marcas del proveedor ni el tamaño ("Zelda | only dlc" → "Zelda").
+export function nombreLimpio(nombre) {
+  return String(nombre || "")
+    .replace(/\[\s*[\d.,]+\s*[GM]B\s*\]/gi, " ")
+    .replace(/[[(|]?\s*\b(?:dlc\s+only|only\s+dlc)\b\s*[\])]?/gi, " ")
+    .replace(/\|\s*(?:only\s+)?no\s+game\b/gi, " ")
+    .replace(/\s+/g, " ").replace(/[\s/|]+$/, "").trim();
+}
+
 // Variantes del nombre a probar, de la más exacta a la más laxa.
 export function buildCandidates(name) {
   const out = new Set();

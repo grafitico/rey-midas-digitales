@@ -11,7 +11,7 @@
 // nintendo-bundles.json usando el GITHUB_TOKEN built-in del runner.
 
 import { pathToFileURL } from "url";
-import { findNintendoCover } from "../api/_nintendo-cover.js";
+import { findNintendoCover, esSoloDlc, nombreLimpio } from "../api/_nintendo-cover.js";
 
 const CHANNEL = process.env.TG_CHANNEL || "swichtaccount";
 const TG_BASE = `https://t.me/s/${CHANNEL}`;
@@ -390,7 +390,7 @@ function bundlesEqual(a, b) {
   // (transient, no se commitea) y date (no queremos retriggerear update
   // solo porque el bundle viejo no tiene date guardada todavía).
   const norm = b => {
-    const { coverUrl, _postedAt, date, ...rest } = b;
+    const { coverUrl, coverPrestada, _postedAt, date, ...rest } = b;
     return rest;
   };
   return JSON.stringify(norm(a)) === JSON.stringify(norm(b));
@@ -441,6 +441,7 @@ async function batchUpsert(scrapedBundles, scan = {}) {
         finalList.push({
           ...clean,
           coverUrl: prev.coverUrl || clean.coverUrl,
+          ...(prev.coverPrestada ? { coverPrestada: prev.coverPrestada } : {}),
           date: clean.date || prev.date,
         });
         stats.updated++;
@@ -539,6 +540,17 @@ export async function fillCovers(list, content) {
   const firstName = b => (b.games?.[0]?.name || "").trim();
   const recheck = (content.coverVersion || 1) < COVER_VERSION;
 
+  // Portadas prestadas (de otro juego del mismo bundle, ver más abajo): se
+  // sueltan y se vuelven a resolver, así no se toman por la portada del primer
+  // juego y se cambian solas cuando aparece la suya. coverPrestada repite la
+  // URL: si alguien pega otra a mano, ya no coincide y se respeta.
+  const prestadas = new Map();
+  for (const b of list) {
+    if (!b.coverPrestada) continue;
+    if (b.coverPrestada === b.coverUrl) { prestadas.set(b, b.coverUrl); b.coverUrl = ""; }
+    delete b.coverPrestada;
+  }
+
   // Carátulas ya conocidas por título (de otros bundles con el mismo primer juego).
   // En la revisión, las automáticas viejas no cuentan como "conocidas".
   const known = new Map();
@@ -594,10 +606,55 @@ export async function fillCovers(list, content) {
     if (recheck && isAutoCover(b.coverUrl) && noResult.has(key)) { b.coverUrl = ""; cleared++; continue; }
     const url = known.get(key);
     if (!url) continue;
-    if (!b.coverUrl) { b.coverUrl = url; added++; }
+    if (!b.coverUrl) { b.coverUrl = url; if (prestadas.get(b) !== url) added++; }
     else if (recheck && isAutoCover(b.coverUrl) && b.coverUrl !== url) { b.coverUrl = url; replaced++; }
   }
   if (replaced || cleared) console.log(`[covers] ${replaced} carátulas reemplazadas y ${cleared} quitadas (eran de otro juego).`);
+
+  // Los que siguen sin portada usan la de otro juego del mismo bundle: primero
+  // los juegos completos, después los DLC.
+  const sinPortada = list.filter(b => !b.coverUrl && b.games?.length);
+  let lookups = todo.length;
+  const enCurso = new Map(); // título → búsqueda, para no pedir dos veces el mismo
+  const portadaDe = (name) => {
+    const key = name.toLowerCase();
+    if (known.has(key)) return known.get(key);
+    if (enCurso.has(key)) return enCurso.get(key);
+    if ((misses[key] && misses[key] > retryBefore) || lookups >= MAX_COVER_LOOKUPS) return "";
+    lookups++;
+    const p = findNintendoCover(name).then(r => {
+      if (r.coverUrl) { known.set(key, r.coverUrl); if (misses[key]) { delete misses[key]; missesChanged = true; } }
+      else if (r.failed) return null; // sin respuesta: no se anota
+      else if (!misses[key] || misses[key] <= retryBefore) { misses[key] = today; missesChanged = true; }
+      return r.coverUrl;
+    });
+    enCurso.set(key, p);
+    return p;
+  };
+  let k = 0, prestadasNuevas = 0, prestadasQuitadas = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (k < sinPortada.length) {
+      const b = sinPortada[k++];
+      const nombres = b.games.map(g => String(g?.name || "").trim())
+        .filter(n => n && !/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(n) && !/^tama[ñn]o total/i.test(n));
+      const extra = n => esSoloDlc(n) || (/\b(?:dlc|pass|pack)\b/i.test(n) && !/\+/.test(n));
+      const orden = [...nombres.filter(n => !extra(n)), ...nombres.filter(extra)];
+      let url = "", fallo = false;
+      for (const n of orden) {
+        // El título tal cual (puede estar entre las conocidas) o sin las marcas del proveedor.
+        const r = known.get(n.toLowerCase()) || await portadaDe(nombreLimpio(n));
+        if (r === null) fallo = true;
+        if (r) { url = r; break; }
+      }
+      const antes = prestadas.get(b) || "";
+      if (!url && fallo) url = antes; // Nintendo no respondió: queda la que tenía
+      if (url) { b.coverUrl = url; b.coverPrestada = url; }
+      if (url && url !== antes) prestadasNuevas++;
+      if (!url && antes) prestadasQuitadas++;
+    }
+  }));
+  if (prestadasNuevas) console.log(`[covers] ${prestadasNuevas} bundles usan la portada de otro de sus juegos.`);
+  added += prestadasNuevas; cleared += prestadasQuitadas;
 
   // La revisión queda hecha si se pudo consultar todo (sin corte por tope y
   // con a lo sumo 1 % de consultas sin respuesta, que conservan su portada);

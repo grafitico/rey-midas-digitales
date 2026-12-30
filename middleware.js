@@ -257,9 +257,10 @@ export function buildMeta(pathname, data) {
   if (parts[0] === "nintendo" && parts[1]) {
     const b = data.nintendo?.[parts[1]];
     if (!b) return { url };
-    const juegos = b.n === 1 ? "1 juego" : `${b.n} juegos`;
-    const desc = `${juegos}: ${b.j.join(", ")}${b.n > b.j.length ? " y más" : ""}. ${formatCRC(b.p)}. Cuenta de Nintendo Switch, entrega por WhatsApp.`;
-    return { title: `Bundle Nintendo Switch: ${b.j[0]}${b.n > 1 ? ` y ${b.n - 1} más` : ""} — Rey Midas Digitales`, description: desc, image: b.c || "", url, ogType: "product" };
+    const juegos = b.d ? `${b.n} DLC` : b.n === 1 ? "1 juego" : `${b.n} juegos`;
+    const aviso = b.d ? `Solo DLC, no incluye ${b.n === 1 ? "el juego" : "los juegos"}` : "";
+    const desc = `${aviso ? `⚠️ ${aviso}. ` : ""}${juegos}: ${b.j.join(", ")}${b.n > b.j.length ? " y más" : ""}. ${formatCRC(b.p)}. Cuenta de Nintendo Switch, entrega por WhatsApp.`;
+    return { title: `${b.d ? "SOLO DLC" : "Bundle"} Nintendo Switch: ${b.j[0]}${b.n > 1 ? ` y ${b.n - 1} más` : ""} — Rey Midas Digitales`, description: desc, image: b.c || "", url, ogType: "product" };
   }
 
   if (parts[0] === "plataforma" && parts[1]) {

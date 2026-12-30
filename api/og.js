@@ -14,6 +14,7 @@
 // esta app en ~/rey-midas-api (SITE_DIR los conecta). En local cae a la raíz
 // del repo.
 
+import { esSoloDlc, nombreLimpio } from "./_nintendo-cover.js";
 import fs from "fs";
 import path from "path";
 import { buildMeta, applyMeta } from "../middleware.js";
@@ -63,8 +64,9 @@ export function buildNintendoIndex(read) {
   for (const b of read("nintendo-bundles.json")?.bundles || []) {
     if (!b?.id || !(Number(b.priceCRC) > 0)) continue;
     const nombres = (b.games || []).map(x => String(x?.name || "").trim()).filter(n => n && !ERR_JUEGO.test(n));
+    const dlc = nombres.length && nombres.every(esSoloDlc); // ningún renglón trae el juego
     if (!nombres.length) continue;
-    out[b.id] = { p: Number(b.priceCRC), c: b.coverUrl || "", n: nombres.length, j: nombres.slice(0, 4).map(n => n.slice(0, 60)) };
+    out[b.id] = { p: Number(b.priceCRC), c: b.coverUrl || "", n: nombres.length, j: nombres.slice(0, 4).map(n => nombreLimpio(n).slice(0, 60).trim() + (!dlc && esSoloDlc(n) ? " (solo DLC)" : "")), ...(dlc ? { d: 1 } : {}) };
   }
   return out;
 }
