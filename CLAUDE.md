@@ -458,7 +458,7 @@
   el juego" en tarjeta, ficha, imagen para compartir, vista previa y mensaje de
   WhatsApp. La regla está en DOS lugares que tienen que coincidir: `app.js` y
   `api/_nintendo-cover.js`. "Juego + dlc" sí trae el juego; "Juego DLC" a secas
-  es ambiguo y no se marca. Si Nintendo no tiene la portada del primer juego,
+  (sin "+") NO lo trae (confirmado por el dueño). Si Nintendo no tiene la portada del primer juego,
   el robot usa la de otro juego del mismo bundle y lo anota en `coverPrestada`
   (misma URL que `coverUrl`): se vuelve a resolver en cada corrida; una
   portada pegada a mano no se toca.
