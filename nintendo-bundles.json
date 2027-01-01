@@ -2,6 +2,261 @@
   "telegramChannel": "https://t.me/bundlesnintendo",
   "bundles": [
     {
+      "id": "18307143",
+      "priceCRC": 39000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/1x1_NSwitch2_Cyberpunk2077UE_image500w.jpg",
+      "totalSize": "92.7gb",
+      "games": [
+        {
+          "name": "Cyberpunk 2077: Ultimate Edition",
+          "size": "64.2 gb"
+        },
+        {
+          "name": "Mario Kart World",
+          "size": "24.0 gb"
+        },
+        {
+          "name": "Nintendo Switch Sports",
+          "size": "3.0 gb"
+        },
+        {
+          "name": "Hollow Knight",
+          "size": "1.5 gb"
+        }
+      ],
+      "priceEUR": 39,
+      "date": "2027-01-01T14:00:38.000Z"
+    },
+    {
+      "id": "76994422",
+      "priceCRC": 24000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperSmashBrosUltimate_02_image500w.jpg",
+      "totalSize": "38.8gb",
+      "games": [
+        {
+          "name": "Super Smash Bros. Ultimate",
+          "size": "17.9 gb"
+        },
+        {
+          "name": "Cuphead + dlc",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "Hollow Knight",
+          "size": "1.5 gb"
+        },
+        {
+          "name": "Pokémon: Let's Go Pikachu!",
+          "size": "4.1 gb"
+        },
+        {
+          "name": "Pokémon Violet | only dlc",
+          "size": "3.5 gb"
+        },
+        {
+          "name": "DEAD OR ALIVE Xtreme 3 Scarlet",
+          "size": ""
+        },
+        {
+          "name": "Splatoon 3 | only dlc",
+          "size": "2.8 gb"
+        },
+        {
+          "name": "The Legend of Zelda: Breath of the Wild | only dlc",
+          "size": "1.4 gb"
+        },
+        {
+          "name": "Minecraft for Nintendo Switch",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Mega Man 11 + dlc",
+          "size": "2.5 gb"
+        }
+      ],
+      "priceEUR": 24,
+      "date": "2027-01-01T14:00:33.000Z"
+    },
+    {
+      "id": "73120125",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/1x1_NSwitch2_MarioKartWorld_image500w.jpg",
+      "totalSize": "67.4gb",
+      "games": [
+        {
+          "name": "Mario Kart World",
+          "size": "24.0 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Cuphead + dlc",
+          "size": "4.0 gb"
+        },
+        {
+          "name": "NBA 2K19",
+          "size": "31.5 gb"
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2027-01-01T14:00:28.000Z"
+    },
+    {
+      "id": "3458438",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfZeldaSkywardSwordHD_image500w.jpg",
+      "totalSize": "10.4gb",
+      "games": [
+        {
+          "name": "The Legend of Zelda: Skyward Sword HD",
+          "size": "7.1 gb"
+        },
+        {
+          "name": "Cuphead",
+          "size": "3.3 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2027-01-01T14:00:23.000Z"
+    },
+    {
+      "id": "58620478",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/1x1_NSwitch_TomodachiLiveLTD_BASE_UK_image500w.jpg",
+      "totalSize": "16.2gb",
+      "games": [
+        {
+          "name": "Tomodachi Life: Living the Dream",
+          "size": "6.3 gb"
+        },
+        {
+          "name": "Splatoon 2",
+          "size": "9.9 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2027-01-01T14:00:19.000Z"
+    },
+    {
+      "id": "6235569",
+      "priceCRC": 16000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "9.4gb",
+      "games": [
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Ultimate Chicken Horse",
+          "size": "1.5 gb"
+        }
+      ],
+      "priceEUR": 16,
+      "date": "2027-01-01T14:00:14.000Z"
+    },
+    {
+      "id": "38995106",
+      "priceCRC": 29000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/1x1_NSwitch2_MarioKartWorld_image500w.jpg",
+      "totalSize": "39.0gb",
+      "games": [
+        {
+          "name": "Mario Kart World",
+          "size": "24.0 gb"
+        },
+        {
+          "name": "Split Fiction",
+          "size": "4.2 gb"
+        },
+        {
+          "name": "New Super Mario Bros. U Deluxe",
+          "size": "2.7 gb"
+        },
+        {
+          "name": "Minecraft",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Big Brain Academy: Brain vs. Brain",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Nintendo Switch Sports",
+          "size": "3.0 gb"
+        },
+        {
+          "name": "Cuphead",
+          "size": "3.3 gb"
+        }
+      ],
+      "priceEUR": 29,
+      "date": "2027-01-01T14:00:09.000Z"
+    },
+    {
+      "id": "99219575",
+      "priceCRC": 21000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLetsGoEevee_enGB_image500w.jpg",
+      "totalSize": "14.3gb",
+      "games": [
+        {
+          "name": "Pokémon: Let's Go Eevee!",
+          "size": "4.1 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Boomerang Fu + dlc",
+          "size": "2.3 gb"
+        }
+      ],
+      "priceEUR": 21,
+      "date": "2027-01-01T14:00:04.000Z"
+    },
+    {
+      "id": "42925259",
+      "priceCRC": 26000,
+      "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg",
+      "totalSize": "22.1gb",
+      "games": [
+        {
+          "name": "Just Dance 2025 Edition",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Mario Kart 8 Deluxe",
+          "size": "7.9 gb"
+        },
+        {
+          "name": "Scott Pilgrim vs. The World: The Game – Complete Edition",
+          "size": "1.1 gb"
+        },
+        {
+          "name": "Animal Crossing: New Horizons",
+          "size": "10.2 gb"
+        },
+        {
+          "name": "Just Dance 2021",
+          "size": "0.7 gb"
+        },
+        {
+          "name": "Cabela's: The Hunt - Championship Edition",
+          "size": "0.4 gb"
+        },
+        {
+          "name": "Scott Pilgrim vs The World: The Game",
+          "size": "1.1 gb"
+        }
+      ],
+      "priceEUR": 26,
+      "date": "2027-01-01T14:00:00.000Z",
+      "coverPrestada": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MarioKart8Deluxe_image500w.jpg"
+    },
+    {
       "id": "96151992",
       "priceCRC": 42000,
       "coverUrl": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SuperMario3DWorldAndBowsersFury_image500w.jpg",
